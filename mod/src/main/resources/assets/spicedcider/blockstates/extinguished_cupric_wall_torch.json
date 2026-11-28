@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "spicedcider:block/extinguished_cupric_wall_torch"
+    },
+    "facing=north": {
+      "model": "spicedcider:block/extinguished_cupric_wall_torch",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "spicedcider:block/extinguished_cupric_wall_torch",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "spicedcider:block/extinguished_cupric_wall_torch",
+      "y": 180
+    }
+  }
+}
