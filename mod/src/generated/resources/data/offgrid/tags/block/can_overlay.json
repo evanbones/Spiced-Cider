@@ -2,6 +2,14 @@
   "remove": [],
   "values": [
     "spicedcider:lead_chain",
-    "spicedcider:lead_bars"
+    "spicedcider:lead_bars",
+    {
+      "id": "#spicedcider:burlap_carpets",
+      "required": false
+    },
+    {
+      "id": "#spicedcider:woven_burlap_carpets",
+      "required": false
+    }
   ]
 }

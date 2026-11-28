@@ -2,6 +2,7 @@
 
 - Saws Only Process Items: Mechanical Saws don't cut down trees or break blocks, on the ground or on contraptions
   (off by default).
+- Burlap and Woven Burlap Carpets in every colour for Nirvana, which work with Offgrid like wool carpets.
 
 ### Fixed
 

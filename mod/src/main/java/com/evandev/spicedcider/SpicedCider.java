@@ -3,6 +3,7 @@ package com.evandev.spicedcider;
 import com.evandev.spicedcider.content.casting.MouldShape;
 import com.evandev.spicedcider.content.casting.CastingCapabilities;
 import com.evandev.spicedcider.compat.beams.BeamsCompat;
+import com.evandev.spicedcider.compat.nirvana.BurlapCarpets;
 import com.evandev.spicedcider.compat.beams.BeamsContent;
 import com.evandev.spicedcider.compat.continuity.ContinuityLazyModelWrapping;
 import com.evandev.spicedcider.compat.dynamiccrosshair.DynamicCrosshairCompat;
@@ -144,6 +145,7 @@ public class SpicedCider {
         ModLeadedGlassBlocks.register();
         com.evandev.spicedcider.registry.ModLeadBlocks.register();
         ModDecoBlocks.register();
+        BurlapCarpets.register();
         ModDecoBlocks.registerEvents(modEventBus);
         ModFireBlocks.register();
         ModMoltenMetals.register();
@@ -214,6 +216,7 @@ public class SpicedCider {
         event.enqueueWork(IceCubes::registerDispenserBehavior);
         event.enqueueWork(() -> DispenserBlock.registerBehavior(com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_WEIGHT_ITEM.get(), new com.evandev.spicedcider.content.block.lead.LeadWeightItem.DispenseBehavior()));
         event.enqueueWork(ModDecoBlocks::commonSetup);
+        event.enqueueWork(BurlapCarpets::commonSetup);
         event.enqueueWork(ModMoltenMetals::registerInteractions);
         event.enqueueWork(com.evandev.spicedcider.content.stonegen.StoneGeneration::registerInteractions);
         if (ModList.get().isLoaded("nomansland") && ModList.get().isLoaded("create")) {
@@ -329,6 +332,7 @@ public class SpicedCider {
         }
         FireVariantCompat.addToTabs(event, vis);
         ModDecoBlocks.addToTabs(event, vis);
+        BurlapCarpets.addToTabs(event, vis);
         if (event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {
             ItemStack previous = new ItemStack(Items.PINK_STAINED_GLASS_PANE);
             for (var glass : ModLeadedGlassBlocks.ITEMS) {

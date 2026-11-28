@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nirvana"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "burlap_carpet",
+  "key": {
+    "#": {
+      "item": "nirvana:blue_hemp_burlap"
+    }
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "count": 3,
+    "id": "spicedcider:blue_burlap_carpet"
+  }
+}

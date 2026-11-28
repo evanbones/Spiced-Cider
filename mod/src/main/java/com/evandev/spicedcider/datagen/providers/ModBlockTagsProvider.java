@@ -73,6 +73,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.CAST_IRON_BLOCK.get());
 
         leadBlocks();
+        burlapCarpets();
         paleGarden();
         fireVariants();
         this.tag(BlockTags.SAPLINGS).add(ModBlocks.GLOAMWOOD_SAPLING.get());
@@ -265,6 +266,15 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             if (!"modestmining:lead_block".equals(def.properties())) continue;
             resistant.addOptional(def.location());
             dampening.addOptional(def.location());
+        }
+    }
+
+    private void burlapCarpets() {
+        for (String kind : com.evandev.spicedcider.compat.nirvana.BurlapCarpets.KINDS) {
+            TagKey<Block> carpets = blockTag("spicedcider", kind + "_carpets");
+            for (TagKey<Block> tag : List.of(blockTag("offgrid", "can_overlay"), blockTag("offgrid", "layers"), BlockTags.DAMPENS_VIBRATIONS)) {
+                this.tag(tag).addOptionalTag(carpets.location());
+            }
         }
     }
 

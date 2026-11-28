@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nirvana"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "woven_burlap_carpet",
+  "key": {
+    "#": {
+      "item": "nirvana:pink_woven_burlap"
+    }
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "count": 3,
+    "id": "spicedcider:pink_woven_burlap_carpet"
+  }
+}

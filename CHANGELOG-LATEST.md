@@ -55,6 +55,7 @@
 - Lead blocks survive creeper and TNT blasts and block sculk vibrations.
 - Use a damaged tool on a Grindstone to sharpen it back up to 70% durability. 
   - Broken tools still need an Anvil.
+- Burlap and Woven Burlap Carpets in every colour.
 
 ### Changed
 
