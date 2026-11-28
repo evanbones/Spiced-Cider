@@ -15,6 +15,8 @@ public class FireVariantCompat {
     public static boolean autumnity;
     public static boolean environmental;
     public static boolean glowlight;
+    public static boolean firePits;
+    public static boolean pyres;
 
     public static void register() {
         ModList mods = ModList.get();
@@ -25,12 +27,16 @@ public class FireVariantCompat {
         autumnity = mods.isLoaded("autumnity");
         environmental = mods.isLoaded("environmental");
         glowlight = mods.isLoaded("infernalexp");
+        firePits = mods.isLoaded("piglinproliferation");
+        pyres = mods.isLoaded("blockbox");
         if (buzzierBees) BuzzierBeesFireBlocks.register(glowlight);
         if (supplementaries) SupplementariesFireBlocks.register(buzzierBees, glowlight);
         if (suppSquared && buzzierBees) SuppSquaredFireBlocks.register(glowlight);
         if (caverns) CavernsFireBlocks.register();
         if (autumnity) AutumnityFireBlocks.register();
         if (environmental) EnvironmentalFireBlocks.register();
+        if (firePits) FirePitBlocks.register(glowlight, caverns);
+        if (pyres) PyreBlocks.register(glowlight, caverns);
     }
 
     public static void addToTabs(BuildCreativeModeTabContentsEvent event, CreativeModeTab.TabVisibility vis) {
@@ -40,6 +46,8 @@ public class FireVariantCompat {
                 SupplementariesFireBlocks.CANDLE_HOLDER_ITEMS.forEach(item -> accept(event, item, vis));
             }
             if (caverns) accept(event, CavernsFireBlocks.sulfurBrazierItem, vis);
+            if (firePits) FirePitBlocks.FIRE_PIT_ITEMS.forEach(item -> accept(event, item, vis));
+            if (pyres) PyreBlocks.PYRE_ITEMS.forEach(item -> accept(event, item, vis));
             if (buzzierBees) {
                 accept(event, BuzzierBeesFireBlocks.sulfurCandleItem, vis);
                 accept(event, BuzzierBeesFireBlocks.glowlightCandleItem, vis);

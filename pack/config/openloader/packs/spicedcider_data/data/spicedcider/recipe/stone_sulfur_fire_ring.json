@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "piglinproliferation"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "spicedcider:sulfur_fire_base_blocks"
+    },
+    "B": {
+      "item": "minecraft:cobblestone"
+    }
+  },
+  "pattern": [
+    " C ",
+    "BBB"
+  ],
+  "result": {
+    "id": "spicedcider:stone_sulfur_fire_ring"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "blockbox"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "infernalexp"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "minecraft:chain"
+    },
+    "i": {
+      "tag": "c:ingots/iron"
+    },
+    "F": {
+      "item": "infernalexp:glowcoke"
+    }
+  },
+  "pattern": [
+    "c c",
+    "iFi",
+    " i "
+  ],
+  "result": {
+    "count": 1,
+    "id": "spicedcider:glowlight_pyre"
+  }
+}

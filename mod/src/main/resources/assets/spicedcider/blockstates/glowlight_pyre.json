@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "hanging=false,lit=false": {
+      "model": "blockbox:block/brazier"
+    },
+    "hanging=false,lit=true": {
+      "model": "spicedcider:block/glowlight_pyre_lit"
+    },
+    "hanging=true,lit=false": {
+      "model": "blockbox:block/hanging_brazier"
+    },
+    "hanging=true,lit=true": {
+      "model": "spicedcider:block/glowlight_pyre_hanging_lit"
+    }
+  }
+}

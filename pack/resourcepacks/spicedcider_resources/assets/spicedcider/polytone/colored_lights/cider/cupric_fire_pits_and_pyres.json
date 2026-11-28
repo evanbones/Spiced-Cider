@@ -1,0 +1,17 @@
+{
+  "targets": [
+    {
+      "id": "spicedcider:stone_cupric_fire_ring",
+      "required": false
+    },
+    {
+      "id": "spicedcider:cupric_pyre",
+      "required": false
+    }
+  ],
+  "colored_light": {
+    "color": "#5FE3A1",
+    "radius": 10,
+    "brightness": "object.blockStateValue('lit') ? 0.85 : 0"
+  }
+}

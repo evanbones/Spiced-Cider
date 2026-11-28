@@ -1,0 +1,26 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "piglinproliferation:block/stone_fire_ring_off"
+      }
+    },
+    {
+      "when": {
+        "lit": "true"
+      },
+      "apply": {
+        "model": "spicedcider:block/stone_glowlight_fire_ring"
+      }
+    },
+    {
+      "when": {
+        "brewing": "true",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "piglinproliferation:block/brewed_stone_fire_ring"
+      }
+    }
+  ]
+}

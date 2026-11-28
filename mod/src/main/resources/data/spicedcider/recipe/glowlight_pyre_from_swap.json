@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "blockbox"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "infernalexp"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "blockbox:brazier"
+    },
+    {
+      "item": "infernalexp:glowcoke"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "spicedcider:glowlight_pyre"
+  }
+}

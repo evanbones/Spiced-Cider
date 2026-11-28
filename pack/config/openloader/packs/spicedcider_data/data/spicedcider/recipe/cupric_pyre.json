@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "blockbox"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "caverns_and_chasms"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "minecraft:chain"
+    },
+    "I": {
+      "tag": "c:ingots/cast_iron"
+    },
+    "K": {
+      "tag": "caverns_and_chasms:cupric_fire_base_blocks"
+    }
+  },
+  "pattern": [
+    "c c",
+    "IKI",
+    " I "
+  ],
+  "result": {
+    "count": 1,
+    "id": "spicedcider:cupric_pyre"
+  }
+}
