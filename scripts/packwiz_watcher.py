@@ -144,6 +144,39 @@ def get_packwiz_state(packwiz_dir, ext):
                 print(f"Error reading {f}: {e}")
     return state
 
+INDEX_FILE = PACK_DIR / "index.toml"
+PACK_FILE = PACK_DIR / "pack.toml"
+INDEX_ENTRY = re.compile(r'\[\[files\]\]\nfile = "(.*?)"\nhash = "[0-9a-f]+"\n(?:metafile = true\n)?')
+
+
+def file_sha256(path):
+    hasher = hashlib.sha256()
+    with open(path, 'rb') as f:
+        while chunk := f.read(65536):
+            hasher.update(chunk)
+    return hasher.hexdigest()
+
+
+def update_index(changed_paths):
+    """Updates only the given pack files in index.toml (re-hash, add or drop) and re-hashes the index in pack.toml, instead of a full packwiz refresh over every file in the pack."""
+    text = INDEX_FILE.read_text(encoding='utf-8')
+    start = text.index('[[files]]')
+    header = text[:start]
+    entries = {m.group(1): m.group(0) for m in INDEX_ENTRY.finditer(text, start)}
+    for path in changed_paths:
+        rel = path.relative_to(PACK_DIR).as_posix()
+        if path.exists():
+            meta = 'metafile = true\n' if path.name.endswith('.pw.toml') else ''
+            entries[rel] = f'[[files]]\nfile = "{rel}"\nhash = "{file_sha256(path)}"\n{meta}'
+        else:
+            entries.pop(rel, None)
+    INDEX_FILE.write_text(header + '\n'.join(entries[key] for key in sorted(entries)), encoding='utf-8', newline='\n')
+    index_hash = file_sha256(INDEX_FILE)
+    pack = PACK_FILE.read_text(encoding='utf-8')
+    pack = re.sub(r'(\[index\][^\[]*?hash = ")[0-9a-f]+(")', lambda m: m.group(1) + index_hash + m.group(2), pack, count=1)
+    PACK_FILE.write_text(pack, encoding='utf-8', newline='\n')
+
+
 def normalize_side(match):
     side = match.group(2).lower()
     return f'side = "{"both" if side == "server" else side}"'
@@ -157,7 +190,7 @@ def fix_side(target, version_id):
         fixed = re.sub(r'^side\s*=\s*(["\'])(.*?)\1', normalize_side, content, flags=re.MULTILINE)
         if fixed != content:
             pw_file['path'].write_text(fixed, encoding='utf-8')
-            subprocess.run(["packwiz", "refresh"], cwd=PACK_DIR, shell=True, stdout=subprocess.DEVNULL)
+            update_index([pw_file['path']])
             print(f"    -> Fixed side in {pw_file['path'].name}")
 
 def sync_loop():
@@ -208,7 +241,7 @@ def sync_loop():
                     if matches_removed and not still_in_prism:
                         print(f"\n[-] Detected removal in Prism: {pw_filename}")
                         os.remove(pw_file['path'])
-                        subprocess.run(["packwiz", "refresh"], cwd=PACK_DIR, shell=True, stdout=subprocess.DEVNULL)
+                        update_index([pw_file['path']])
                         print(f"    -> Removed from Packwiz.")
 
                 # ADDITIONS: a file appeared in Prism since the last poll and packwiz doesn't have it
@@ -229,13 +262,13 @@ def sync_loop():
                     if p_cache['project_id'] and p_cache['version_id']:
                         dl_url = f"https://modrinth.com/mod/{p_cache['project_id']}/version/{p_cache['version_id']}"
                         print(f"    Found on Modrinth! Importing: {dl_url}")
-                        subprocess.run(["packwiz", "modrinth", "add", dl_url], cwd=PACK_DIR, shell=True)
+                        subprocess.run(["packwiz", "modrinth", "add", dl_url], cwd=PACK_DIR, shell=True, input="n\n", text=True)
                         fix_side(target, p_cache['version_id'])
                     else:
                         print(f"    Not found on Modrinth. Adding as local override...")
                         file_path = prism_files[p_filename]
                         shutil.copy(file_path, target["packwiz_dir"] / p_filename)
-                        subprocess.run(["packwiz", "refresh"], cwd=PACK_DIR, shell=True, stdout=subprocess.DEVNULL)
+                        update_index([target["packwiz_dir"] / p_filename])
 
             if first_run:
                 print("Initial caches built successfully! Now monitoring for live changes...\n")
