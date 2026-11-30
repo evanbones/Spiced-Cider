@@ -1,0 +1,25 @@
+{
+  "type": "modestmagic:infusing",
+  "base": {
+    "tag": "minecraft:soul_fire_base_blocks"
+  },
+  "ingredients": [
+    {
+      "item": "architects_palette:withered_bone_block"
+    },
+    {
+      "item": "architects_palette:withered_bone_block"
+    },
+    {
+      "item": "architects_palette:withered_bone_block"
+    },
+    {
+      "item": "architects_palette:withered_bone_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:wither_skeleton_skull"
+    }
+  ]
+}

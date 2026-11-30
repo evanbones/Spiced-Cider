@@ -1,0 +1,31 @@
+{
+  "type": "modestmagic:infusing",
+  "base": {
+    "item": "minecraft:turtle_egg"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:moss_block"
+    },
+    {
+      "item": "minecraft:moss_block"
+    },
+    {
+      "item": "minecraft:spore_blossom"
+    },
+    {
+      "item": "minecraft:glow_berries"
+    },
+    {
+      "item": "minecraft:glow_berries"
+    },
+    {
+      "item": "nomansland:fiddlehead"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:sniffer_egg"
+    }
+  ]
+}
