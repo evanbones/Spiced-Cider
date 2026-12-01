@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": [
+    {
+      "item": "minecraft:copper_block"
+    },
+    {
+      "item": "minecraft:cut_copper"
+    },
+    {
+      "item": "blockbox:copper_pillar"
+    },
+    {
+      "item": "create:copper_tiles"
+    },
+    {
+      "item": "create:copper_shingles"
+    }
+  ],
+  "result": {
+    "id": "minecraft:copper_grate",
+    "count": 1
+  }
+}

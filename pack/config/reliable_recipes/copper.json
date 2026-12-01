@@ -1,0 +1,17 @@
+[
+  {
+    "action": "remove_recipe",
+    "id": [
+      "/minecraft:(waxed_)?((exposed|weathered|oxidized)_)?(cut_copper|chiseled_copper|copper_grate)(_slab|_stairs)?_from_.*_stonecutting/",
+      "/blockbox:(waxed_)?((exposed|weathered|oxidized)_)?copper_pillar_from_.*_stonecutting/",
+      "minecraft:exposed_chiseled_copper",
+      "minecraft:weathered_chiseled_copper",
+      "minecraft:oxidized_chiseled_copper",
+      "minecraft:waxed_chiseled_copper",
+      "minecraft:waxed_exposed_chiseled_copper",
+      "minecraft:waxed_weathered_chiseled_copper",
+      "minecraft:waxed_oxidized_chiseled_copper",
+      "caverns_and_chasms:copper_bars"
+    ]
+  }
+]

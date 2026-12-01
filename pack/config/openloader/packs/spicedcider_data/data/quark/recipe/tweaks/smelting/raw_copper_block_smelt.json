@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "zeta:flag",
+      "flag": "smelt_ore_blocks"
+    }
+  ],
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "minecraft:raw_copper_block"
+  },
+  "result": {
+    "id": "minecraft:chiseled_copper"
+  },
+  "experience": 6.3,
+  "cookingtime": 1800
+}

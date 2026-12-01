@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "zeta:flag",
+          "flag": "smelt_ore_blocks"
+        },
+        {
+          "type": "zeta:flag",
+          "flag": "raw_metal_bricks"
+        }
+      ]
+    }
+  ],
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "quark:raw_copper_bricks"
+  },
+  "result": {
+    "id": "minecraft:chiseled_copper"
+  },
+  "experience": 6.3,
+  "cookingtime": 900
+}

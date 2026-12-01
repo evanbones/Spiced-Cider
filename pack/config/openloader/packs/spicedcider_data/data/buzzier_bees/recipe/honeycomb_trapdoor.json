@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:honeycomb"
+    }
+  },
+  "result": {
+    "id": "buzzier_bees:honeycomb_trapdoor",
+    "count": 6
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "snowyspirit:flag",
+      "flag": "ginger"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "wooden_trapdoor",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "snowyspirit:gingerbreads"
+    }
+  },
+  "result": {
+    "id": "snowyspirit:gingerbread_trapdoor",
+    "count": 6
+  }
+}

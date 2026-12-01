@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": [
+    {
+      "item": "minecraft:exposed_copper"
+    },
+    {
+      "item": "minecraft:exposed_copper_grate"
+    },
+    {
+      "item": "blockbox:exposed_copper_pillar"
+    },
+    {
+      "item": "create:exposed_copper_tiles"
+    },
+    {
+      "item": "create:exposed_copper_shingles"
+    }
+  ],
+  "result": {
+    "id": "minecraft:exposed_cut_copper",
+    "count": 1
+  }
+}

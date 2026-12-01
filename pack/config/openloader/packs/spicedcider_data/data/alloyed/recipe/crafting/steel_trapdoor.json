@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "result": {
+    "id": "alloyed:steel_trapdoor",
+    "count": 6
+  }
+}

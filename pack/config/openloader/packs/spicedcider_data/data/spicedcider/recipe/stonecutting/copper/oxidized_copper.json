@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": [
+    {
+      "item": "minecraft:oxidized_cut_copper"
+    },
+    {
+      "item": "minecraft:oxidized_copper_grate"
+    },
+    {
+      "item": "blockbox:oxidized_copper_pillar"
+    },
+    {
+      "item": "create:oxidized_copper_tiles"
+    },
+    {
+      "item": "create:oxidized_copper_shingles"
+    }
+  ],
+  "result": {
+    "id": "minecraft:oxidized_copper",
+    "count": 1
+  }
+}

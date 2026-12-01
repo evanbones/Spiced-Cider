@@ -6,20 +6,19 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "group": "blue_dye",
+  "category": "redstone",
+  "group": "stone_trapdoor",
   "pattern": [
-    "###",
     "###",
     "###"
   ],
   "key": {
     "#": {
-      "item": "nomansland:blue_flowerbed"
+      "item": "minecraft:smooth_stone"
     }
   },
   "result": {
-    "id": "minecraft:blue_dye",
-    "count": 1
+    "id": "abundant_atmosphere:stone_trapdoor",
+    "count": 6
   }
 }

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": [
+    {
+      "item": "minecraft:waxed_copper_block"
+    },
+    {
+      "item": "minecraft:waxed_cut_copper"
+    },
+    {
+      "item": "blockbox:waxed_copper_pillar"
+    },
+    {
+      "item": "create:waxed_copper_tiles"
+    },
+    {
+      "item": "create:waxed_copper_shingles"
+    }
+  ],
+  "result": {
+    "id": "minecraft:waxed_copper_grate",
+    "count": 1
+  }
+}
