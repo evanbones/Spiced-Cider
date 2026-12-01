@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,size=0": {
+      "model": "spicedcider:block/wall_banana_frond_0"
+    },
+    "facing=north,size=1": {
+      "model": "spicedcider:block/wall_banana_frond_1"
+    },
+    "facing=north,size=2": {
+      "model": "spicedcider:block/wall_banana_frond_2"
+    },
+    "facing=east,size=0": {
+      "model": "spicedcider:block/wall_banana_frond_0",
+      "y": 90
+    },
+    "facing=east,size=1": {
+      "model": "spicedcider:block/wall_banana_frond_1",
+      "y": 90
+    },
+    "facing=east,size=2": {
+      "model": "spicedcider:block/wall_banana_frond_2",
+      "y": 90
+    },
+    "facing=south,size=0": {
+      "model": "spicedcider:block/wall_banana_frond_0",
+      "y": 180
+    },
+    "facing=south,size=1": {
+      "model": "spicedcider:block/wall_banana_frond_1",
+      "y": 180
+    },
+    "facing=south,size=2": {
+      "model": "spicedcider:block/wall_banana_frond_2",
+      "y": 180
+    },
+    "facing=west,size=0": {
+      "model": "spicedcider:block/wall_banana_frond_0",
+      "y": 270
+    },
+    "facing=west,size=1": {
+      "model": "spicedcider:block/wall_banana_frond_1",
+      "y": 270
+    },
+    "facing=west,size=2": {
+      "model": "spicedcider:block/wall_banana_frond_2",
+      "y": 270
+    }
+  }
+}

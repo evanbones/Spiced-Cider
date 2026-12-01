@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    [
+      {
+        "item": "minecraft:lightning_rod"
+      },
+      {
+        "item": "minecraft:exposed_lightning_rod"
+      },
+      {
+        "item": "minecraft:weathered_lightning_rod"
+      },
+      {
+        "item": "minecraft:oxidized_lightning_rod"
+      },
+      {
+        "item": "minecraft:waxed_lightning_rod"
+      },
+      {
+        "item": "minecraft:waxed_exposed_lightning_rod"
+      },
+      {
+        "item": "minecraft:waxed_weathered_lightning_rod"
+      },
+      {
+        "item": "minecraft:waxed_oxidized_lightning_rod"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "environmental:helper_banner_pattern"
+  }
+}

@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.client.event;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.client.options.FirstLaunchScreen;
 import com.evandev.spicedcider.client.options.SettingsScreen;
 import com.evandev.spicedcider.client.progress.OldLoadingScreen;
 import com.evandev.spicedcider.client.progress.OldProgressScreen;
@@ -19,11 +20,20 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 
 @EventBusSubscriber(modid = SpicedCider.MOD_ID, value = Dist.CLIENT)
 public class ClientScreenRerouter {
+    private static boolean firstLaunchChecked;
 
     @SubscribeEvent
     public static void onScreenOpening(ScreenEvent.Opening event) {
         Screen screen = event.getScreen();
         if (screen == null) return;
+
+        if (screen instanceof TitleScreen && !firstLaunchChecked) {
+            firstLaunchChecked = true;
+            if (SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.firstLaunchScreen, false) && FirstLaunchScreen.shouldShow()) {
+                event.setNewScreen(new FirstLaunchScreen(screen));
+                return;
+            }
+        }
 
         if (screen.getClass() == OptionsScreen.class && SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.customOptionsScreen, false)) {
             event.setNewScreen(new SettingsScreen(((OptionsScreenAccessor) screen).spicedcider$lastScreen()));

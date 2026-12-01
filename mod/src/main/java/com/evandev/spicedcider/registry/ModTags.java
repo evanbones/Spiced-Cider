@@ -37,6 +37,7 @@ public class ModTags {
         public static final TagKey<Item> CACAO_LOGS = tag("cacao_logs");
         public static final TagKey<Item> PEAR_LOGS = tag("pear_logs");
         public static final TagKey<Item> AVOCADO_LOGS = tag("avocado_logs");
+        public static final TagKey<Item> BANANA_LOGS = tag("banana_logs");
         public static final TagKey<Item> STRAW_GOLEM_HATS = tag("straw_golem_hats");
         public static final TagKey<Item> SULFUR_FIRE_BASE_BLOCKS = tag("sulfur_fire_base_blocks");
         public static final TagKey<Item> SULFUR_TORCHES = tag("c", "torches/sulfur");
@@ -53,6 +54,7 @@ public class ModTags {
 
     public static class Blocks {
         public static final TagKey<Block> TAP_SUPPORTS = tag("tap_supports");
+        public static final TagKey<Block> SHAPE_DISTINCT_OVERLAYS = tag("shape_distinct_overlays");
         public static final TagKey<Block> BLAST_RESISTANT_LEAD = tag("blast_resistant_lead");
         public static final TagKey<Block> FAST_POUR_SOURCES = tag("fast_pour_sources");
         public static final TagKey<Block> NEEDS_AXE_TO_HARVEST = tag("needs_axe_to_harvest");
@@ -64,6 +66,8 @@ public class ModTags {
         public static final TagKey<Block> PEAR_LEAVES = tag("pear_leaves");
         public static final TagKey<Block> AVOCADO_LOGS = tag("avocado_logs");
         public static final TagKey<Block> AVOCADO_LEAVES = tag("avocado_leaves");
+        public static final TagKey<Block> BANANA_LOGS = tag("banana_logs");
+        public static final TagKey<Block> BANANA_FRUIT_SUPPORTS = tag("banana_fruit_supports");
         public static final TagKey<Block> GROWS_PINECONES = tag("grows_pinecones");
         public static final TagKey<Block> STRAW_GOLEM_CROPS = tag("straw_golem_crops");
         public static final TagKey<Block> GOLEM_HEADS = tag("golem_heads");

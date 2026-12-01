@@ -23,12 +23,20 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import com.li64.tide.data.loot.LootTableRef;
+import com.li64.tide.registries.entities.misc.LootCrateEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.Nullable;
 
 public final class TideHookEffects {
     private static final ResourceKey<LootTable> PERFECT_CATCH_TREASURE = ResourceKey.create(Registries.LOOT_TABLE,
             ResourceLocation.fromNamespaceAndPath("spicedcider", "gameplay/fishing/perfect_catch"));
+    private static final TagKey<Item> CRATES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("tide", "crates"));
     private static final int LURE_DURATION = 1200;
     private static final float PERFECT_TREASURE_CHANCE = 0.25f;
 
@@ -99,10 +107,34 @@ public final class TideHookEffects {
                 .withLuck(player.getLuck())
                 .create(LootContextParamSets.FISHING);
         for (ItemStack stack : level.getServer().reloadableRegistries().getLootTable(PERFECT_CATCH_TREASURE).getRandomItems(params)) {
+            if (stack.is(CRATES) && stack.getItem() instanceof BlockItem block) {
+                for (int i = 0; i < stack.getCount(); i++) throwCrate(level, hook, player, block.getBlock().defaultBlockState());
+                continue;
+            }
             ItemEntity entity = new ItemEntity(level, player.getX(), player.getY() + 0.5, player.getZ(), stack);
             entity.setNoPickUpDelay();
             level.addFreshEntity(entity);
         }
+    }
+
+    private static void throwCrate(ServerLevel level, TideFishingHook hook, Player player, BlockState state) {
+        BlockPos pos = hook.blockPosition();
+        double dx = player.getX() - pos.getX();
+        double dy = player.getY() - pos.getY();
+        double dz = player.getZ() - pos.getZ();
+        double lift = Math.sqrt(Math.sqrt(dx * dx + dy * dy + dz * dz)) * 0.082 + 0.27;
+        ResourceKey<LootTable> table = ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("tide",
+                hook.getBiome().is(BiomeTags.IS_OCEAN) ? "chests/crates/surface_saltwater" : "chests/crates/surface_freshwater"));
+        LootParams params = new LootParams.Builder(level)
+                .withParameter(LootContextParams.ORIGIN, hook.position())
+                .withParameter(LootContextParams.TOOL, hook.getRod())
+                .withParameter(LootContextParams.BLOCK_STATE, state)
+                .withParameter(LootContextParams.THIS_ENTITY, hook)
+                .withLuck(player.getLuck())
+                .create(LootContextParamSets.FISHING);
+        BlockState previous = level.getBlockState(pos);
+        LootCrateEntity.create(level, pos, state, dx * 0.0666, dy * 0.0666 + lift, dz * 0.0666, params, LootTableRef.of(table));
+        level.setBlock(pos, previous, Block.UPDATE_ALL);
     }
 
     public static boolean canFishTears(TideFishingHook hook) {

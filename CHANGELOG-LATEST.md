@@ -1,229 +1,224 @@
 ### Added
 
-- The Drying Rack dries Wet Sponges, turns saplings into Dead Bushes and logs into Dead Logs, and air-dries kelp, tea leaves, vanilla pods, bananas and grass.
-- The wither spawning, the ender dragon dying and the end portal opening are only heard nearby, not across the whole world.
-- Looking into water from above, deep water fades into a dark murk while the shallows stay clear.
-- Prismarine Rods can be placed like sticks and blaze rods.
-- The Griefer Shield, made from Blast-Proof Plating in a Mechanical Crafter.
-- Molten Glass: melt sand, glass or glass panes in a Crucible or Smeltery.
-- Pour molten glass or molten metal into a Basin and it cools into a block of Glass or a that metal.
-- Buckets and bottles can fill and empty Fluid Tanks by hand.
-- Animals sit in seats.
-- Skeleton horses can be tamed like horses.
-- Pickets can be stacked on top of pickets to make a fence twice as tall.
-- Item Shelves and Shutters can be placed against the open side of a vertical slab, in the same block.
-- Wool clothing: dyeable Hats and Sweaters.
-- New loading screen/bed tips.
-- A Gravestone works from inside a bundle, sack or backpack, and so does a spyglass, a Map Atlas or an Item Magnet.
-- Controls settings have Step Up Only While Sprinting and Ledge Climbing toggles.
-- Smooth Camera Steps can be turned off in Video settings.
-- Accurate Block Placement.
-- Item Drawers hold up to 80 stacks of a single item and show what's inside on the front.
-    - Lockable with a Key to keep its item when empty.
-- Item Drawer Distributors send items into every Item Drawer connected to them.
-- Stone generators: where flowing lava meets water, the block underneath changes the stone. Calcite makes Andesite,
-  Andesite makes Diorite, Diorite makes Granite, Sandstone makes Limestone, Red Sandstone makes Jasper, Packed Mud
-  makes Shale and Deepslate makes Tuff, and below Y 0 it makes Cobbled Deepslate. Lava meeting Blue Ice above
-  Netherrack makes Cobbled Blackstone. EMI shows every generator.
-- When you die you can choose to respawn at your bed or at your tent. Setting up a tent or sleeping bag is enough,
-  and it doesn't replace your bed spawn.
-- Animal Feed group in EMI.
-- Leaded glass windows in many patterns, colours, and pictures. Matching windows placed together join into one larger
-  window.
-- Catwalks, catwalk stairs, and railings in iron, copper, tin, bronze, steel, and cast iron. Ported from Create Deco.
-- Shipping Containers in sixteen colours: dye an Item Vault to make one. They connect and store items just like Item
-  Vaults.
-- Twenty hazard and arrow Decals for walls, floors and ceilings.
-- Overflowing Bars: extra health stacks onto a single row of hearts in new colours instead of stacking rows.
-- Right-click an Item Vault to open it. Sneak or hold a block to place against it instead.
-    - Sort and search the vault with Quark's inventory buttons.
-- Item descriptions can be shown in tooltips, always or while holding Shift, Ctrl or Alt (Interface settings).
-- Mash Jump to struggle free from Thrashers and stun it.
-- Beams are solid: you can stand on them, mobs walk around them, and blocks can't be placed through them.
-    - Beams can't be placed through blocks either (the preview turns red when something is in the way).
-- Holding a beam shows a 3x3 grid of spots on the block face, and beam ends snap to them.
-- You slowly heal naturally, up to 3 hearts.
-- Looking at a mob through a Spyglass or Monocle shows its variant under its name.
-- A worn backpack's rows show in the crafting table and in your horse's, donkey's, mule's or llama's inventory.
-- The inventory sort button sorts your worn backpack too.
-- Convenient Cushions: cushions can be placed in more spots and pop off more consistently.
-- Lead building blocks: Chiseled Lead, Lead Pillars, Lead Grates, Lead Bars, and Lead Chains. Adapted from The Lead Age.
-- Lead Bulb: a redstone lamp that toggles on each pulse.
-- Lead Weight: a heavy weight that hangs under blocks and crushes whatever it falls on, harder the further it drops.
-- Dispensers drop it as a trap. Long drops crack stone into its cobbled form, turn grass, paths and farmland into
-  soil, and break ice into water.
-- Lead blocks survive creeper and TNT blasts and block sculk vibrations.
-- Use a damaged tool on a Grindstone to sharpen it back up to 70% durability. 
-  - Broken tools still need an Anvil.
+- Torches can be put out with a shovel or by explosions again. Sulfur, Glowlight, and Cupric Torches can be put
+  out/relit too.
+- Sulfur, Glowlight and Cupric Fire Pits and Pyres.
+- Tables, sofas, tall stools, curtains and lamps.
+    - Chairs and benches are variants of each wood's seat, and drawers are variants of its cabinet.
+    - Hammers are used to adjust furniture.
+- Minimap and Recipe Viewer sections in Settings.
+    - Minimap side/size and which recipe viewer side panels show.
+- Song Names Only When Paused setting.
+- Fell Trees Only While Sneaking setting.
+- Render Scale setting.
 - Burlap and Woven Burlap Carpets in every colour.
+- Cows, mooshrooms, and goats can be milked into bottles.
+- Spoons stir Mortars, mixing all the Basin recipes.
+- A welcome screen the first time you launch the pack, with a short guide to getting started and a choice between
+  Quality and Fast graphics.
+- Water Caustics: sunlight casts light in shallow water.
+    - Toggleable in Video settings.
+- Sniffer Eggs and Wither Skeleton Skulls can be made at an altar.
+- Water in a Basin can now be dyed and used to dye items.
+- Redesigned Wraiths.
+- Added Wildfire minibosses that drop extra blaze rods, fire charges, and often ancient scrap.
+- Recipe viewer pages for what fishing crates can have.
+- Engineer's Goggles show what's inside a Mortar.
+- Looking at a Panda through a spyglass/monocle shows its personality.
+- Calamari, Squid, Glow Squid, and Sausages can be cooked in an Oven.
+- Glowcoke is forged from Coal or Charcoal and Citrine Dust.
+- Piglin Broadswords and Battleaxes can be milled back into gold nuggets.
+- The Piglin, Maple Leaf, Helper, and Lumberer banner patterns can be crafted.
+- A hidden advancement 👀.
+- Fiddlehead description.
+- Cement Tiles to the creative tabs.
+- Added descriptions for the Mechanical Saw and Grouper.
 
 ### Changed
 
-- The Rubber Chicken takes one Rubber instead of two.
-- Nerfed Lava sluice loot tables.
-- The Sluicing page in EMI has clearer tooltips, and the old incomplete sluicing recipes are gone.
-- Looking through a spyglass or monocle shows block and mob info as far away as you can scan them.
-- Tin ore is more common and generates higher up than copper, closer to the surface, and crag rocks have tin ore in them.
-- Nerfed Steel durability to 1400 (was 3000).
-- Palisades made from modded wood use their log's bark on the sides.
-- Placing blocks no longer makes leaf, grass, moss and dust particles.
-- Torches no longer go out from shovels or explosions.
-- Thrashers are much rarer in cold oceans.
-- Fluids in a Basin look full at one bucket, the same height as molten metal and glass while casting.
-- Rocky Dirt dug with a shovel drops Dirt and a Pebble instead of sometimes Flint.
-- Sconces are cheaper.
-- Tents can have a carpet floors: place one in a tent, or set a tent up on one.
-- Canvas Rugs, Rust Moss Carpets, Bamboo Mats, and Cloth Scrap Carpets can be embedded into fences, walls, and other blocks
-  like wool carpets.
-- Tents can be aimed at anywhere on the canvas, and their outline follows the tent's slopes.
-- The Drying Rack's outline covers the whole rack, and items without their own rack art hang from a rope while they dry.
-- Coke is forged from Coal or Charcoal and Blaze Powder instead of Netherrack.
-- The Haunting category in the recipe book is renamed Soul Campfire Haunting and shows a soul campfire.
-- Brushes, Builder's Wrenches, Chisels, Trowels, Spoons, Pestles and Gliders no longer have durability.
-- Wax Brushes and Glue Brushes turn back into a Brush when they wear out.
-- The Trowel is forged from iron, leather and a stick.
-- Leashes can now only be made from Straw.
-- Windmills no longer generate different speeds in different weather (though they still visually turn faster/slower).
-- Remodeled Jars.
-- Jars now fill and drain smoothly with a little animation.
-- Molten Glass Buckets are grouped with the molten metal buckets in EMI.
-- Cast iron melts in 15 seconds instead of 30.
-- Tapped logs drip much less often, and fill a cauldron level or 250 mB every 2.5 to 5 minutes instead of 15 to 30.
-- Skeletons spawn with regular Bows again, but their arrows still deal 70% damage.
-- Reverted 4.0.0 changes to ledeg climbing speed.
-- Ledge climbing only happens on ledges about two blocks tall when you jump at them or hold jump.
-- A block of raw ore crushes into 18 crushed ore, the same as 9 raw ores.
-- Cameras and Instant Cameras stay with you when you die.
-- Toolboxes stay with you when you die.
-- Retextured Spoons to be more... spoon-y.
-- Retextured Angling Table screen.
-- Mechanical Pumps are made with a Fluid Pipe, Chutes with a Lead Ingot, and Taps with Lead Ingots and a Lead
-  Nugget.
-- Crushing Wheels now only do crushing recipes. Milling needs a Millstone or Mortar.
-- Crushing Wheels are made with Steel Ingots and a Shaft instead of planks and stone.
-- Tridents, Mischief armor, Item Magnets, Copper Backtanks, Televisions, Pickarangs, and Cannons are made in a
-  Mechanical Crafter. 
-- Televisions use a Bronze Movement instead of a diamond.
-- Item Vaults are made with Tin Sheets, Packagers with Tin Ingots, and Item Hatches with an Iron Trapdoor and a Tin
-  Ingot.
-- Retextured Minnows.
-- Repeaters and Comparators are made with Smooth Stone.
-- Rice Panicles are in the Seeds group in EMI.
-- The Lance is made of Valkyrium, with a new look and Valkyrium stats.
-- Retextured Ashroot so it no longer looks like Dead Wood.
-- Retextured the Block of Lead to match the new lead blocks.
-- Oases grow palm trees and cactus flowers. Palms no longer grow in plain deserts.
-- Oases are smaller patches found in more deserts. Grass grows in rings around the pools instead of all over the
-  sand, and palm trees grow on the grass.
-- Camels only spawn in oases.
-- Sleds stack to 16, like boats.
-- Cactus bobbles no longer grow on cacti.
-- The strongest Luminous potion is brewed with a Glowsilk Moth in a bottle.
-- Beams now show a translucent preview instead of solid.
-- Straw Golems are much quieter when they put items in chests.
-- Straw Golems open chest lids and barrels while putting items in them.
-- Retextured the Cast Iron Beam.
-- Cast Iron Beams mine like a Block of Cast Iron: they need a copper pickaxe or better, and break slowly and drop
-  nothing without one.
-- You respawn with all of your hearts, including ones from Heart Crystals.
-- Heart and Stamina Crystals can raise you to two full rows (20 hearts, 20 bolts).
-- Crystal Shards no longer come from Piglin bartering or fishing (fished crates can still have them).
-- Sprinting steps up onto blocks topped with carpet or moss.
-- Dropping an empty glass bottle clinks instead of sloshing.
-- Graphics options in Video settings are colour-coded by quality, like Dynamic Lights.
-- Shibas show their coat colours as variants in the Field Guide.
-- Deepslate and tuff ores no longer drop Raw Nuggets; instead they sometimes drop a second Raw Ore.
-- Coloured lights are more vivid again.
-- Latex no longer compacts into rubber blocks.
-- One repair material fully repairs any item at the Anvil.
-- Stardust repairs anything with durability at the Anvil.
-- Vengeance can go on any armor, storing 2.5% of damage taken per level.
-- Changed Crafter Slot Covers recipe.
+- Restyled banana trees grow in jungles and on beaches in place of the old banana plants.
+- Renamed Catwalks to Platforms.
+- Graves no longer crumble over time or when you die again.
+- Crossbows can be repaired with Steel Ingots.
+- Climbing up ledges costs half a bolt of stamina instead of a full one.
+- Copper Horns and Goat Horns are kept when you die.
+- Hammering Flux Ore or Diamond Ore on a Workstone gives Rough Flux or Rough Diamond.
+- Chutes are made from Cast Iron.
+- Bread, Honey Bread, Pumpkin Bread, Pumpkin Pie, the Egg Sandwich, and all eggs use matching textures.
+- Tin Lanterns are 3D in the inventory.
+- Mossy Tuff Bricks match regular Tuff Bricks.
+- Scrolling over a quiver no longer pulls its arrows out.
+- All flowers, corals and other dye sources are ground into dye with a Mortar and Pestle, Millstone, or Crushing Wheels
+  instead of crafted or cut on a Cutting Board.
+- Switched the default player model dragging direction, with an option in Controls to reverse it.
+- Pizza is baked in an Oven instead of crafted.
+- Tamed animals run away from creepers (except for cats).
+- The second layer of stamina is now teal.
+- All Forge recipes take at least 10 seconds (some were 7 before).
+- Spyglasses, Item Magnets, Ruined Pages, and Cartographer's Quills now stack to 16 (so they no longer fill a whole
+  bundle).
+- Slimes only spawn in the dark, and now spawn much less often.
+- Skeletons have Crude Bows instead of Bows and they no longer shoot faster up close.
+- Smoking a log makes a Charred Log, which breaks into one Charcoal (sometimes with Ash) instead of a block of nine.
+- The minimap is on the right by default, and the other panels are evenly spaced below it.
+- Clocks no longer show the time in their tooltip.
+- Lamps, cage lanterns, torches, and stools are grouped in EMI.
+- All hanging lanterns sway in the wind, not just Lanterns and Soul Lanterns.
+- Netherrack and Cobbled Netherrack are ground into Nether Dust: 1 on a Workstone, 1 plus a 25% chance of another in a
+  Mortar or Millstone.
+- Wild Rice grows about three times as often in swamps and other wetlands, and now also in rivers.
+- All Bucket of Axolotl variants use the same sprite style as the pink one.
+- Every cobbled stone smelts back into its natural stone.
+- Obsidian Chests drop themselves when mined without Silk Touch.
+- The Bronze advancement now follows Melting Pot instead of the Forge.
+- Sleeping speeds up crop and plant growth, furnaces, and other machines.
+- Deepslate and tuff gem and coal ores no longer drop shards or lumps (instead they sometimes drop a second gem or
+  Coal).
+- Mechanical Saws can strip logs.
+- Saddled horses stay within a few blocks of where you left them instead of wandering off.
+- Snow layers are 3D in the inventory.
+- New textures for lead ore and lead blocks, Create's copper casing, fluid pipes, pumps and tanks, and Cobbled Dimstone,
+  Dullstone, and Jasper.
+- Panning for Gold is earned by sifting something out of a Sluice with Spring Water, instead of just placing a Sluice.
+- Frond Thatch can be made from palm fronds or banana fronds.
+- Bone meal on any fruit tree's leaves or a banana crown grows a fruit underneath, and picking pears, avocados, bananas,
+  or cacao counts for Green Thumb.
+- Shipping Containers are grouped in EMI.
+- Lava fish are strong meal ingredients: Fire Resistance, Luck, Haste, Resistance, Speed, Jump Boost, Night Vision and
+  Strength, with the rarest Nether fish reaching Strength II and III.
+- Sticky things are made with Honey Bottles or Snail Goo instead of slime: Sticky Pistons, Super Glue, Stickers, Package
+  Frogports, and Glowsticks, and Chassis sides are made sticky with them too.
+- Sticky Pistons, Super Glue, Stickers, and sticky Chassis faces look like honey instead of slime.
+- Ashroot furniture, beehives, ladders, bookshelves, pickets, trellises, windows, shelves, posts, signs and boats match
+  the paler Ashroot planks.
+- New inventory sprites for every wooden sled (thanks, RareSauce!).
+- The Straw Hat and Forgotten Hat are grouped with the other hats in the recipe viewer.
+- The Crucible advancement now leads to Bronze, and the Forge comes after Bronze.
+- Chalk Boxes are made from Cardboard alone.
+- Lead Bars show as 3D bars in the inventory, like the other bars.
+- Falling water no longer throws off clouds of spray droplets.
+- Every trapdoor is made from 6 of its material and makes 6, including iron, gold, steel, stone and tooth trapdoors.
+- Metal bars are made in the Stonecutter, 4 from each ingot.
+- Copper building blocks are cheap: 4 Copper Ingots make 4 Copper Blocks, Chiseled Copper is the 9-ingot storage block, and
+  copper blocks swap 1:1 in the Stonecutter.
+- Copper Golems drop 1 Copper Ingot.
+- The Salt of the Earth advancement is now Black Powder, for crafting Gunpowder.
+- Chest filtering visuals are less dark and support prefixes (`@` for mod, `#` for tag, `$` for tooltip, `-` to
+  exclude).
+- Chest filtering now integrates with the recipe viewer filtering.
+- Mobs behind walls or unable to reach you no longer stop you from opening loot chests.
+- Rebalanced Hammer damage.
+- Every pickaxe's description says what it can mine.
+- The Haunted Tablet has its own sprite.
 
 ### Fixed
 
-- Breaking a Drying Rack shows cracks and break particles on the whole rack, not just the half being mined.
-- Taps empty a Drain or tank completely instead of leaving a tiny bit of fluid stuck inside (hopefully).
-- The Bucket List advancement says Buckets are made from Tin and follows Tin Foil Hat instead of Pumping Iron.
-- Water no longer looks see-through when your view is right at its surface.
-- Palm trees can be chopped down.
-- Stripped Dead Wood is grouped with Stripped Dead Log instead of sitting at the top of Building Blocks.
-- Breeding pigs no longer crashes the game.
-- Hearts and armor move up with the rest of the HUD when the hotbar switcher is open.
-- Breaking a block underwater fills it with water straight away instead of flashing an air pocket first.
-- The crosshair shows the green mineable dot when aiming a shovel at a grass block.
-- Torches look flat in first person again, and Cupric and Sulfur Torches no longer show a black box when held.
-- Molten metal poured out into water hardens into Stone instead of a block of that metal, which previously caused a dupe
-  bug.
-- Sprinting while charging a Lance uses stamina instead of refilling it.
-- Difficulty descriptions no longer mention hunger.
-- Cave Crud Path drops Cave Crud.
-- Shelf mushrooms on dark oak trees drop shelf mushrooms when mined with Silk Touch.
-- Mismatched mob descriptions in the Field Guide, like missing info about Spiders spitting webs and Skeletons drawing
-  knives.
-- Butterbeer and Melon Juice are grouped with the other drinks in EMI.
-- Copper Screws crush into Copper Nuggets instead of raw nuggets.
-- Raw ores no longer show two different Smeltery melting amounts in EMI.
-- The Comfort icon no longer flickers while you lie in bed.
-- Pickets sharing a block with a fence, window or pane no longer break its connections, or chains and leads tied to the
-  fence.
-- Fished crates can no longer turn up empty.
-- You no longer clip into beds that sit on slabs when you sleep.
-- The Glue Brush is made with slimeballs or Snail Goo instead of Amber.
-- Flowering apple, lemon, orange and plum leaves no longer turn white on Fast graphics.
-- Horses and other mounts no longer jolt into view when stepping up blocks.
-- Fluid tanks in Ponder scenes no longer have missing faces.
-- Pets following you no longer stop walking when they fall more than 16 blocks behind.
-- Raindrop ripples on water now match the water's pixel size.
-- The Backtank tablet in EMI says "Backtanks" instead of an untranslated name.
-- Venison with Bamboo Shoots can be cooked again.
-- Slabdish can be cooked again.
-- Cactus flowers generate on desert cacti.
-- Ponds with lily pads no longer generate in badlands and savannas.
-- Horses, donkeys, mules, camels, llamas, zebras and other mobs play their own footstep sounds.
-- The game pauses on the advancements screen.
-- Gloomwood Beams exist, and Gloamwood and Kapok Beams have the right names.
-- Obsidian Chests no longer open from your inventory, where it voided items put into it.
-- The Luminous potion shows its brewing recipe.
-- The mortar plays its crushing animation again when it holds more than half a stack.
-- The first end of a beam shows as soon as you place it.
-- Straw Golems no longer get stuck in tea shrubs.
-- Moss drops when broken with shears or a Silk Touch tool, not only a hoe.
-- Structure chests no longer spill a second copy of their loot on the floor.
-- Placing a Cooking Pot on a campfire puts it on top of the campfire instead of crashing when you open it.
-- Burning shows up in EMI's effects again.
-- Composters emptied by hoppers pop out worms too.
-- The beam placement preview no longer jitters when you jump.
-- Boreal Forests, Prairies, Dark Swamps, Bayous, Maple Groves and Bogs only grow in their own patches instead of thin
-  strips along other biomes' borders.
-- Cherry Groves and Meadows grow in broad patches instead of scattered specks.
-- Maple Forests no longer scatter small specks through Forests.
-- Dark Swamps, Bogs and Boreal Forests have regions of their own, inside Dark Forests, Plains and Old Growth Pine
-  Taigas.
-- Slime Slings show their recipe in EMI for each slime colour, and looking up a coloured slimeball only shows that colour's recipes.
-- Ruined Portals are spaced out like in vanilla again (they were previously about 1.5x as common).
-- Cave biomes like Lush Caves, Pale Gardens and Dripstone Caves no longer appear on the surface at the bottom of cave
-  entrances.
-- Getting caught by a Thrasher no longer shows its health bar or tells you to press Shift to dismount.
-- Steel Javelins no longer need Coke or Blaze Powder as Forge fuel, like other Steel gear.
-- Beams crack while you mine them, and their particles match the beam instead of always being oak.
-- Chutes fill both halves of a double chest made from modded wood, not just the half they sit on.
-- Coloured slimeballs craft into Slime Slings and Slime Boots of the same colour.
-- Incorrect Dried Grass item texture.
-- The Four Leaf Clover description and a loading tip no longer mention the removed Lucky tablet.
-- The Chute description no longer mentions fans.
-- A lit Smeltery glows orange from its whole front.
-- Moulds can be now ACTUALLY be placed on slabs and other half-height surfaces.
+- Hair no longer pokes through hats on the inventory player model when you turn it.
+- A Gravestone inside a backpack or bundle kept on death now ACTUALLY makes a grave (sorry anyone who died with a
+  gravestone before this :c).
+- "Fuel to the Fire" says Coke is made with Blaze Powder.
+- Items under water in a Basin are visible.
+- Vines on walls no longer sway into the block behind them.
+- The usage ticker display counts the arrows in a quiver when you draw a bow.
+- Cobblestone Bricks no longer smelt into themselves.
+- A Fire Striker put into a Mortar doesn't turn into Flint and Steel (don't ask).
+- Items under water in a Mortar are visible.
+- The plus sign in brewing and drying recipes is centred.
+- Distant Terrain turns itself off on older Intel graphics (instead of freezing the world).
+- Heated mixing and stirring no longer work over an unfed Blaze Burner.
+- The Spoon no longer disappears below the water line while stirring a Basin.
+- Worms from an automated composter go into the hopper or chute below instead of clogging the one feeding it.
+- EMI no longer lists every anvil repair twice.
+- EMI no longer shows recipe IDs when hovering a recipe's output.
+- Filling a Forge recipe from EMI no longer takes out the fuel.
+- Shoveling gravel under a door makes the right Gravel Path.
+- Holding jump while climbing a ledge no longer costs half your stamina bar (whoops).
+- Arrows pulled out of you go into your quiver.
+- Lanterns hung under the end of a fence hang from the post instead of off to one side.
+- Crushed Copper, Tin, Gold, and Iron can be melted into Bronze, Rose Gold, and Cast Iron directly in a Crucible.
+- Baby squids and glow squids stay babies when picked up in a bucket.
+- Taps can pour molten metal out of a Basin into moulds.
+- Engineer's Goggles show how much molten metal is in a Basin.
+- Molten metal can be bucketed back out of a Basin without losing any.
+- Small amounts of metal in the Smeltery can be properly hovered.
+- Crucibles can be picked up with an item in your offhand.
+- Fixed hammering Sandstone or Red Sandstone causing duplications.
+- Respawn Anchors can be mined with bronze, like Crying Obsidian.
+- Calcite Flux Ore no longer generates.
+- You no longer bump into hanging apples, citrus, plums, and walnuts.
+- Crates from a perfect catch are thrown out full of loot instead of dropping as an empty item.
+- Horse armor no longer flickers against the horse's body, saddle, and ears.
+- Straw Golems hold harvested blocks between their raised hands instead of floating them overhead.
+- Breaking a beam no longer leaves invisible beams behind.
+- Icicles only hurt when they fall, not when you run or jump into them.
+- Turning off both godrays and vignette no longer greys out distant leaves or distorts the sky near the sun.
+- Deepslate Lamps can be crafted.
+- Washing a filled map with Soap gives an empty map instead of a copy of the map.
+- Infusing Spring Water no longer gives back an extra bucket.
+- Grass and other plants covered in snow drop Straw and their other items when broken with a knife or by hand.
+- Red Bamboo double chests match the single chest.
+- The Griefer Shield is grouped with the other shields in EMI.
+- Flowing water and lava wash away unlit torches like lit ones.
+- Unlit torches drop their torch when broken instead of nothing.
+- Looking through a spyglass shows info for mobs more than 24 blocks away, not just blocks.
+- Snipped Sugar Cane matches the regular Sugar Cane and sways in the wind together with the rest of its stalk.
+- The Infernite Fishing Rod and Bobber use the Infernite colours.
+- Salt Blocks no longer have a second, duplicate recipe.
+- Tin Ore and Deepslate Tin Ore sound like other ores when mined and placed.
+- Fixed a server freeze when casting a grappling hook after bouncing off a cliff in slime boots. Affected players and
+  hooks are repaired automatically.
+- Items in a worn backpack count for EMI's craftable recipes and recipe filling, in the inventory and the crafting
+  table.
+- Tents can no longer be placed overlapping another tent.
+- You sleep facing the right way in tents, with your head on the sleeping bag's pillow.
+- Sleeping bags and tent colours no longer disappear after leaving an area and coming back, which could also make a
+  second sleeping bag seem to vanish.
+- Your legs no longer stay frozen mid-stride if you get into bed while running.
+- Filling your last bottle or bucket puts it on your matching stack instead of keeping it separate in your hand.
+- Mushrooms no longer generate on ice.
+- The Bucket of Latex and Block of Rubber descriptions no longer mention pressing Latex into Rubber.
+- The glow around torches sitting on stairs and other partial blocks is in the right place.
+- Beams can be placed against fences, panes and other thin blocks instead of snapping into their middle.
+- The Eyeblossom's glowing eye sways in the wind along with the rest of the flower.
+- Fixed a crash on launch on macOS caused by a damaged window icon.
+- The Bronze and Infernite Fishing Rods have wooden handles like the Steel Fishing Rod.
+- Walnut posts and bundled posts match the rest of the walnut wood.
+- A loading tip mentioned redstone instead of Flux.
+- EMI shows how to brew a Clear Potion in a Basin.
+- Banner patterns from other mods show their own designs instead of a blank scroll, and the Helper, Lumberer, Chimpanzee
+  and Peace patterns have clearer icons.
+- Fixed a dark smudge in the shadow under items on altar recipe pages (literally unplayable).
+- Breaking beams no longer leaves invisible or ghost beams that stop you placing blocks, and clicking a beam on the
+  floor no longer breaks the floor instead.
+- Beams can be waterlogged.
+- Beams can start on the corner where two blocks meet diagonally.
+- The beam preview is visible under water.
+- Torches on the lower step of stairs glow like other torches.
+- Planted Tea Shrubs drop a Tea Berry when broken.
+- Holding jump on mud or other short blocks under water lets you swim up.
+- You can jump out of shallow flowing water onto a block.
+- Casting your fishing line right after a catch no longer sometimes does nothing.
+- Bees can leave a hive with a tap on its front so tapping honey keeps working.
+- Goggles show a Millstone's stress from any of its blocks.
+- A leash tying a horse to a fence no longer duplicates.
+- Corrected the Amethyst Block description.
+- The Primal Armor Trim and Chimpanzee Head descriptions say where to find them.
 
 ### Removed
 
-- Strawberry Banana Smoothie.
-- Lead Pipes.
-- Electrum and all its gear.
-- YUNG's Better Mineshafts.
-- Storage Crates.
-- Leveled Stone and Crumbling Stone.
-- Potion of Wind Charging.
-- Cracked Checkered Ceramic Tiles.
-- No Chat Restrictions.
-- Sappy Maple Wood (was already unobtainable).
+- Leftover unobtainable Spelunkery items (jade and nephrite bits, Crown of Fools, Handheld Compactor, and
+  others).
+- Banana Bundles.
+- Oak Post description.
+- Duplicate Fish Stew recipe.
+- Fish Barrels.
+- Mystery Eggs from Creeper variants.
+- A second Hot Dog recipe without tomato sauce and cheese.
+- A Hopper recipe that uses logs instead of a chest.
+- Wicker Fence.
+- Duplicate Walnut Beam.
+- The Hissy Fit advancement.
+- The Slime Ball recipe from Dough and Lime Dye.
+- Saltpeter.
+- Leapers and Leapies, along with their spores, spore barrels and heads.
+- Moss Paste and Midori blocks.

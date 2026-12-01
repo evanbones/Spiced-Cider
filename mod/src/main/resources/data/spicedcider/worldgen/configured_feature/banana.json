@@ -1,0 +1,121 @@
+{
+  "type": "minecraft:tree",
+  "config": {
+    "decorators": [
+      {
+        "type": "spicedcider:connect_logs"
+      }
+    ],
+    "dirt_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:dirt"
+      }
+    },
+    "foliage_placer": {
+      "type": "minecraft:blob_foliage_placer",
+      "radius": 0,
+      "offset": 0,
+      "height": 0
+    },
+    "foliage_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:air"
+      }
+    },
+    "force_dirt": false,
+    "ignore_vines": true,
+    "minimum_size": {
+      "type": "minecraft:two_layers_feature_size",
+      "limit": 1,
+      "lower_size": 0,
+      "upper_size": 1
+    },
+    "trunk_placer": {
+      "type": "spicedcider:crown_trunk_placer",
+      "base_height": 5,
+      "height_rand_a": 2,
+      "height_rand_b": 0,
+      "crown_provider": {
+        "type": "minecraft:simple_state_provider",
+        "state": {
+          "Name": "spicedcider:banana_crown",
+          "Properties": {
+            "axis": "y"
+          }
+        }
+      },
+      "frond_provider": {
+        "type": "minecraft:simple_state_provider",
+        "state": {
+          "Name": "spicedcider:banana_frond",
+          "Properties": {
+            "size": "2"
+          }
+        }
+      },
+      "wall_frond_provider": {
+        "type": "minecraft:simple_state_provider",
+        "state": {
+          "Name": "spicedcider:wall_banana_frond",
+          "Properties": {
+            "facing": "north",
+            "size": "2"
+          }
+        }
+      },
+      "fruit_provider": {
+        "type": "minecraft:weighted_state_provider",
+        "entries": [
+          {
+            "weight": 1,
+            "data": {
+              "Name": "spicedcider:hanging_banana",
+              "Properties": {
+                "age": "1"
+              }
+            }
+          },
+          {
+            "weight": 1,
+            "data": {
+              "Name": "spicedcider:hanging_banana",
+              "Properties": {
+                "age": "2"
+              }
+            }
+          },
+          {
+            "weight": 2,
+            "data": {
+              "Name": "spicedcider:hanging_banana",
+              "Properties": {
+                "age": "3"
+              }
+            }
+          },
+          {
+            "weight": 3,
+            "data": {
+              "Name": "spicedcider:hanging_banana",
+              "Properties": {
+                "age": "4"
+              }
+            }
+          }
+        ]
+      },
+      "fruit_chance": 0.2
+    },
+    "trunk_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "spicedcider:banana_log",
+        "Properties": {
+          "axis": "y"
+        }
+      }
+    }
+  }
+}

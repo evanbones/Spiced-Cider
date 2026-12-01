@@ -2,31 +2,27 @@
   "parent": "spicedcider:industry/sluice",
   "display": {
     "icon": {
-      "id": "spelunkery:saltpeter"
+      "id": "minecraft:gunpowder"
     },
     "title": {
-      "text": "Salt of the Earth"
+      "text": "Black Powder"
     },
     "description": {
-      "text": "Sift Niter out of Spring Water, the key to Gunpowder"
+      "text": "Grind Charcoal, Salt and Sulfur into Gunpowder"
     },
     "frame": "task"
   },
   "criteria": {
-    "has_saltpeter": {
-      "trigger": "minecraft:inventory_changed",
+    "crafted_gunpowder": {
+      "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "items": [
-          {
-            "items": "spelunkery:saltpeter"
-          }
-        ]
+        "recipe_id": "spelunkery:gunpowder"
       }
     }
   },
   "requirements": [
     [
-      "has_saltpeter"
+      "crafted_gunpowder"
     ]
   ]
 }

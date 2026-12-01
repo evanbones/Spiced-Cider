@@ -32,6 +32,7 @@ public class LadleMixingEmiRecipe extends BasicEmiRecipe {
     private static final int SLOT = 18;
     private static final int PER_ROW = 3;
     private static final ResourceLocation BASIN = ResourceLocation.fromNamespaceAndPath("create", "basin");
+    private static final ResourceLocation MORTAR = ResourceLocation.fromNamespaceAndPath("manual_labour", "mortar");
 
     private final List<EmiIngredient> ingredients;
     private final boolean heated;
@@ -53,6 +54,7 @@ public class LadleMixingEmiRecipe extends BasicEmiRecipe {
         EmiRecipeCategory category = new EmiRecipeCategory(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "ladle_mixing"), basin);
         registry.addCategory(category);
         registry.addWorkstation(category, basin);
+        BuiltInRegistries.ITEM.getOptional(MORTAR).ifPresent(mortar -> registry.addWorkstation(category, EmiStack.of(mortar)));
         registry.addWorkstation(category, EmiIngredient.of(BasinStirring.SPOONS));
         for (RecipeHolder<MixingRecipe> holder : registry.getRecipeManager().getAllRecipesFor(AllRecipeTypes.MIXING.<RecipeInput, MixingRecipe>getType())) {
             MixingRecipe recipe = holder.value();

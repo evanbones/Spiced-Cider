@@ -19,10 +19,16 @@ public class FruitLeavesBlock extends LeavesBlock implements BonemealableBlock {
     private static final int FRUIT_SPROUT_CHANCE = 40;
 
     private final Supplier<? extends Block> fruit;
+    private final boolean sprouts;
 
     public FruitLeavesBlock(Supplier<? extends Block> fruit, Properties properties) {
+        this(fruit, true, properties);
+    }
+
+    public FruitLeavesBlock(Supplier<? extends Block> fruit, boolean sprouts, Properties properties) {
         super(properties);
         this.fruit = fruit;
+        this.sprouts = sprouts;
     }
 
     @Override
@@ -32,13 +38,13 @@ public class FruitLeavesBlock extends LeavesBlock implements BonemealableBlock {
 
     @Override
     protected boolean isRandomlyTicking(BlockState state) {
-        return !state.getValue(PERSISTENT);
+        return this.sprouts ? !state.getValue(PERSISTENT) : super.isRandomlyTicking(state);
     }
 
     @Override
     protected void randomTick(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, @NotNull RandomSource random) {
         super.randomTick(state, level, pos, random);
-        if (level.getBlockState(pos).is(this) && random.nextInt(FRUIT_SPROUT_CHANCE) == 0 && canSprout(level, pos)) {
+        if (this.sprouts && level.getBlockState(pos).is(this) && random.nextInt(FRUIT_SPROUT_CHANCE) == 0 && canSprout(level, pos)) {
             sprout(level, pos);
         }
     }

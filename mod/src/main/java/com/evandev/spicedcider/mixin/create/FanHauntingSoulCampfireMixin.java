@@ -11,9 +11,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @IfModLoaded("create")
-@Mixin(targets = "com.simibubi.create.compat.jei.category.FanHauntingCategory", remap = false)
+@Mixin(targets = "com.simibubi.create.compat.jei.category.FanHauntingCategory", remap = false, priority = 1100)
 public class FanHauntingSoulCampfireMixin {
-    @WrapOperation(method = "renderAttachedBlock", at = @At(value = "INVOKE", target = "Lnet/createmod/catnip/gui/element/GuiGameElement;of(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/createmod/catnip/gui/element/GuiGameElement$GuiRenderBuilder;"))
+    @WrapOperation(method = "renderAttachedBlock", at = @At(value = "INVOKE", target = "Lnet/createmod/catnip/gui/element/GuiGameElement;of(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/createmod/catnip/gui/element/GuiGameElement$GuiRenderBuilder;"), require = 0)
     private GuiGameElement.GuiRenderBuilder spicedcider$soulCampfire(BlockState state, Operation<GuiGameElement.GuiRenderBuilder> original) {
         if (!SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.emiCreateFanRework, false)) return original.call(state);
         return original.call(Blocks.SOUL_CAMPFIRE.defaultBlockState());

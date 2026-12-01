@@ -1,0 +1,186 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "frond": "spicedcider:block/banana_frond_0",
+    "particle": "spicedcider:block/banana_frond_0"
+  },
+  "elements": [
+    {
+      "from": [
+        2.0,
+        0.25,
+        -8.0
+      ],
+      "to": [
+        14.0,
+        0.25,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8.0,
+          0.25,
+          8.0
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "rotation": 0,
+          "texture": "#frond"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "rotation": 180,
+          "texture": "#frond"
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        0.3,
+        8.0
+      ],
+      "to": [
+        14.0,
+        0.3,
+        24.0
+      ],
+      "shade": false,
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8.0,
+          0.25,
+          8.0
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "rotation": 180,
+          "texture": "#frond"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "rotation": 0,
+          "texture": "#frond"
+        }
+      }
+    },
+    {
+      "from": [
+        8.0,
+        0.35,
+        2.0
+      ],
+      "to": [
+        24.0,
+        0.35,
+        14.0
+      ],
+      "shade": false,
+      "rotation": {
+        "angle": 22.5,
+        "axis": "z",
+        "origin": [
+          8.0,
+          0.25,
+          8.0
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "rotation": 90,
+          "texture": "#frond"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "rotation": 90,
+          "texture": "#frond"
+        }
+      }
+    },
+    {
+      "from": [
+        -8.0,
+        0.4,
+        2.0
+      ],
+      "to": [
+        8.0,
+        0.4,
+        14.0
+      ],
+      "shade": false,
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          8.0,
+          0.25,
+          8.0
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#frond"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#frond"
+        }
+      }
+    }
+  ]
+}

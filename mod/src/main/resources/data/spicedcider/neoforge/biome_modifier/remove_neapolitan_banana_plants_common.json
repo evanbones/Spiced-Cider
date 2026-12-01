@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spicedcider:feature",
+      "feature": "bananaTrees"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neapolitan"
+    }
+  ],
+  "type": "neoforge:remove_features",
+  "biomes": "#neapolitan:has_feature/banana_plant/common",
+  "features": "neapolitan:banana_plant_common",
+  "steps": "vegetal_decoration"
+}

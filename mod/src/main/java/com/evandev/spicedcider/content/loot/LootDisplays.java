@@ -1,6 +1,8 @@
 package com.evandev.spicedcider.content.loot;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.compat.reliableremover.ReliableRemoverCompat;
+import com.evandev.spicedcider.compat.tide.TideCompat;
 import com.evandev.spicedcider.networking.LootDisplayPayload;
 import com.evandev.spicedcider.networking.LootDisplayPayload.Drop;
 import com.evandev.spicedcider.networking.LootDisplayPayload.Table;
@@ -63,6 +65,7 @@ public class LootDisplays {
     public static final String ARCHAEOLOGY = "archaeology";
     public static final String STRUCTURE_LOOT = "structure";
     public static final String BLOCK_LOOT = "block";
+    public static final String FISHING_CRATE = "fishing_crate";
     public static final ResourceLocation URN = ResourceLocation.fromNamespaceAndPath("supplementaries", "urn");
     public static final List<String> URN_TIERS = List.of("common", "uncommon", "rare", "epic");
     private static final int SAMPLES = 16;
@@ -154,6 +157,12 @@ public class LootDisplays {
             ResourceLocation table = URN.withPath("loot/urn_loot/" + tier);
             addTable(tables, BLOCK_LOOT, table, List.of(URN), sampler, injections, List.of(table));
         }
+        Map<ResourceLocation, Set<ResourceLocation>> crates = new LinkedHashMap<>();
+        TideCompat.crateLoot().stream()
+                .filter(crate -> !ReliableRemoverCompat.isRemoved(BuiltInRegistries.BLOCK.get(crate.block()).asItem()))
+                .sorted(Comparator.comparing(crate -> crate.table().toString()))
+                .forEach(crate -> crates.computeIfAbsent(crate.table(), key -> new LinkedHashSet<>()).add(crate.block()));
+        crates.forEach((table, blocks) -> addTable(tables, FISHING_CRATE, table, List.copyOf(blocks), sampler, injections, List.of(table)));
 
         builtFor = holder;
         built = new LootDisplayPayload(tables);

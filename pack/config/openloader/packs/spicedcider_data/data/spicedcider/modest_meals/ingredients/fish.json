@@ -22,7 +22,9 @@
     },
     {
       "target": "tide:ash_perch",
-      "health": 2.25
+      "health": 2.25,
+      "effect": "modest_meals:haste",
+      "potency": 21
     },
     {
       "target": "tide:black_crappie",
@@ -30,7 +32,10 @@
     },
     {
       "target": "tide:blazing_swordfish",
-      "health": 4.5
+      "health": 4.5,
+      "effect": "modest_meals:strength",
+      "potency": 35,
+      "time_bonus": 20
     },
     {
       "target": "tide:bluegill",
@@ -62,7 +67,9 @@
     },
     {
       "target": "tide:crimson_fangjaw",
-      "health": 3.0
+      "health": 3.0,
+      "effect": "modest_meals:strength",
+      "potency": 21
     },
     {
       "target": "tide:deep_grouper",
@@ -78,7 +85,10 @@
     },
     {
       "target": "tide:ember_koi",
-      "health": 2.25
+      "health": 2.25,
+      "effect": "modest_meals:luck",
+      "potency": 21,
+      "time_bonus": 30
     },
     {
       "target": "tide:ender_glider",
@@ -102,7 +112,9 @@
     },
     {
       "target": "tide:inferno_guppy",
-      "health": 1.5
+      "health": 1.5,
+      "effect": "modest_meals:speed",
+      "potency": 28
     },
     {
       "target": "tide:mackerel",
@@ -110,7 +122,10 @@
     },
     {
       "target": "tide:magma_mackerel",
-      "health": 2.25
+      "health": 2.25,
+      "effect": "modest_meals:fire_resistance",
+      "potency": 21,
+      "time_bonus": 30
     },
     {
       "target": "tide:mahi_mahi",
@@ -126,7 +141,10 @@
     },
     {
       "target": "tide:obsidian_pike",
-      "health": 3.0
+      "health": 3.0,
+      "effect": "modest_meals:resistance",
+      "potency": 21,
+      "time_bonus": 40
     },
     {
       "target": "tide:pale_clubfish",
@@ -150,7 +168,10 @@
     },
     {
       "target": "tide:soulscale",
-      "health": 3.0
+      "health": 3.0,
+      "effect": "modest_meals:night_vision",
+      "potency": 21,
+      "time_bonus": 30
     },
     {
       "target": "tide:sturgeon",
@@ -178,7 +199,9 @@
     },
     {
       "target": "tide:warped_guppy",
-      "health": 1.5
+      "health": 1.5,
+      "effect": "modest_meals:jump_boost",
+      "potency": 28
     },
     {
       "target": "tide:white_crappie",
@@ -186,7 +209,9 @@
     },
     {
       "target": "tide:witherfin",
-      "health": 3.0
+      "health": 3.0,
+      "effect": "modest_meals:strength",
+      "potency": 28
     },
     {
       "target": "upgrade_aquatic:lionfish",

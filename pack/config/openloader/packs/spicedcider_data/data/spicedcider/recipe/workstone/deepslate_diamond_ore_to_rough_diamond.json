@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "manual_labour"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "spelunkery"
+    }
+  ],
+  "type": "manual_labour:workstone",
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate_diamond_ore"
+    },
+    {
+      "tag": "manual_labour:hammers"
+    }
+  ],
+  "results": [
+    {
+      "id": "spelunkery:rough_diamond"
+    },
+    {
+      "id": "spelunkery:rough_diamond",
+      "chance": 0.25
+    },
+    {
+      "id": "spelunkery:rough_diamond_shard"
+    },
+    {
+      "id": "spelunkery:rough_diamond_shard",
+      "chance": 0.5
+    }
+  ]
+}

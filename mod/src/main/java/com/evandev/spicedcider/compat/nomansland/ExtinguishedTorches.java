@@ -9,11 +9,17 @@ import com.farcr.nomansland.common.registry.NMLRegistries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -26,6 +32,21 @@ public class ExtinguishedTorches {
         if (mods.isLoaded("infernalexp")) torch("glowlight", "infernalexp");
         if (mods.isLoaded("caverns_and_chasms")) torch("cupric", "caverns_and_chasms");
         PAIRINGS.register(modEventBus);
+        NeoForge.EVENT_BUS.addListener(ExtinguishedTorches::dropLitTorch);
+    }
+
+    private static void dropLitTorch(BlockDropsEvent event) {
+        BlockState state = event.getState();
+        if (!event.getDrops().isEmpty() || state.getBlock().getLootTable() != BuiltInLootTables.EMPTY) return;
+        for (ExtinguishableBlockPairing pairing : NMLRegistries.EXTINGUISHABLE_BLOCKS) {
+            if (!pairing.isExtinguishedVersion(state)) continue;
+            ItemStack stack = new ItemStack(pairing.litBlock().asItem());
+            if (stack.isEmpty()) return;
+            ItemEntity item = new ItemEntity(event.getLevel(), event.getPos().getX() + 0.5, event.getPos().getY() + 0.5, event.getPos().getZ() + 0.5, stack);
+            item.setDefaultPickUpDelay();
+            event.getDrops().add(item);
+            return;
+        }
     }
 
     private static void torch(String type, String namespace) {

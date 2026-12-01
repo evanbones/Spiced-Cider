@@ -620,8 +620,10 @@ class CiderCoreSwap {
     }
 
     static void packwiz(String exe, File packDir, String... args) {
-        def process = new ProcessBuilder([exe] + args.toList()).directory(packDir).inheritIO().start()
-        if (process.waitFor() != 0) throw new GradleException("packwiz ${args.join(' ')} failed")
+        def process = new ProcessBuilder([exe] + args.toList()).directory(packDir).redirectErrorStream(true).start()
+        process.outputStream.close()
+        def output = process.inputStream.text
+        if (process.waitFor() != 0) throw new GradleException("packwiz ${args.join(' ')} failed:\n${output.readLines().takeRight(20).join('\n')}")
     }
 }
 

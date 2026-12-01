@@ -1,0 +1,31 @@
+{
+  "parent": "spicedcider:husbandry/first_meal",
+  "display": {
+    "icon": {
+      "id": "chalk:chalk"
+    },
+    "title": {
+      "text": "Susie Approved"
+    },
+    "description": {
+      "text": "Eat a stick of Chalk"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "eat_chalk": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "chalk:chalk"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "eat_chalk"
+    ]
+  ]
+}

@@ -1,7 +1,26 @@
 {
   "id": "spicedcider:hats",
   "type": "remi:group",
-  "regex": "etcetera:.*_hat",
+  "contents": [
+    "etcetera:white_hat",
+    "etcetera:light_gray_hat",
+    "etcetera:gray_hat",
+    "etcetera:black_hat",
+    "etcetera:brown_hat",
+    "etcetera:red_hat",
+    "etcetera:orange_hat",
+    "etcetera:yellow_hat",
+    "etcetera:lime_hat",
+    "etcetera:green_hat",
+    "etcetera:cyan_hat",
+    "etcetera:light_blue_hat",
+    "etcetera:blue_hat",
+    "etcetera:purple_hat",
+    "etcetera:magenta_hat",
+    "etcetera:pink_hat",
+    "bountifulfares:sun_hat",
+    "quark:forgotten_hat"
+  ],
   "priority": 1,
   "enabled": true
 }

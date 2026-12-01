@@ -69,7 +69,7 @@
 		#Note: On NeoForge 1.21.1+ this is already handled by the platform. SLEEPING will still work as intended.
 		#This effect has a minimum randomTickSpeed of 1 if time speed is less than 1.0.
 		#Allowed Values: NEVER, ALWAYS, SLEEPING
-		randomTickEffect = "NEVER"
+		randomTickEffect = "SLEEPING"
 		#The base random tick speed used by the randomTickEffect time effect.
 		#Range: > 0
 		baseRandomTickSpeed = 3
@@ -94,7 +94,7 @@
 		#When set to SLEEPING, this effect only applies when at least one player is sleeping in a dimension.
 		#Note: On NeoForge 1.21.1+ this is already handled by the platform. SLEEPING will still work as intended.
 		#Allowed Values: NEVER, ALWAYS, SLEEPING
-		blockEntityEffect = "NEVER"
+		blockEntityEffect = "SLEEPING"
 
 [sleep]
 	#Enables or disables the sleep feature of this mod. Enabling this setting will modify the vanilla sleep functionality

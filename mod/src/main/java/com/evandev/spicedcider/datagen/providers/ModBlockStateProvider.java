@@ -57,6 +57,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .texture("plant", pearSapling).renderType("cutout"));
         itemModels().withExistingParent("pear_sapling", mcLoc("item/generated")).texture("layer0", pearSapling);
 
+        ResourceLocation bananaSapling = modLoc("block/banana_sapling");
+        simpleBlock(ModBlocks.BANANA_SAPLING.get(), models().cross("banana_sapling", bananaSapling).renderType("cutout"));
+        simpleBlock(ModBlocks.POTTED_BANANA_SAPLING.get(), models().withExistingParent("potted_banana_sapling", mcLoc("block/flower_pot_cross"))
+                .texture("plant", bananaSapling).renderType("cutout"));
+        itemModels().withExistingParent("banana_sapling", mcLoc("item/generated")).texture("layer0", bananaSapling);
+
         simpleBlockWithItem(ModBlocks.DEEPSILT.get(), cubeAll(ModBlocks.DEEPSILT.get()));
         simpleBlockWithItem(ModBlocks.POLISHED_DRIED_DEEPSILT.get(), cubeAll(ModBlocks.POLISHED_DRIED_DEEPSILT.get()));
         for (var block : List.of(ModBlocks.DRIED_DEEPSILT, ModBlocks.CUT_DRIED_DEEPSILT, ModBlocks.CHISELED_DRIED_DEEPSILT)) {

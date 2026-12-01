@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodworks"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": [
+    {
+      "item": "minecraft:acacia_log"
+    }
+  ],
+  "result": {
+    "id": "minecraft:stripped_acacia_log",
+    "count": 1
+  }
+}

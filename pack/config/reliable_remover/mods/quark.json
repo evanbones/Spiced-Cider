@@ -806,6 +806,7 @@
       "quark:toretoise_spawn_egg",
       "quark:stoneling_spawn_egg",
       "quark:foxhound_spawn_egg",
+      "quark:wraith_spawn_egg",
       "quark:ravager_hide",
       "quark:bonded_ravager_hide"
     ]
@@ -1090,5 +1091,15 @@
       "quark:raw_copper_bricks"
     ],
     "replace_with": "minecraft:raw_copper_block"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "quark:moss_paste",
+      "quark:midori_block",
+      "quark:midori_block_slab",
+      "quark:midori_block_stairs",
+      "quark:midori_pillar"
+    ]
   }
 ]

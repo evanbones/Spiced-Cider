@@ -17,6 +17,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import org.jetbrains.annotations.NotNull;
 
 public class FireStrikerItem extends Item {
@@ -28,6 +29,9 @@ public class FireStrikerItem extends Item {
     public @NotNull InteractionResult onItemUseFirst(@NotNull ItemStack stack, UseOnContext context) {
         Player player = context.getPlayer();
         Level level = context.getLevel();
+        if (level.getCapability(Capabilities.ItemHandler.BLOCK, context.getClickedPos(), context.getClickedFace()) != null) {
+            return InteractionResult.PASS;
+        }
         ItemStack flint = new ItemStack(Items.FLINT_AND_STEEL);
         BlockHitResult hit = new BlockHitResult(context.getClickLocation(), context.getClickedFace(), context.getClickedPos(), context.isInside());
 

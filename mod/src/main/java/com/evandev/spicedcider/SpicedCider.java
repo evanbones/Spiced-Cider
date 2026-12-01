@@ -38,6 +38,7 @@ import com.evandev.spicedcider.compat.everycompat.ChestCapabilities;
 import com.evandev.spicedcider.content.item.BalloonItem;
 import com.evandev.spicedcider.content.handler.SpawnControlEvents;
 import com.evandev.spicedcider.content.handler.SporalEvents;
+import com.evandev.spicedcider.content.handler.DungeonsMobsEvents;
 import com.evandev.spicedcider.content.handler.SputterEvents;
 import com.evandev.spicedcider.content.handler.StrawGolemEvents;
 import com.evandev.spicedcider.namingunconvention.RandomNameGenerator;
@@ -56,7 +57,9 @@ import com.evandev.spicedcider.lodgen.client.LodClient;
 import com.evandev.spicedcider.networking.VoidTrailPayload;
 import com.evandev.spicedcider.networking.WindPayload;
 import com.evandev.spicedcider.wind.client.ClientWind;
+import com.evandev.spicedcider.compat.firevariants.FirePitBlocks;
 import com.evandev.spicedcider.compat.firevariants.FireVariantCompat;
+import com.evandev.spicedcider.compat.nomansland.ExtinguishedTorches;
 import com.evandev.spicedcider.registry.*;
 import com.evandev.spicedcider.util.ItemAbilityItemsCache;
 import com.evandev.spicedcider.voidwater.client.ClientVoidTrails;
@@ -176,6 +179,7 @@ public class SpicedCider {
         ModDataComponents.DATA_COMPONENTS.register(modEventBus);
         ModMenuTypes.MENU_TYPES.register(modEventBus);
         if (ModList.get().isLoaded("iteminteractions")) ItemInteractionsCompat.register(modEventBus);
+        if (ModList.get().isLoaded("nomansland")) ExtinguishedTorches.register(modEventBus);
         if (ModList.get().isLoaded("create")) BasinStirring.register();
         if (ModList.get().isLoaded("create")) VaultInterface.register();
         if (ModList.get().isLoaded("treeliable") && ModList.get().isLoaded("modest_meals")) ChopStamina.register();
@@ -194,6 +198,9 @@ public class SpicedCider {
         modEventBus.addListener(SporalEvents::registerAttributes);
         modEventBus.addListener(SporalEvents::registerSpawnPlacements);
         modEventBus.addListener(SporalEvents::addToCreativeTab);
+        modEventBus.addListener(DungeonsMobsEvents::registerAttributes);
+        modEventBus.addListener(DungeonsMobsEvents::registerSpawnPlacements);
+        modEventBus.addListener(DungeonsMobsEvents::addToCreativeTab);
         modEventBus.addListener(SputterEvents::registerAttributes);
         modEventBus.addListener(SputterEvents::addToCreativeTab);
         modEventBus.addListener(StrawGolemEvents::registerAttributes);
@@ -205,6 +212,7 @@ public class SpicedCider {
 
     private static void addSignBlocks(BlockEntityTypeAddBlocksEvent event) {
         event.modify(BlockEntityType.CAMPFIRE, ModFireBlocks.SULFUR_CAMPFIRE.get());
+        if (FireVariantCompat.firePits) FirePitBlocks.addToBlockEntity(event);
         if (ModBlocks.TWISTED_SIGN == null) return;
         event.modify(BlockEntityType.SIGN, ModBlocks.TWISTED_SIGN.get(), ModBlocks.TWISTED_WALL_SIGN.get());
         event.modify(BlockEntityType.HANGING_SIGN, ModBlocks.TWISTED_HANGING_SIGN.get(), ModBlocks.TWISTED_WALL_HANGING_SIGN.get());
@@ -234,6 +242,7 @@ public class SpicedCider {
         event.enqueueWork(() -> ModPaleGardenBlocks.POTS.forEach(pot -> ((FlowerPotBlock) Blocks.FLOWER_POT)
                 .addPlant(BuiltInRegistries.BLOCK.getKey(pot.get().getPotted()), pot)));
         event.enqueueWork(() -> ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.PEAR_SAPLING.getId(), ModBlocks.POTTED_PEAR_SAPLING));
+        event.enqueueWork(() -> ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.BANANA_SAPLING.getId(), ModBlocks.POTTED_BANANA_SAPLING));
         if (ModItems.TWISTED_BOAT == null) return;
         event.enqueueWork(() -> {
             Boat.Type twisted = ModBoatTypes.TWISTED.getValue();
@@ -364,6 +373,8 @@ public class SpicedCider {
                     ModItems.FLOWERING_PEAR_LEAVES, ModItems.PEAR_SAPLING).forEach(item -> event.accept(item.get(), vis));
             Stream.of(ModItems.AVOCADO_LOG, ModItems.AVOCADO_WOOD, ModItems.STRIPPED_AVOCADO_LOG, ModItems.STRIPPED_AVOCADO_WOOD,
                     ModItems.FLOWERING_AVOCADO_LEAVES).forEach(item -> event.accept(item.get(), vis));
+            Stream.of(ModItems.BANANA_LOG, ModItems.BANANA_WOOD, ModItems.STRIPPED_BANANA_LOG, ModItems.STRIPPED_BANANA_WOOD, ModItems.BANANA_CROWN,
+                    ModItems.BANANA_FROND, ModItems.BANANA_SAPLING).forEach(item -> event.accept(item.get(), vis));
             Stream.of(ModItems.DEEPSILT, ModItems.ALGAE, ModItems.ALGAL_SAND, ModItems.ALGAL_GRAVEL, ModItems.CHROMARINE, ModItems.ACHROMARINE, ModItems.SULFIDE,
                     ModItems.SULFIDE_VENT, ModItems.CALCITE_VENT, ModItems.TUBEWORM, ModItems.BUDDING_PRISMARINE, ModItems.SMALL_PRISMARINE_BUD,
                     ModItems.MEDIUM_PRISMARINE_BUD, ModItems.LARGE_PRISMARINE_BUD, ModItems.PRISMARINE_CLUSTER, ModItems.CHROMATIC_BRAMBLE,

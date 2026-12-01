@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @IfModLoaded("entity_model_features")
 @IfModLoaded("tiny_takeover_backport")
-@Mixin(targets = "traben.entity_model_features.EMFManager", remap = false)
+@Mixin(targets = "traben.entity_model_features.models.EMFModelHandler", remap = false)
 public class EMFTinyTakeoverLayerMixin {
     @ModifyVariable(method = "injectIntoModelRootGetter", at = @At("HEAD"), argsOnly = true)
     private ModelLayerLocation spicedcider$vanillaBabyLayer(ModelLayerLocation layer) {

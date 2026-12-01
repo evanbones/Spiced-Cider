@@ -19,6 +19,7 @@ import com.evandev.spicedcider.compat.architectspalette.ArchitectsPaletteCompat;
 import com.evandev.spicedcider.compat.bountifulfares.BountifulFaresCompat;
 import com.evandev.spicedcider.compat.farmersdelight.FarmersDelightCompat;
 import com.evandev.spicedcider.compat.tide.TideCompat;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -278,6 +279,14 @@ public class ModItems {
     public static final DeferredItem<BlockItem> STRIPPED_AVOCADO_LOG = ITEMS.registerSimpleBlockItem(ModBlocks.STRIPPED_AVOCADO_LOG);
     public static final DeferredItem<BlockItem> STRIPPED_AVOCADO_WOOD = ITEMS.registerSimpleBlockItem(ModBlocks.STRIPPED_AVOCADO_WOOD);
     public static final DeferredItem<BlockItem> FLOWERING_AVOCADO_LEAVES = ITEMS.registerSimpleBlockItem(ModBlocks.FLOWERING_AVOCADO_LEAVES);
+    public static final DeferredItem<BlockItem> BANANA_LOG = ITEMS.registerSimpleBlockItem(ModBlocks.BANANA_LOG);
+    public static final DeferredItem<BlockItem> BANANA_WOOD = ITEMS.registerSimpleBlockItem(ModBlocks.BANANA_WOOD);
+    public static final DeferredItem<BlockItem> STRIPPED_BANANA_LOG = ITEMS.registerSimpleBlockItem(ModBlocks.STRIPPED_BANANA_LOG);
+    public static final DeferredItem<BlockItem> STRIPPED_BANANA_WOOD = ITEMS.registerSimpleBlockItem(ModBlocks.STRIPPED_BANANA_WOOD);
+    public static final DeferredItem<BlockItem> BANANA_CROWN = ITEMS.registerSimpleBlockItem(ModBlocks.BANANA_CROWN);
+    public static final DeferredItem<StandingAndWallBlockItem> BANANA_FROND = ITEMS.register("banana_frond",
+            () -> new StandingAndWallBlockItem(ModBlocks.BANANA_FROND.get(), ModBlocks.WALL_BANANA_FROND.get(), new Item.Properties(), Direction.DOWN));
+    public static final DeferredItem<BlockItem> BANANA_SAPLING = ITEMS.registerSimpleBlockItem(ModBlocks.BANANA_SAPLING);
     public static final DeferredItem<BlockItem> DEEPSILT = ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSILT);
     public static final DeferredItem<BlockItem> DRIED_DEEPSILT = ITEMS.registerSimpleBlockItem(ModBlocks.DRIED_DEEPSILT);
     public static final DeferredItem<BlockItem> CUT_DRIED_DEEPSILT = ITEMS.registerSimpleBlockItem(ModBlocks.CUT_DRIED_DEEPSILT);

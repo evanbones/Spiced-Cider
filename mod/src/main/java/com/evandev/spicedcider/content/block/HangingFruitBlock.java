@@ -46,14 +46,27 @@ public class HangingFruitBlock extends Block implements BonemealableBlock {
             Block.box(5.5, 9.0, 5.5, 10.5, 16.0, 10.5),
             Block.box(5.5, 9.0, 5.5, 10.5, 16.0, 10.5)
     };
+    public static final VoxelShape[] BUNCH_SHAPES = {
+            Block.box(6.0, 7.0, 6.0, 10.0, 16.0, 10.0),
+            Block.box(5.0, 4.0, 5.0, 11.0, 16.0, 11.0),
+            Block.box(4.0, 2.0, 4.0, 12.0, 16.0, 12.0),
+            Block.box(3.0, 0.0, 3.0, 13.0, 16.0, 13.0),
+            Block.box(3.0, 0.0, 3.0, 13.0, 16.0, 13.0)
+    };
 
     private final TagKey<Block> leaves;
     private final ResourceLocation fruit;
+    private final VoxelShape[] shapes;
 
     public HangingFruitBlock(TagKey<Block> leaves, ResourceLocation fruit, Properties properties) {
+        this(leaves, fruit, SHAPES, properties);
+    }
+
+    public HangingFruitBlock(TagKey<Block> leaves, ResourceLocation fruit, VoxelShape[] shapes, Properties properties) {
         super(properties);
         this.leaves = leaves;
         this.fruit = fruit;
+        this.shapes = shapes;
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0));
     }
 
@@ -92,7 +105,7 @@ public class HangingFruitBlock extends Block implements BonemealableBlock {
 
     @Override
     protected @NotNull VoxelShape getShape(BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context) {
-        return SHAPES[state.getValue(AGE)];
+        return this.shapes[state.getValue(AGE)];
     }
 
     @Override

@@ -23,6 +23,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 
 public final class BeamCollisionIndex {
@@ -34,6 +35,7 @@ public final class BeamCollisionIndex {
     private static final double STEP_CLEARANCE = 0.6;
     private static final double SIDE_OFFSET = HALF_WIDTH * 0.9;
     private static final double SAMPLE_STEP = 1.0 / 32.0;
+    private static final double END_CAP = HALF_WIDTH * 2.0;
     private static volatile Memo lastClientCheck;
     private static final Map<Level, BeamCollisionIndex> INDICES = Collections.synchronizedMap(new WeakHashMap<>());
 
@@ -184,7 +186,7 @@ public final class BeamCollisionIndex {
                     return true;
                 }
             }
-            if (sidesBlocked(beam.start(), beam.end(), reach, p -> contains(parts, p) || solids.inside(p), p -> contains(parts, p))) return true;
+            if (sidesBlocked(beam.start(), beam.end(), reach, (p, anchor) -> contains(parts, p, anchor) || solids.inside(p, anchor), p -> contains(parts, p, null))) return true;
         }
         return false;
     }
@@ -207,7 +209,7 @@ public final class BeamCollisionIndex {
         return result;
     }
 
-    private static boolean sidesBlocked(Vec3 start, Vec3 end, @Nullable AABB near, Predicate<Vec3> solid, @Nullable Predicate<Vec3> required) {
+    private static boolean sidesBlocked(Vec3 start, Vec3 end, @Nullable AABB near, BiPredicate<Vec3, Vec3> solid, @Nullable Predicate<Vec3> required) {
         Vec3 delta = end.subtract(start);
         double length = delta.length();
         if (length < END_TRIM * 4) return false;
@@ -217,21 +219,23 @@ public final class BeamCollisionIndex {
         Vec3 v = axis.cross(u).normalize().scale(SIDE_OFFSET);
         int samples = Math.max(1, Mth.ceil((length - END_TRIM * 2) / SAMPLE_STEP));
         for (int i = 0; i <= samples; i++) {
-            Vec3 centre = start.add(axis.scale(END_TRIM + (length - END_TRIM * 2) * i / samples));
+            double along = END_TRIM + (length - END_TRIM * 2) * i / samples;
+            Vec3 centre = start.add(axis.scale(along));
             if (near != null && !near.contains(centre)) continue;
-            if (opposite(centre.add(u), centre.subtract(u), solid, required) || opposite(centre.add(v), centre.subtract(v), solid, required)) return true;
+            Vec3 anchor = along < END_CAP ? start : length - along < END_CAP ? end : null;
+            if (opposite(centre.add(u), centre.subtract(u), anchor, solid, required) || opposite(centre.add(v), centre.subtract(v), anchor, solid, required)) return true;
         }
         return false;
     }
 
-    private static boolean opposite(Vec3 a, Vec3 b, Predicate<Vec3> solid, @Nullable Predicate<Vec3> required) {
+    private static boolean opposite(Vec3 a, Vec3 b, @Nullable Vec3 anchor, BiPredicate<Vec3, Vec3> solid, @Nullable Predicate<Vec3> required) {
         if (required != null && !required.test(a) && !required.test(b)) return false;
-        return solid.test(a) && solid.test(b);
+        return solid.test(a, anchor) && solid.test(b, anchor);
     }
 
-    private static boolean contains(List<AABB> boxes, Vec3 point) {
+    private static boolean contains(List<AABB> boxes, Vec3 point, @Nullable Vec3 anchor) {
         for (AABB box : boxes) {
-            if (box.contains(point)) return true;
+            if (box.contains(point) && (anchor == null || !box.inflate(INTERIOR_EPSILON * 2.0).contains(anchor))) return true;
         }
         return false;
     }
@@ -264,8 +268,8 @@ public final class BeamCollisionIndex {
             });
         }
 
-        boolean inside(Vec3 point) {
-            return contains(interiorsAt(BlockPos.containing(point)), point);
+        boolean inside(Vec3 point, @Nullable Vec3 anchor) {
+            return contains(interiorsAt(BlockPos.containing(point)), point, anchor);
         }
     }
 }

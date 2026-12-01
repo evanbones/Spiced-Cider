@@ -85,6 +85,8 @@ public class BasinStirring {
             if (level instanceof ServerLevel server && player instanceof ServerPlayer serverPlayer) {
                 stir(server, basin, serverPlayer, event.getHand(), held);
             }
+        } else if (BasinDyeing.tryUse(level, basin, player, event.getHand(), held, event.getFace())) {
+            handled = true;
         } else if (event.getFace() != Direction.UP || player.isSecondaryUseActive()) {
             handled = false;
         } else if (BasinWashing.tryWash(level, basin, player, event.getHand(), held)) {

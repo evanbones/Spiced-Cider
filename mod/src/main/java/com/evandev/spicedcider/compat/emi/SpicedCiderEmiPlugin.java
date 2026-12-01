@@ -38,6 +38,9 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
         if (ModList.get().isLoaded("create")) {
             LadleMixingEmiRecipe.register(registry);
             BasinWashingEmiRecipes.register(registry);
+            if (ModList.get().isLoaded("moonlight") && SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.basinDyeing, false)) {
+                BasinDyeingEmiRecipe.register(registry);
+            }
         }
         CastingEmiRecipes.register(registry);
         StoneGenerationEmiRecipes.register(registry);
@@ -56,6 +59,7 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
         if (SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.emiHideSmithingCategory, false)) {
             registry.removeRecipes(recipe -> recipe.getCategory() == VanillaEmiRecipeCategories.SMITHING);
         }
+        registry.removeRecipes(recipe -> recipe.getCategory() == VanillaEmiRecipeCategories.ANVIL_REPAIRING && recipe.getId() == null);
         registry.removeRecipes(recipe -> recipe.getCategory() == VanillaEmiRecipeCategories.INFO && recipe.getId() == null
                 && !recipe.getInputs().isEmpty()
                 && recipe.getInputs().stream().flatMap(input -> input.getEmiStacks().stream())

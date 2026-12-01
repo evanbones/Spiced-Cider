@@ -30,7 +30,8 @@ public final class ExtraWaterlogging {
 
     private static final Set<String> CLASSES = load();
 
-    private static final Set<String> ALWAYS = Set.of("com.infernalstudios.infernalexp.block.SupportedBlock");
+    private static final Set<String> ALWAYS = Set.of("com.infernalstudios.infernalexp.block.SupportedBlock",
+            "com.syl.beams.blocks.beam.BeamAnchorBlock", "com.syl.beams.compat.sable.SableCompatBeamAnchorBlock");
 
     private static Set<String> load() {
         try (InputStream in = ExtraWaterlogging.class.getResourceAsStream("/spicedcider/extra_waterloggable_blocks.txt")) {

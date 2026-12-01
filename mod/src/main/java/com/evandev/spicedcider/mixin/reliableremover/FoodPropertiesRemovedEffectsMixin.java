@@ -34,7 +34,12 @@ public class FoodPropertiesRemovedEffectsMixin {
 
     @Unique
     private static boolean spicedcider$isBlocked(FoodProperties.PossibleEffect effect) {
-        Holder<MobEffect> holder = effect.effect().getEffect();
+        Holder<MobEffect> holder;
+        try {
+            holder = effect.effect().getEffect();
+        } catch (NullPointerException unbound) {
+            return false;
+        }
         return holder.isBound() && ReliableRemoverAPI.isEffectCreativeBlocked(holder);
     }
 }

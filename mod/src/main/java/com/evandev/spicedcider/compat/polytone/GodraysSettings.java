@@ -41,7 +41,7 @@ public final class GodraysSettings {
         return holder == null || holder.get();
     }
 
-    private static void setEnabled(boolean enabled) {
+    public static void setEnabled(boolean enabled) {
         OptionHolder<Boolean> holder = holder();
         if (holder == null) {
             return;

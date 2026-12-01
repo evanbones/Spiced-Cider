@@ -79,7 +79,7 @@
       "id": "create:crafting/kinetics/sticky_mechanical_piston"
     },
     "target": "#c:slimeballs",
-    "replacement": "minecraft:honey_bottle"
+    "replacement": "#spicedcider:honey_or_goo"
   },
   {
     "action": "replace_input",
@@ -264,5 +264,21 @@
     },
     "target": "#c:ingots/gold",
     "replacement": "#c:nuggets/gold"
+  },
+  {
+    "action": "replace_input",
+    "filter": {
+      "id": "/create:crafting\\/(kinetics\\/sticker|logistics\\/package_frogport)/"
+    },
+    "target": "#c:slimeballs",
+    "replacement": "#spicedcider:honey_or_goo"
+  },
+  {
+    "action": "replace_input",
+    "filter": {
+      "id": "spelunkery:glowstick"
+    },
+    "target": "minecraft:slime_ball",
+    "replacement": "#spicedcider:honey_or_goo"
   }
 ]

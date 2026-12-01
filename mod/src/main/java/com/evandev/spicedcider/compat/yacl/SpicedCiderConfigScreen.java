@@ -74,6 +74,8 @@ public class SpicedCiderConfigScreen {
                         .option(toggle("throwablePotionCooldown", common.throwablePotionCooldown))
                         .option(toggle("privateAdvancementMessages", common.privateAdvancementMessages))
                         .option(toggle("accurateSignHitboxes", common.accurateSignHitboxes))
+                        .option(toggle("petsAvoidCreepers", common.petsAvoidCreepers))
+                        .option(toggle("slimesSpawnInDark", common.slimesSpawnInDark))
                         .option(intSlider("bundleCapacity", common.bundleCapacity, 16, 512, 16))
                         .option(intSlider("fallDamageReduction", common.fallDamageReduction, 0, 10, 1))
                         .option(intSlider("naturalRegenerationLimit", common.naturalRegenerationLimit, 0, 20, 1))
@@ -89,6 +91,7 @@ public class SpicedCiderConfigScreen {
                         .option(toggle("noSkeletonTrapHorses", common.noSkeletonTrapHorses))
                         .option(toggle("bowFatigue", common.bowFatigue))
                         .option(toggle("skeletonArrowNerf", common.skeletonArrowNerf))
+                        .option(toggle("skeletonCrudeBows", common.skeletonCrudeBows))
                         .option(toggle("skeletonHorsesBurn", common.skeletonHorsesBurn))
                         .option(toggle("tameableSkeletonHorses", common.tameableSkeletonHorses))
                         .option(toggle("darkForestEvokers", common.darkForestEvokers))
@@ -144,10 +147,13 @@ public class SpicedCiderConfigScreen {
                         .option(toggle("customWindowIcon", startup.customWindowIcon))
                         .option(toggle("oldProgressScreen", client.oldProgressScreen))
                         .option(toggle("customOptionsScreen", client.customOptionsScreen))
+                        .option(toggle("firstLaunchScreen", client.firstLaunchScreen))
                         .option(toggle("anvilHideNameField", client.anvilHideNameField))
                         .option(toggle("bedScreenTips", client.bedScreenTips))
                         .option(toggle("moveRecipeBookButton", client.moveRecipeBookButton))
                         .option(toggle("inventoryModelRotation", client.inventoryModelRotation))
+                        .option(toggle("invertInventoryModelRotation", client.invertInventoryModelRotation))
+                        .option(toggle("musicToastPauseOnly", client.musicToastPauseOnly))
                         .option(toggle("hideOwnEffectParticles", client.hideOwnEffectParticles))
                         .option(toggle("smoothStepUp", client.smoothStepUp))
                         .option(toggle("stepUpSprintOnly", client.stepUpSprintOnly))
@@ -157,6 +163,7 @@ public class SpicedCiderConfigScreen {
                         .optionIf(ModList.get().isLoaded("supplementaries"), toggle("hideSackContentsTooltip", client.hideSackContentsTooltip))
                         .option(toggle("pictureModeClouds", client.pictureModeClouds))
                         .optionIf(ModList.get().isLoaded("sodium"), toggle("waterDepthFog", client.waterDepthFog))
+                        .optionIf(ModList.get().isLoaded("sodium"), toggle("waterCaustics", client.waterCaustics))
                         .build())
                 .categoryIf(ModList.get().isLoaded("vista"), ConfigCategory.createBuilder()
                         .name(Component.translatable("category.spicedcider.vista"))
@@ -224,6 +231,7 @@ public class SpicedCiderConfigScreen {
                 toggle("createTankHandFluids", common.createTankHandFluids),
                 toggle("createSawsKeepBlocks", common.createSawsKeepBlocks),
                 toggle("basinCampfireHeat", common.basinCampfireHeat),
+                toggle("basinDyeing", common.basinDyeing),
                 toggle("createHideItemDescriptions", client.createHideItemDescriptions));
         group(groups, List.of("culturaldelights"),
                 toggle("drinkIntoxication", startup.drinkIntoxication));
@@ -238,6 +246,7 @@ public class SpicedCiderConfigScreen {
                 toggle("emiArchaeologyCategory", client.emiArchaeologyCategory),
                 toggle("emiStructureLootCategory", client.emiStructureLootCategory),
                 mods.isLoaded("supplementaries") ? toggle("emiUrnLootCategory", client.emiUrnLootCategory) : null,
+                mods.isLoaded("tide") ? toggle("emiFishingCrateCategory", client.emiFishingCrateCategory) : null,
                 mods.isLoaded("nomansland") ? toggle("emiTappingCategory", client.emiTappingCategory) : null,
                 mods.isLoaded("spelunkery") ? toggle("emiSluicingCategory", client.emiSluicingCategory) : null,
                 mods.isLoaded("create") ? toggle("emiCreateFanRework", client.emiCreateFanRework) : null,
@@ -295,7 +304,12 @@ public class SpicedCiderConfigScreen {
                 toggle("sittingStaminaRegen", common.sittingStaminaRegen));
         group(groups, List.of("modest_meals"),
                 toggle("noFoodStamina", common.noFoodStamina),
-                toggle("mealIngredientsKeepHealth", common.mealIngredientsKeepHealth));
+                toggle("mealIngredientsKeepHealth", common.mealIngredientsKeepHealth),
+                toggle("tealStaminaOverflow", client.tealStaminaOverflow));
+        group(groups, List.of("immersiveoverlays", "map_atlases"),
+                toggle("minimapMovesOverlays", client.minimapMovesOverlays));
+        group(groups, List.of("modestmining"),
+                intSlider("forgeMinimumCookTime", common.forgeMinimumCookTime, 0, 600, 20));
         group(groups, List.of("modest_meals", "farmersdelight"),
                 intSlider("nourishmentDurationPercent", common.nourishmentDurationPercent, 5, 100, 5));
         group(groups, List.of("quark", "create"),

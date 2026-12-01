@@ -5,8 +5,6 @@ import com.evandev.spicedcider.compat.manuallabour.SpoonStirRender;
 import com.evandev.spicedcider.networking.BasinStirPayload;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
@@ -17,14 +15,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
 import java.util.Map;
@@ -75,30 +71,11 @@ public class BasinStirClient {
         STIRS.clear();
     }
 
-    @SubscribeEvent
-    public static void render(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || STIRS.isEmpty() || !ModList.get().isLoaded("manual_labour")) {
-            return;
-        }
-        Minecraft minecraft = Minecraft.getInstance();
-        ClientLevel level = minecraft.level;
-        if (level == null) {
-            return;
-        }
-        PoseStack poseStack = event.getPoseStack();
-        Vec3 camera = event.getCamera().getPosition();
-        MultiBufferSource.BufferSource buffer = minecraft.renderBuffers().bufferSource();
-        float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
-        for (Map.Entry<BlockPos, Stir> entry : STIRS.entrySet()) {
-            BlockPos pos = entry.getKey();
-            Stir stir = entry.getValue();
-            poseStack.pushPose();
-            poseStack.translate(pos.getX() - camera.x, pos.getY() - camera.y, pos.getZ() - camera.z);
-            SpoonStirRender.render(stir.spoon, stir.angle + partial * stir.velocity, poseStack, buffer,
-                    LevelRenderer.getLightColor(level, pos), OverlayTexture.NO_OVERLAY);
-            poseStack.popPose();
-        }
-        buffer.endBatch();
+    public static void renderIn(BlockPos pos, float partial, PoseStack poseStack, MultiBufferSource buffer, int light) {
+        if (STIRS.isEmpty() || !ModList.get().isLoaded("manual_labour")) return;
+        Stir stir = STIRS.get(pos);
+        if (stir == null) return;
+        SpoonStirRender.render(stir.spoon, stir.angle + partial * stir.velocity, poseStack, buffer, light, OverlayTexture.NO_OVERLAY);
     }
 
     @SubscribeEvent

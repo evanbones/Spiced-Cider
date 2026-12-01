@@ -64,5 +64,33 @@
       "neapolitan:mint_sprout"
     ],
     "replace_with": "spicedcider:mint_seeds"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "neapolitan:banana_stalk"
+    ],
+    "replace_with": "spicedcider:banana_log"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "neapolitan:carved_banana_stalk"
+    ],
+    "replace_with": "spicedcider:stripped_banana_log"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "neapolitan:banana_frond"
+    ],
+    "replace_with": "spicedcider:banana_frond"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "neapolitan:banana_bundle"
+    ],
+    "replace_with": "neapolitan:banana_crate"
   }
 ]

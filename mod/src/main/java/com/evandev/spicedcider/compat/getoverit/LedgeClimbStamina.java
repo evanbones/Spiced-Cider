@@ -8,7 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
 public class LedgeClimbStamina {
-    private static final float COST = 2.0F;
+    private static final float COST = 1.0F;
 
     private static boolean applies(Player player) {
         return SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.ledgeClimbStamina, false)

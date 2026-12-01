@@ -12,31 +12,30 @@
       ],
       "positions": {
         "spicedcider:spiced_cider/all_metals": [
-          882,
+          924,
           90
         ],
         "spicedcider:spiced_cider/all_tablets": [
-          798,
+          840,
           30
         ],
         "spicedcider:spiced_cider/altar": [
-          672,
+          714,
           30
         ],
         "spicedcider:spiced_cider/anvil": [
-          630,
+          672,
           30
         ],
         "spicedcider:spiced_cider/bronze": [
-          462,
-          90
+          462, 90
         ],
         "spicedcider:spiced_cider/bronze_armor": [
-          546,
+          588,
           120
         ],
         "spicedcider:spiced_cider/bronze_tools": [
-          504,
+          546,
           90
         ],
         "spicedcider:spiced_cider/bucket": [
@@ -44,7 +43,7 @@
           150
         ],
         "spicedcider:spiced_cider/cast_iron": [
-          588,
+          630,
           90
         ],
         "spicedcider:spiced_cider/cobblestone": [
@@ -52,8 +51,7 @@
           90
         ],
         "spicedcider:spiced_cider/coke": [
-          462,
-          120
+          504, 120
         ],
         "spicedcider:spiced_cider/copper": [
           336,
@@ -68,23 +66,23 @@
           90
         ],
         "spicedcider:spiced_cider/diamond": [
-          714,
+          756,
           90
         ],
         "spicedcider:spiced_cider/diamond_armor": [
-          798,
+          840,
           120
         ],
         "spicedcider:spiced_cider/diamond_pickaxe": [
-          756,
+          798,
           90
         ],
         "spicedcider:spiced_cider/enchanted_tablet": [
-          756,
+          798,
           30
         ],
         "spicedcider:spiced_cider/enchantment_tablet": [
-          714,
+          756,
           30
         ],
         "spicedcider:spiced_cider/fire_striker": [
@@ -96,7 +94,7 @@
           90
         ],
         "spicedcider:spiced_cider/flint_and_steel": [
-          672,
+          714,
           60
         ],
         "spicedcider:spiced_cider/flint_hammer": [
@@ -120,8 +118,7 @@
           90
         ],
         "spicedcider:spiced_cider/forge": [
-          420,
-          90
+          504, 90
         ],
         "spicedcider:spiced_cider/furnace": [
           294,
@@ -136,7 +133,7 @@
           120
         ],
         "spicedcider:spiced_cider/gold": [
-          546,
+          588,
           0
         ],
         "spicedcider:spiced_cider/gravestone": [
@@ -144,7 +141,7 @@
           120
         ],
         "spicedcider:spiced_cider/iron": [
-          546,
+          588,
           90
         ],
         "spicedcider:spiced_cider/leather_armor": [
@@ -160,15 +157,15 @@
           90
         ],
         "spicedcider:spiced_cider/meteorite": [
-          798,
+          840,
           90
         ],
         "spicedcider:spiced_cider/pearl": [
-          756,
+          798,
           60
         ],
         "spicedcider:spiced_cider/prismarite": [
-          798,
+          840,
           60
         ],
         "spicedcider:spiced_cider/root": [
@@ -176,11 +173,11 @@
           90
         ],
         "spicedcider:spiced_cider/rose_gold": [
-          588,
+          630,
           0
         ],
         "spicedcider:spiced_cider/rose_gold_pickaxe": [
-          630,
+          672,
           0
         ],
         "spicedcider:spiced_cider/sheet": [
@@ -196,15 +193,15 @@
           180
         ],
         "spicedcider:spiced_cider/steel": [
-          630,
+          672,
           90
         ],
         "spicedcider:spiced_cider/steel_armor": [
-          714,
+          756,
           120
         ],
         "spicedcider:spiced_cider/steel_pickaxe": [
-          672,
+          714,
           90
         ],
         "spicedcider:spiced_cider/tanning": [
@@ -220,11 +217,11 @@
           120
         ],
         "spicedcider:spiced_cider/valkyrium": [
-          840,
+          882,
           90
         ],
         "spicedcider:spiced_cider/valkyrium_lance": [
-          882,
+          924,
           120
         ],
         "spicedcider:spiced_cider/workstone": [
@@ -232,11 +229,10 @@
           120
         ],
         "spicedcider:spiced_cider/crucible": [
-          462,
-          60
+          420, 90
         ],
         "spicedcider:spiced_cider/smeltery": [
-          672,
+          714,
           120
         ]
       }
@@ -302,21 +298,17 @@
           945,
           42
         ],
-        "spicedcider:adventure/kill_creeper": [
+        "spicedcider:adventure/creeper_spores": [
           915,
           84
-        ],
-        "spicedcider:adventure/creeper_spores": [
-          900,
-          126
         ],
         "spicedcider:adventure/mischief_armor": [
           900,
           168
         ],
         "spicedcider:adventure/kill_deeper": [
-          930,
-          126
+          945,
+          84
         ],
         "spicedcider:adventure/forgotten_hat": [
           930,
@@ -664,6 +656,10 @@
         "spicedcider:husbandry/slabfish_backpack": [
           750,
           126
+        ],
+        "spicedcider:husbandry/eat_chalk": [
+          210,
+          210
         ],
         "snowyspirit:husbandry/eat_gingerbread_golem": [
           690,
@@ -2562,7 +2558,7 @@
     "spicedcider:adventure/peeper": {
       "owner": "reliable_advancements:standalone",
       "tab": "spicedcider:adventure/root",
-      "title": "\"Don\u0027t. Look. Away.\"",
+      "title": "\"Don't. Look. Away.\"",
       "icon": "caverns_and_chasms:peeper_head"
     }
   },
@@ -2588,7 +2584,7 @@
       "background": "minecraft:textures/gui/advancements/backgrounds/nether.png"
     },
     "betterdungeons:root": {
-      "title": "YUNG\u0027s Better Dungeons",
+      "title": "YUNG's Better Dungeons",
       "icon": "minecraft:mossy_stone_bricks",
       "background": "minecraft:textures/block/stone_bricks.png"
     },
@@ -2598,12 +2594,12 @@
       "background": "create:textures/gui/advancements.png"
     },
     "farmersdelight:main/root": {
-      "title": "Farmer\u0027s Delight",
+      "title": "Farmer's Delight",
       "icon": "farmersdelight:cooking_pot",
       "background": "minecraft:textures/block/bricks.png"
     },
     "spicedcider:spiced_cider/copper": {
-      "title": "Copper? I Hardly Know \u0027er!",
+      "title": "Copper? I Hardly Know 'er!",
       "icon": "minecraft:copper_ingot"
     },
     "spicedcider:adventure/kill_elder_guardian": {
@@ -2651,7 +2647,7 @@
       "icon": "supplementaries:cannon"
     },
     "spicedcider:husbandry/cooking_pot": {
-      "title": "Dinner\u0027s Served!",
+      "title": "Dinner's Served!",
       "icon": "farmersdelight:cooking_pot"
     },
     "spicedcider:husbandry/cutting_board": {

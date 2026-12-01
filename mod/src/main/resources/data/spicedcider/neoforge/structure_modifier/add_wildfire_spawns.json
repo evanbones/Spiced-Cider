@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spicedcider:feature",
+      "feature": "wildfires"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "structures": "#spicedcider:wildfire_spawns",
+  "spawners": {
+    "type": "spicedcider:wildfire",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

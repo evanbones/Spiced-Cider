@@ -281,5 +281,135 @@
       "spicedcider:entity/straw_golem/scared3",
       "spicedcider:entity/straw_golem/scared4"
     ]
+  },
+  "entity.wraith.idle": {
+    "category": "hostile",
+    "subtitle": "subtitles.spicedcider.entity.wraith.idle",
+    "sounds": [
+      "spicedcider:entity/wraith/idle1",
+      "spicedcider:entity/wraith/idle2",
+      "spicedcider:entity/wraith/idle3",
+      "spicedcider:entity/wraith/idle4",
+      "spicedcider:entity/wraith/idle5",
+      "spicedcider:entity/wraith/idle6"
+    ]
+  },
+  "entity.wraith.hurt": {
+    "category": "hostile",
+    "subtitle": "subtitles.spicedcider.entity.wraith.hurt",
+    "sounds": [
+      "spicedcider:entity/wraith/hurt1",
+      "spicedcider:entity/wraith/hurt2",
+      "spicedcider:entity/wraith/hurt3"
+    ]
+  },
+  "entity.wraith.death": {
+    "category": "hostile",
+    "subtitle": "subtitles.spicedcider.entity.wraith.death",
+    "sounds": [
+      "spicedcider:entity/wraith/death1",
+      "spicedcider:entity/wraith/death2"
+    ]
+  },
+  "entity.wraith.attack": {
+    "category": "hostile",
+    "subtitle": "subtitles.spicedcider.entity.wraith.attack",
+    "sounds": [
+      "spicedcider:entity/wraith/attack"
+    ]
+  },
+  "entity.wraith.fly": {
+    "category": "hostile",
+    "subtitle": "subtitles.spicedcider.entity.wraith.fly",
+    "sounds": [
+      "spicedcider:entity/wraith/fly1",
+      "spicedcider:entity/wraith/fly2",
+      "spicedcider:entity/wraith/fly3",
+      "spicedcider:entity/wraith/fly4",
+      "spicedcider:entity/wraith/fly5"
+    ]
+  },
+  "entity.wraith.teleport": {
+    "category": "hostile",
+    "subtitle": "subtitles.spicedcider.entity.wraith.teleport",
+    "sounds": [
+      "spicedcider:entity/wraith/teleport1",
+      "spicedcider:entity/wraith/teleport2"
+    ]
+  },
+  "entity.wildfire.idle": {
+    "category": "hostile",
+    "subtitle": "subtitles.spicedcider.entity.wildfire.idle",
+    "sounds": [
+      "spicedcider:entity/wildfire/idle1",
+      "spicedcider:entity/wildfire/idle2",
+      "spicedcider:entity/wildfire/idle3",
+      "spicedcider:entity/wildfire/idle4",
+      "spicedcider:entity/wildfire/idle5",
+      "spicedcider:entity/wildfire/idle6",
+      "spicedcider:entity/wildfire/idle7"
+    ]
+  },
+  "entity.wildfire.idle_loop": {
+    "category": "hostile",
+    "sounds": [
+      "spicedcider:entity/wildfire/idle_loop"
+    ]
+  },
+  "entity.wildfire.hurt": {
+    "category": "hostile",
+    "subtitle": "subtitles.spicedcider.entity.wildfire.hurt",
+    "sounds": [
+      "spicedcider:entity/wildfire/hurt1",
+      "spicedcider:entity/wildfire/hurt2",
+      "spicedcider:entity/wildfire/hurt3"
+    ]
+  },
+  "entity.wildfire.death": {
+    "category": "hostile",
+    "subtitle": "subtitles.spicedcider.entity.wildfire.death",
+    "sounds": [
+      "spicedcider:entity/wildfire/death1",
+      "spicedcider:entity/wildfire/death2",
+      "spicedcider:entity/wildfire/death3"
+    ]
+  },
+  "entity.wildfire.move": {
+    "category": "hostile",
+    "subtitle": "subtitles.spicedcider.entity.wildfire.move",
+    "sounds": [
+      "spicedcider:entity/wildfire/move1",
+      "spicedcider:entity/wildfire/move2",
+      "spicedcider:entity/wildfire/move3",
+      "spicedcider:entity/wildfire/move4"
+    ]
+  },
+  "entity.wildfire.shoot": {
+    "category": "hostile",
+    "subtitle": "subtitles.spicedcider.entity.wildfire.shoot",
+    "sounds": [
+      "spicedcider:entity/wildfire/shoot1",
+      "spicedcider:entity/wildfire/shoot2",
+      "spicedcider:entity/wildfire/shoot3",
+      "spicedcider:entity/wildfire/shoot4"
+    ]
+  },
+  "entity.wildfire.shockwave": {
+    "category": "hostile",
+    "subtitle": "subtitles.spicedcider.entity.wildfire.shockwave",
+    "sounds": [
+      "spicedcider:entity/wildfire/shockwave1",
+      "spicedcider:entity/wildfire/shockwave2",
+      "spicedcider:entity/wildfire/shockwave3"
+    ]
+  },
+  "entity.wildfire.shield_break": {
+    "category": "hostile",
+    "subtitle": "subtitles.spicedcider.entity.wildfire.shield_break",
+    "sounds": [
+      "spicedcider:entity/wildfire/shield_break1",
+      "spicedcider:entity/wildfire/shield_break2",
+      "spicedcider:entity/wildfire/shield_break3"
+    ]
   }
 }

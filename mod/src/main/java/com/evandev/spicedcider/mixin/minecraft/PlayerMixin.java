@@ -2,6 +2,7 @@ package com.evandev.spicedcider.mixin.minecraft;
 
 import com.evandev.spicedcider.entities.projectiles.GrapplingHookEntity;
 import com.evandev.spicedcider.interfaces.IPlayerWithGrapplingHook;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -100,6 +101,14 @@ public class PlayerMixin implements IPlayerWithGrapplingHook {
                 player.resetFallDistance();
                 if (!player.onGround()) player.hurtMarked = false;
             }
+        }
+    }
+
+    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+    private void spicedcider$dropNonFiniteMotion(CompoundTag tag, CallbackInfo ci) {
+        Player player = (Player) (Object) this;
+        if (!GrapplingHookEntity.isFinite(player.getDeltaMovement())) {
+            player.setDeltaMovement(Vec3.ZERO);
         }
     }
 

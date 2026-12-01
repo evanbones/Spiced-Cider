@@ -120,9 +120,3 @@
 	#How a picture is fitted onto the TV screen when the two don't have the same shape
 	#Allowed Values: STRETCH, FIT_WIDTH, FIT_HEIGHT, CONTAIN, COVER
 	scaling_mode = "CONTAIN"
-
-[general]
-	#Disables the warning screen shown when Iris is installed without Iris Bonk
-	no_iris_warn_screen = false
-	#Disables the warning screen shown when Veil is installed without Veil Bonk
-	no_veil_warn_screen = false

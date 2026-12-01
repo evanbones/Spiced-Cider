@@ -12,7 +12,12 @@ import com.evandev.spicedcider.content.block.BuddingPrismarineBlock;
 import com.evandev.spicedcider.content.block.CacaoPodBlock;
 import com.evandev.spicedcider.content.block.FruitLeavesBlock;
 import com.evandev.spicedcider.content.block.FruitLogBlock;
+import com.evandev.spicedcider.content.block.FruitCrownBlock;
+import com.evandev.spicedcider.content.block.WallFrondBlock;
+import com.evandev.spicedcider.content.block.FrondBlock;
 import com.evandev.spicedcider.content.block.HangingFruitBlock;
+import com.evandev.spicedcider.content.block.SandySaplingBlock;
+import com.evandev.spicedcider.content.block.SideFruitBlock;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.core.registries.BuiltInRegistries;
 import com.evandev.spicedcider.content.block.PrismarineClusterBlock;
@@ -41,7 +46,6 @@ import net.minecraft.world.level.block.CeilingHangingSignBlock;
 import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.LanternBlock;
-import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SaplingBlock;
@@ -208,7 +212,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> CACAO_WOOD = BLOCKS.register("cacao_wood",
             () -> new FruitLogBlock(STRIPPED_CACAO_WOOD, fruitLogProperties(MapColor.TERRACOTTA_BROWN)));
     public static final DeferredBlock<Block> CACAO_LEAVES = BLOCKS.register("cacao_leaves",
-            () -> new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_LEAVES)));
+            () -> new FruitLeavesBlock(ModBlocks.CACAO_POD, false, BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_LEAVES)));
     public static final DeferredBlock<Block> FLOWERING_CACAO_LEAVES = BLOCKS.register("flowering_cacao_leaves",
             () -> new FruitLeavesBlock(ModBlocks.CACAO_POD, BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_LEAVES)));
     public static final DeferredBlock<Block> CACAO_POD = BLOCKS.register("cacao_pod",
@@ -228,7 +232,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> PEAR_WOOD = BLOCKS.register("pear_wood",
             () -> new FruitLogBlock(STRIPPED_PEAR_WOOD, fruitLogProperties(MapColor.TERRACOTTA_GRAY)));
     public static final DeferredBlock<Block> PEAR_LEAVES = BLOCKS.register("pear_leaves",
-            () -> new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
+            () -> new FruitLeavesBlock(ModBlocks.HANGING_PEAR, false, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
     public static final DeferredBlock<Block> FLOWERING_PEAR_LEAVES = BLOCKS.register("flowering_pear_leaves",
             () -> new FruitLeavesBlock(ModBlocks.HANGING_PEAR, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
     public static final DeferredBlock<Block> HANGING_PEAR = BLOCKS.register("hanging_pear",
@@ -252,6 +256,27 @@ public class ModBlocks {
     public static final DeferredBlock<Block> HANGING_AVOCADO = BLOCKS.register("hanging_avocado",
             () -> new HangingFruitBlock(ModTags.Blocks.AVOCADO_LEAVES, ResourceLocation.fromNamespaceAndPath("culturaldelights", "avocado"),
                     BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH).mapColor(MapColor.PLANT).sound(SoundType.AZALEA)));
+
+    public static final DeferredBlock<Block> STRIPPED_BANANA_LOG = BLOCKS.register("stripped_banana_log",
+            () -> new FruitLogBlock(() -> null, fruitLogProperties(MapColor.TERRACOTTA_WHITE)));
+    public static final DeferredBlock<Block> STRIPPED_BANANA_WOOD = BLOCKS.register("stripped_banana_wood",
+            () -> new FruitLogBlock(() -> null, fruitLogProperties(MapColor.TERRACOTTA_WHITE)));
+    public static final DeferredBlock<Block> BANANA_LOG = BLOCKS.register("banana_log",
+            () -> new FruitLogBlock(STRIPPED_BANANA_LOG, fruitLogProperties(MapColor.TERRACOTTA_GREEN)));
+    public static final DeferredBlock<Block> BANANA_WOOD = BLOCKS.register("banana_wood",
+            () -> new FruitLogBlock(STRIPPED_BANANA_WOOD, fruitLogProperties(MapColor.TERRACOTTA_GREEN)));
+    public static final DeferredBlock<Block> BANANA_CROWN = BLOCKS.register("banana_crown",
+            () -> new FruitCrownBlock(ModBlocks.HANGING_BANANA, BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_LOG).mapColor(MapColor.TERRACOTTA_GREEN)));
+    public static final DeferredBlock<Block> BANANA_FROND = BLOCKS.register("banana_frond", () -> new FrondBlock(frondProperties()));
+    public static final DeferredBlock<Block> WALL_BANANA_FROND = BLOCKS.register("wall_banana_frond", () -> new WallFrondBlock(frondProperties()));
+    public static final DeferredBlock<Block> HANGING_BANANA = BLOCKS.register("hanging_banana",
+            () -> new SideFruitBlock(ModTags.Blocks.BANANA_FRUIT_SUPPORTS, ResourceLocation.fromNamespaceAndPath("neapolitan", "banana_bunch"), HangingFruitBlock.BUNCH_SHAPES,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH).mapColor(MapColor.PLANT).sound(SoundType.AZALEA)));
+    public static final DeferredBlock<SaplingBlock> BANANA_SAPLING = BLOCKS.register("banana_sapling",
+            () -> new SandySaplingBlock(new TreeGrower("banana", Optional.empty(), Optional.of(ModTreeFeatures.BANANA), Optional.empty()),
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_SAPLING)));
+    public static final DeferredBlock<FlowerPotBlock> POTTED_BANANA_SAPLING = BLOCKS.register("potted_banana_sapling",
+            () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, BANANA_SAPLING, BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_JUNGLE_SAPLING)));
 
     public static final DeferredBlock<Block> DEEPSILT = BLOCKS.register("deepsilt",
             () -> new ColoredFallingBlock(new ColorRGBA(0x3a3a3a), BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.COLOR_BLACK).sound(ModSounds.SILT)));
@@ -352,6 +377,11 @@ public class ModBlocks {
             ? BLOCKS.register("twisted_wall_hanging_sign", () -> new WallHangingSignBlock(ModWoodTypes.TWISTED,
             BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).mapColor(MapColor.COLOR_PURPLE).dropsLike(TWISTED_HANGING_SIGN.get())))
             : null;
+
+    private static BlockBehaviour.Properties frondProperties() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().noOcclusion().sound(SoundType.AZALEA_LEAVES)
+                .ignitedByLava().pushReaction(PushReaction.DESTROY);
+    }
 
     private static BlockBehaviour.Properties fruitLogProperties(MapColor color) {
         return BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_LOG).mapColor(color).noOcclusion().isSuffocating((state, level, pos) -> false)

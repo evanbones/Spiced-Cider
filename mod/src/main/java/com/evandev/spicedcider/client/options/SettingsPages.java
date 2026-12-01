@@ -9,6 +9,7 @@ import com.evandev.spicedcider.client.options.entry.LanguageEntry;
 import com.evandev.spicedcider.client.options.entry.PackEntry;
 import com.evandev.spicedcider.client.options.entry.SettingEntry;
 import com.evandev.spicedcider.client.options.entry.TextEntry;
+import com.evandev.spicedcider.client.render.RenderScaleSetting;
 import com.evandev.spicedcider.client.options.setting.CycleSetting;
 import com.evandev.spicedcider.client.options.setting.GuiScaleSetting;
 import com.evandev.spicedcider.client.options.setting.Impact;
@@ -18,11 +19,14 @@ import com.evandev.spicedcider.compat.bettercloudshadows.CloudShadowSettings;
 import com.evandev.spicedcider.compat.cirrus.CirrusSettings;
 import com.evandev.spicedcider.compat.controlify.ControlifySettings;
 import com.evandev.spicedcider.compat.lambdynlights.DynamicLightsSetting;
+import com.evandev.spicedcider.compat.emi.EmiSidebarSettings;
 import com.evandev.spicedcider.compat.itemdescriptions.ItemDescriptionsSettings;
+import com.evandev.spicedcider.compat.mapatlases.MinimapSettings;
 import com.evandev.spicedcider.compat.musictweaks.MusicTweaksSettings;
 import com.evandev.spicedcider.compat.nomansland.NoMansLandSettings;
 import com.evandev.spicedcider.compat.particular.ParticularSettings;
 import com.evandev.spicedcider.compat.polytone.GodraysSettings;
+import com.evandev.spicedcider.compat.treeliable.TreeliableSettings;
 import com.evandev.spicedcider.compat.presencefootsteps.FootstepsVolumeSetting;
 import com.evandev.spicedcider.compat.wherewindsblow.FoliageSwaySettings;
 import com.evandev.spicedcider.compat.sodium.SodiumSetting;
@@ -99,6 +103,12 @@ public final class SettingsPages {
                 sodium("sodium:general.autosave_indicator", o.showAutosaveIndicator()),
                 vanilla(o.notificationDisplayTime()),
                 ModList.get().isLoaded("item_descriptions") ? ItemDescriptionsSettings.mode() : null));
+        if (ModList.get().isLoaded("map_atlases")) {
+            add(entries, category(screen, "minimap", MinimapSettings.position(), MinimapSettings.scale()));
+        }
+        if (ModList.get().isLoaded("emi")) {
+            add(entries, category(screen, "recipe_viewer", EmiSidebarSettings.left(), EmiSidebarSettings.right()));
+        }
         add(entries, category(screen, "chat",
                 vanilla(o.chatVisibility()),
                 vanilla(o.chatColors()),
@@ -166,7 +176,8 @@ public final class SettingsPages {
                 sodium("sodium:general.render_distance", o.renderDistance()),
                 sodium("sodium:general.simulation_distance", o.simulationDistance()),
                 sodium("sodium:quality.entity_distance", o.entityDistanceScaling()),
-                impact(named(sodiumOnly("voxy:enabled"), "spicedcider.options.lod_terrain"), Impact.HIGH),
+                impact(RenderScaleSetting.entry(), Impact.HIGH),
+                impact(named(lodTerrain(), "spicedcider.options.lod_terrain"), Impact.HIGH),
                 impact(named(sodiumOnly("voxy:render_distance", VOXY_DEFAULT_DISTANCE), "spicedcider.options.lod_distance"), Impact.HIGH),
                 ModList.get().isLoaded("roxy") ? impact(VoxyFogSettings.start(), Impact.LOW) : null,
                 ModList.get().isLoaded("roxy") ? impact(VoxyFogSettings.end(), Impact.LOW) : null));
@@ -191,6 +202,7 @@ public final class SettingsPages {
                 ModList.get().isLoaded("nomansland") ? impact(NoMansLandSettings.sunDogs(), Impact.LOW) : null,
                 ModList.get().isLoaded("where_winds_blow") ? impact(FoliageSwaySettings.foliageSway(), Impact.MEDIUM) : null,
                 impact(NetherSettings.mist(), Impact.LOW),
+                ModList.get().isLoaded("sodium") ? impact(configToggle("waterCaustics", SpicedCiderConfig.CLIENT.waterCaustics), Impact.LOW) : null,
                 configToggle("smoothStepUp", SpicedCiderConfig.CLIENT.smoothStepUp)));
         if (ModList.get().isLoaded("particular")) {
             add(entries, graphicsCategory(screen, "particles", ParticularSettings.particles().stream().map(entry -> impact(entry, Impact.LOW)).toArray(Entry[]::new)));
@@ -220,13 +232,15 @@ public final class SettingsPages {
                 vanilla(o.invertYMouse()),
                 vanilla(o.mouseWheelSensitivity()),
                 vanilla(o.discreteMouseScroll()),
-                vanilla(o.rawMouseInput())));
+                vanilla(o.rawMouseInput()),
+                SpicedCiderConfig.CLIENT.inventoryModelRotation.get() ? configToggle("invertInventoryModelRotation", SpicedCiderConfig.CLIENT.invertInventoryModelRotation) : null));
         add(entries, category(screen, "movement_options",
                 vanilla(o.toggleCrouch()),
                 vanilla(o.toggleSprint()),
                 SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.stepUp, false) ? vanilla(StepUpOption.get()) : vanilla(o.autoJump()),
                 SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.stepUp, false) ? configToggle("stepUpSprintOnly", SpicedCiderConfig.CLIENT.stepUpSprintOnly) : null,
-                ModList.get().isLoaded("getoverit") ? configToggle("ledgeClimbing", SpicedCiderConfig.CLIENT.ledgeClimbing) : null));
+                ModList.get().isLoaded("getoverit") ? configToggle("ledgeClimbing", SpicedCiderConfig.CLIENT.ledgeClimbing) : null,
+                ModList.get().isLoaded("treeliable") ? TreeliableSettings.fellOnlyWhileSneaking() : null));
         if (ModList.get().isLoaded("controlify")) {
             entries.add(ControlifySettings.settingsCategory(screen));
         }
@@ -387,6 +401,13 @@ public final class SettingsPages {
     private static Entry fullscreen(Options o) {
         Entry borderless = sodium("cwb:general.fullscreen", null);
         return borderless != null ? borderless : sodium("sodium:general.fullscreen", o.fullscreen());
+    }
+
+    @Nullable
+    private static Setting lodTerrain() {
+        Setting setting = sodiumOnly("voxy:enabled");
+        if (setting == null || !com.evandev.spicedcider.compat.voxy.VoxyGpuSupport.unsupported()) return setting;
+        return setting.unavailable(Component.translatable("spicedcider.options.lod_terrain.unsupported"));
     }
 
     @Nullable

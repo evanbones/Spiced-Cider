@@ -1,6 +1,18 @@
 {
   "remove": [],
   "values": [
-    "spicedcider:sulfur_campfire"
+    "spicedcider:sulfur_campfire",
+    {
+      "id": "spicedcider:stone_sulfur_fire_ring",
+      "required": false
+    },
+    {
+      "id": "spicedcider:stone_glowlight_fire_ring",
+      "required": false
+    },
+    {
+      "id": "spicedcider:stone_cupric_fire_ring",
+      "required": false
+    }
   ]
 }

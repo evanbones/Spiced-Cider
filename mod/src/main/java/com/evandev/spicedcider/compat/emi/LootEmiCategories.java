@@ -13,6 +13,7 @@ import dev.emi.emi.api.stack.EmiStack;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -48,6 +49,7 @@ public class LootEmiCategories {
         if (enabled(SpicedCiderConfig.CLIENT.emiArchaeologyCategory)) registerArchaeology(registry, tables);
         if (enabled(SpicedCiderConfig.CLIENT.emiStructureLootCategory)) registerStructures(registry, tables);
         if (enabled(SpicedCiderConfig.CLIENT.emiUrnLootCategory)) registerUrns(registry, tables);
+        if (enabled(SpicedCiderConfig.CLIENT.emiFishingCrateCategory)) registerFishingCrates(registry, tables);
     }
 
     private static boolean enabled(ModConfigSpec.BooleanValue value) {
@@ -175,6 +177,34 @@ public class LootEmiCategories {
                         LootEmiRecipe.pageTitle(title, page, pages.size()), containers, pages.get(page)));
             }
         }
+    }
+
+    private static void registerFishingCrates(EmiRegistry registry, List<Table> tables) {
+        List<Table> crates = of(tables, LootDisplays.FISHING_CRATE);
+        if (crates.isEmpty()) return;
+        List<ResourceLocation> allBlocks = crates.stream().flatMap(table -> table.inputs().stream()).distinct().toList();
+        List<EmiStack> workstations = stacks(allBlocks);
+        if (workstations.isEmpty()) return;
+        EmiRecipeCategory category = category(registry, "fishing_crate", workstations.getFirst(), workstations.toArray(EmiStack[]::new));
+        for (Table table : crates) {
+            List<Drop> drops = LootEmiRecipe.visible(table.drops());
+            List<ItemStack> containers = stacks(table.inputs()).stream().map(EmiStack::getItemStack).toList();
+            if (drops.isEmpty() || containers.isEmpty()) continue;
+            Component title = crateTitle(table.id());
+            List<List<Drop>> pages = LootEmiRecipe.pages(drops, StructureLootEmiRecipe.COLUMNS);
+            for (int page = 0; page < pages.size(); page++) {
+                registry.addRecipe(new StructureLootEmiRecipe(category,
+                        LootEmiRecipe.pageId(id("/fishing_crate/" + table.id().getNamespace() + "/" + table.id().getPath()), page),
+                        LootEmiRecipe.pageTitle(title, page, pages.size()), containers, pages.get(page)));
+            }
+        }
+    }
+
+    private static Component crateTitle(ResourceLocation table) {
+        String name = table.getPath().substring(table.getPath().lastIndexOf('/') + 1);
+        String key = "emi.spicedcider.fishing_crate." + table.getNamespace() + "." + name;
+        if (I18n.exists(key)) return Component.translatable(key);
+        return Component.translatable("emi.spicedcider.fishing_crate", StructureNames.prettify(table.withPath(name), false));
     }
 
     private static List<Table> of(List<Table> tables, String kind) {

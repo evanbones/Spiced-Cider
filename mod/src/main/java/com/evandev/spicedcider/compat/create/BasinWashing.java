@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.compat.create;
 
+import com.evandev.spicedcider.content.dyeing.DyedWater;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -43,7 +44,7 @@ public class BasinWashing {
         int total = 0;
         for (int i = 0; i < tank.getTanks(); i++) {
             FluidStack stack = tank.getFluidInTank(i);
-            if (stack.getFluid().isSame(Fluids.WATER)) total += stack.getAmount();
+            if (DyedWater.isPlainWater(stack)) total += stack.getAmount();
         }
         return total;
     }

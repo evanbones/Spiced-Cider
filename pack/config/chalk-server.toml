@@ -11,6 +11,9 @@ glowing_enabled = true
 	#Colored chalks will be named after a dye color if only a single dye was used to color it.
 	#Default: true
 	dyed_chalk_names = true
+	#Chalk can be eaten to get 20 seconds of strength effect.
+	#Default: true
+	can_eat = true
 
 [chalk_box]
 	#Durability bar of selected chalk will be shown on a chalk box.

@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.content.stuckarrows;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.compat.supplementaries.QuiverInsert;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.networking.StuckArrowsPayload;
 import com.evandev.spicedcider.registry.ModAttachments;
@@ -26,6 +27,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TippedArrowItem;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.fml.ModList;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -156,7 +158,8 @@ public final class StuckArrows {
         if (player.getRandom().nextFloat() < chance) {
             if (slot.recoverable()) {
                 ItemStack stack = slot.stack().copy();
-                if (!player.getInventory().add(stack)) player.drop(stack, false);
+                if (ModList.get().isLoaded("supplementaries")) stack = QuiverInsert.insert(player, stack);
+                if (!stack.isEmpty() && !player.getInventory().add(stack)) player.drop(stack, false);
             }
             level.playSound(null, living.getX(), living.getY(0.5), living.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS,
                     0.5F, 0.8F + player.getRandom().nextFloat() * 0.3F);

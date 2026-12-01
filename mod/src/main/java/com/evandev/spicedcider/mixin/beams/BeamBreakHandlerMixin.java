@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.mixin.beams;
 
+import com.evandev.spicedcider.compat.beams.BeamTargets;
 import com.evandev.spicedcider.compat.beams.BeamMaterials;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -16,6 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -32,5 +34,12 @@ public class BeamBreakHandlerMixin {
     private static void spicedcider$castIronNeedsPickaxe(Level level, BlockPos pos, ItemStack stack, Operation<Void> original, @Local(argsOnly = true) ServerPlayer player, @Local BeamBlockEntity.BeamLink target) {
         if (BeamMaterials.isCastIron(target) && !BeamMaterials.canHarvestCastIron(player)) return;
         original.call(level, pos, stack);
+    }
+
+    @WrapOperation(method = "breakOneLinkAt", at = @At(value = "INVOKE", target = "Lcom/syl/beams/blocks/beam/BeamAnchorBlock;findTargetedLink(Lnet/minecraft/core/BlockPos;Lcom/syl/beams/blockentities/BeamBlockEntity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)Lcom/syl/beams/blockentities/BeamBlockEntity$BeamLink;"))
+    private static BeamBlockEntity.BeamLink spicedcider$hitBoxFallback(BlockPos pos, BeamBlockEntity be, Vec3 from, Vec3 to, Operation<BeamBlockEntity.BeamLink> original) {
+        BeamBlockEntity.BeamLink link = original.call(pos, be, from, to);
+        if (link != null) return link;
+        return BeamTargets.hitBoxLink(be, from, to);
     }
 }

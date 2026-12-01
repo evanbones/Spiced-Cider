@@ -332,6 +332,15 @@
 			spiked_palisade = true
 			stripped_spiked_palisade = true
 
+		[entries.wood_type.another_furniture]
+			shelf = false
+			bench = true
+			flower_box = false
+			shutter = false
+			table = true
+			drawer = true
+			chair = true
+
 		[entries.leaves_type.quark]
 			hedge = true
 			leaf_carpet = false

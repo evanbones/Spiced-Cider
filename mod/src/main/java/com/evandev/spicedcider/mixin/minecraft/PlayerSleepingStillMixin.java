@@ -14,6 +14,7 @@ public abstract class PlayerSleepingStillMixin {
         Player player = (Player) (Object) this;
         if (player.isSleeping()) {
             player.setDeltaMovement(Vec3.ZERO);
+            player.walkAnimation.update(0.0F, 0.4F);
             return;
         }
         original.call(travelVector);

@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.compat.tide;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.item.Item;
@@ -68,5 +69,12 @@ public final class TideCompat {
 
     public static List<ItemStack> catchFish(ServerLevel level, BlockPos pos, int luck) {
         return TideBridge.catchFish(level, pos, luck);
+    }
+
+    public record CrateLoot(ResourceLocation id, ResourceLocation table, ResourceLocation block) {
+    }
+
+    public static List<CrateLoot> crateLoot() {
+        return isLoaded() ? TideBridge.crateLoot() : List.of();
     }
 }

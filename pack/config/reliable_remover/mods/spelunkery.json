@@ -57,6 +57,16 @@
       "spelunkery:emerald_shard",
       "spelunkery:rough_emerald",
       "spelunkery:lapis_lazuli_shard",
+      "spelunkery:raw_nephrite",
+      "spelunkery:rough_jade_shard",
+      "spelunkery:jade_shard",
+      "spelunkery:nephrite_charm",
+      "spelunkery:polished_quartz_block",
+      "spelunkery:sulfur_geyser",
+      "spelunkery:iron_pick_on_a_stick",
+      "spelunkery:true_crown",
+      "spelunkery:handheld_compactor",
+      "spelunkery:eggplant",
       "spelunkery:nephrite_chunk",
       "spelunkery:nephrite",
       "spelunkery:polished_nephrite",
@@ -141,5 +151,19 @@
       "spelunkery:charcoal_lump"
     ],
     "replace_with": "modestmining:charcoal_chunk"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "spelunkery:saltpeter"
+    ],
+    "replace_with": "spelunkery:salt"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "spelunkery:saltpeter_block"
+    ],
+    "replace_with": "spelunkery:salt_block"
   }
 ]

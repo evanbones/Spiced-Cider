@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.registry;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.content.advancement.SluiceSiftTrigger;
 import com.evandev.spicedcider.content.advancement.WorkstoneProcessTrigger;
 import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.advancements.critereon.PlayerTrigger;
@@ -23,4 +24,7 @@ public class ModCriteria {
 
     public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> FISH_TRAP_CATCH =
             TRIGGERS.register("fish_trap_catch", PlayerTrigger::new);
+
+    public static final DeferredHolder<CriterionTrigger<?>, SluiceSiftTrigger> SLUICE_SIFT =
+            TRIGGERS.register("sluice_sift", SluiceSiftTrigger::new);
 }

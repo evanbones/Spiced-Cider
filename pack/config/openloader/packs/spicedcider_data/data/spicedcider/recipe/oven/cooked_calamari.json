@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    }
+  ],
+  "type": "culturaldelights:baking",
+  "cookingtime": 200,
+  "ingredients": [
+    {
+      "item": "culturaldelights:raw_calamari"
+    },
+    {
+      "item": "culturaldelights:raw_calamari"
+    },
+    {
+      "item": "culturaldelights:raw_calamari"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "culturaldelights:cooked_calamari"
+  }
+}

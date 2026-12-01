@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.compat.musictweaks;
 
 import com.evandev.spicedcider.client.options.SettingsScreen;
+import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.client.options.entry.CategoryEntry;
 import com.evandev.spicedcider.client.options.entry.Entry;
 import com.evandev.spicedcider.client.options.entry.SettingEntry;
@@ -40,6 +41,15 @@ public final class MusicTweaksSettings {
                 MusicFrequency::getDisplayName
         ).defaultValue(DEFAULTS.musicFrequency).tooltip(Component.translatable("config.music_tweaks.music_frequency.tooltip"))));
         list.add(toggle("show_music_toast", () -> config.showMusicToast, v -> config.showMusicToast = v, DEFAULTS.showMusicToast));
+        list.add(new SettingEntry(CycleSetting.toggle(Component.translatable("option.spicedcider.musicToastPauseOnly"),
+                () -> SpicedCiderConfig.CLIENT.musicToastPauseOnly.get(), enabled -> {
+                    SpicedCiderConfig.CLIENT.musicToastPauseOnly.set(enabled);
+                    SpicedCiderConfig.CLIENT.musicToastPauseOnly.save();
+                    if (enabled && !config.permanentToastInOptions) {
+                        config.permanentToastInOptions = true;
+                        ModConfig.save();
+                    }
+                }).defaultValue(false).tooltip(Component.translatable("option.spicedcider.musicToastPauseOnly.tooltip"))));
         list.add(toggle("play_toast_sound", () -> config.playToastSound, v -> config.playToastSound = v, DEFAULTS.playToastSound));
         list.add(toggle("play_music_when_paused", () -> config.playMusicWhenPaused, v -> config.playMusicWhenPaused = v, DEFAULTS.playMusicWhenPaused));
         list.add(toggle("mono_jukeboxes", () -> config.monoJukeboxes, v -> config.monoJukeboxes = v, DEFAULTS.monoJukeboxes));

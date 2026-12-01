@@ -1,0 +1,17 @@
+{
+  "targets": [
+    {
+      "id": "spicedcider:stone_glowlight_fire_ring",
+      "required": false
+    },
+    {
+      "id": "spicedcider:glowlight_pyre",
+      "required": false
+    }
+  ],
+  "colored_light": {
+    "color": "#FFE070",
+    "radius": 10,
+    "brightness": "object.blockStateValue('lit') ? 0.85 : 0"
+  }
+}

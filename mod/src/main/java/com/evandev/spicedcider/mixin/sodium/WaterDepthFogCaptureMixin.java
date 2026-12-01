@@ -16,6 +16,7 @@ public class WaterDepthFogCaptureMixin {
 
     @Inject(method = "drawChunkLayer", at = @At("HEAD"))
     private void spicedcider$captureSceneDepth(RenderType renderType, ChunkRenderMatrices matrices, double x, double y, double z, CallbackInfo ci) {
-        if (renderType == RenderType.translucent()) WaterDepthFog.beforeTranslucent();
+        if (renderType == RenderType.solid()) WaterDepthFog.beforeTerrain(x, y, z);
+        if (renderType == RenderType.translucent()) WaterDepthFog.beforeTranslucent(x, y, z);
     }
 }

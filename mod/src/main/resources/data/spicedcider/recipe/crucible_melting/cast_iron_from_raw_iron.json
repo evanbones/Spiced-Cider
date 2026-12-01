@@ -1,9 +1,14 @@
 {
   "type": "spicedcider:crucible_melting",
   "ingredients": [
-    {
-      "tag": "c:raw_materials/iron"
-    },
+    [
+      {
+        "tag": "c:raw_materials/iron"
+      },
+      {
+        "tag": "spicedcider:crushed_ores/iron"
+      }
+    ],
     {
       "tag": "minecraft:coals"
     }

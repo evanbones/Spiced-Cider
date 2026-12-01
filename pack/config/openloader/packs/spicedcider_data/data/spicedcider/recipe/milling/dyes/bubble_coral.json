@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    [
+      {
+        "item": "minecraft:bubble_coral"
+      },
+      {
+        "item": "minecraft:bubble_coral_fan"
+      }
+    ]
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "minecraft:magenta_dye",
+      "count": 2
+    }
+  ]
+}

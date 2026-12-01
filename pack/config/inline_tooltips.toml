@@ -95,10 +95,10 @@
 [clockTooltip]
 	# Add tooltips to Clocks with the current time.
 	# default: true
-	current_time = true
+	current_time = false
 	# Add tooltips to Clocks with the current day.
 	# default: true
-	day_count = true
+	day_count = false
 	# Whether to show the clock in a 24 hour format.
 	# default: true
 	twenty_four_hour_clock = true

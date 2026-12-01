@@ -45,6 +45,20 @@ public class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> STRAW_GOLEM_HAPPY = entity("straw_golem.happy");
     public static final DeferredHolder<SoundEvent, SoundEvent> STRAW_GOLEM_INTERESTED = entity("straw_golem.interested");
     public static final DeferredHolder<SoundEvent, SoundEvent> STRAW_GOLEM_SCARED = entity("straw_golem.scared");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WRAITH_IDLE = entity("wraith.idle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WRAITH_HURT = entity("wraith.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WRAITH_DEATH = entity("wraith.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WRAITH_ATTACK = entity("wraith.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WRAITH_FLY = entity("wraith.fly");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WRAITH_TELEPORT = entity("wraith.teleport");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WILDFIRE_IDLE = entity("wildfire.idle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WILDFIRE_IDLE_LOOP = entity("wildfire.idle_loop");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WILDFIRE_HURT = entity("wildfire.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WILDFIRE_DEATH = entity("wildfire.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WILDFIRE_MOVE = entity("wildfire.move");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WILDFIRE_SHOOT = entity("wildfire.shoot");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WILDFIRE_SHOCKWAVE = entity("wildfire.shockwave");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WILDFIRE_SHIELD_BREAK = entity("wildfire.shield_break");
 
     public static final DeferredHolder<SoundEvent, SoundEvent> ALGAE_BREAK = block("algae.break");
     public static final DeferredHolder<SoundEvent, SoundEvent> ALGAE_STEP = block("algae.step");

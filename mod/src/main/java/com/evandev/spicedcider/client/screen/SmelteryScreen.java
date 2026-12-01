@@ -28,6 +28,7 @@ public class SmelteryScreen extends AbstractContainerScreen<SmelteryMenu> {
     public static final int TANK_Y = 18;
     public static final int TANK_W = 44;
     public static final int TANK_H = 48;
+    private static final int MIN_LAYER = 3;
     public static final int BAR_W = 3;
     public static final int BAR_COLOR = 0xFFE8752A;
 
@@ -82,7 +83,8 @@ public class SmelteryScreen extends AbstractContainerScreen<SmelteryMenu> {
         List<FluidStack> metals = smeltery.getMetals();
         for (int i = 0; i < metals.size(); i++) {
             amount += metals.get(i).getAmount();
-            int top = Math.max(level + 1, Math.round((float) TANK_H * amount / SmelteryBlockEntity.METAL_CAPACITY));
+            int top = Math.max(level + MIN_LAYER, Math.round((float) TANK_H * amount / SmelteryBlockEntity.METAL_CAPACITY));
+            top = Math.min(TANK_H - MIN_LAYER * (metals.size() - 1 - i), top);
             top = Math.min(TANK_H, top);
             if (top > level) {
                 list.add(new Segment(metals.get(i), i, level, top));

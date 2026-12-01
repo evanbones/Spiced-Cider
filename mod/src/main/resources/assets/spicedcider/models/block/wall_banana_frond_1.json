@@ -1,0 +1,98 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "frond": "spicedcider:block/banana_frond_1",
+    "particle": "spicedcider:block/banana_frond_1"
+  },
+  "elements": [
+    {
+      "from": [
+        1.0,
+        14.0,
+        -12.0
+      ],
+      "to": [
+        15.0,
+        14.0,
+        16.0
+      ],
+      "shade": false,
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8.0,
+          14.0,
+          16.0
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 0,
+          "texture": "#frond"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 180,
+          "texture": "#frond"
+        }
+      }
+    },
+    {
+      "from": [
+        2.4,
+        13.5,
+        -5.0
+      ],
+      "to": [
+        13.6,
+        13.5,
+        16.0
+      ],
+      "shade": false,
+      "rotation": {
+        "angle": -45,
+        "axis": "x",
+        "origin": [
+          8.0,
+          13.5,
+          16.0
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 0,
+          "texture": "#frond"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 180,
+          "texture": "#frond"
+        }
+      }
+    }
+  ]
+}

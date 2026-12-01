@@ -1,10 +1,10 @@
 #Skeletons and strays get 10 max health. Requires a restart to take effect.
 skeletonHealthNerf = true
-#Horse armor works like wolf armor: it tanks the hit, loses durability, and is repaired by right-clicking the pet with the armor's material. Applies to horses and, with wolvesWearAnyArmor, to wolves. Requires a restart to take effect.
+#Horse armor takes hits and loses durability like wolf armor, and is repaired with its material. Requires a restart.
 unifiedPetArmor = true
 #Plum and hoary ciders, wines and meads make you Intoxicated, and Cultural Delights apple cider no longer does. Requires Cultural Delights. Requires a restart to take effect.
 drinkIntoxication = true
-#Foods that still give Farmer's Delight's retired Comfort effect give Spiced Cider's Comfort instead, for the same time. Requires Farmer's Delight. Requires a restart to take effect.
+#Foods with Farmer's Delight's old Comfort effect give Spiced Cider's Comfort instead. Requires a restart.
 replaceFarmersDelightComfort = true
 #Leaves from every mod never suffocate or block vision, like vanilla leaves. Requires a restart to take effect.
 leavesNotSuffocating = true
@@ -12,9 +12,9 @@ leavesNotSuffocating = true
 torchflowerLight = true
 #Gives Tide's fish spawn eggs classic two-tone spawn egg icons colored after each fish. Requires Tide. Requires a restart to take effect.
 tideSpawnEggs = true
-#Sulfur Caves are lined with sulfur and edged with tuff instead of bands of cinnabar and stone. Requires Vanilla Backport. Only affects newly generated terrain. Requires a restart to take effect.
+#Sulfur Caves are lined with sulfur and tuff instead of cinnabar bands. Requires Vanilla Backport. New terrain only. Requires a restart.
 sulfurCavesRework = true
-#Boreal Forest, Prairie, Dark Swamp, Bayou, Maple Grove and Bog only grow in their own patches instead of also lining the borders between other biomes in thin strips, and Maple Forests no longer scatter small specks through Forests. Requires No Man's Land. Only affects newly generated terrain. Requires a restart to take effect.
+#Some No Man's Land biomes only grow in their own patches instead of thin strips along other biomes' borders. New terrain only. Requires a restart.
 noBorderStripBiomes = true
 #Lit cage lanterns give off full light. Requires Architect's Palette. Requires a restart to take effect.
 brightCageLanterns = true

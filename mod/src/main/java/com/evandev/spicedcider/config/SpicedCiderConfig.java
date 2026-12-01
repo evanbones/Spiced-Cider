@@ -173,6 +173,8 @@ public class SpicedCiderConfig {
                 "strawGolems",
                 "sputters",
                 "sporals",
+                "wraiths",
+                "wildfires",
                 "leafSticks",
                 "placedSticks",
                 "oreStoneDrops",
@@ -186,6 +188,7 @@ public class SpicedCiderConfig {
                 "gravestones",
                 "cacaoTrees",
                 "pearTrees",
+                "bananaTrees",
                 "oceanDepths",
                 "buildingBlocks",
                 "paleGardenPlants",
@@ -194,7 +197,7 @@ public class SpicedCiderConfig {
                 "bottleCraftingRemainder",
                 "persistentWildCats");
 
-        public static final Set<String> FEATURES_OFF_BY_DEFAULT = Set.of("oreStoneDrops", "sporals", "autoSmelting", "stuckArrows", "bottleCraftingRemainder", "persistentWildCats");
+        public static final Set<String> FEATURES_OFF_BY_DEFAULT = Set.of("oreStoneDrops", "sporals", "wraiths", "wildfires", "autoSmelting", "stuckArrows", "bottleCraftingRemainder", "persistentWildCats");
 
         public final ModConfigSpec.BooleanValue oldWisteriaTrees;
         public final ModConfigSpec.BooleanValue slimeTimeDisableItemMerging;
@@ -221,6 +224,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue mealIngredientsKeepHealth;
         public final ModConfigSpec.IntValue nourishmentDurationPercent;
         public final ModConfigSpec.BooleanValue quarkStoolSeats;
+        public final ModConfigSpec.IntValue forgeMinimumCookTime;
         public final ModConfigSpec.BooleanValue blockBoxSeatMobs;
         public final ModConfigSpec.BooleanValue jugShapedJars;
         public final ModConfigSpec.BooleanValue thrasherStruggling;
@@ -230,6 +234,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue createSawsKeepBlocks;
         public final ModConfigSpec.BooleanValue tameableSkeletonHorses;
         public final ModConfigSpec.BooleanValue basinCampfireHeat;
+        public final ModConfigSpec.BooleanValue basinDyeing;
         public final ModConfigSpec.BooleanValue calmerHerdPanic;
         public final ModConfigSpec.BooleanValue sneakUpOnRabbits;
         public final ModConfigSpec.BooleanValue weakerLeapers;
@@ -273,6 +278,8 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue privateAdvancementMessages;
         public final ModConfigSpec.BooleanValue accurateSignHitboxes;
         public final ModConfigSpec.IntValue bundleCapacity;
+        public final ModConfigSpec.BooleanValue petsAvoidCreepers;
+        public final ModConfigSpec.BooleanValue slimesSpawnInDark;
         public final ModConfigSpec.IntValue fallDamageReduction;
         public final ModConfigSpec.IntValue naturalRegenerationLimit;
         public final ModConfigSpec.BooleanValue noNestedBundles;
@@ -281,6 +288,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue noSkeletonTrapHorses;
         public final ModConfigSpec.BooleanValue bowFatigue;
         public final ModConfigSpec.BooleanValue skeletonArrowNerf;
+        public final ModConfigSpec.BooleanValue skeletonCrudeBows;
         public final ModConfigSpec.BooleanValue skeletonHorsesBurn;
         public final ModConfigSpec.BooleanValue darkForestEvokers;
         public final ModConfigSpec.BooleanValue tentRespawnChoice;
@@ -450,6 +458,11 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.nourishmentDurationPercent")
                     .defineInRange("nourishmentDurationPercent", 100, 1, 100);
 
+            forgeMinimumCookTime = builder
+                    .comment(tooltip("forgeMinimumCookTime"))
+                    .translation("option.spicedcider.forgeMinimumCookTime")
+                    .defineInRange("forgeMinimumCookTime", 0, 0, 2400);
+
             quarkStoolSeats = builder
                     .comment(tooltip("quarkStoolSeats"))
                     .translation("option.spicedcider.quarkStoolSeats")
@@ -489,6 +502,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("basinCampfireHeat"))
                     .translation("option.spicedcider.basinCampfireHeat")
                     .define("basinCampfireHeat", false);
+
+            basinDyeing = builder
+                    .comment(tooltip("basinDyeing"))
+                    .translation("option.spicedcider.basinDyeing")
+                    .define("basinDyeing", false);
 
             calmerHerdPanic = builder
                     .comment(tooltip("calmerHerdPanic"))
@@ -692,6 +710,16 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.accurateSignHitboxes")
                     .define("accurateSignHitboxes", true);
 
+            petsAvoidCreepers = builder
+                    .comment(tooltip("petsAvoidCreepers"))
+                    .translation("option.spicedcider.petsAvoidCreepers")
+                    .define("petsAvoidCreepers", false);
+
+            slimesSpawnInDark = builder
+                    .comment(tooltip("slimesSpawnInDark"))
+                    .translation("option.spicedcider.slimesSpawnInDark")
+                    .define("slimesSpawnInDark", false);
+
             bundleCapacity = builder
                     .comment(tooltip("bundleCapacity"))
                     .translation("option.spicedcider.bundleCapacity")
@@ -731,6 +759,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("bowFatigue"))
                     .translation("option.spicedcider.bowFatigue")
                     .define("bowFatigue", false);
+
+            skeletonCrudeBows = builder
+                    .comment(tooltip("skeletonCrudeBows"))
+                    .translation("option.spicedcider.skeletonCrudeBows")
+                    .define("skeletonCrudeBows", false);
 
             skeletonArrowNerf = builder
                     .comment(tooltip("skeletonArrowNerf"))
@@ -1040,11 +1073,16 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.ConfigValue<String> windowTitleFormat;
         public final ModConfigSpec.BooleanValue oldProgressScreen;
         public final ModConfigSpec.BooleanValue customOptionsScreen;
+        public final ModConfigSpec.BooleanValue firstLaunchScreen;
         public final ModConfigSpec.BooleanValue anvilHideNameField;
         public final ModConfigSpec.BooleanValue bedScreenTips;
         public final ModConfigSpec.BooleanValue moveRecipeBookButton;
         public final ModConfigSpec.BooleanValue inventoryModelRotation;
+        public final ModConfigSpec.BooleanValue invertInventoryModelRotation;
+        public final ModConfigSpec.BooleanValue musicToastPauseOnly;
         public final ModConfigSpec.BooleanValue hideOwnEffectParticles;
+        public final ModConfigSpec.BooleanValue tealStaminaOverflow;
+        public final ModConfigSpec.BooleanValue minimapMovesOverlays;
         public final ModConfigSpec.BooleanValue hideArmorBar;
         public final ModConfigSpec.BooleanValue matchHeldLightColors;
         public final ModConfigSpec.BooleanValue matchChainLightColors;
@@ -1059,6 +1097,7 @@ public class SpicedCiderConfig {
 
         public final ModConfigSpec.BooleanValue pictureModeClouds;
         public final ModConfigSpec.BooleanValue waterDepthFog;
+        public final ModConfigSpec.BooleanValue waterCaustics;
 
         public final ModConfigSpec.BooleanValue vistaMirrorPerfFixes;
         public final ModConfigSpec.IntValue vistaMirrorReflectionDistance;
@@ -1081,6 +1120,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue netherHeatHaze;
         public final ModConfigSpec.BooleanValue netherMist;
         public final ModConfigSpec.IntValue netherAmbientTint;
+        public final ModConfigSpec.IntValue renderScale;
 
         public final ModConfigSpec.BooleanValue voiceChatHideSingleplayerHud;
         public final ModConfigSpec.BooleanValue clutterNoMoreShapeWheel;
@@ -1106,6 +1146,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue emiArchaeologyCategory;
         public final ModConfigSpec.BooleanValue emiStructureLootCategory;
         public final ModConfigSpec.BooleanValue emiUrnLootCategory;
+        public final ModConfigSpec.BooleanValue emiFishingCrateCategory;
 
         public Client(ModConfigSpec.Builder builder) {
             builder.push("compat");
@@ -1149,6 +1190,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("emiUrnLootCategory"))
                     .translation("option.spicedcider.emiUrnLootCategory")
                     .define("emiUrnLootCategory", false);
+
+            emiFishingCrateCategory = builder
+                    .comment(tooltip("emiFishingCrateCategory"))
+                    .translation("option.spicedcider.emiFishingCrateCategory")
+                    .define("emiFishingCrateCategory", false);
 
             clutterNoMoreShapeWheel = builder
                     .comment(tooltip("clutterNoMoreShapeWheel"))
@@ -1275,6 +1321,11 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.customOptionsScreen")
                     .define("customOptionsScreen", false);
 
+            firstLaunchScreen = builder
+                    .comment(tooltip("firstLaunchScreen"))
+                    .translation("option.spicedcider.firstLaunchScreen")
+                    .define("firstLaunchScreen", false);
+
             anvilHideNameField = builder
                     .comment(tooltip("anvilHideNameField"))
                     .translation("option.spicedcider.anvilHideNameField")
@@ -1294,6 +1345,26 @@ public class SpicedCiderConfig {
                     .comment(tooltip("inventoryModelRotation"))
                     .translation("option.spicedcider.inventoryModelRotation")
                     .define("inventoryModelRotation", false);
+
+            invertInventoryModelRotation = builder
+                    .comment(tooltip("invertInventoryModelRotation"))
+                    .translation("option.spicedcider.invertInventoryModelRotation")
+                    .define("invertInventoryModelRotation", false);
+
+            musicToastPauseOnly = builder
+                    .comment(tooltip("musicToastPauseOnly"))
+                    .translation("option.spicedcider.musicToastPauseOnly")
+                    .define("musicToastPauseOnly", false);
+
+            minimapMovesOverlays = builder
+                    .comment(tooltip("minimapMovesOverlays"))
+                    .translation("option.spicedcider.minimapMovesOverlays")
+                    .define("minimapMovesOverlays", false);
+
+            tealStaminaOverflow = builder
+                    .comment(tooltip("tealStaminaOverflow"))
+                    .translation("option.spicedcider.tealStaminaOverflow")
+                    .define("tealStaminaOverflow", false);
 
             hideOwnEffectParticles = builder
                     .comment(tooltip("hideOwnEffectParticles"))
@@ -1339,6 +1410,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("waterDepthFog"))
                     .translation("option.spicedcider.waterDepthFog")
                     .define("waterDepthFog", false);
+
+            waterCaustics = builder
+                    .comment(tooltip("waterCaustics"))
+                    .translation("option.spicedcider.waterCaustics")
+                    .define("waterCaustics", true);
 
             builder.pop();
             builder.push("vista");
@@ -1471,6 +1547,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("netherAmbientTint"))
                     .translation("option.spicedcider.netherAmbientTint")
                     .defineInRange("netherAmbientTint", 60, 0, 100);
+
+            renderScale = builder
+                    .comment(tooltip("renderScale"))
+                    .translation("option.spicedcider.renderScale")
+                    .defineInRange("renderScale", 100, 50, 200);
 
             builder.pop();
         }

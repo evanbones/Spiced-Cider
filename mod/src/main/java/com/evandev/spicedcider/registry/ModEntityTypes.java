@@ -4,6 +4,9 @@ import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.entities.projectiles.CobwebProjectileEntity;
 import com.evandev.spicedcider.compat.tide.TideCompat;
 import com.evandev.spicedcider.entities.balloon.BalloonEntity;
+import com.evandev.spicedcider.entities.dungeonsmobs.Wildfire;
+import com.evandev.spicedcider.entities.dungeonsmobs.Wraith;
+import com.evandev.spicedcider.entities.dungeonsmobs.WraithFireball;
 import com.evandev.spicedcider.entities.leadweight.LeadWeightEntity;
 import com.evandev.spicedcider.entities.projectiles.GrapplingHookEntity;
 import com.evandev.spicedcider.entities.sporal.Sporal;
@@ -78,6 +81,31 @@ public class ModEntityTypes {
                     .clientTrackingRange(8)
                     .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "sporal").toString()),
             0x596235, 0xB95878
+    );
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Wraith>> WRAITH = registerEntity("wraith", () ->
+            EntityType.Builder.<Wraith>of(Wraith::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.99F)
+                    .clientTrackingRange(8)
+                    .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "wraith").toString()),
+            0x0A2C40, 0x82D8F8
+    );
+
+    public static final DeferredHolder<EntityType<?>, EntityType<WraithFireball>> WRAITH_FIREBALL = registerEntityWithoutEgg("wraith_fireball", () ->
+            EntityType.Builder.<WraithFireball>of(WraithFireball::new, MobCategory.MISC)
+                    .sized(0.3125F, 0.3125F)
+                    .clientTrackingRange(4)
+                    .updateInterval(10)
+                    .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "wraith_fireball").toString())
+    );
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Wildfire>> WILDFIRE = registerEntity("wildfire", () ->
+            EntityType.Builder.<Wildfire>of(Wildfire::new, MobCategory.MONSTER)
+                    .fireImmune()
+                    .sized(0.9F, 2.25F)
+                    .clientTrackingRange(10)
+                    .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "wildfire").toString()),
+            0x8B3401, 0xFFD528
     );
 
     @Nullable

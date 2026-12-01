@@ -40,6 +40,23 @@ public final class DynamicLightsSetting {
         }
     }
 
+    public static void setMode(String modeName) {
+        try {
+            Class<?> modClass = Class.forName("dev.lambdaurora.lambdynlights.LambDynLights");
+            Class<?> configClass = Class.forName("dev.lambdaurora.lambdynlights.DynamicLightsConfig");
+            Class<?> modeClass = Class.forName("dev.lambdaurora.lambdynlights.DynamicLightsMode");
+            Object config = modClass.getField("config").get(modClass.getMethod("get").invoke(null));
+            for (Object mode : modeClass.getEnumConstants()) {
+                if (((Enum<?>) mode).name().equals(modeName)) {
+                    configClass.getMethod("setDynamicLightsMode", modeClass).invoke(config, mode);
+                    configClass.getMethod("save").invoke(config);
+                    return;
+                }
+            }
+        } catch (ReflectiveOperationException | RuntimeException ignored) {
+        }
+    }
+
     private static Object invoke(Method method, Object target, Object... args) {
         try {
             return method.invoke(target, args);

@@ -110,6 +110,11 @@ public class ClientModEvents {
     private static final ResourceLocation MAP_ICON = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "map_icon");
 
     @SubscribeEvent
+    public static void registerRenderBuffers(net.neoforged.neoforge.client.event.RegisterRenderBuffersEvent event) {
+        event.registerRenderBuffer(com.evandev.spicedcider.client.render.LateFluidRenderType.TYPE);
+    }
+
+    @SubscribeEvent
     public static void registerScreens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
         event.register(com.evandev.spicedcider.registry.ModMenuTypes.SMELTERY.get(), com.evandev.spicedcider.client.screen.SmelteryScreen::new);
         event.register(com.evandev.spicedcider.registry.ModMenuTypes.FISH_TRAP.get(), com.evandev.spicedcider.client.screen.FishTrapScreen::new);
@@ -124,6 +129,9 @@ public class ClientModEvents {
         event.registerEntityRenderer(ModEntityTypes.SPUTTER.get(), SputterRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.SPORAL.get(), SporalRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.STRAW_GOLEM.get(), StrawGolemRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.WRAITH.get(), com.evandev.spicedcider.client.renderer.dungeonsmobs.WraithRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.WRAITH_FIREBALL.get(), com.evandev.spicedcider.client.renderer.dungeonsmobs.WraithFireballRenderers::create);
+        event.registerEntityRenderer(ModEntityTypes.WILDFIRE.get(), com.evandev.spicedcider.client.renderer.dungeonsmobs.WildfireRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GRAVE.get(), GraveRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.TANNING_RACK.get(), TanningRackRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ITEM_DRAWER.get(), com.evandev.spicedcider.client.renderer.ItemDrawerRenderer::new);
@@ -151,6 +159,8 @@ public class ClientModEvents {
         event.registerLayerDefinition(ModModelLayers.SPORAL, SporalModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.SPUTTER_ARROWFUL, SputterArrowfulModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.STRAW_GOLEM, StrawGolemModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.WRAITH, com.evandev.spicedcider.client.models.dungeonsmobs.WraithModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.WILDFIRE, com.evandev.spicedcider.client.models.dungeonsmobs.WildfireModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -196,6 +206,7 @@ public class ClientModEvents {
                         : level != null && pos != null ? BiomeColors.getAverageFoliageColor(level, pos) : FoliageColor.getDefaultColor(),
                 ModBlocks.CACAO_LOG.get(), ModBlocks.CACAO_WOOD.get(), ModBlocks.STRIPPED_CACAO_LOG.get(), ModBlocks.STRIPPED_CACAO_WOOD.get(),
                 ModBlocks.PEAR_LOG.get(), ModBlocks.PEAR_WOOD.get(), ModBlocks.STRIPPED_PEAR_LOG.get(), ModBlocks.STRIPPED_PEAR_WOOD.get());
+        if (com.evandev.spicedcider.compat.firevariants.FireVariantCompat.firePits) com.evandev.spicedcider.client.FirePitColors.register(event);
     }
 
     private static int tubewormColor(DyeColor color) {
@@ -288,13 +299,23 @@ public class ClientModEvents {
             LodDebugEntry.register();
         }
         PonderCompat.register();
+        if (ModList.get().isLoaded("voxy")) event.enqueueWork(com.evandev.spicedcider.compat.voxy.VoxyGpuSupport::check);
+        if (ModList.get().isLoaded("supplementaries")) {
+            com.evandev.spicedcider.compat.supplementaries.SelectableContainerScrolling.register();
+        }
+        if (ModList.get().isLoaded("quark") && ModList.get().isLoaded("supplementaries")) {
+            com.evandev.spicedcider.compat.quark.client.QuiverUsageTicker.register();
+        }
+        if (ModList.get().isLoaded("quark") && ModList.get().isLoaded("emi")) {
+            com.evandev.spicedcider.compat.quark.client.QuarkEmiSearchSync.register();
+        }
         if (ModList.get().isLoaded("vanillabackport")) {
             GraveWaypointProvider.register();
         }
         event.enqueueWork(() -> {
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.TEMPORARY_COBWEB.get(), RenderType.cutout());
             Stream.of(ModBlocks.CACAO_SAPLING, ModBlocks.POTTED_CACAO_SAPLING, ModBlocks.CACAO_POD, ModBlocks.PEAR_SAPLING, ModBlocks.POTTED_PEAR_SAPLING,
-                    ModBlocks.HANGING_PEAR, ModBlocks.HANGING_AVOCADO).forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutout()));
+                    ModBlocks.HANGING_PEAR, ModBlocks.HANGING_AVOCADO, ModBlocks.BANANA_SAPLING, ModBlocks.POTTED_BANANA_SAPLING, ModBlocks.HANGING_BANANA, ModBlocks.BANANA_FROND, ModBlocks.WALL_BANANA_FROND).forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutout()));
             Stream.of(ModPaleGardenBlocks.PALE_ROSE, ModPaleGardenBlocks.PALE_BUSH, ModPaleGardenBlocks.TALL_PALE_BUSH)
                     .forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutout()));
             ModPaleGardenBlocks.POTS.forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutout()));
@@ -304,7 +325,7 @@ public class ClientModEvents {
             Stream.of(ModBlocks.CACAO_LEAVES, ModBlocks.FLOWERING_CACAO_LEAVES, ModBlocks.CACAO_LOG, ModBlocks.CACAO_WOOD, ModBlocks.STRIPPED_CACAO_LOG,
                             ModBlocks.STRIPPED_CACAO_WOOD, ModBlocks.PEAR_LEAVES, ModBlocks.FLOWERING_PEAR_LEAVES, ModBlocks.PEAR_LOG, ModBlocks.PEAR_WOOD,
                             ModBlocks.STRIPPED_PEAR_LOG, ModBlocks.STRIPPED_PEAR_WOOD, ModBlocks.FLOWERING_AVOCADO_LEAVES, ModBlocks.AVOCADO_LOG,
-                            ModBlocks.AVOCADO_WOOD, ModBlocks.STRIPPED_AVOCADO_LOG, ModBlocks.STRIPPED_AVOCADO_WOOD)
+                            ModBlocks.AVOCADO_WOOD, ModBlocks.STRIPPED_AVOCADO_LOG, ModBlocks.STRIPPED_AVOCADO_WOOD, ModBlocks.BANANA_LOG, ModBlocks.BANANA_WOOD, ModBlocks.STRIPPED_BANANA_LOG, ModBlocks.STRIPPED_BANANA_WOOD)
                     .forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutoutMipped()));
             Stream.of(ModBlocks.SMALL_PRISMARINE_BUD, ModBlocks.MEDIUM_PRISMARINE_BUD, ModBlocks.LARGE_PRISMARINE_BUD, ModBlocks.PRISMARINE_CLUSTER,
                     ModBlocks.SULFIDE_VENT, ModBlocks.CALCITE_VENT, ModBlocks.TUBEWORM, ModBlocks.CHROMATIC_BRAMBLE, ModBlocks.TALL_CHROMATIC_BRAMBLE,

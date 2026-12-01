@@ -5,6 +5,7 @@ import com.evandev.spicedcider.content.worldgen.BiomeClearancePlacement;
 import com.evandev.spicedcider.content.worldgen.CacaoTrunkPlacer;
 import com.evandev.spicedcider.content.worldgen.CaveRootFeature;
 import com.evandev.spicedcider.content.worldgen.ConnectLogsDecorator;
+import com.evandev.spicedcider.content.worldgen.CrownTrunkPlacer;
 import com.evandev.spicedcider.content.worldgen.DeadTreeFeature;
 import com.evandev.spicedcider.content.worldgen.HydrothermalVentFeature;
 import com.evandev.spicedcider.content.worldgen.MineshaftEntrance;
@@ -14,6 +15,8 @@ import com.evandev.spicedcider.content.worldgen.SpringPoolFeature;
 import com.evandev.spicedcider.content.worldgen.StripeFeature;
 import com.evandev.spicedcider.content.worldgen.StrippedDriftwoodFeature;
 import com.evandev.spicedcider.content.worldgen.TrunkCreakingHeartDecorator;
+import com.evandev.spicedcider.content.worldgen.BananaDigSiteFeature;
+import com.evandev.spicedcider.content.worldgen.TreeWithMobsFeature;
 import com.evandev.spicedcider.content.worldgen.TrunkShootsDecorator;
 import com.evandev.spicedcider.content.worldgen.TubewormPatchFeature;
 import com.evandev.spicedcider.content.worldgen.UnderwaterPlantFeature;
@@ -43,6 +46,8 @@ public class ModTreeFeatures {
             () -> new TrunkPlacerType<>(SpindlyTrunkPlacer.CODEC));
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<CacaoTrunkPlacer>> CACAO_TRUNK_PLACER = TRUNK_PLACERS.register("cacao_trunk_placer",
             () -> new TrunkPlacerType<>(CacaoTrunkPlacer.CODEC));
+    public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<CrownTrunkPlacer>> CROWN_TRUNK_PLACER = TRUNK_PLACERS.register("crown_trunk_placer",
+            () -> new TrunkPlacerType<>(CrownTrunkPlacer.CODEC));
 
     public static final DeferredHolder<TreeDecoratorType<?>, TreeDecoratorType<TrunkCreakingHeartDecorator>> TRUNK_CREAKING_HEART = TREE_DECORATORS.register("trunk_creaking_heart",
             () -> new TreeDecoratorType<>(TrunkCreakingHeartDecorator.CODEC));
@@ -61,6 +66,8 @@ public class ModTreeFeatures {
     public static final DeferredHolder<Feature<?>, UnderwaterPlantFeature> UNDERWATER_PLANT = FEATURES.register("underwater_plant", UnderwaterPlantFeature::new);
     public static final DeferredHolder<Feature<?>, SpringPoolFeature> SPRING_POOL = FEATURES.register("spring_pool", SpringPoolFeature::new);
     public static final DeferredHolder<Feature<?>, DeadTreeFeature> DEAD_TREE = FEATURES.register("dead_tree", DeadTreeFeature::new);
+    public static final DeferredHolder<Feature<?>, BananaDigSiteFeature> BANANA_DIG_SITE = FEATURES.register("banana_dig_site", BananaDigSiteFeature::new);
+    public static final DeferredHolder<Feature<?>, TreeWithMobsFeature> TREE_WITH_MOBS = FEATURES.register("tree_with_mobs", TreeWithMobsFeature::new);
     public static final DeferredHolder<Feature<?>, StrippedDriftwoodFeature> STRIPPED_DRIFTWOOD = FEATURES.register("stripped_driftwood", StrippedDriftwoodFeature::new);
 
     public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<BiomeClearancePlacement>> BIOME_CLEARANCE = PLACEMENT_MODIFIERS.register("biome_clearance",
@@ -70,6 +77,7 @@ public class ModTreeFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> GLOOMWOOD = key("gloomwood");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CACAO = key("cacao");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PEAR = key("pear");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BANANA = key("banana");
 
     private static ResourceKey<ConfiguredFeature<?, ?>> key(String name) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, name));

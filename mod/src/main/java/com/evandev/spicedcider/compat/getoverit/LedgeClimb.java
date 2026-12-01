@@ -19,10 +19,12 @@ public class LedgeClimb {
     private static final double WALL_PROBE = 0.1;
     private static final double COLUMN_HEIGHT = 2.8;
     private static final int JUMP_BUFFER_TICKS = 8;
+    private static final int REPEAT_START_TICKS = 10;
 
     private static double lastGroundY = Double.NaN;
     private static int ticksSinceJump = Integer.MAX_VALUE;
     private static boolean jumpHeld;
+    private static int ticksSinceCharge = Integer.MAX_VALUE;
 
     public static boolean reworked() {
         return SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.ledgeClimbRework, false);
@@ -30,6 +32,7 @@ public class LedgeClimb {
 
     public static void tick(Player player, boolean jumping) {
         if (player.onGround()) lastGroundY = player.getY();
+        if (ticksSinceCharge < Integer.MAX_VALUE) ticksSinceCharge++;
         if (jumping && !jumpHeld) ticksSinceJump = 0;
         else if (ticksSinceJump < Integer.MAX_VALUE) ticksSinceJump++;
         jumpHeld = jumping;
@@ -51,7 +54,8 @@ public class LedgeClimb {
     }
 
     public static void started() {
-        if (SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.ledgeClimbStamina, false)) {
+        if (SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.ledgeClimbStamina, false) && ticksSinceCharge > REPEAT_START_TICKS) {
+            ticksSinceCharge = 0;
             LedgeClimbNet.sendClimb();
         }
     }

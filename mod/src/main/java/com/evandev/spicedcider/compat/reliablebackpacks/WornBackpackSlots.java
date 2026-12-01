@@ -7,6 +7,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
@@ -36,6 +38,15 @@ public final class WornBackpackSlots {
     public static boolean isOpen(AbstractContainerMenu menu) {
         int first = first(menu);
         return first >= 0 && menu.slots.get(first).isActive();
+    }
+
+    public static List<Slot> withBackpack(AbstractContainerMenu menu, List<Slot> sources) {
+        if (!isOpen(menu)) return sources;
+        List<Slot> list = new ArrayList<>(sources);
+        for (Slot slot : menu.slots) {
+            if (slot instanceof WornBackpackSlot) list.add(slot);
+        }
+        return list;
     }
 
     public static void layout(AbstractContainerMenu menu, boolean expanded) {

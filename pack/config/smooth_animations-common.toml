@@ -13,7 +13,7 @@ wither_model_fix = true
 pitch_lerp_fix = true
 #Draws a purple debug box where the integrated server has each entity. Render might jitter a as it's not interpolated
 debug_server_hitboxes = false
-#Sends entity positions AFTER they move instead ov before like vanilla does. This makes the server and client agree on their position EXACTLY (instead of being 1 tick behind). Projectiles and similar are unaffected and still client driven. Default off as it could be a bit more invasive, turn on for perfect sync
+#Sends entity positions AFTER they move instead ov before like vanilla does. This makes the server and client agree on their position EXACTLY (instead of being 1 tick behind). Projectiles and similar are unaffected and still client driven. Also holds the hurt flash and sound for a tick so they land with the knockback
 zero_tick_entity_sync = false
 #Fixes entity bodies rotating choppily when head rotates
 smooth_body_turning = true

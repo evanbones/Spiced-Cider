@@ -38,6 +38,7 @@ public class GrapplingHookEntity extends Projectile {
     private static final EntityDataAccessor<Integer> DATA_HOOKED_ENTITY = SynchedEntityData.defineId(GrapplingHookEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_STICKY = SynchedEntityData.defineId(GrapplingHookEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<ItemStack> DATA_HOOK = SynchedEntityData.defineId(GrapplingHookEntity.class, EntityDataSerializers.ITEM_STACK);
+    private static final double MAX_SPEED = 4.0;
     private final int RANGE = 64;
     private final int RANGE_SQR = RANGE * RANGE;
     public int shakeTime;
@@ -75,6 +76,10 @@ public class GrapplingHookEntity extends Projectile {
 
         double velocity = 1.3;
         Vec3 playerMovement = player.getDeltaMovement();
+        if (!isFinite(playerMovement)) {
+            player.setDeltaMovement(Vec3.ZERO);
+        }
+        playerMovement = sanitize(playerMovement);
         this.setDeltaMovement(direction.scale(velocity).add(playerMovement.x, player.onGround() ? 0 : playerMovement.y, playerMovement.z));
     }
 
@@ -114,7 +119,27 @@ public class GrapplingHookEntity extends Projectile {
         return !this.getHookItem().isEmpty();
     }
 
+    public static boolean isFinite(Vec3 vec) {
+        return Double.isFinite(vec.x) && Double.isFinite(vec.y) && Double.isFinite(vec.z);
+    }
+
+    public static Vec3 sanitize(Vec3 vec) {
+        if (!isFinite(vec)) {
+            return Vec3.ZERO;
+        }
+        return vec.lengthSqr() > MAX_SPEED * MAX_SPEED ? vec.normalize().scale(MAX_SPEED) : vec;
+    }
+
     public void tick() {
+        if (!isFinite(this.position())) {
+            this.discard();
+            return;
+        }
+        Vec3 motion = this.getDeltaMovement();
+        Vec3 saneMotion = sanitize(motion);
+        if (saneMotion != motion) {
+            this.setDeltaMovement(saneMotion);
+        }
         super.tick();
         Player player = this.getPlayerOwner();
         if (player == null) {

@@ -23,4 +23,10 @@ public class ModModelLayers {
     public static final ModelLayerLocation SPORAL = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "sporal"), "main"
     );
+    public static final ModelLayerLocation WRAITH = new ModelLayerLocation(
+            ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "wraith"), "main"
+    );
+    public static final ModelLayerLocation WILDFIRE = new ModelLayerLocation(
+            ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "wildfire"), "main"
+    );
 }

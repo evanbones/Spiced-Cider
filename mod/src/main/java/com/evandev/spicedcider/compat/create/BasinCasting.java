@@ -28,6 +28,7 @@ public class BasinCasting {
         if (state.isEmpty() && level.getGameTime() % CHECK_INTERVAL != 0) return;
         if (level.getBlockEntity(basin.getBlockPos().above(2)) instanceof BasinOperatingBlockEntity) return;
         IFluidHandler tanks = level.getCapability(Capabilities.FluidHandler.BLOCK, basin.getBlockPos(), null);
+        if (tanks instanceof BasinCastFluidHandler wrapper) tanks = wrapper.inner();
         if (tanks == null) return;
 
         RecipeHolder<BasinCastingRecipe> recipe = state.isEmpty() ? findForTanks(level, tanks) : find(level, state.fluid());

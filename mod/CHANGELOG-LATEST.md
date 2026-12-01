@@ -1,12 +1,114 @@
 ### Added
 
-- Saws Only Process Items: Mechanical Saws don't cut down trees or break blocks, on the ground or on contraptions
-  (off by default).
+- Extinguished Sulfur, Glowlight and Cupric Torches for No Man's Land torch dousing. 
+  - Relighting turns each back into its own torch.
+- Sulfur, Glowlight, and Cupric Fire Rings (Piglin Proliferation) and Pyres (BlockBox).
+- Scrolling over a quiver in an inventory picks which arrow it shoots.
+- Pets Avoid Creepers option: tamed animals (other than cats) run from nearby creepers.
+- Teal Second Stamina Bar option for Modest Meals with Overflowing Bars.
+- Minimum Forge Time option for Modest Mining forge recipes.
+- Slimes Spawn in the Dark option.
+- Skeletons Use Crude Bows option.
+- Minimap position and size (Map Atlases) and EMI left and right panel settings in the Settings screen.
+- Song Names Only When Paused option: the Music Tweaks song toast only shows in the pause and options menus.
+- Fell Trees Only While Sneaking setting for Treeliable, under Controls in the Settings screen.
+- Render Scale setting under Video > Display: renders the world at 50% to 200% of the window resolution.
 - Burlap and Woven Burlap Carpets in every colour for Nirvana, which work with Offgrid like wool carpets.
+- Glass bottles fill with Farmer's Delight Milk Bottles from cows, mooshrooms, goats, and yaks (`spicedcider:milkable_with_bottle` entity tag).
+- The Spoon stirs a Manual Labour Mortar using the same mixing recipes as a Basin.
+- First Launch Screen option: the first time the game starts, a welcome screen offers a Quality or Fast graphics preset.
+- Water Caustics option (Video settings, Sodium): animated pixel-art light net on blocks under water (tops, and faint vertical streaks on walls), seen from above or while swimming, fading with depth, at night and under cover.
+- `spicedcider:sluice_sift` advancement trigger for Spelunkery sluices, with optional fluid and item conditions.
+- Banana trees for Neapolitan, replacing its banana plant in worldgen. Chimpanzees still spawn around them.
+- Basin Dyeing option (Create + Moonlight): dyes colour a water Basin and mix like Amendments' dye water, dipping dyeable items dyes them (250 mB each), glass bottles fill Amendments Dye Bottles and Dye Bottles pour back in; spouts and item drains handle dye bottles, and EMI has a Basin Dyeing category.
+- Wraiths: undead casters in Soul Sand Valleys that teleport around and hurl soul fireballs, 3D with Amendments and burning targets in soul fire with Dyed Flames (off by default). Ported from cassiancc's Dungeons Mobs (MIT).
+- Wildfires: shielded blaze lords that shoot fireballs, slam the ground and summon blazes (off by default). They spawn in structures in the `spicedcider:wildfire_spawns` tag, Nether fortresses by default. Ported from cassiancc's Dungeons Mobs (MIT).
+- Fishing Crate EMI category: shows what each Tide fishing crate can hold.
+- Engineer's Goggles show a Manual Labour Mortar's items and fluids.
+- `spicedcider:chassis_glue` item tag for what makes Create chassis sides sticky (slime balls by default).
+- Jade shows a panda's personality.
+- Banana trees sometimes have suspicious gravel buried around them in chimpanzee jungles, like Neapolitan's banana plants, with its archaeology loot and the rare buried chimp head.
+
+### Changed
+
+- Catwalks renamed to Platforms (display names only; block ids unchanged).
+- Removed the override that stopped explosions from putting out No Man's Land torches.
+- Ledge climbing costs half a bolt of stamina instead of a full one.
+- Dragging the inventory player model turns it the way you drag (with a new option to reverse it).
+- Skeleton Tactics no longer makes skeletons shoot faster the closer you are.
+- Arrows pulled out of yourself or a mob go into a Supplementaries quiver first.
+- Every hanging lantern sways with Where Winds Blow, not just Lanterns and Soul Lanterns.
+- Bountiful Fares hanging fruit no longer has collision, like other hanging fruit.
+- Immersive Overlays panels moved below the minimap leave a small gap under it.
+- New Cobbled Dimstone, Dullstone and Jasper textures.
+- Bone meal works on plain fruit leaves too, not just flowering ones.
+- Shorter settings tooltips.
+- The Descriptions in Tooltips setting says Never instead of Off.
+- Quark's chest search shades non-matching slots like EMI's search highlight, understands EMI's search syntax (`@mod`, `#tag`, `$tooltip`, `-`, `|`, quotes and regex), and turns on and off together with EMI's search highlight, sharing its text.
+- Modulation's no-looting-while-targeted rule ignores mobs that can't see or reach you.
 
 ### Fixed
 
-- Mechanical Saws cut down trees and break blocks again.
-- Crash when mobs spawn without Upgrade Aquatic installed.
-- Leads are invisible when Vanilla Backport's modern leashes and Sable are both installed.
-- Crash when joining a world with Amendments 2.3.1.
+- Hair no longer shows through hats on a turned inventory model.
+- A Gravestone inside a backpack or bundle kept on death now ACTUALLY makes a grave (sorry anyone who died with a gravestone before this :c).
+- Quark's usage ticker counts the arrows in a Supplementaries quiver when you draw a bow.
+- Vines on walls no longer sway into the block behind them.
+- Items under water in a Basin are properly visible.
+- Scrolling over a quiver no longer pulls its arrows out with Mouse Tweaks.
+- Fixed a startup crash with Miner's Delight.
+- A Fire Striker used on a Mortar or other block that holds items goes in as itself instead of turning into Flint and Steel.
+- Items under water in a Mortar are visible.
+- The plus sign in the brewing and drying EMI recipes is centred like other recipes.
+- Distant terrain (Voxy) turns itself off on incompatible Intel graphics.
+- An unfed Blaze Burner no longer counts as heated under a basin.
+- The Spoon no longer disappears below the water line while stirring a Basin.
+- Worms from a composter emptied by a hopper or chute go into the container below instead of landing on top.
+- EMI no longer shows a second copy of every anvil repair recipe coming from JEI plugins through Too Many Recipe Viewers.
+- EMI recipe filling in the Modest Mining Forge no longer pulls the fuel out of the fuel slot.
+- Shoveling gravel under a door makes No Man's Land's Gravel Path instead of Etcetera's.
+- Holding jump while climbing a ledge no longer charges the stamina cost twice.
+- Fixed a crash when loading JEI with Get Creative! installed.
+- Lanterns and other hanging blocks placed under the end of a fence, wall or pane hang from the post instead of being pushed toward the connected side (Offgrid).
+- Crushed copper, tin, gold and iron can be alloyed in the Crucible (bronze, rose gold, cast iron) instead of only ingots and raw ore.
+- Baby squids and glow squids from Tiny Takeover Backport stay babies when picked up in a bucket.
+- Molten metal collected in a Basin for casting shows in Engineer's Goggles and can be taken out by taps, buckets, and pipes.
+- Taps pour from Basins as fast as from a Smeltery.
+- Small amounts of metal in the Smeltery are tall enough to hover and click.
+- Crucibles can be picked up while holding something in the offhand.
+- Crates from a perfect catch are thrown out full of loot instead of dropping as an empty item.
+- Horse armor no longer flickers against the horse's body, saddle, and ears.
+- Straw Golems hold harvested blocks between their raised hands instead of floating them overhead.
+- Breaking one link of a beam anchor no longer leaves invisible beams behind.
+- No Man's Land icicles only hurt when they fall, not when you run or jump into them.
+- Turning off both godrays and vignette no longer greys out distant leaves or distorts the sky near the sun.
+- Modest Magic altars no longer give back an extra bucket when infusing a bucket into another bucket.
+- Snow-covered plants from Snow! Real Magic drop their usual items when broken with any tool, not just a shovel.
+- Flowing water and lava wash away No Man's Land extinguished torches like lit torches, instead of being blocked by them.
+- No Man's Land extinguished torches (which have no loot table) drop their lit torch when broken.
+- Jade's server answers entity and block data requests out to 64 blocks, so spyglass-extended Jade tooltips for mobs past 24 blocks no longer wait forever for data.
+- Fixed a server freeze from Slime Time bounciness giving players infinite or NaN motion, which a grappling hook cast then inherited; affected players and hooks are repaired on load.
+- Items in a worn backpack count for EMI's craftable list and recipe filling in the inventory and crafting table.
+- Valhelsia Structures tents can no longer be placed overlapping another tent.
+- You sleep facing the right way in Valhelsia Structures tents.
+- Valhelsia Structures tents sync their sleeping bag and colour to clients, so they no longer vanish after the chunk reloads.
+- Legs no longer stay frozen in the walking pose while sleeping.
+- Filling your last bottle, bucket or other container adds the filled item to a matching stack in your inventory when there's room.
+- Mushrooms no longer generate on ice with Embers and Icicles' mushroom placement backport.
+- PolyLight torch glow follows torches that Offgrid shifts onto stairs and other partial blocks.
+- Beam ends snap to the real surface of fences, panes and other thin blocks instead of their middle, so beams can be placed against them.
+- The Eyeblossom's glowing eye sways with the rest of the flower under Where Winds Blow.
+- Compatibility with Entity Model Features 3.3.15.
+- EMI shows the Clear Potion basin brewing step.
+- Breaking a beam that rests on a block no longer leaves a ghost beam or invisible solid beam out of sync with the server, which also blocked placing blocks there.
+- Beams resting on a floor or wall can be clicked along their whole width instead of breaking the block underneath, and clicking an anchor breaks only the beam you aimed at.
+- Beam anchors from Vintage Beams can be waterlogged.
+- Beams can start or end on the corner where two diagonal blocks meet instead of being refused as passing through a block.
+- The beam placement preview shows through water instead of vanishing below the surface.
+- PolyLight torch glow shows on torches Offgrid places on the lower step of stairs and other spots inside another block.
+- With Amendments' water jump depth rule, you can swim up while standing on mud, soul sand, slabs and other short blocks under water.
+- With Amendments, you can jump out of shallow flowing water onto a ledge again.
+- Tide fishing rods cast right after catching a fish instead of sometimes ignoring the click.
+- Bees can leave a beehive or bee nest that has a No Man's Land tap on its front.
+- Engineer's Goggles show stress impact on every block of a Manual Labour Millstone, not just the centre.
+- Horses hitched with Horseman no longer drop an extra lead when untied after a reload.
+- The `spicedcider:thatch_fronds` tag has a name in EMI.

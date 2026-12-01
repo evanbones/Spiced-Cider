@@ -50,6 +50,14 @@ public final class SodiumSetting<V> implements Setting {
         return packDefault != null ? packDefault : option.getDefaultValue().get(ConfigManager.CONFIG);
     }
 
+    @SuppressWarnings("unchecked")
+    public static boolean set(String id, Object value) {
+        if (ConfigManager.CONFIG == null) return false;
+        if (!(ConfigManager.CONFIG.getOption(ResourceLocation.parse(id)) instanceof StatefulOption<?> option)) return false;
+        ((StatefulOption<Object>) option).modifyValue(value);
+        return true;
+    }
+
     public static void reload() {
         if (ConfigManager.CONFIG == null) return;
         ConfigManager.CONFIG.resetAllOptionsFromBindings();

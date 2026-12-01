@@ -89,6 +89,12 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("bountifulfares", "fruit_logs"))).addTag(ModTags.Items.AVOCADO_LOGS);
         this.tag(Tags.Items.STRIPPED_LOGS).add(ModItems.STRIPPED_AVOCADO_LOG.get());
         this.tag(Tags.Items.STRIPPED_WOODS).add(ModItems.STRIPPED_AVOCADO_WOOD.get());
+        this.tag(ItemTags.SAPLINGS).add(ModItems.BANANA_SAPLING.get());
+        this.tag(ModTags.Items.BANANA_LOGS).add(ModItems.BANANA_LOG.get(), ModItems.BANANA_WOOD.get(), ModItems.STRIPPED_BANANA_LOG.get(), ModItems.STRIPPED_BANANA_WOOD.get());
+        this.tag(ItemTags.LOGS_THAT_BURN).addTag(ModTags.Items.BANANA_LOGS);
+        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("bountifulfares", "fruit_logs"))).addTag(ModTags.Items.BANANA_LOGS);
+        this.tag(Tags.Items.STRIPPED_LOGS).add(ModItems.STRIPPED_BANANA_LOG.get());
+        this.tag(Tags.Items.STRIPPED_WOODS).add(ModItems.STRIPPED_BANANA_WOOD.get());
         this.tag(ItemTags.SAND).add(ModItems.DEEPSILT.get());
 
         this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("tide", "fishing_rods")))

@@ -13,7 +13,7 @@
 	copperGolemBuildingDisabled = true
 	#Bonemeal no longer turns grass into overgrown grass. Requires Where Winds Blow.
 	whereWindsBlowNoBonemealGrass = true
-	#A worn backpack adds its 27 slots to the player inventory screen, and a backpack with items in it can't be taken off or placed from your back. Client and server must match. Requires Reliable Backpacks.
+	#A worn backpack adds its slots to your inventory and can't be taken off while it holds items. Requires Reliable Backpacks.
 	backpackInventoryRows = true
 	#Removes the backpack item filter, so backpacks can hold any item. Requires Reliable Backpacks.
 	backpackAcceptAnything = true
@@ -23,7 +23,7 @@
 	dustBunnySpawners = true
 	#A change in redstone power opens or closes a tap. Requires No Man's Land.
 	tapRedstone = true
-	#Taps drain and fill everything a Supplementaries faucet can, such as jars, beehives and basins, and show a stream of liquid while pouring. Requires No Man's Land and Supplementaries.
+	#Taps work on everything a faucet does, like jars, beehives and basins. Requires No Man's Land and Supplementaries.
 	tapFaucetFluids = true
 	#Trees with pinecone-growing logs generate with pinecones. Requires Environmental. Only affects newly generated terrain.
 	pineconesOnTrees = true
@@ -35,11 +35,11 @@
 	treeChoppingStamina = true
 	#Get Over It only pulls you up ledges taller than a jump, and only while you hold or have just pressed jump at the ledge, so it never triggers by accident. Requires Get Over It.
 	ledgeClimbRework = true
-	#Pulling yourself up a ledge costs a bolt of Modest Meals stamina, and you can't climb while exhausted. Requires Get Over It and Modest Meals.
+	#Pulling yourself up a ledge costs half a bolt of Modest Meals stamina, and you can't climb while exhausted. Requires Get Over It and Modest Meals.
 	ledgeClimbStamina = true
 	#Stamina recovers twice as fast while sitting on a seat, chair or cushion, or with Personality's sit key. Requires Modest Meals.
 	sittingStaminaRegen = true
-	#Animals and mobs can sit on Quark stools like on Create seats: walk or lead them onto one, or right-click it while holding a lead. Seated mobs work with Stock Tickers and other seat features. Requires Quark and Create.
+	#Mobs can sit on Quark stools like Create seats. Walk or lead them onto one. Requires Quark and Create.
 	quarkStoolSeats = true
 	#Mobs that walk onto a Block Box seat sit in it, and using a seat while holding a mob on a lead sits it down. Using the seat again stands it back up.
 	blockBoxSeatMobs = true
@@ -49,14 +49,16 @@
 	createSawsKeepBlocks = true
 	#Supplementaries jars use a jug's outline and collision: a shorter body with a narrow neck. Pair with a resource pack that gives them a jug model.
 	jugShapedJars = true
-	#Players caught in a Thrasher's jaws can mash Jump to fill a struggle bar and break free, knocking the Thrasher back and stunning it. Every bite also has a small chance to let you escape. Requires Upgrade Aquatic.
+	#Mash Jump to break free from a Thrasher's jaws and stun it. Requires Upgrade Aquatic.
 	thrasherStruggling = true
 	#Thrashers and Great Thrashers stop spawning naturally once this many are within 64 blocks. 0 means no limit. Requires Upgrade Aquatic.
 	# Default: 0
 	# Range: 0 ~ 16
 	thrasherSpawnLimit = 2
-	#Campfires, Fire, Magma Blocks and other cooking heat sources under a Basin count as heated for mixing and brewing, so heated recipes don't need a Blaze Burner. Superheated recipes still do. Requires Create.
+	#Campfires, fire and magma under a Basin count as heat for heated recipes. Superheated recipes still need a Blaze Burner. Requires Create.
 	basinCampfireHeat = true
+	#Dyes added to a water Basin colour the water and blend together. Dip wool, glass, leather and other dyeable things in it to dye them, or fill bottles with it. Requires Create and Moonlight.
+	basinDyeing = true
 	#Awake creaking hearts and resin clumps give off light, creaking eyes always glow, and eyeblossoms open in dim light at any time of day. Requires Vanilla Backport.
 	vanillaBackportLightTweaks = true
 	#The creaking moves a little faster and hits twice as hard. Requires Vanilla Backport.
@@ -81,6 +83,10 @@
 	# Default: 100
 	# Range: 1 ~ 100
 	nourishmentDurationPercent = 25
+	#The shortest time in ticks a Modest Mining forge recipe can take. Faster recipes are slowed to this. 0 keeps every recipe at its own time.
+	# Default: 0
+	# Range: 0 ~ 2400
+	forgeMinimumCookTime = 200
 
 [features]
 	#Cats that spawn naturally stay in the world like other animals instead of despawning when nobody is near.
@@ -89,7 +95,7 @@
 	renameRecipe = true
 	#Repeaters, comparators and other diodes can be placed in water.
 	waterloggableRedstone = true
-	#Overworld skies cycle between clear, mostly clear, partly cloudy and cloudy, and cloud over before rain. Adds the extra /weather states. Requires a restart to add or remove the commands.
+	#Skies cycle between clear and cloudy and cloud over before rain. Adds extra /weather states. Requires a restart.
 	cloudCover = true
 	#Newly generated ocean monuments hold chests of loot.
 	monumentChests = true
@@ -107,13 +113,17 @@
 	sputters = true
 	#Sporals spawn in lush caves, swamps and jungles, where they follow other monsters and give them speed and strength.
 	sporals = true
+	#Wraiths haunt Soul Sand Valleys, teleporting around and hurling soul fireballs.
+	wraiths = true
+	#Wildfires guard Nether fortresses: shielded blaze lords that shoot fireballs, slam the ground and summon blazes.
+	wildfires = true
 	#Breaking leaves sometimes drops a stick. Takes effect after /reload.
 	leafSticks = true
 	#Mining an ore also drops the stone it sits in, such as deepslate or netherrack. Takes effect after /reload.
 	oreStoneDrops = true
-	#Netherite pickaxes, shovels, axes, hoes and hammers drop the smelted form of what they mine, except ores, raw metals, logs and crops. Silk Touch turns it off. Takes effect after /reload.
+	#Netherite tools drop the smelted form of what they mine, except ores, logs and crops. Silk Touch turns it off. Needs /reload.
 	autoSmelting = true
-	#Arrows stuck in players and mobs can be pulled back out: your own by clicking them on your player model in the inventory, and a tamed animal's by looking at one and right-clicking. Pulls from the head are riskiest; a failed pull breaks the arrow and deals a little damage. Arrows that can be picked up stay in until pulled and drop when the mob dies. Mobs show stuck arrows with Entity Pin Cushions.
+	#Arrows stuck in players and mobs can be pulled out, your own from the inventory player model and pets' by right-clicking them.
 	stuckArrows = true
 	#Potions and water bottles used in a crafting or mixing recipe leave their empty Glass Bottle behind.
 	bottleCraftingRemainder = true
@@ -143,13 +153,15 @@
 	cacaoTrees = true
 	#Pear trees generate in autumnal forests. Needs a world restart and only affects new chunks.
 	pearTrees = true
-	#With Upgrade Aquatic, a few bare dead trees with jutting branches stand in deserts, and Bone Meal grows a Dead Bush on sand into one. New desert trees only appear in new chunks after a world restart.
+	#With Neapolitan, banana trees generate in jungles and rarely on beaches. Needs a world restart and only affects new chunks.
+	bananaTrees = true
+	#With Upgrade Aquatic, a few bare dead trees with jutting branches stand in deserts. Needs a world restart and only affects new chunks.
 	deadTrees = true
 
 	[features.gameplay]
-		#Beds don't explode outside the Overworld; instead they show a message and wake sleeping villagers.
+		#Beds don't explode outside the Overworld. They show a message and wake nearby villagers instead.
 		bedExplosionPrevention = true
-		#Respawn anchors don't explode outside dimensions where they work; instead they show a message.
+		#Respawn anchors don't explode in dimensions where they don't work. They show a message instead.
 		respawnAnchorExplosionPrevention = true
 		#End crystals can be placed on any block, not just obsidian/bedrock.
 		endCrystalPlaceAnywhere = true
@@ -221,23 +233,23 @@
 		noLeafSpawns = true
 		#Players can step up full blocks without jumping. Each player chooses whether this only happens while sprinting.
 		stepUp = true
-		#Bow-wielding skeletons stand still while they shoot instead of strafing, shoot faster the closer you are, and switch to a flint knife when you get within 3 blocks.
+		#Bow-wielding skeletons stand still while they shoot instead of strafing and switch to a flint knife when you get within 3 blocks.
 		rangedSkeletons = true
 		#Blazes shoot one aimed fireball every 3.5 seconds instead of a spread of three.
 		singleBlazeFireball = true
 		#Lightning no longer spawns skeleton horse traps during thunderstorms.
 		noSkeletonTrapHorses = true
-		#Combat Test bow fatigue: arrows fly almost straight when loosed within 3 seconds, then lose accuracy and stop critting the longer the bow stays drawn, up to 10 seconds, while the bow wobbles more and more.
+		#Arrows fly straight when loosed quickly, then lose accuracy and stop critting the longer the bow stays drawn.
 		bowFatigue = true
 		#Arrows shot by skeletons deal 70% damage.
-		skeletonArrowNerf = true
+		skeletonArrowNerf = false
 		#Skeleton horses catch fire in sunlight unless they wear horse armor. Horse armor with durability wears down in the sun instead.
 		skeletonHorsesBurn = true
 		#At night, Evokers come for players on the surface of Dark Forests every few minutes, outside the normal monster cap.
 		darkForestEvokers = true
-		#Setting up or resting in a tent or sleeping bag saves it as your camp without replacing your bed spawn. The death screen then lets you pick between respawning at your bed or next to your camp.
+		#Tents and sleeping bags save a camp without replacing your bed spawn. The death screen lets you pick which to respawn at.
 		tentRespawnChoice = true
-		#Carpets and rugs, Canvas Rugs included, can be laid inside a tent as its floor: place one in the tent, or set the tent up on one. Breaking the tent leaves the carpet behind. Requires Offgrid.
+		#Carpets and rugs can be laid inside a tent as its floor and stay behind when it's broken. Requires Offgrid.
 		tentRugs = true
 		#Crushing Wheels only run crushing recipes and no longer fall back to millstone recipes.
 		crushingWheelsSkipMilling = true
@@ -253,10 +265,16 @@
 		naturalRegenerationLimit = 6
 		#Mineshafts get a ladder shaft up to the surface, opening onto a hillside tunnel or under a wooden headframe. Only affects newly generated terrain.
 		mineshaftEntrances = true
-		#Cave biomes like Lush Caves stay underground: ground open to the sky, such as the floor of a cave entrance, gets the biome of the land around it instead. Only affects newly generated terrain.
+		#Cave biomes stay underground. Ground open to the sky takes the biome of the land around it. New terrain only.
 		noOpenSkyCaveBiomes = true
 		#Using a damaged tool on a grindstone sharpens it back up to 70% durability. Broken tools have to be repaired at an anvil instead.
 		grindstoneSharpening = true
+		#Slimes only spawn naturally where hostile mobs could, so lit areas stay slime-free.
+		slimesSpawnInDark = true
+		#Skeletons spawn holding a Crude Bow instead of a Bow. Their arrows still fly as far as before.
+		skeletonCrudeBows = true
+		#Tamed animals run from nearby creepers instead of standing next to them. Cats, sitting pets and ridden mounts stay put.
+		petsAvoidCreepers = true
 
 	[features.voidWater]
 		#Fluids at the bottom of the world spill into the void as fading trails you can swim in. Takes effect when a world is next loaded.
@@ -295,23 +313,23 @@
 		revealThreateningMonsters = true
 
 	[features.lod]
-		#Generates terrain beyond your render distance in the background so it can be drawn in the distance, out to your Distant Terrain Range. The chunks are never saved, so the world folder doesn't grow.
+		#Generates terrain past your render distance in the background for Distant Terrain.
 		lodGeneration = true
-		#Server-side cap, in chunks, on how far LoD terrain is generated around each player. Each player's own Voxy LoD render distance is used up to this limit.
+		#Server-side cap, in chunks, on how far LoD terrain is generated around each player.
 		# Default: 128
 		# Range: 8 ~ 512
 		lodGenerationMaxRadius = 128
-		#Worker threads used to generate distant terrain. 0 picks automatically: an eighth of your CPU threads, between 1 and 4. More is faster but costs frame rate while terrain is generating. Requires rejoining the world.
+		#Threads used to generate distant terrain. 0 picks automatically. More is faster but costs frame rate. Requires rejoining.
 		# Default: 0
 		# Range: 0 ~ 16
 		lodGenerationThreads = 0
-		#Chunks per second sent to each player on a server. Singleplayer hands chunks to Voxy directly and ignores this.
+		#Chunks per second sent to each player on a server. Doesn't do anything in singleplayer.
 		# Default: 100
 		# Range: 10 ~ 2000
 		lodGenerationSendRate = 100
 
 	[features.wind]
-		#Adds wind that changes direction and strength through the day, picks up in rain and storms, and comes in gusts. It is shared by every player and moves particles, clouds and hanging blocks. Adds the /wind command. Requires a restart to add or remove the command.
+		#Wind that shifts through the day, picks up in storms and moves particles, clouds and hanging blocks. Adds /wind. Requires a restart.
 		wind = true
 		#Windmill sails visibly turn slower in calm air and faster in strong wind. The speed they generate doesn't change. Requires Create and the Wind option.
 		windCreateWindmills = true
@@ -322,9 +340,9 @@
 
 	[features.graves]
 		#Graves wear down as time passes in the world and eventually break open, spilling their contents. Spilled items never despawn.
-		gravestoneDecayWithTime = true
+		gravestoneDecayWithTime = false
 		#Each later death of a grave's owner wears down their older graves.
-		gravestoneDecayWithDeaths = true
+		gravestoneDecayWithDeaths = false
 		#Hours of world time between each stage of a grave crumbling. Only counts while the world is running.
 		# Default: 8
 		# Range: 1 ~ 168

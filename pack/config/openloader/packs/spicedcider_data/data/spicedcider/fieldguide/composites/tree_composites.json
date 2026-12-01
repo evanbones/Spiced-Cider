@@ -158,11 +158,14 @@
       ]
     },
     {
-      "id": "neapolitan:banana_frond",
-      "structure_nbt": "neapolitan:banana_plant",
+      "id": "spicedcider:banana_sapling",
+      "structure_nbt": "spicedcider:banana",
       "components": [
-        "neapolitan:banana_stalk",
-        "neapolitan:banana_bundle"
+        "spicedcider:banana_log",
+        "spicedcider:banana_crown",
+        "spicedcider:banana_frond",
+        "spicedcider:wall_banana_frond",
+        "spicedcider:hanging_banana"
       ]
     }
   ]

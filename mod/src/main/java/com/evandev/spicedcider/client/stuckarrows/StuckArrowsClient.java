@@ -313,7 +313,8 @@ public final class StuckArrowsClient {
 
     private static void onMouseDragged(ScreenEvent.MouseDragged.Pre event) {
         if (!dragging || !(event.getScreen() instanceof InventoryScreen)) return;
-        modelYaw = (modelYaw + (float) event.getDragX() * DRAG_DEGREES_PER_PIXEL) % 360.0F;
+        float direction = SpicedCiderConfig.CLIENT.invertInventoryModelRotation.get() ? 1.0F : -1.0F;
+        modelYaw = (modelYaw + direction * (float) event.getDragX() * DRAG_DEGREES_PER_PIXEL) % 360.0F;
         event.setCanceled(true);
     }
 

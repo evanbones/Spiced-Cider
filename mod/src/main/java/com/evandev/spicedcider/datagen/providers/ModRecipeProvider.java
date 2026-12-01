@@ -102,6 +102,8 @@ public class ModRecipeProvider extends RecipeProvider {
         woodFromLogs(output, ModBlocks.STRIPPED_PEAR_WOOD.get(), ModBlocks.STRIPPED_PEAR_LOG.get());
         woodFromLogs(output, ModBlocks.AVOCADO_WOOD.get(), ModBlocks.AVOCADO_LOG.get());
         woodFromLogs(output, ModBlocks.STRIPPED_AVOCADO_WOOD.get(), ModBlocks.STRIPPED_AVOCADO_LOG.get());
+        woodFromLogs(output, ModBlocks.BANANA_WOOD.get(), ModBlocks.BANANA_LOG.get());
+        woodFromLogs(output, ModBlocks.STRIPPED_BANANA_WOOD.get(), ModBlocks.STRIPPED_BANANA_LOG.get());
 
         Block deepsilt = ModBlocks.DEEPSILT.get();
         Block driedDeepsilt = ModBlocks.DRIED_DEEPSILT.get();

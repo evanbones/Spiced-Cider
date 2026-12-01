@@ -43,15 +43,27 @@
 	matchChainLightColors = true
 	#Sack tooltips no longer list their contents as text. The contents preview still shows.
 	hideSackContentsTooltip = true
+	#Dragging your player model in the inventory turns it the other way.
+	invertInventoryModelRotation = false
+	#With Overflowing Bars, the second layer of stamina icons is teal instead of tinted orange.
+	tealStaminaOverflow = true
+	#Immersive Overlays panels on the right move down for a bigger Map Atlases minimap and up when no minimap is on the right. Assumes their positions are set for a minimap at 100%.
+	minimapMovesOverlays = true
+	#The name of the playing song only shows in the pause and options menus, not when a new song starts.
+	musicToastPauseOnly = true
+	#The first time the game starts, a welcome screen offers a Quality or Fast graphics preset before the title screen.
+	firstLaunchScreen = true
+	#Sunlight shining into water casts shifting ripples of light across the bottom. Brightest at midday in shallow water, faint by moonlight, and absent where the sky can't reach.
+	waterCaustics = true
 
 [vista]
 	#Applies performance fixes to Vista's mirror/TV reflection rendering (better culling, better shared-states, re-render throttling). Requires Vista (obviously).
 	vistaMirrorPerfFixes = true
-	#Max distance in blocks that terrain and entities render to inside a mirror reflection. Only lowers Vista's own television.render_distance (which affects TVs and mirrors). Does not affect TV live feeds.
+	#How far terrain and mobs render inside mirror reflections, in blocks. Doesn't affect TV feeds.
 	# Default: 64
 	# Range: 16 ~ 2048
 	vistaMirrorReflectionDistance = 64
-	#Draws thick fog inside mirror reflections and TV feeds, scaled to the mirror reflection distance, so the shortened view fades out instead of ending abruptly. Requires Mirror Performance Fixes.
+	#Fades mirror reflections and TV feeds into fog at their render distance instead of a hard edge. Requires Mirror Performance Fixes.
 	vistaMirrorFog = true
 	#Distance where mirror fog begins, as a percentage of the mirror reflection distance.
 	# Default: 20
@@ -111,6 +123,8 @@
 	stepUpSprintOnly = true
 	#Pull yourself up ledges by jumping at them.
 	ledgeClimbing = true
+	#Adds an EMI category for what fished-up crates can hold. Requires EMI and Tide. Reload EMI or rejoin the world to apply.
+	emiFishingCrateCategory = true
 
 [voxy]
 	#Replaces the terrain fog with configurable start and end distances that cover Voxy's LoD terrain, plus weather and cave fog. Disable to use Roxy's own fog.
@@ -175,3 +189,7 @@
 	# Default: 60
 	# Range: 0 ~ 100
 	netherAmbientTint = 60
+	#Renders the world at a different resolution than the window. Above 100% smooths jagged edges at a large performance cost. Below 100% runs faster but looks blurrier.
+	# Default: 100
+	# Range: 50 ~ 200
+	renderScale = 100

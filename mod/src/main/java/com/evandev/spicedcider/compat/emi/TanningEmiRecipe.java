@@ -18,7 +18,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import java.util.List;
 
 public class TanningEmiRecipe extends BasicEmiRecipe {
-    private static final int WIDTH = 116;
+    private static final int WIDTH = 131;
     private static final int HEIGHT = 26;
 
     private final EmiIngredient hide;
@@ -50,10 +50,10 @@ public class TanningEmiRecipe extends BasicEmiRecipe {
     public void addWidgets(WidgetHolder widgets) {
         widgets.addSlot(hide, 0, 4);
         if (!agent.isEmpty()) {
-            widgets.addTexture(EmiTexture.PLUS, 21, 8);
-            widgets.addSlot(agent, 34, 4);
+            widgets.addTexture(EmiTexture.PLUS, 27, 7);
+            widgets.addSlot(agent, 49, 4);
         }
-        widgets.addFillingArrow(58, 5, time * 50)
+        widgets.addFillingArrow(73, 5, time * 50)
                 .tooltipText(List.of(Component.translatable("emi.spicedcider.tanning.time", time / 20)));
         widgets.addSlot(outputs.getFirst(), WIDTH - 26, 0).large(true).recipeContext(this);
     }

@@ -15,11 +15,27 @@
   "criteria": {
     "pick_fruit": {
       "trigger": "bountifulfares:pick_fruit"
+    },
+    "pick_cider_fruit": {
+      "trigger": "minecraft:default_block_use",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "#spicedcider:pickable_fruit"
+              }
+            }
+          }
+        ]
+      }
     }
   },
   "requirements": [
     [
-      "pick_fruit"
+      "pick_fruit",
+      "pick_cider_fruit"
     ]
   ]
 }

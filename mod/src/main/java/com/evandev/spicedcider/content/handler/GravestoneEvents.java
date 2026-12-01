@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.content.handler;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.compat.reliablerequiem.KeptItems;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.content.block.entity.GraveBlockEntity;
 import com.evandev.spicedcider.content.gravestone.GraveHistory;
@@ -71,7 +72,7 @@ public class GravestoneEvents {
         Pending pending = PENDING.get(player);
         if (pending == null || !SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.gravestoneStoreExperience, true)) return;
         Collection<ItemEntity> captured = player.captureDrops();
-        if (captured == null || findGravestone(captured) == null && findHolder(captured) == null) return;
+        if (captured == null || findGravestone(captured) == null && findHolder(captured) == null && findKept(player) == null) return;
         int experience = SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.gravestoneKeepAllExperience, false)
                 ? totalExperience(player)
                 : event.getDroppedExperience();
@@ -91,13 +92,17 @@ public class GravestoneEvents {
         Collection<ItemEntity> drops = event.getDrops();
         ItemEntity gravestone = pending == null ? null : findGravestone(drops);
         ItemEntity holder = pending == null || gravestone != null ? null : findHolder(drops);
-        if (gravestone != null || holder != null) {
+        Map.Entry<Integer, ItemStack> kept = pending == null || gravestone != null || holder != null ? null : findKept(player);
+        if (gravestone != null || holder != null || kept != null) {
             ItemStack holderBackup = holder == null ? ItemStack.EMPTY : holder.getItem().copy();
+            ItemStack keptBackup = kept == null ? ItemStack.EMPTY : kept.getValue().copy();
             if (gravestone != null) {
                 gravestone.getItem().shrink(1);
                 if (gravestone.getItem().isEmpty()) drops.remove(gravestone);
-            } else {
+            } else if (holder != null) {
                 CarriedItems.removeOne(holder.getItem(), GravestoneEvents::isGravestone);
+            } else {
+                removeKept(player, kept);
             }
             List<GraveBlockEntity.Entry> entries = entries(drops, pending.slots);
             grave = entries.isEmpty() && pending.experience <= 0 ? null : Graves.create(player, entries, pending.experience);
@@ -107,8 +112,10 @@ public class GravestoneEvents {
                 if (gravestone != null) {
                     if (gravestone.getItem().isEmpty()) drops.add(gravestone);
                     gravestone.getItem().grow(1);
-                } else {
+                } else if (holder != null) {
                     holder.setItem(holderBackup);
+                } else {
+                    KeptItems.of(player).put(kept.getKey(), keptBackup);
                 }
                 refundExperience(player, pending);
             }
@@ -135,6 +142,24 @@ public class GravestoneEvents {
             if (CarriedItems.contains(drop.getItem(), GravestoneEvents::isGravestone)) return drop;
         }
         return null;
+    }
+
+    @Nullable
+    private static Map.Entry<Integer, ItemStack> findKept(Player player) {
+        for (Map.Entry<Integer, ItemStack> entry : KeptItems.of(player).entrySet()) {
+            if (CarriedItems.contains(entry.getValue(), GravestoneEvents::isGravestone)) return entry;
+        }
+        return null;
+    }
+
+    private static void removeKept(Player player, Map.Entry<Integer, ItemStack> kept) {
+        ItemStack stack = kept.getValue();
+        if (isGravestone(stack)) {
+            stack.shrink(1);
+            if (stack.isEmpty()) KeptItems.of(player).remove(kept.getKey());
+        } else {
+            CarriedItems.removeOne(stack, GravestoneEvents::isGravestone);
+        }
     }
 
     @Nullable

@@ -24,6 +24,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.core.component.DataComponents;
 
 import java.util.ArrayList;
@@ -34,7 +35,7 @@ import java.util.Map;
 import java.util.Optional;
 
 public class BrewingEmiRecipe extends BasicEmiRecipe {
-    private static final int WIDTH = 134;
+    private static final int WIDTH = 149;
     private static final int SLOT = 18;
     private static final int PER_ROW = 3;
     private static final TagKey<Item> SPLASH = Brewing.MAKES_SPLASH;
@@ -74,6 +75,9 @@ public class BrewingEmiRecipe extends BasicEmiRecipe {
         registry.addWorkstation(category, EmiIngredient.of(SPOONS));
 
         EmiStack clear = EmiStack.of(PotionContents.createItemStack(Items.POTION, Potions.AWKWARD));
+        registry.addRecipe(new BrewingEmiRecipe(category, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "/brewing/clear"),
+                EmiStack.of(Fluids.WATER, 1000), List.of(new Entry(EmiStack.of(Items.NETHER_WART), Component.translatable("spicedcider.emi.brewing.clear"))),
+                List.of(clear), null));
         Map<ResourceKey<Potion>, List<Map.Entry<Item, ModDataMaps.BrewingIngredient>>> byPotion = new LinkedHashMap<>();
         List<Map.Entry<Item, ModDataMaps.BrewingIngredient>> boosters = new ArrayList<>();
         for (Map.Entry<ResourceKey<Item>, ModDataMaps.BrewingIngredient> entry : BuiltInRegistries.ITEM.getDataMap(ModDataMaps.BREWING_INGREDIENTS).entrySet()) {
@@ -147,13 +151,13 @@ public class BrewingEmiRecipe extends BasicEmiRecipe {
         int height = rows(this.entries.size()) * SLOT;
         int middle = (height - SLOT) / 2;
         widgets.addSlot(this.base, 0, middle);
-        widgets.addTexture(EmiTexture.PLUS, 21, middle + 4);
+        widgets.addTexture(EmiTexture.PLUS, 27, middle + 3);
         for (int i = 0; i < this.entries.size(); i++) {
             Entry entry = this.entries.get(i);
-            SlotWidget slot = widgets.addSlot(entry.stack(), 34 + (i % PER_ROW) * SLOT, (i / PER_ROW) * SLOT);
+            SlotWidget slot = widgets.addSlot(entry.stack(), 49 + (i % PER_ROW) * SLOT, (i / PER_ROW) * SLOT);
             slot.appendTooltip(entry.tooltip());
         }
-        widgets.addTexture(EmiTexture.EMPTY_ARROW, 34 + PER_ROW * SLOT + 2, middle + 1);
+        widgets.addTexture(EmiTexture.EMPTY_ARROW, 49 + PER_ROW * SLOT + 2, middle + 1);
         widgets.addSlot(this.output, WIDTH - SLOT, middle).recipeContext(this);
         if (this.note != null) {
             widgets.addText(this.note, 0, height + 3, 0xFF404040, false);

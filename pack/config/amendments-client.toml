@@ -92,8 +92,6 @@
 	lantern_item_holding = true
 	#Makes lantern holding animation have the arm angled more upwards. Looks better if you have dynamic lights on
 	lantern_item_holding_up = false
-	#Shades swinging wall lanterns like an item instead of like a block. Makes them look the same on every wall, but loses ambient occlusion
-	entity_shading = true
 
 	[lantern.swing_physics]
 		min_angle = 0.7999999523162842
@@ -154,11 +152,11 @@
 		speed = 2.5
 		#If the hotbar slot animation wraps around the edges
 		wrap = true
-		#What the animation does when the selection texture is opaque. NONE keeps it on top of the items, IN_BACKGROUND moves it behind them, TURNS_OFF disables the animation
-		#Allowed Values: NONE, IN_BACKGROUND, TURNS_OFF
-		opaque_behavior = "IN_BACKGROUND"
+		#Draws the sliding selection in front of or behind the items. AUTO puts it behind when the selection texture has a background
+		#Allowed Values: AUTO, FOREGROUND, BACKGROUND
+		layer = "AUTO"
 
-	[misc.threading_water_swim]
+	[misc.treading_water_swim]
 		#Players and humanoid mobs move their arms and legs like swimming when upright in water
 		enabled = true
 		#Spread legs a bit sideways while swimming upright

@@ -14,21 +14,14 @@
   },
   "criteria": {
     "sluice": {
-      "trigger": "minecraft:placed_block",
+      "trigger": "spicedcider:sluice_sift",
       "conditions": {
-        "location": [
-          {
-            "condition": "minecraft:location_check",
-            "predicate": {
-              "block": {
-                "blocks": [
-                  "spelunkery:wooden_sluice",
-                  "spelunkery:stone_sluice"
-                ]
-              }
-            }
-          }
-        ]
+        "fluid": {
+          "fluids": [
+            "spelunkery:spring_water",
+            "spelunkery:flowing_spring_water"
+          ]
+        }
       }
     }
   },

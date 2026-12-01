@@ -1,0 +1,16 @@
+{
+  "type": "spicedcider:tree_with_mobs",
+  "config": {
+    "feature": "spicedcider:banana",
+    "entity": "neapolitan:chimpanzee",
+    "biomes": "neapolitan:has_animal/chimpanzee",
+    "chance": 0.25,
+    "attempts": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 12,
+      "max_inclusive": 24
+    },
+    "max_group_size": 10,
+    "radius": 4
+  }
+}

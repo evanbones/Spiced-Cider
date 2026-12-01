@@ -9,6 +9,9 @@ import com.li64.tide.util.BaitUtils;
 import com.li64.tide.util.TideUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.biome.Biome;
 import com.li64.tide.data.item.TideDataComponents;
@@ -20,6 +23,7 @@ import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.ArrayList;
 import java.util.List;
 
 final class TideBridge {
@@ -72,5 +76,13 @@ final class TideBridge {
                 FishingMedium.WATER.id().getPath(), biome, TideUtils.findClosestNonWaterBiome(level, pos, 12, 2).orElse(biome),
                 level.dimension(), TideUtils.getTemperatureAt(pos, level), level.getMoonPhase(), SeasonsCompat.getSeason(level));
         return FishingRandomSelector.select(TideData.FISH.get().values(), context).items();
+    }
+
+    static List<TideCompat.CrateLoot> crateLoot() {
+        if (TideData.CRATES == null || TideData.CRATES.get() == null) return List.of();
+        return TideData.CRATES.get().stream().sequential().<TideCompat.CrateLoot>mapMulti((entry, sink) -> entry.getValue().lootTable().ifPresent(table -> {
+            ResourceLocation block = BuiltInRegistries.BLOCK.getKey(entry.getValue().blockProvider().getState(RandomSource.create(0), BlockPos.ZERO).getBlock());
+            sink.accept(new TideCompat.CrateLoot(entry.getKey(), table.location(), block));
+        })).toList();
     }
 }

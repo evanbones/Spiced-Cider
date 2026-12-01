@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "snowyspirit"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "snowyspirit:ginger_flower"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "minecraft:red_dye",
+      "count": 2
+    },
+    {
+      "id": "minecraft:green_dye",
+      "chance": 0.05
+    }
+  ]
+}

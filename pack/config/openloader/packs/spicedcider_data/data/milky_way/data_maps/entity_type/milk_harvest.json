@@ -1,0 +1,57 @@
+{
+  "replace": false,
+  "values": {
+    "minecraft:cow": {
+      "items": [
+        {
+          "item": "milky_way:buckets",
+          "seconds": 600
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "seconds": 200
+        }
+      ]
+    },
+    "minecraft:goat": {
+      "items": [
+        {
+          "item": "milky_way:buckets",
+          "seconds": 600
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "seconds": 200
+        }
+      ]
+    },
+    "minecraft:mooshroom": {
+      "items": [
+        {
+          "item": "milky_way:buckets",
+          "seconds": 1200
+        },
+        {
+          "item": "minecraft:bowl",
+          "seconds": 600
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "seconds": 400
+        }
+      ]
+    },
+    "environmental:yak": {
+      "items": [
+        {
+          "item": "milky_way:buckets",
+          "seconds": 1200
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "seconds": 400
+        }
+      ]
+    }
+  }
+}
