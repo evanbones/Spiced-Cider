@@ -106,6 +106,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.SULFIDE.get());
         this.dropSelf(ModBlocks.SULFIDE_VENT.get());
         this.dropSelf(ModBlocks.CALCITE_VENT.get());
+        this.dropSelf(ModBlocks.THERMAL_CALCITE.get());
+        this.dropSelf(ModBlocks.SMOLDERING_BASALT.get());
         this.dropSelf(ModBlocks.TUBEWORM.get());
         this.dropSelf(ModBlocks.CHROMATIC_BRAMBLE.get());
         this.dropSelf(ModBlocks.ACHROMATIC_BRAMBLE.get());
@@ -189,7 +191,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                 ModBlocks.BANANA_SAPLING, ModBlocks.POTTED_BANANA_SAPLING).forEach(block -> blocks.add(block.get()));
         Stream.of(ModBlocks.ALGAE, ModBlocks.ALGAL_SAND, ModBlocks.ALGAL_GRAVEL, ModBlocks.ACHROMARINE, ModBlocks.CHROMARINE, ModBlocks.BUDDING_PRISMARINE,
                 ModBlocks.SMALL_PRISMARINE_BUD, ModBlocks.MEDIUM_PRISMARINE_BUD, ModBlocks.LARGE_PRISMARINE_BUD, ModBlocks.PRISMARINE_CLUSTER, ModBlocks.SULFIDE,
-                ModBlocks.SULFIDE_VENT, ModBlocks.CALCITE_VENT, ModBlocks.TUBEWORM, ModBlocks.CHROMATIC_BRAMBLE, ModBlocks.ACHROMATIC_BRAMBLE,
+                ModBlocks.SULFIDE_VENT, ModBlocks.CALCITE_VENT, ModBlocks.THERMAL_CALCITE, ModBlocks.SMOLDERING_BASALT, ModBlocks.TUBEWORM, ModBlocks.CHROMATIC_BRAMBLE, ModBlocks.ACHROMATIC_BRAMBLE,
                 ModBlocks.TALL_CHROMATIC_BRAMBLE, ModBlocks.TALL_ACHROMATIC_BRAMBLE).forEach(block -> blocks.add(block.get()));
         blocks.add(ModBlocks.GLOWSTONE_BRICKS.get());
         blocks.add(ModBlocks.GLOWSTONE_BRICK_STAIRS.get());

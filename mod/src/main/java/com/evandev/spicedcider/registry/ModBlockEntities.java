@@ -11,6 +11,7 @@ import com.evandev.spicedcider.content.casting.smeltery.SmelteryPartBlockEntity;
 import com.evandev.spicedcider.content.drawer.DrawerDistributorBlockEntity;
 import com.evandev.spicedcider.content.drawer.ItemDrawerBlockEntity;
 import com.evandev.spicedcider.content.fishtrap.FishTrapBlockEntity;
+import com.evandev.spicedcider.content.block.geyser.GeyserBlockEntity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -49,4 +50,7 @@ public class ModBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DrawerDistributorBlockEntity>> ITEM_DRAWER_DISTRIBUTOR = BLOCK_ENTITIES.register("item_drawer_distributor",
             () -> BlockEntityType.Builder.of(DrawerDistributorBlockEntity::new, ModBlocks.ITEM_DRAWER_DISTRIBUTOR.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GeyserBlockEntity>> GEYSER = BLOCK_ENTITIES.register("geyser",
+            () -> BlockEntityType.Builder.of(GeyserBlockEntity::new, ModBlocks.THERMAL_CALCITE.get(), ModBlocks.SMOLDERING_BASALT.get()).build(null));
 }

@@ -54,6 +54,8 @@ public class ModTags {
 
     public static class Blocks {
         public static final TagKey<Block> TAP_SUPPORTS = tag("tap_supports");
+        public static final TagKey<Block> CAUSES_PERIODIC_GEYSERS = tag("causes_periodic_geysers");
+        public static final TagKey<Block> CAUSES_CONTINUOUS_GEYSERS = tag("causes_continuous_geysers");
         public static final TagKey<Block> SHAPE_DISTINCT_OVERLAYS = tag("shape_distinct_overlays");
         public static final TagKey<Block> BLAST_RESISTANT_LEAD = tag("blast_resistant_lead");
         public static final TagKey<Block> FAST_POUR_SOURCES = tag("fast_pour_sources");

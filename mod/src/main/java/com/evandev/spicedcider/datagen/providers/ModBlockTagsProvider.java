@@ -3,6 +3,7 @@ package com.evandev.spicedcider.datagen.providers;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.registry.ModBlocks;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import com.evandev.spicedcider.registry.ModFireBlocks;
 import com.evandev.spicedcider.registry.ModDecoBlocks;
@@ -131,6 +132,9 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.ACHROMARINE.get(), ModBlocks.CHROMARINE.get(), ModBlocks.BUDDING_PRISMARINE.get(), ModBlocks.SMALL_PRISMARINE_BUD.get(),
                         ModBlocks.MEDIUM_PRISMARINE_BUD.get(), ModBlocks.LARGE_PRISMARINE_BUD.get(), ModBlocks.PRISMARINE_CLUSTER.get(), ModBlocks.SULFIDE.get(),
                         ModBlocks.SULFIDE_VENT.get(), ModBlocks.CALCITE_VENT.get(), ModBlocks.TUBEWORM.get());
+        this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.THERMAL_CALCITE.get(), ModBlocks.SMOLDERING_BASALT.get());
+        this.tag(ModTags.Blocks.CAUSES_PERIODIC_GEYSERS).add(Blocks.MAGMA_BLOCK);
+        this.tag(ModTags.Blocks.CAUSES_CONTINUOUS_GEYSERS).add(Blocks.LAVA);
         this.tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.ALGAL_SAND.get(), ModBlocks.ALGAL_GRAVEL.get(), ModBlocks.DEEPSILT.get());
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.DRIED_DEEPSILT.get(), ModBlocks.CUT_DRIED_DEEPSILT.get(), ModBlocks.POLISHED_DRIED_DEEPSILT.get(),
                 ModBlocks.CHISELED_DRIED_DEEPSILT.get());

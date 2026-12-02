@@ -219,6 +219,30 @@
       "spicedcider:block/dried_silt/step4"
     ]
   },
+  "block.spicedcider.tubeworm.hide": {
+    "category": "block",
+    "subtitle": "subtitles.spicedcider.block.tubeworm.hide",
+    "sounds": [
+      {
+        "name": "minecraft:entity.puffer_fish.blow_out",
+        "type": "event",
+        "volume": 0.35,
+        "pitch": 1.7
+      }
+    ]
+  },
+  "block.spicedcider.tubeworm.emerge": {
+    "category": "block",
+    "subtitle": "subtitles.spicedcider.block.tubeworm.emerge",
+    "sounds": [
+      {
+        "name": "minecraft:entity.puffer_fish.blow_up",
+        "type": "event",
+        "volume": 0.3,
+        "pitch": 1.8
+      }
+    ]
+  },
   "entity.straw_golem.ambient": {
     "category": "neutral",
     "subtitle": "subtitles.spicedcider.entity.straw_golem.ambient",

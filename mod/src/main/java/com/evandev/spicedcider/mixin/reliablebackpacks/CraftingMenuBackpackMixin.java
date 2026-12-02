@@ -30,13 +30,13 @@ public abstract class CraftingMenuBackpackMixin extends RecipeBookMenu<CraftingI
     @Inject(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V", at = @At("TAIL"))
     private void spicedcider$addBackpackSlots(int containerId, Inventory playerInventory, ContainerLevelAccess access, CallbackInfo ci) {
         if (this.getType() != MenuType.CRAFTING || !WornBackpackContainer.enabled()) return;
-        WornBackpackSlots.addTo(playerInventory.player, this::addSlot);
+        WornBackpackSlots.addTo(playerInventory.player, slot -> this.addSlot(slot));
     }
 
     @WrapMethod(method = "quickMoveStack")
     private ItemStack spicedcider$quickMoveFromBackpack(Player player, int index, Operation<ItemStack> original) {
         if (WornBackpackSlots.isBackpackSlot(this, index)) {
-            return WornBackpackSlots.moveFromBackpack(this, player, index, this::moveItemStackTo);
+            return WornBackpackSlots.moveFromBackpack(this, player, index, (stack, start, end, reverse) -> this.moveItemStackTo(stack, start, end, reverse));
         }
         return original.call(player, index);
     }

@@ -149,6 +149,8 @@
 	gravestones = true
 	#Small, shallow pools of spring water form on mountainsides. Requires Spelunkery. Needs a world restart and only affects new chunks.
 	springPools = true
+	#Patches of smoldering basalt form on the Abyss floor and in basalt deltas, some erupting in plumes of smoke or fire. Needs a world restart and only affects new chunks.
+	smolderingBasalt = true
 	#Cacao trees generate in jungles. Needs a world restart and only affects new chunks.
 	cacaoTrees = true
 	#Pear trees generate in autumnal forests. Needs a world restart and only affects new chunks.
@@ -177,8 +179,6 @@
 		removeQuasiConnectivity = true
 		#Ghast fireballs no longer destroy blocks.
 		harmlessGhastFireballs = true
-		#The wither spawning, the ender dragon dying and the end portal opening are only heard nearby, from where they happen, not by every player in the world.
-		localizedBossSounds = true
 		#Blocks tagged spicedcider:needs_axe_to_harvest (logs) only drop when broken with an axe.
 		logsNeedAxe = true
 		#Hammers (c:tools/hammer) break blocks at hand speed and don't count as the right tool for drops.
@@ -195,6 +195,8 @@
 		azaleaTreePrevention = true
 		#Zombies sometimes spawn holding a torch.
 		zombieTorches = true
+		#Drowned throw the trident they hold and must swim over and pick it back up before throwing again. Their thrown tridents never fly back to them.
+		drownedRetrieveTridents = true
 		#Brown mushrooms and mushroom colonies no longer give off a faint light. Already placed mushrooms update when their chunk relights.
 		darkMushrooms = true
 		#Piglins spawn with Piglin Broadswords and Battleaxes instead of golden swords and axes.
@@ -203,8 +205,6 @@
 		soulCampfireHaunting = true
 		#Splash potions have a 10 second cooldown and lingering potions a 5 second cooldown.
 		throwablePotionCooldown = true
-		#Advancement chat messages are only shown to the player who earned them.
-		privateAdvancementMessages = true
 		#Sign hitboxes follow the sign's model and rotation.
 		accurateSignHitboxes = true
 		#How many items a bundle holds. 64 is the vanilla amount.
@@ -229,8 +229,6 @@
 		breakRemainders = ["brushstrokes:wax_brush=minecraft:brush", "create:super_glue=minecraft:brush"]
 		#Broken tools can still be used to cut ingredients on cutting boards.
 		brokenToolsOnCuttingBoards = false
-		#Players and the world spawn are never placed on top of leaves.
-		noLeafSpawns = true
 		#Players can step up full blocks without jumping. Each player chooses whether this only happens while sprinting.
 		stepUp = true
 		#Bow-wielding skeletons stand still while they shoot instead of strafing and switch to a flint knife when you get within 3 blocks.
@@ -275,6 +273,8 @@
 		skeletonCrudeBows = true
 		#Tamed animals run from nearby creepers instead of standing next to them. Cats, sitting pets and ridden mounts stay put.
 		petsAvoidCreepers = true
+		#Hostile mobs path around pale gardens, stop chasing players who shelter inside and walk back out if they end up in one. Creakings, bosses and mobs from spawners are unaffected.
+		paleGardenMonsterAvoidance = true
 
 	[features.voidWater]
 		#Fluids at the bottom of the world spill into the void as fading trails you can swim in. Takes effect when a world is next loaded.
@@ -407,3 +407,5 @@
 		# Default: 0
 		# Range: 0 ~ 3600
 		comfortSleepSeconds = 120
+		#Bathing in spring water gives Comfort instead of Regeneration. Requires Spelunkery.
+		springWaterComfort = true

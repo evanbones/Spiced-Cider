@@ -44,6 +44,10 @@ Horse armor works like wolf armor: it absorbs hits, loses durability, and is rep
 
 Wolves run from nearby creepers instead of getting caught in the blast. Sitting wolves stay put.
 
+**Monsters Avoid Pale Gardens** *(off by default)*
+
+Hostile mobs path around pale gardens, stop chasing players who shelter inside, and walk back out if they end up in one. Creakings, bosses and spawner mobs are unaffected.
+
 **Ranged Spiders** *(off by default)*
 
 Spiders shoot temporary cobwebs at range then switch to melee once their target is trapped in a web. Adapted from
@@ -215,7 +219,15 @@ crops are left alone, and Silk Touch turns it off.
 
 **Spring Pools**
 
-With Spelunkery, small, shallow pools of spring water form on mountainsides, rimmed with gravel and moss.
+With Spelunkery, small, shallow pools of spring water form on mountainsides, rimmed with gravel and moss and lined in
+places with Thermal Calcite.
+
+**Geysers**
+
+Thermal Calcite steams under water and gives Comfort to anything bathing above it. Smoldering Basalt smokes and
+forms patches on the Abyss floor and in basalt deltas. Either one erupts now and then with magma beneath it, or
+nonstop with lava beneath, launching whatever is above: Thermal Calcite as a water geyser, Smoldering Basalt as a
+pillar of fire that sets things alight, or a plume of black smoke under water that blinds.
 
 **Dead Trees & Branches**
 
@@ -304,16 +316,15 @@ message. Ported from Valcon (thanks, Ivqry!).
 **Small Tweaks**
 
 - Torchflowers give off light
-- Leaves from any mod never suffocate (for use with Modulation's passable leaves)
 - Sign hitboxes match their model and rotation
 - Ghast fireballs no longer destroy blocks *(off by default)*
-- The wither spawning, the ender dragon dying and the end portal opening are heard only nearby, not by every player *(off by default)*
 - Hammers can't mine blocks, so they don't replace a pickaxe *(off by default)*
 - Azaleas can't be bonemealed into trees *(off by default)*
 - Players step up full blocks without jumping, with a Step Up toggle in place of Auto-Jump and a sprint-only toggle *(
   off by default)*
 - The camera glides up steps and slabs instead of snapping, mounts included, with a Video setting
 - Zombies sometimes carry a torch *(off by default)*
+- Drowned throw their own trident and have to fetch it before throwing again *(off by default)*
 - Brown mushrooms and mushroom colonies don't give off light *(off by default)*
 - Piglins spawn with Piglin Broadswords and Battleaxes instead of golden weapons *(off by default)*
 - Igloos have no basement *(off by default)*
@@ -338,7 +349,7 @@ message. Ported from Valcon (thanks, Ivqry!).
 - Sitting with Personality doubles Modest Meals stamina recovery *(off by default)*
 - Comfort effect: slow healing, twice as fast while sitting or in bed. Soups and stews can grant it, scaled by
   nutrition, and so can sleeping through the night, and it can replace Farmer's Delight's retired Comfort on foods *(off
-  by default)*
+  by default)*. Spelunkery spring water can give Comfort instead of Regeneration *(off by default)*
 - Invigorated effect: Modest Meals stamina refills twice as fast
 - Food can stop restoring Modest Meals stamina directly *(off by default)*, and Farmer's Delight Nourishment can be
   shortened
@@ -443,7 +454,7 @@ Spiced Cider runs fine without any of these: each one only unlocks the specific 
 | [Supplementaries](https://modrinth.com/mod/supplementaries)                                                                                | Wind vanes point with the wind and give a redstone signal for its strength; soap washes off armor trims; structure maps skip disabled structures                                                                                                                                                                                                                                                                                                                                                                                    |
 | [Tide](https://modrinth.com/mod/tide)                                                                                                      | Adds Grappling Hooks, nine extra hooks, an Adamantite Fishing Rod and Grub, Minnow and Firefly baits; perfect catches grant Lure; worms are bait; geodes and Maps in a Bottle can be fished up; classic two-tone fish spawn eggs *(off by default)*                                                                                                                                                                                                                                                                                 |
 | [Tiny Takeover Backport](https://modrinth.com/mod/F4TmfqsY)                                                                                | Sniffers dig up golden dandelions; golden dandelions give off golden specks; growing babies follow players holding one *(off by default)*                                                                                                                                                                                                                                                                                                                                                                                           |
-| [Vanilla Backport](https://modrinth.com/mod/vanillabackport)                                                                               | Reworks Sulfur Caves *(off by default)*; eyeblossoms open in dim light and creaking blocks glow *(off by default)*; no copper chest from building copper golems *(off by default)*; pale oak saplings grow gloomwood *(off by default)*; nicer leashes; creaking buff *(off by default)*; creaking eye particles under pale hanging moss in the dark                                                                                                                                                                                |
+| [Vanilla Backport](https://modrinth.com/mod/vanillabackport)                                                                               | Reworks Sulfur Caves *(off by default)*; Thermal Calcite in sulfur pool rims; potent sulfur works under spring water; eyeblossoms open in dim light and creaking blocks glow *(off by default)*; no copper chest from building copper golems *(off by default)*; pale oak saplings grow gloomwood *(off by default)*; nicer leashes; creaking buff *(off by default)*; creaking eye particles under pale hanging moss in the dark; other players can show as their heads on the locator bar *(off by default)*                                                                                                   |
 | [Vanity](https://modrinth.com/mod/vanity-core)                                                                                             | Armor and tool trims are applied at the styling table                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | [Vista](https://modrinth.com/mod/vista)                                                                                                    | Performance fixes for Vista's mirror/TV reflections (configurable)                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | [Where Winds Blow](https://modrinth.com/mod/where-winds-blow)                                                                              | Foliage, banners and lanterns follow Cider Core's wind; bonemeal no longer makes overgrown grass *(off by default)*                                                                                                                                                                                                                                                                                                                                                                                                                 |
@@ -517,6 +528,11 @@ and contributors, used under its CC0 license, with the artist's permission for t
 
 The Puffball Mushroom Crate is ported from [Abundant Delight](https://modrinth.com/mod/abundant-delight) by Magafin,
 used under its MIT license (included at `META-INF/licenses/abundant_delight-LICENSE.txt`).
+
+Player heads on the locator bar are ported from [Locator Heads](https://github.com/Haage001/locator-heads) by Haage001, used
+under its LGPL-3.0-only license (included at `META-INF/licenses/locatorheads-LICENSE.txt`, with the GPL-3.0 text it
+references at `META-INF/licenses/locatorheads-GPL-3.0.txt`). This covers the source in
+`compat/vanillabackport/locatorheads/`, which stays under that license.
 
 Sparks for hitting unmineable blocks ported from Valcon by [Ivqry](https://github.com/ivqrydev).
 

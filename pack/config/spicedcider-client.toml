@@ -25,8 +25,6 @@
 	moveRecipeBookButton = true
 	#Click and drag your player model in the inventory to turn it around.
 	inventoryModelRotation = true
-	#Hides your own potion effect particles in first person.
-	hideOwnEffectParticles = true
 	#Removes the armor bar from the HUD.
 	hideArmorBar = true
 	#Blindness fog reaches farther and the Darkness pulse is weaker, so both stay playable at night and underground.
@@ -115,6 +113,9 @@
 	emiUrnLootCategory = true
 	#Your graves show on the locator bar as tombstone icons, even in singleplayer. Requires Vanilla Backport.
 	graveLocatorBar = true
+	#How other players show in the locator bar.
+	#Allowed Values: HEAD, DOT
+	locatorBarStyle = "HEAD"
 	#Run up full blocks without jumping.
 	stepUpEnabled = true
 	#The camera glides up and down steps instead of snapping, including while riding.

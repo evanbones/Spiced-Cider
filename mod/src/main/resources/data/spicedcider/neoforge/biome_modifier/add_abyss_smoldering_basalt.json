@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spicedcider:feature",
+      "feature": "smolderingBasalt"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#spicedcider:has_feature/abyss_smoldering_basalt",
+  "features": "spicedcider:abyss_smoldering_basalt",
+  "step": "underground_decoration"
+}

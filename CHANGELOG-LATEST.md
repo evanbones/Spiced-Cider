@@ -33,9 +33,17 @@
 - Fiddlehead description.
 - Cement Tiles to the creative tabs.
 - Added descriptions for the Mechanical Saw and Grouper.
+- Thermal Calcite and Smoldering Basalt geysers in springs, sulfur pools, the Abyss, and basalt deltas.
+- Other players show as their heads on the locator bar, with a setting to switch back to dots.
+- Deepers drop Geodes and Weepers drop Deepslate Geodes when killed by a player.
 
 ### Changed
 
+- Sulfur cave pools are filled with spring water.
+- Spring water gives Comfort instead of Regeneration.
+- Drowned must swim over and pick up their trident before throwing it again.
+- Large Beanstalk Boat and Beanstalk Furnace Boat are now rafts.
+- Pale garden fog now only happens around creaking hearts, and monsters avoid them.
 - Restyled banana trees grow in jungles and on beaches in place of the old banana plants.
 - Renamed Catwalks to Platforms.
 - Graves no longer crumble over time or when you die again.
@@ -203,6 +211,11 @@
 - A leash tying a horse to a fence no longer duplicates.
 - Corrected the Amethyst Block description.
 - The Primal Armor Trim and Chimpanzee Head descriptions say where to find them.
+- Bone mealing flowers to duplicate them now uses up the bone meal.
+- Igloos sometimes having two sleds inside each other.
+- Armadillos showing black crack pixels in the Field Guide and as bred babies.
+- Lava fish showing Fire Resistance twice in their tooltip.
+- Walking out of a sit no longer sits you back down when you stop.
 
 ### Removed
 

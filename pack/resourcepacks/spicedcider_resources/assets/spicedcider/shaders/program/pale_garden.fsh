@@ -6,6 +6,7 @@ uniform mat4 InvProjMat;
 uniform vec3 FogColor;
 uniform vec2 FogRange;
 uniform float Strength;
+uniform float HeartProximity;
 
 in vec2 texCoord;
 out vec4 fragColor;
@@ -42,5 +43,5 @@ void main() {
     float grey = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
     vec3 glow = mix(original, FogColor, fog * 0.35);
     vec3 graded = mix(vec3(grey), glow, amber);
-    fragColor = vec4(mix(color.rgb, graded, Strength), 1.0);
+    fragColor = vec4(mix(color.rgb, graded, Strength * HeartProximity), 1.0);
 }

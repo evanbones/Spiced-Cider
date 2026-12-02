@@ -61,7 +61,7 @@ public class VentSmokeParticle extends TextureSheetParticle {
     private VentSmokeParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, float shade) {
         super(level, x, y, z);
         this.sourceY = y;
-        this.lifetime = 220 + this.random.nextInt(100);
+        this.lifetime = 260 + this.random.nextInt(120);
         this.gravity = -0.0016F;
         this.friction = 0.97F;
         this.xd = xSpeed + (this.random.nextFloat() - 0.5F) * 0.01F;
