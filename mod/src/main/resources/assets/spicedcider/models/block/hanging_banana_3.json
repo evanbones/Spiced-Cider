@@ -1,164 +1,38 @@
 {
-  "ambientocclusion": false,
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "0": "spicedcider:block/hanging_banana_3",
-    "particle": "spicedcider:block/hanging_banana_3"
-  },
-  "elements": [
-    {
-      "from": [
-        8,
-        -2,
-        3.5
-      ],
-      "to": [
-        8,
-        14,
-        15.5
-      ],
-      "rotation": {
-        "angle": 45,
-        "axis": "y",
-        "origin": [
-          8,
-          8,
-          9.5
-        ],
-        "rescale": true
-      },
-      "shade": false,
-      "faces": {
-        "east": {
-          "uv": [
-            0,
-            0,
-            12,
-            16
-          ],
-          "texture": "#0"
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            12,
-            16
-          ],
-          "texture": "#0"
-        }
-      }
-    },
-    {
-      "from": [
-        8,
-        -2,
-        3.5
-      ],
-      "to": [
-        8,
-        14,
-        15.5
-      ],
-      "rotation": {
-        "angle": -45,
-        "axis": "y",
-        "origin": [
-          8,
-          8,
-          9.5
-        ],
-        "rescale": true
-      },
-      "shade": false,
-      "faces": {
-        "east": {
-          "uv": [
-            0,
-            0,
-            12,
-            16
-          ],
-          "texture": "#0"
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            12,
-            16
-          ],
-          "texture": "#0"
-        }
-      }
-    },
-    {
-      "from": [
-        8,
-        13,
-        9.5
-      ],
-      "to": [
-        8,
-        16,
-        16
-      ],
-      "shade": false,
-      "faces": {
-        "east": {
-          "uv": [
-            14,
-            0,
-            16,
-            6
-          ],
-          "rotation": 90,
-          "texture": "#0"
-        },
-        "west": {
-          "uv": [
-            14,
-            0,
-            16,
-            6
-          ],
-          "rotation": 270,
-          "texture": "#0"
-        }
-      }
-    },
-    {
-      "from": [
-        7,
-        14.5,
-        9.5
-      ],
-      "to": [
-        9,
-        14.5,
-        16
-      ],
-      "shade": false,
-      "faces": {
-        "up": {
-          "uv": [
-            14,
-            0,
-            16,
-            6
-          ],
-          "texture": "#0"
-        },
-        "down": {
-          "uv": [
-            14,
-            0,
-            16,
-            6
-          ],
-          "texture": "#0"
-        }
-      }
-    }
-  ]
+	"format_version": "26.3",
+	"credit": "Made by Baileybun",
+	"ambientocclusion": false,
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"0": "spicedcider:block/hanging_banana_3",
+		"particle": "spicedcider:block/hanging_banana_3"
+	},
+	"elements": [
+		{
+			"from": [8, 1, 7.5],
+			"to": [8, 12, 14.5],
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 9, 11]},
+			"faces": {
+				"east": {"uv": [8, 5, 15, 16], "texture": "#0"},
+				"west": {"uv": [15, 5, 8, 16], "texture": "#0"}
+			}
+		},
+		{
+			"from": [8, 7, 11],
+			"to": [8, 15, 16],
+			"faces": {
+				"east": {"uv": [0, 0, 5, 8], "texture": "#0"},
+				"west": {"uv": [5, 0, 0, 8], "texture": "#0"}
+			}
+		},
+		{
+			"from": [8, 1, 7.5],
+			"to": [8, 12, 14.5],
+			"rotation": {"angle": -45, "axis": "y", "origin": [8, 9, 11]},
+			"faces": {
+				"east": {"uv": [8, 5, 15, 16], "texture": "#0"},
+				"west": {"uv": [15, 5, 8, 16], "texture": "#0"}
+			}
+		}
+	]
 }
