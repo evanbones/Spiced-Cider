@@ -373,8 +373,10 @@ public class SpicedCider {
                     ModItems.FLOWERING_PEAR_LEAVES, ModItems.PEAR_SAPLING).forEach(item -> event.accept(item.get(), vis));
             Stream.of(ModItems.AVOCADO_LOG, ModItems.AVOCADO_WOOD, ModItems.STRIPPED_AVOCADO_LOG, ModItems.STRIPPED_AVOCADO_WOOD,
                     ModItems.FLOWERING_AVOCADO_LEAVES).forEach(item -> event.accept(item.get(), vis));
-            Stream.of(ModItems.BANANA_LOG, ModItems.BANANA_WOOD, ModItems.STRIPPED_BANANA_LOG, ModItems.STRIPPED_BANANA_WOOD, ModItems.BANANA_CROWN,
-                    ModItems.BANANA_FROND, ModItems.BANANA_SAPLING).forEach(item -> event.accept(item.get(), vis));
+            if (ModList.get().isLoaded("neapolitan")) {
+                Stream.of(ModItems.BANANA_LOG, ModItems.BANANA_WOOD, ModItems.STRIPPED_BANANA_LOG, ModItems.STRIPPED_BANANA_WOOD, ModItems.BANANA_CROWN,
+                        ModItems.BANANA_FROND, ModItems.BANANA_SAPLING).forEach(item -> event.accept(item.get(), vis));
+            }
             Stream.of(ModItems.DEEPSILT, ModItems.ALGAE, ModItems.ALGAL_SAND, ModItems.ALGAL_GRAVEL, ModItems.CHROMARINE, ModItems.ACHROMARINE, ModItems.SULFIDE,
                     ModItems.SULFIDE_VENT, ModItems.CALCITE_VENT, ModItems.THERMAL_CALCITE, ModItems.SMOLDERING_BASALT, ModItems.TUBEWORM, ModItems.BUDDING_PRISMARINE, ModItems.SMALL_PRISMARINE_BUD,
                     ModItems.MEDIUM_PRISMARINE_BUD, ModItems.LARGE_PRISMARINE_BUD, ModItems.PRISMARINE_CLUSTER, ModItems.CHROMATIC_BRAMBLE,
