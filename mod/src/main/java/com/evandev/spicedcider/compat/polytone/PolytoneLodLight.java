@@ -1,5 +1,7 @@
 package com.evandev.spicedcider.compat.polytone;
 
+import com.evandev.spicedcider.mixin.minecraft.client.accessor.LightTextureAccessor;
+import com.mojang.blaze3d.platform.NativeImage;
 import net.mehvahdjukaar.polytone.Polytone;
 import net.mehvahdjukaar.polytone.api.ResolvedPointLight;
 import net.mehvahdjukaar.polytone.content.shaders.light.ColoredLightsManager;
@@ -12,6 +14,15 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 public final class PolytoneLodLight {
+
+    public static float[] lightmapColor(int block) {
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null || level.dimensionType().hasSkyLight()) return null;
+        NativeImage pixels = ((LightTextureAccessor) Minecraft.getInstance().gameRenderer.lightTexture()).spicedcider$getLightPixels();
+        if (pixels == null) return null;
+        int abgr = pixels.getPixelRGBA(block, 0);
+        return new float[]{(abgr & 255) / 255.0F, (abgr >> 8 & 255) / 255.0F, (abgr >> 16 & 255) / 255.0F};
+    }
 
     public static int lightColor(BlockState state) {
         ClientLevel level = Minecraft.getInstance().level;
