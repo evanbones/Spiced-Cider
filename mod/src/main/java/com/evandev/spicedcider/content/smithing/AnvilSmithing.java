@@ -24,6 +24,7 @@ public final class AnvilSmithing {
 
     public static ItemStack result(Level level, ItemStack left, ItemStack right) {
         if (left.isEmpty() || right.isEmpty()) return ItemStack.EMPTY;
+        if (PolyscrapDuplication.matches(left, right)) return PolyscrapDuplication.result(left);
 
         SmithingRecipeInput input = new SmithingRecipeInput(ItemStack.EMPTY, left, right);
         Optional<RecipeHolder<AnvilSmithingRecipe>> recipe = level.getRecipeManager().getRecipeFor(ModRecipeSerializers.ANVIL_SMITHING_TYPE.get(), input, level);

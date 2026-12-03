@@ -317,6 +317,57 @@
         }
       ],
       "rolls": 1.0
+    },
+    {
+      "name": "spicedcider:food",
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 1
+      },
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "farmersdelight:bone_broth",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "nomansland:honeyed_apple",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "nomansland:sweet_tart",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bountifulfares:candied_apple",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "functions": [

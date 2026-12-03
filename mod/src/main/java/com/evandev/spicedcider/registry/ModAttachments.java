@@ -74,6 +74,13 @@ public class ModAttachments {
                     .build()
     );
 
+    public static final Supplier<AttachmentType<Boolean>> PLAYER_PLACED_POT = ATTACHMENT_TYPES.register(
+            "player_placed_pot",
+            () -> AttachmentType.builder(() -> false)
+                    .serialize(Codec.BOOL, placed -> placed)
+                    .build()
+    );
+
     public static final Supplier<AttachmentType<ItemStack>> SHEATHED_BOW = ATTACHMENT_TYPES.register(
             "sheathed_bow",
             () -> AttachmentType.builder(() -> ItemStack.EMPTY)

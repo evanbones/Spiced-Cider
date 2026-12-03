@@ -370,6 +370,10 @@ dependencies {
         transitive = false
         attributes { attribute(mappingsAttribute, "mojmap") }
     }
+    compileOnly("dev.lambdaurora.lambdynamiclights:lambdynamiclights-api:4.8.11+1.21.1") {
+        transitive = false
+        attributes { attribute(mappingsAttribute, "mojmap") }
+    }
 
     // Mini Music Tweaks
     compileOnly "maven.modrinth:eiONV3dI:qR5bIYKu"

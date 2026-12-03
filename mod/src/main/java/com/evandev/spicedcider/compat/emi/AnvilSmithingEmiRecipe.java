@@ -4,6 +4,7 @@ import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.compat.quark.QuarkRunes;
 import com.evandev.spicedcider.compat.reliableremover.ReliableRemoverCompat;
 import com.evandev.spicedcider.content.smithing.AnvilSmithing;
+import com.evandev.spicedcider.content.smithing.PolyscrapDuplication;
 import com.evandev.spicedcider.recipe.AnvilSmithingRecipe;
 import com.evandev.spicedcider.registry.ModRecipeSerializers;
 import dev.emi.emi.api.EmiRegistry;
@@ -14,8 +15,12 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -84,6 +89,17 @@ public class AnvilSmithingEmiRecipe implements EmiRecipe {
                     (base, tablet) -> recipe.assemble(new SmithingRecipeInput(tablet, base, ItemStack.EMPTY), level.registryAccess())));
         }
 
+        List<ItemStack> trophies = tagStacks(PolyscrapDuplication.DUPLICABLE);
+        List<ItemStack> polyscrap = tagStacks(PolyscrapDuplication.POLYSCRAP);
+        if (!polyscrap.isEmpty()) {
+            EmiIngredient scrapIngredient = EmiIngredient.of(polyscrap.stream().map(EmiStack::of).toList());
+            for (ItemStack trophy : trophies) {
+                ResourceLocation key = BuiltInRegistries.ITEM.getKey(trophy.getItem());
+                ResourceLocation id = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "/anvil/polyscrap_duplication/" + key.getNamespace() + "/" + key.getPath());
+                add(registry, new AnvilSmithingEmiRecipe(id, List.of(trophy), scrapIngredient, polyscrap.getFirst(), (base, scrap) -> base.copyWithCount(2)));
+            }
+        }
+
         if (QuarkRunes.isLoaded()) {
             List<ItemStack> bases = new ArrayList<>();
             for (ItemStack stack : List.of(new ItemStack(Items.DIAMOND_SWORD), new ItemStack(Items.DIAMOND_PICKAXE), new ItemStack(Items.DIAMOND_CHESTPLATE), new ItemStack(Items.BOW), new ItemStack(Items.CROSSBOW))) {
@@ -96,6 +112,14 @@ public class AnvilSmithingEmiRecipe implements EmiRecipe {
                         (base, r) -> QuarkRunes.display(base, QuarkRunes.color(r))));
             }
         }
+    }
+
+    private static List<ItemStack> tagStacks(TagKey<Item> tag) {
+        return BuiltInRegistries.ITEM.getTag(tag).stream()
+                .flatMap(HolderSet::stream)
+                .filter(holder -> !ReliableRemoverCompat.isHiddenFromViewers(holder.value()))
+                .map(holder -> new ItemStack(holder.value()))
+                .toList();
     }
 
     private static void add(EmiRegistry registry, AnvilSmithingEmiRecipe recipe) {

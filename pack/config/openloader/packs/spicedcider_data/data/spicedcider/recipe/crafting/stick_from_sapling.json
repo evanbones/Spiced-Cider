@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "sticks",
+  "ingredients": [
+    {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "minecraft:saplings"
+      },
+      "subtracted": [
+        {
+          "item": "minecraft:azalea"
+        },
+        {
+          "item": "minecraft:flowering_azalea"
+        },
+        {
+          "item": "bountifulfares:coconut"
+        },
+        {
+          "item": "culturaldelights:avocado_pit"
+        },
+        {
+          "item": "minecraft:mangrove_propagule"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:stick"
+  }
+}

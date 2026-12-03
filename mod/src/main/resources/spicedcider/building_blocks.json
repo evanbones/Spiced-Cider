@@ -3851,25 +3851,6 @@
   "tool": "pickaxe"
  },
  {
-  "id": "spicedcider:bread_stairs",
-  "kind": "STAIRS",
-  "mod": "architects_palette",
-  "properties": "architects_palette:bread_block",
-  "parent": "architects_palette:bread_block",
-  "side": "architects_palette:block/bread_block_side",
-  "top": "architects_palette:block/bread_block_top",
-  "bottom": "architects_palette:block/bread_block_bottom",
-  "craft": "SHAPE",
-  "craftFrom": "architects_palette:bread_block",
-  "cut": [
-   "architects_palette:bread_block"
-  ],
-  "requires": [
-   "architects_palette"
-  ],
-  "tool": "axe"
- },
- {
   "id": "spicedcider:cut_sandstone_stairs",
   "kind": "STAIRS",
   "mod": null,
@@ -5611,25 +5592,6 @@
  {
   "id": "spicedcider:rose_quartz_tile_slab",
   "kind": "SLAB",
-  "mod": "create",
-  "properties": "create:rose_quartz_tiles",
-  "parent": "create:rose_quartz_tiles",
-  "side": "create:block/palettes/rose_quartz_tiles",
-  "top": "create:block/palettes/rose_quartz_tiles",
-  "bottom": "create:block/palettes/rose_quartz_tiles",
-  "craft": "SHAPE",
-  "craftFrom": "create:rose_quartz_tiles",
-  "cut": [
-   "create:rose_quartz_tiles"
-  ],
-  "requires": [
-   "create"
-  ],
-  "tool": "pickaxe"
- },
- {
-  "id": "spicedcider:rose_quartz_tile_wall",
-  "kind": "WALL",
   "mod": "create",
   "properties": "create:rose_quartz_tiles",
   "parent": "create:rose_quartz_tiles",

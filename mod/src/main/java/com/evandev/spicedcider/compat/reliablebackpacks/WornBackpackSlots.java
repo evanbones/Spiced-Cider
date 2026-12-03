@@ -1,20 +1,36 @@
 package com.evandev.spicedcider.compat.reliablebackpacks;
 
+import com.evandev.spicedcider.mixin.reliablebackpacks.AbstractContainerMenuAccessor;
 import com.evandev.spicedcider.mixin.reliablebackpacks.SlotAccessor;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public final class WornBackpackSlots {
     private static final int MAIN_END = 36;
     private static final int HOTBAR_END = 9;
+    private static final Set<ResourceLocation> WORKSTATION_MENUS = Stream.of(
+            "minecraft:furnace", "minecraft:smoker", "minecraft:blast_furnace", "minecraft:stonecutter",
+            "minecraft:loom", "minecraft:cartography_table", "minecraft:grindstone", "minecraft:brewing_stand",
+            "minecraft:enchantment", "minecraft:generic_3x3", "minecraft:crafter_3x3", "minecraft:anvil",
+            "minecraft:smithing", "easyanvils:repair", "farmersdelight:cooking_pot", "clayworks:kiln",
+            "clayworks:pottery", "culturaldelights:oven_menu", "culturaldelights:vat_menu",
+            "modestmining:forge_menu", "modestmining:millstone_menu", "alloyed:forge", "tide:angling_table"
+    ).map(ResourceLocation::parse).collect(Collectors.toUnmodifiableSet());
 
     public static WornBackpackContainer addTo(Player owner, Consumer<Slot> addSlot) {
         WornBackpackContainer backpack = new WornBackpackContainer(owner);
@@ -22,6 +38,49 @@ public final class WornBackpackSlots {
             addSlot.accept(new WornBackpackSlot(backpack, i));
         }
         return backpack;
+    }
+
+    public static boolean isWorkstation(AbstractContainerMenu menu) {
+        if (((AbstractContainerMenuAccessor) menu).spicedcider$getMenuType() == null) return false;
+        MenuType<?> type = menu.getType();
+        ResourceLocation id = BuiltInRegistries.MENU.getKey(type);
+        return id != null && WORKSTATION_MENUS.contains(id);
+    }
+
+    public static boolean hasWorkstationRows(AbstractContainerMenu menu) {
+        return first(menu) >= 0 && isWorkstation(menu);
+    }
+
+    public static <T extends AbstractContainerMenu> T addToWorkstation(T menu, Player player) {
+        if (menu == null || !WornBackpackContainer.enabled() || first(menu) >= 0 || !isWorkstation(menu) || !hasStandardInventory(menu)) {
+            return menu;
+        }
+        addTo(player, ((AbstractContainerMenuAccessor) menu)::spicedcider$addSlot);
+        return menu;
+    }
+
+    public static ItemStack quickMoveWorkstation(AbstractContainerMenu menu, Player player, int index, Supplier<ItemStack> original) {
+        Mover mover = ((AbstractContainerMenuAccessor) menu)::spicedcider$moveItemStackTo;
+        if (isBackpackSlot(menu, index)) return moveFromBackpack(menu, player, index, mover);
+        ItemStack result = original.get();
+        if (index < 0 || index >= menu.slots.size() || !isOpen(menu)) return result;
+        Slot slot = menu.slots.get(index);
+        if (slot.container instanceof Inventory || !slot.hasItem() || !slot.mayPlace(slot.getItem())) return result;
+        ItemStack overflow = moveIntoPlayer(menu, player, index, mover);
+        return result.isEmpty() ? overflow : result;
+    }
+
+    private static boolean hasStandardInventory(AbstractContainerMenu menu) {
+        int[] range = playerRange(menu);
+        if (range[0] < 0 || range[1] - range[0] != MAIN_END) return false;
+        for (int i = range[0]; i < range[1]; i++) {
+            Slot slot = menu.slots.get(i);
+            if (!isPlayerMain(slot)) return false;
+            int index = slot.getContainerSlot();
+            int expected = index < HOTBAR_END ? 142 : 84 + (index - HOTBAR_END) / 9 * 18;
+            if (slot.y != expected) return false;
+        }
+        return true;
     }
 
     public static int first(AbstractContainerMenu menu) {

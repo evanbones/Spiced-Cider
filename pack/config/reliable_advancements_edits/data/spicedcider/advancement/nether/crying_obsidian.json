@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "crying_obsidian": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "crying_obsidian"
+    ]
+  ],
+  "parent": "spicedcider:nether/onion_ghast",
+  "display": {
+    "hidden": true,
+    "icon": {
+      "id": "minecraft:crying_obsidian"
+    },
+    "title": "Who's Cutting Onions?",
+    "description": "Make Obsidian cry by chopping Onions next to it",
+    "frame": "task"
+  }
+}

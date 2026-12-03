@@ -11,8 +11,6 @@
 	witchStewBasin = true
 	#Stops copper golems from being built out of blocks. Requires Caverns & Chasms.
 	copperGolemBuildingDisabled = true
-	#Bonemeal no longer turns grass into overgrown grass. Requires Where Winds Blow.
-	whereWindsBlowNoBonemealGrass = true
 	#A worn backpack adds its slots to your inventory and can't be taken off while it holds items. Requires Reliable Backpacks.
 	backpackInventoryRows = true
 	#Removes the backpack item filter, so backpacks can hold any item. Requires Reliable Backpacks.
@@ -419,3 +417,7 @@
 		comfortSleepSeconds = 120
 		#Bathing in spring water gives Comfort instead of Regeneration. Requires Spelunkery.
 		springWaterComfort = true
+		#Spring water waterlogs blocks, hardens lava like water, and turns into regular water where it meets it.
+		springWaterActsLikeWater = true
+		#Ghasts spawn more often in Soul Sand Valleys.
+		frequentValleyGhasts = false

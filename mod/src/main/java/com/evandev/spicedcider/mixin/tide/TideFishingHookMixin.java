@@ -7,7 +7,13 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.moulberry.mixinconstraints.annotations.IfModLoaded;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -50,5 +56,14 @@ public class TideFishingHookMixin {
     @WrapOperation(method = "retrieve(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;)I", at = @At(value = "INVOKE", target = "Lcom/li64/tide/data/rods/BaitContents$Mutable;shrinkAll()V"))
     private void spicedcider$necromiumKeepsBait(BaitContents.Mutable contents, Operation<Void> original) {
         if (!TideHookEffects.keepsBait((TideFishingHook) (Object) this)) original.call(contents);
+    }
+
+    @WrapOperation(method = "selectCatch", at = @At(value = "INVOKE", target = "Lcom/li64/tide/util/TideUtils;getLootTable(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/server/MinecraftServer;)Lnet/minecraft/world/level/storage/loot/LootTable;"))
+    private LootTable spicedcider$lavaFallbackJunk(ResourceKey<LootTable> key, MinecraftServer server, Operation<LootTable> original) {
+        TideFishingHook hook = (TideFishingHook) (Object) this;
+        if (hook.level().getFluidState(hook.blockPosition()).is(FluidTags.LAVA)) {
+            key = ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("tide", "gameplay/fishing/junk_lava"));
+        }
+        return original.call(key, server);
     }
 }

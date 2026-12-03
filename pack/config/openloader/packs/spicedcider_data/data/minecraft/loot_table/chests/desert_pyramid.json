@@ -363,6 +363,72 @@
           "weight": 75
         }
       ]
+    },
+    {
+      "name": "spicedcider:food",
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 2
+      },
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "culturaldelights:beer",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "abnormals_delight:dune_platter",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "nomansland:honeyed_apple",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "neapolitan:dried_banana",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "random_sequence": "minecraft:chests/desert_pyramid"

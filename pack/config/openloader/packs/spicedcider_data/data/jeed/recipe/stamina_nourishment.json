@@ -1,0 +1,12 @@
+{
+  "type": "jeed:effect_provider",
+  "effect": "modest_meals:stamina_nourishment",
+  "providers": [
+    {
+      "tag": "spicedcider:food_tiers/prepared"
+    },
+    {
+      "tag": "spicedcider:food_tiers/meal"
+    }
+  ]
+}

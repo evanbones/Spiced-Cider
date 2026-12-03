@@ -275,7 +275,6 @@
       "create:mechanical_drill",
       "create:mechanical_harvester",
       "create:tree_fertilizer",
-      "create:train_door",
       "create:track",
       "create:railway_casing",
       "create:schedule",
@@ -323,9 +322,7 @@
       "create:netherite_diving_boots",
       "create:andesite_bars",
       "create:andesite_ladder",
-      "create:copper_door",
       "create:brass_door",
-      "create:andesite_door",
       "create:builders_tea",
       "create:tea",
       "create:nozzle",
@@ -555,6 +552,14 @@
     "action": "remove_enchantment",
     "enchantments": [
       "create:potato_recovery"
+    ]
+  },
+  {
+    "action": "remove",
+    "items": [
+      "create:rose_quartz",
+      "create:polished_rose_quartz",
+      "create:rose_quartz_block"
     ]
   }
 ]

@@ -28,6 +28,7 @@ import com.evandev.spicedcider.config.LogReconfiguration;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.compat.nomansland.NoMansLandCreate;
 import com.evandev.spicedcider.compat.create.BasinStirring;
+import com.evandev.spicedcider.compat.slimetime.SummonedSlimeColor;
 import com.evandev.spicedcider.compat.create.VaultInterface;
 import com.evandev.spicedcider.content.handler.BucketCapabilities;
 import com.evandev.spicedcider.compat.treeliable.ChopStamina;
@@ -183,6 +184,7 @@ public class SpicedCider {
         if (ModList.get().isLoaded("iteminteractions")) ItemInteractionsCompat.register(modEventBus);
         if (ModList.get().isLoaded("nomansland")) ExtinguishedTorches.register(modEventBus);
         if (ModList.get().isLoaded("create")) BasinStirring.register();
+        if (ModList.get().isLoaded("slime_time")) SummonedSlimeColor.register();
         if (ModList.get().isLoaded("create")) VaultInterface.register();
         if (ModList.get().isLoaded("treeliable") && ModList.get().isLoaded("modest_meals")) ChopStamina.register();
         modEventBus.addListener(EventPriority.HIGHEST, ChestCapabilities::register);
@@ -215,6 +217,7 @@ public class SpicedCider {
     private static void addSignBlocks(BlockEntityTypeAddBlocksEvent event) {
         event.modify(BlockEntityType.CAMPFIRE, ModFireBlocks.SULFUR_CAMPFIRE.get());
         if (FireVariantCompat.firePits) FirePitBlocks.addToBlockEntity(event);
+        if (ModList.get().isLoaded("chimes")) com.evandev.spicedcider.compat.chimes.RedBambooChimes.addToBlockEntity(event);
         if (ModBlocks.TWISTED_SIGN == null) return;
         event.modify(BlockEntityType.SIGN, ModBlocks.TWISTED_SIGN.get(), ModBlocks.TWISTED_WALL_SIGN.get());
         event.modify(BlockEntityType.HANGING_SIGN, ModBlocks.TWISTED_HANGING_SIGN.get(), ModBlocks.TWISTED_WALL_HANGING_SIGN.get());
@@ -229,11 +232,18 @@ public class SpicedCider {
         event.enqueueWork(BurlapCarpets::commonSetup);
         event.enqueueWork(ModMoltenMetals::registerInteractions);
         event.enqueueWork(com.evandev.spicedcider.content.stonegen.StoneGeneration::registerInteractions);
+        event.enqueueWork(com.evandev.spicedcider.compat.spelunkery.SpringWaterAsWater::registerInteractions);
         if (ModList.get().isLoaded("nomansland") && ModList.get().isLoaded("create")) {
             event.enqueueWork(NoMansLandCreate::registerOpenPipeEffects);
         }
         if (ModList.get().isLoaded("create")) {
             event.enqueueWork(com.evandev.spicedcider.compat.create.MouldSpouting::register);
+        }
+        if (ModList.get().isLoaded("create") && ModList.get().isLoaded("caverns_and_chasms")) {
+            event.enqueueWork(com.evandev.spicedcider.compat.create.rollerdoor.RollerDoorContraptions::register);
+        }
+        if (ModList.get().isLoaded("create") && BeamsCompat.isLoaded()) {
+            event.enqueueWork(com.evandev.spicedcider.compat.beams.BeamContraptions::register);
         }
         if (ModItems.CAST_IRON_BEAM != null) {
             event.enqueueWork(() -> BeamsContent.registerCastIron(ModItems.CAST_IRON_BEAM));
@@ -298,9 +308,6 @@ public class SpicedCider {
                 }
             }
         }
-        if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS && ModItems.MAIZE_BATTER != null) {
-            event.accept(ModItems.MAIZE_BATTER.get(), vis);
-        }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(ModItems.WORM.get(), vis);
             event.accept(ModItems.GRUB.get(), vis);
@@ -316,6 +323,7 @@ public class SpicedCider {
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.insertAfter(new ItemStack(Items.MAP), new ItemStack(ModItems.MAP_IN_A_BOTTLE.get()), vis);
+            event.insertAfter(new ItemStack(Items.SPYGLASS), new ItemStack(ModItems.HAND_LANTERN.get()), vis);
             event.insertAfter(new ItemStack(ModItems.MAP_IN_A_BOTTLE.get()), new ItemStack(ModItems.RUINED_PAGE.get()), vis);
             event.insertAfter(new ItemStack(ModItems.MAP_IN_A_BOTTLE.get()), new ItemStack(ModItems.SEED_POUCH.get()), vis);
             event.insertAfter(new ItemStack(ModItems.SEED_POUCH.get()), new ItemStack(ModItems.TRAVELERS_POUCH.get()), vis);
@@ -351,6 +359,7 @@ public class SpicedCider {
             event.accept(ModItems.CACAO_POD.get(), vis);
         }
         FireVariantCompat.addToTabs(event, vis);
+        if (ModList.get().isLoaded("chimes")) com.evandev.spicedcider.compat.chimes.RedBambooChimes.addToTabs(event, vis);
         ModDecoBlocks.addToTabs(event, vis);
         BurlapCarpets.addToTabs(event, vis);
         if (event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {
@@ -472,6 +481,11 @@ public class SpicedCider {
     private void registerPayloads(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(MOD_ID);
 
+        registrar.playToClient(
+                com.evandev.spicedcider.networking.RollerDoorPayload.TYPE,
+                com.evandev.spicedcider.networking.RollerDoorPayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> com.evandev.spicedcider.compat.create.rollerdoor.RollerDoorClientState.receive(payload))
+        );
         registrar.playToClient(
                 VoidTrailPayload.TYPE,
                 VoidTrailPayload.CODEC,

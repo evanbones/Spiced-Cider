@@ -84,6 +84,7 @@ public class SpicedCiderConfig {
     public static class Startup {
         public final ModConfigSpec.BooleanValue skeletonHealthNerf;
         public final ModConfigSpec.BooleanValue unifiedPetArmor;
+        public final ModConfigSpec.BooleanValue turtleHelmetAir;
         public final ModConfigSpec.BooleanValue torchflowerLight;
         public final ModConfigSpec.BooleanValue drinkIntoxication;
         public final ModConfigSpec.BooleanValue replaceFarmersDelightComfort;
@@ -105,6 +106,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("unifiedPetArmor"))
                     .translation("option.spicedcider.unifiedPetArmor")
                     .define("unifiedPetArmor", false);
+
+            turtleHelmetAir = builder
+                    .comment(tooltip("turtleHelmetAir"))
+                    .translation("option.spicedcider.turtleHelmetAir")
+                    .define("turtleHelmetAir", false);
 
             torchflowerLight = builder
                     .comment(tooltip("torchflowerLight"))
@@ -318,6 +324,8 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.IntValue comfortSoupMaxSeconds;
         public final ModConfigSpec.IntValue comfortSleepSeconds;
         public final ModConfigSpec.BooleanValue springWaterComfort;
+        public final ModConfigSpec.BooleanValue springWaterActsLikeWater;
+        public final ModConfigSpec.BooleanValue frequentValleyGhasts;
         public final ModConfigSpec.BooleanValue gravestoneStoreExperience;
         public final ModConfigSpec.BooleanValue gravestoneKeepAllExperience;
         public final ModConfigSpec.BooleanValue gravestoneExperienceDecay;
@@ -975,6 +983,15 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.springWaterComfort")
                     .define("springWaterComfort", false);
 
+            springWaterActsLikeWater = builder
+                    .comment(tooltip("springWaterActsLikeWater"))
+                    .translation("option.spicedcider.springWaterActsLikeWater")
+                    .define("springWaterActsLikeWater", false);
+            frequentValleyGhasts = builder
+                    .comment(tooltip("frequentValleyGhasts"))
+                    .translation("option.spicedcider.frequentValleyGhasts")
+                    .define("frequentValleyGhasts", false);
+
             builder.pop();
             builder.push("horses");
 
@@ -1099,6 +1116,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue inventoryModelRotation;
         public final ModConfigSpec.BooleanValue invertInventoryModelRotation;
         public final ModConfigSpec.BooleanValue musicToastPauseOnly;
+        public final ModConfigSpec.BooleanValue lowDurabilityWarning;
         public final ModConfigSpec.BooleanValue tealStaminaOverflow;
         public final ModConfigSpec.BooleanValue minimapMovesOverlays;
         public final ModConfigSpec.BooleanValue hideArmorBar;
@@ -1380,6 +1398,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("musicToastPauseOnly"))
                     .translation("option.spicedcider.musicToastPauseOnly")
                     .define("musicToastPauseOnly", false);
+
+            lowDurabilityWarning = builder
+                    .comment(tooltip("lowDurabilityWarning"))
+                    .translation("option.spicedcider.lowDurabilityWarning")
+                    .define("lowDurabilityWarning", true);
 
             minimapMovesOverlays = builder
                     .comment(tooltip("minimapMovesOverlays"))

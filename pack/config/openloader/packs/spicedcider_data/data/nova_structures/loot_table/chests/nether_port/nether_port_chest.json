@@ -527,6 +527,67 @@
           "weight": 20
         }
       ]
+    },
+    {
+      "name": "spicedcider:food",
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 2
+      },
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mynethersdelight:strider_stew",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bountifulfares:crimson_chow",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bountifulfares:warped_chow",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farmersdelight:nether_salad",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mynethersdelight:strider_slice",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mynethersdelight:hot_cream",
+          "weight": 1
+        }
+      ]
     }
   ],
   "functions": [

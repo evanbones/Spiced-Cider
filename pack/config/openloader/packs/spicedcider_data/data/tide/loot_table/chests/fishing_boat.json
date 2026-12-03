@@ -1,0 +1,130 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "min": 4.0,
+        "max": 6.0,
+        "type": "minecraft:uniform"
+      },
+      "bonus_rolls": 0.0,
+      "name": "main",
+      "entries": [
+        {
+          "name": "tide:cooked_fish",
+          "weight": 100,
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:cooked_salmon",
+          "weight": 80,
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:cooked_cod",
+          "weight": 80,
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:string",
+          "weight": 45,
+          "type": "minecraft:item"
+        },
+        {
+          "quality": 1,
+          "name": "minecraft:iron_nugget",
+          "weight": 30,
+          "type": "minecraft:item"
+        },
+        {
+          "quality": 1,
+          "functions": [
+            {
+              "damage": {
+                "min": 0.4,
+                "max": 1.0,
+                "type": "minecraft:uniform"
+              },
+              "add": false,
+              "function": "minecraft:set_damage"
+            },
+            {
+              "conditions": [
+                {
+                  "chance": 0.7,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "options": "#minecraft:on_random_loot",
+              "function": "minecraft:enchant_randomly"
+            }
+          ],
+          "name": "minecraft:fishing_rod",
+          "weight": 12,
+          "type": "minecraft:item"
+        }
+      ]
+    },
+    {
+      "name": "spicedcider:food",
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 1
+      },
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "spicedcider:fish_sandwich",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "culturaldelights:fish_and_chips",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "culturaldelights:fish_taco",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tide:cooked_fish_slice",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

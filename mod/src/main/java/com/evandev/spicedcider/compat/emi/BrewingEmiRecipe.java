@@ -21,6 +21,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.fml.ModList;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
@@ -100,7 +101,11 @@ public class BrewingEmiRecipe extends BasicEmiRecipe {
                     if (ReliableRemoverCompat.isHiddenFromViewers(PotionContents.createItemStack(Items.POTION, potion))) return;
                     List<Map.Entry<Item, ModDataMaps.BrewingIngredient>> items = entry.getValue();
                     items.sort(Comparator.comparingInt(pair -> pair.getValue().potency()));
-                    List<Entry> entries = items.stream().map(pair -> new Entry(EmiStack.of(pair.getKey()), describe(pair.getValue()))).toList();
+                    Map<ModDataMaps.BrewingIngredient, List<EmiStack>> grouped = new LinkedHashMap<>();
+                    for (Map.Entry<Item, ModDataMaps.BrewingIngredient> pair : items) {
+                        grouped.computeIfAbsent(pair.getValue(), k -> new ArrayList<>()).addAll(variants(pair.getKey()));
+                    }
+                    List<Entry> entries = grouped.entrySet().stream().map(group -> new Entry(EmiIngredient.of(group.getValue()), describe(group.getKey()))).toList();
                     List<EmiStack> outputs = List.of(EmiStack.of(PotionContents.createItemStack(Items.POTION, potion)),
                             EmiStack.of(PotionContents.createItemStack(Items.SPLASH_POTION, potion)),
                             EmiStack.of(PotionContents.createItemStack(Items.LINGERING_POTION, potion)),
@@ -124,6 +129,13 @@ public class BrewingEmiRecipe extends BasicEmiRecipe {
         registry.addRecipe(new BrewingEmiRecipe(category, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "/brewing/lingering"), sample,
                 List.of(new Entry(EmiIngredient.of(LINGERING), Component.translatable("spicedcider.emi.brewing.lingering"))),
                 List.of(EmiStack.of(brewed(Items.LINGERING_POTION, Potions.SWIFTNESS, 0, 0))), null));
+    }
+
+    private static List<EmiStack> variants(Item item) {
+        List<EmiStack> stacks = new ArrayList<>();
+        stacks.add(EmiStack.of(item));
+        if (item == Items.SLIME_BALL && ModList.get().isLoaded("slime_time")) stacks.addAll(SlimeColorCraftingEmiRecipes.dyedBalls());
+        return stacks;
     }
 
     private static ItemStack brewed(Item item, Holder<Potion> potion, int seconds, int potency) {

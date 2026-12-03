@@ -1,5 +1,6 @@
 ### Added
 
+- A trophy item and Polyscrap in the anvil make a copy and keep the original (items in the spicedcider:polyscrap_duplicable tag).
 - Wind effects groundwork: wind clock, biome wind profiles, foliage profiles and direction-aware wind shelter.
 - Wind streaks: faint lines of moving air outdoors, never in water or in mirror and TV feeds.
 - Wind-swayed hanging lanterns and their chains (any chain); still in water.
@@ -53,9 +54,21 @@
 - Options: Disable Dynamic Meals, Standard Food Tiers (data-driven `food_tiers.json`), No Overeating.
 - `food_tiers.json`: `keep_health` tiers and fixed-length `bonuses` overrides.
 - Tool stats armor entries take `movement_speed` (per piece).
+- Hand Lanterns: a shuttered cast iron lantern that casts a beam of dynamic light where you look (needs LambDynamicLights).
+- Red Bamboo Wind Chimes and Carved Red Bamboo Wind Chimes (with Chimes and Abundant Atmosphere).
+- Turtle Helmet Air option: turtle shells give 30 extra air bubbles instead of Water Breathing, shown as green bubbles (ported from EquipMisc by ThePotatoArchivist).
+- Empty air bubbles and the bubble pop sound from newer versions.
+- Low Durability Warning option: action bar message and chime when equipment drops below 10% durability.
+- Spring Water Acts Like Water option: Spelunkery spring water waterlogs blocks, hardens lava and turns into water where it meets it.
+- Frequent Valley Ghasts option: ghasts spawn more often in Soul Sand Valleys.
+- Slimes summoned with a `spicedcider.slime_color.<colour>` tag take that colour, also in the EMI summoning preview.
+- Caverns & Chasms roller doors move with Create contraptions, roll open at elevator floors and train stations, and animate on contraptions.
+- Contraptions turning on a horizontal axis swap slabs and Clutter No More vertical slabs.
+- Onion Onion obsidian weeping awards `spicedcider:nether/crying_obsidian` to nearby players.
 
 ### Changed
 
+- Worn backpack rows also show in furnaces, stonecutters, anvils, looms and other workstations.
 - Map in a Bottle gives a random Overworld Cartographer's Quill from the generated list, plus `#spicedcider:map_in_a_bottle_extras` (mineshafts) and `#spicedcider:map_in_a_bottle_common` (buried treasure, ruined portals, weight 3); No Man's Land meeting point is in `pathfinder_excluded`.
 - Catwalks renamed to Platforms.
 - Ledge climbing costs half a stamina bolt.
@@ -63,7 +76,6 @@
 - Dragging the inventory player model turns it the way you drag.
 - Skeleton Tactics no longer speeds up skeletons' shots up close.
 - Pulled-out arrows go into a quiver first.
-- All hanging lanterns sway with Where Winds Blow.
 - Bountiful Fares hanging fruit has no collision.
 - Bone meal works on plain fruit leaves.
 - Quark chest search syncs with EMI's search.
@@ -75,9 +87,21 @@
 - Vent smoke visible from much further away.
 - Deep blue Abyss underwater fog that ends closer.
 - Pale garden fog and greyscale only gather around creaking hearts.
+- More geodes in blackstone deposits.
+- Rose quartz tile slabs and stairs renamed to Rose Gold.
+- Field Guide Notes only work while carrying a Field Guide.
+- No Man's Land Clear Residue is no longer edible.
+- The Sticky Grappling Hook is made with a Honey Bottle and looks like honey.
+- EMI brewing groups ingredients that brew the same.
 
 ### Fixed
 
+- No Man's Land pots honour Silk Touch properly, and player-placed pots lose their dungeon effects and never re-form.
+- Removed a click at the end of two Dried Deepsilt sounds.
+- No Man's Land icicles can be placed on any sturdy face.
+- Repeat-use on usable blocks works with Accurate Block Placement and a block item in either hand.
+- Mineshaft entrances skip themselves where they would cut into another structure.
+- Two-block wind chimes sway both halves from the same wind.
 - Generated per-structure Cartographer's Quills appear in the Tools & Utilities creative tab and are named "<Structure> Explorer Map".
 - No Diamond Grindstones option stops Spelunkery gem shards turning grindstones into diamond grindstones.
 - Distant lava in the Nether better matches nearby lava.
@@ -137,8 +161,24 @@
 - Every Compat Boatload boats of raft woods not using raft models.
 - Dispensers no longer put tools onto an empty Workstone.
 - Lunch Basket open/closed tooltip line is white instead of grey.
+- Pick-block on Bountiful Fares walnuts gives No Man's Land walnuts.
+- Monsters in pale gardens walk out.
+- Worn backpacks kept on death (Reliable Requiem) spill their contents.
+- Slime Time slime blocks, balls and boots showing duplicate crafting recipes in EMI; dyed slime balls get an EMI info page.
+- Broken tools working in Valhelsia post recipes, and tools that break there being destroyed instead of left broken.
+- Supplementaries quiver skeletons and random arrow loot using removed or blacklisted potions.
+- Tide lava fishing falling back to water junk.
+- Amendments torch fire using the last-used hand instead of the attacking hand.
+- Offgrid mixed slabs not rotating with Create contraptions and turntables.
+- EMI recipes and slime boot repairs that take slime balls show every Slime Time colour.
+- Vintage Beams anchors being skipped by contraptions; both ends of a beam now move together and rotate on disassembly.
+- Supplementaries wrench crashing on blocks without an item, like roller doors.
 
 ### Removed
 
+- Where Winds Blow compatibility (some of its effects are recreated in Cider Core now).
 - Non-suffocating leaves, no leaf spawns, localized boss sounds, private advancement messages, hidden own effect
   particles, and the chest-while-targeted reach check moved to Modulation.
+- Maize Batter, Bread Stairs and Rose Quartz Tile Wall.
+- Dimensional Tears' crying obsidian tooltip line.
+

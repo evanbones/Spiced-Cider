@@ -20,3 +20,5 @@ brightCageLanterns = true
 customWindowIcon = true
 #Item ids that lose their durability entirely and never wear out. Requires a restart.
 unbreakableItems = ["minecraft:brush", "supplementaries:wrench", "etcetera:chisel", "quark:trowel", "manual_labour:ladle", "manual_labour:pestle", "reliable_gliders:glider"]
+#Turtle shells give 30 extra air bubbles instead of 10 seconds of Water Breathing. Requires a restart.
+turtleHelmetAir = true

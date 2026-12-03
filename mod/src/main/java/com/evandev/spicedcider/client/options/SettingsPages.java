@@ -104,6 +104,7 @@ public final class SettingsPages {
                 sodium("sodium:general.attack_indicator", o.attackIndicator()),
                 sodium("sodium:general.autosave_indicator", o.showAutosaveIndicator()),
                 vanilla(o.notificationDisplayTime()),
+                configToggle("lowDurabilityWarning", SpicedCiderConfig.CLIENT.lowDurabilityWarning),
                 ModList.get().isLoaded("item_descriptions") ? ItemDescriptionsSettings.mode() : null,
                 ModList.get().isLoaded("vanillabackport") ? locatorBarStyle() : null));
         if (ModList.get().isLoaded("map_atlases")) {

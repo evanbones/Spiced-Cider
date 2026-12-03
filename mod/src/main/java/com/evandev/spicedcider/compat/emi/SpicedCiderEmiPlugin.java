@@ -23,6 +23,9 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
 
     @Override
     public void register(EmiRegistry registry) {
+        if (ModList.get().isLoaded("slime_time")) {
+            SlimeColorCraftingEmiRecipes.register(registry);
+        }
         if (SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.emiTappingCategory, false) && ModList.get().isLoaded("nomansland")) {
             TappingEmiRecipe.register(registry);
         }
@@ -49,9 +52,6 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
         }
         if (ModList.get().isLoaded("horseman")) {
             ComponentTransferringEmiRecipes.register(registry);
-        }
-        if (ModList.get().isLoaded("slime_time")) {
-            SlimeColorCraftingEmiRecipes.register(registry);
         }
         if (ModList.get().isLoaded("valhelsia_structures")) {
             ToolCraftingEmiRecipes.register(registry);

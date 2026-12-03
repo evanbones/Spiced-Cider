@@ -3,6 +3,7 @@ package com.evandev.spicedcider.content.worldgen;
 import com.evandev.spicedcider.registry.ModTreeFeatures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.SectionPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -17,10 +18,12 @@ import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.structures.MineshaftStructure;
 import org.jetbrains.annotations.Nullable;
@@ -30,6 +33,7 @@ public class MineshaftEntrance extends StructurePiece {
     private static final int TUNNEL_SEARCH_START = 3;
     private static final int TUNNEL_SEARCH_END = 22;
     private static final float HEADFRAME_CHANCE = 0.5F;
+    private static final int START_SCAN_RADIUS = 8;
 
     private final MineshaftStructure.Type type;
     private final int centerX;
@@ -41,6 +45,8 @@ public class MineshaftEntrance extends StructurePiece {
     @Nullable
     private final Direction tunnel;
     private final int tunnelLength;
+    @Nullable
+    private volatile Boolean blocked;
 
     private MineshaftEntrance(MineshaftStructure.Type type, int centerX, int centerZ, int bottom, int roomTop, int top,
                               Direction ladderWall, @Nullable Direction tunnel, int tunnelLength) {
@@ -144,6 +150,7 @@ public class MineshaftEntrance extends StructurePiece {
     @Override
     public void postProcess(WorldGenLevel level, StructureManager structureManager, ChunkGenerator generator,
                             RandomSource chunkRandom, BoundingBox box, ChunkPos chunkPos, BlockPos pivot) {
+        if (isBlocked(level)) return;
         RandomSource random = RandomSource.create(Mth.getSeed(centerX, bottom, centerZ));
         BlockState planks = type.getPlanksState();
         BlockState log = type.getWoodState();
@@ -177,6 +184,46 @@ public class MineshaftEntrance extends StructurePiece {
         } else {
             buildHeadframe(level, box, planks, log, ladder, ladderPos);
         }
+    }
+
+    private boolean isBlocked(WorldGenLevel level) {
+        Boolean cached = blocked;
+        if (cached == null) {
+            cached = overlapsOtherStructure(level);
+            blocked = cached;
+        }
+        return cached;
+    }
+
+    private boolean overlapsOtherStructure(WorldGenLevel level) {
+        BoundingBox self = getBoundingBox();
+        int ecx = SectionPos.blockToSectionCoord(centerX);
+        int ecz = SectionPos.blockToSectionCoord(centerZ);
+        int reach = Math.max(
+                Math.max(ecx - SectionPos.blockToSectionCoord(self.minX()), SectionPos.blockToSectionCoord(self.maxX()) - ecx),
+                Math.max(ecz - SectionPos.blockToSectionCoord(self.minZ()), SectionPos.blockToSectionCoord(self.maxZ()) - ecz));
+        int radius = Math.max(0, START_SCAN_RADIUS - reach);
+        for (int x = ecx - radius; x <= ecx + radius; x++) {
+            for (int z = ecz - radius; z <= ecz + radius; z++) {
+                for (StructureStart start : level.getChunk(x, z, ChunkStatus.STRUCTURE_STARTS).getAllStarts().values()) {
+                    if (!start.isValid() || !start.getBoundingBox().intersects(self) || isOwnStart(start)) continue;
+                    for (StructurePiece piece : start.getPieces()) {
+                        if (piece.getBoundingBox().intersects(self)) return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    private boolean isOwnStart(StructureStart start) {
+        for (StructurePiece piece : start.getPieces()) {
+            if (piece == this || piece instanceof MineshaftEntrance other
+                    && other.centerX == centerX && other.centerZ == centerZ && other.bottom == bottom) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void buildTunnelTop(WorldGenLevel level, BoundingBox box, RandomSource random, BlockState planks,

@@ -12,6 +12,12 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class ModSounds {
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, SpicedCider.MOD_ID);
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> HAND_LANTERN_TOGGLE = SOUNDS.register("item.hand_lantern.toggle",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "item.hand_lantern.toggle")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> HUD_BUBBLE_POP = SOUNDS.register("ui.hud.bubble_pop",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "ui.hud.bubble_pop")));
+
     public static final DeferredHolder<SoundEvent, SoundEvent> PLAYER_DEATH = SOUNDS.register("music.death.death1",
             () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "music.death.death1")));
 

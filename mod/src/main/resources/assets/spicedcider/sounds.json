@@ -435,5 +435,20 @@
       "spicedcider:entity/wildfire/shield_break2",
       "spicedcider:entity/wildfire/shield_break3"
     ]
+  },
+  "item.hand_lantern.toggle": {
+    "category": "player",
+    "subtitle": "subtitles.spicedcider.item.hand_lantern.toggle",
+    "sounds": [
+      "spicedcider:item/hand_lantern/toggle1",
+      "spicedcider:item/hand_lantern/toggle2",
+      "spicedcider:item/hand_lantern/toggle3"
+    ]
+  },
+  "ui.hud.bubble_pop": {
+    "subtitle": "subtitles.spicedcider.ui.hud.bubble_pop",
+    "sounds": [
+      "spicedcider:ui/hud/hud_bubble"
+    ]
   }
 }

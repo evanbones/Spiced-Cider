@@ -6,6 +6,7 @@ import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.compat.beams.BeamsCompat;
 import com.evandev.spicedcider.compat.beams.BeamsContent;
 import com.evandev.spicedcider.compat.create.CreateItems;
+import com.evandev.spicedcider.content.item.HandLanternItem;
 import com.evandev.spicedcider.content.item.CrudeBowItem;
 import com.evandev.spicedcider.content.item.MapInABottleItem;
 import com.evandev.spicedcider.content.item.BalloonItem;
@@ -16,7 +17,6 @@ import com.evandev.spicedcider.content.item.PocketJukeboxItem;
 import com.evandev.spicedcider.content.item.RuinedPageItem;
 import com.evandev.spicedcider.content.item.LootPouchItem;
 import com.evandev.spicedcider.compat.architectspalette.ArchitectsPaletteCompat;
-import com.evandev.spicedcider.compat.bountifulfares.BountifulFaresCompat;
 import com.evandev.spicedcider.compat.farmersdelight.FarmersDelightCompat;
 import com.evandev.spicedcider.compat.tide.TideCompat;
 import net.minecraft.core.Direction;
@@ -121,6 +121,8 @@ public class ModItems {
             () -> new BlockItem(ModBlocks.CAST_IRON_BLOCK.get(), new Item.Properties()));
     public static final DeferredItem<Item> CAST_IRON_SHEET = ITEMS.register("cast_iron_sheet",
             () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> HAND_LANTERN = ITEMS.register("hand_lantern",
+            () -> new HandLanternItem(new Item.Properties().stacksTo(1).component(ModDataComponents.LIT, false)));
     @Nullable
     public static final DeferredItem<Item> CAST_IRON_BEAM = BeamsCompat.isLoaded()
             ? ITEMS.register("cast_iron_beam", BeamsContent::castIronBeam)
@@ -223,6 +225,9 @@ public class ModItems {
         if (ModList.get().isLoaded("supplementaries") && ModList.get().isLoaded("farmersdelight")) {
             com.evandev.spicedcider.compat.supplementaries.CanvasWaySigns.register(ITEMS);
         }
+        if (ModList.get().isLoaded("chimes")) {
+            com.evandev.spicedcider.compat.chimes.RedBambooChimes.registerItems(ITEMS);
+        }
         if (ModList.get().isLoaded("boatload") && ModList.get().isLoaded("blueprint") && ModList.get().isLoaded("infernalexp")) {
             LUMINOUS_BOATS.addAll(com.evandev.spicedcider.compat.boatload.LuminousBoats.register(ITEMS));
         }
@@ -246,10 +251,6 @@ public class ModItems {
     public static final DeferredItem<BlockItem> PASSION_FRUIT_CRATE = ModBlocks.PASSION_FRUIT_CRATE != null ? ITEMS.registerSimpleBlockItem(ModBlocks.PASSION_FRUIT_CRATE) : null;
     @Nullable
     public static final DeferredItem<BlockItem> PUFFBALL_MUSHROOM_CRATE = ModBlocks.PUFFBALL_MUSHROOM_CRATE != null ? ITEMS.registerSimpleBlockItem(ModBlocks.PUFFBALL_MUSHROOM_CRATE) : null;
-    @Nullable
-    public static final DeferredItem<Item> MAIZE_BATTER = BountifulFaresCompat.isLoaded()
-            ? ITEMS.register("maize_batter", () -> new Item(new Item.Properties()))
-            : null;
     @Nullable
     public static final DeferredItem<Item> BEASTLY_TABLET = tablet("beastly");
     @Nullable

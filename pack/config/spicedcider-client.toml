@@ -48,11 +48,13 @@
 	#Immersive Overlays panels on the right move down for a bigger Map Atlases minimap and up when no minimap is on the right. Assumes their positions are set for a minimap at 100%.
 	minimapMovesOverlays = true
 	#The name of the playing song only shows in the pause and options menus, not when a new song starts.
-	musicToastPauseOnly = true
+	musicToastPauseOnly = false
 	#The first time the game starts, a welcome screen offers a Quality or Fast graphics preset before the title screen.
 	firstLaunchScreen = true
 	#Sunlight shining into water casts shifting ripples of light across the bottom. Brightest at midday in shallow water, faint by moonlight, and absent where the sky can't reach.
 	waterCaustics = true
+	#A message and a chime when a tool or piece of armour is about to break.
+	lowDurabilityWarning = true
 
 [vista]
 	#Applies performance fixes to Vista's mirror/TV reflection rendering (better culling, better shared-states, re-render throttling). Requires Vista (obviously).
@@ -197,7 +199,7 @@
 
 [windfx]
 	#Plants and leaves are animated by the wind on the graphics card. Needed for foliage motion, shimmer, tint and pushing.
-	foliageWind = false
+	foliageWind = true
 	#Adds foliage wind animation to the optimised terrain renderer.
 	foliageWindOnSodium = true
 	#Grass, plants and leaves sway in the wind.
@@ -257,19 +259,19 @@
 	# Range: 0.0 ~ 1.0
 	foliageTintScale = 0.25
 	#Players, mobs, explosions and sweeping attacks push plants aside.
-	foliagePush = false
+	foliagePush = true
 	#How far plants are pushed aside.
 	# Default: 1.0
 	# Range: 0.0 ~ 3.0
 	foliagePushScale = 1.0
 	#Hanging lanterns and their chains swing in the wind.
-	lanternSwing = false
+	lanternSwing = true
 	#How far hanging lanterns swing.
 	# Default: 1.0
 	# Range: 0.0 ~ 3.0
 	lanternSwingScale = 1.0
 	#Banners wave and ripple in the wind.
-	bannerFlapping = false
+	bannerFlapping = true
 	#Banners further away than this many blocks hang still.
 	# Default: 64
 	# Range: 8 ~ 256
@@ -295,7 +297,7 @@
 	# Range: 0.0 ~ 3.0
 	bannerChurnScale = 0.65
 	#Faint streaks of moving air drift by outdoors when it is windy.
-	airStreaks = false
+	airStreaks = true
 	#How many wind streaks appear.
 	# Default: 0.5
 	# Range: 0.0 ~ 4.0

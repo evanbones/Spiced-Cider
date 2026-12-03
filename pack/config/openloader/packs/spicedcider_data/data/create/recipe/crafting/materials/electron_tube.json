@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "c:gems/cinnabar"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "N": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "F",
+    "Q",
+    "N"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create:electron_tube"
+  }
+}

@@ -36,7 +36,7 @@ on the following ideas:
 ## Art
 
 [Baileybun](https://modrinth.com/user/Baileybun) is the main artist for Spiced Cider. Loading screen and logo created by 
-DayTheMagpie. Additional textures contributed by [RareSauce](https://modrinth.com/user/RareSauce) and Esther (@thewillingknight_).
+DayTheMagpie. Additional textures contributed by [RareSauce](https://modrinth.com/user/RareSauce), Crabbarition, and Esther (@thewillingknight_).
 
 ## Mod Credits
 
@@ -85,7 +85,7 @@ DayTheMagpie. Additional textures contributed by [RareSauce](https://modrinth.co
 - [CamKablam](https://modrinth.com/user/CamKablam): Additional shutter textures
 - Kevin (@proxillus): Pear textures/model
 
-**Special thanks to the following people for their help in the development of this pack.**
+**Special thanks to the following people for their help in the development of this pack!**
 
 - [Baileybun](https://modrinth.com/user/Baileybun)
 - [RareSauce](https://modrinth.com/user/RareSauce)

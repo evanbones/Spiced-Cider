@@ -1,15 +1,12 @@
 {
   "id": "spicedcider:rose_quartz_blocks",
   "type": "remi:group",
-  "name": "Rose Quartz",
+  "name": "Rose Gold Tiles",
   "priority": 10,
   "contents": [
-    "create:rose_quartz_block",
     "create:rose_quartz_tiles",
-    "create:small_rose_quartz_tiles",
     "spicedcider:rose_quartz_tile_stairs",
     "spicedcider:rose_quartz_tile_slab",
-    "spicedcider:rose_quartz_tile_wall",
     "clutternomore:spicedcider/vertical_rose_quartz_tile_slab",
     "clutternomore:spicedcider/rose_quartz_tile_step"
   ],

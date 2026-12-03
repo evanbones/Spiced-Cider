@@ -191,6 +191,32 @@
           "condition": "minecraft:random_chance"
         }
       ]
+    },
+    {
+      "name": "spicedcider:food",
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 1
+      },
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "spicedcider:seafood_chowder",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farmersdelight:kelp_roll",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bountifulfares:sea_salad",
+          "weight": 2
+        }
+      ]
     }
   ]
 }

@@ -5,7 +5,7 @@
 	max_connected_size = 8
 	#Makes connected tvs just have a square aspect ratio. If you set to false cassettes will be stretched and will look worse as a result
 	square_aspect_ratio = true
-	#Whether TVs should consume Forge energy (NeoForge only).
+	#Whether TVs and projectors should consume Forge energy
 	consume_energy = false
 	#Energy consumption rate per tick when TV is powered and has a cassette.
 	# Default: 20
@@ -65,3 +65,7 @@
 	# Default: 53.13010025024414
 	# Range: 1.0 ~ 90.0
 	fov = 53.13010025024414
+	#Image projecting range, in blocks
+	# Default: 28
+	# Range: 1 ~ 64
+	max_range = 28

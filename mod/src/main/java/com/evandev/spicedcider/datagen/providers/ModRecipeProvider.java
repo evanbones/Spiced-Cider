@@ -55,7 +55,7 @@ public class ModRecipeProvider extends RecipeProvider {
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ModItems.STICKY_GRAPPLING_HOOK.get())
                 .requires(ModItems.GRAPPLING_HOOK.get())
-                .requires(Items.SLIME_BALL)
+                .requires(Items.HONEY_BOTTLE)
                 .unlockedBy("has_grappling_hook", has(ModItems.GRAPPLING_HOOK.get()))
                 .save(grapplingOutput);
 

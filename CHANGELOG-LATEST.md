@@ -1,5 +1,6 @@
 ### Added
 
+- Polyscrap in an anvil copies trophy items like trim templates, music discs, banner patterns, sherds, and tapes.
 - Luminous Boats, with chest, furnace and large versions.
 - Torches can be put out with a shovel or by explosions again. Sulfur, Glowlight, and Cupric Torches can be put
   out/relit too.
@@ -53,11 +54,24 @@
 - Fish Sandwich, Ham and Cheese Sandwich, Grilled Cheese and Jam Toast.
 - No Man's Delight: venison, horse and Billhook Bass dishes, Pesto Pizza, S'mores and more.
 - Pies, tarts and cakes are baked in an Oven.
-- Clear Residue brews a Clear Potion like Nether Wart.
+- Clear Residue brews a Clear Potion like Nether Wart and is no longer edible.
 - Lunch Basket advancement.
+- Hand Lanterns: light up wherever you look; made from a Lantern and Cast Iron Nuggets.
+- Red Bamboo Wind Chimes, which can be carved with an Axe like regular Bamboo Wind Chimes.
+- Empty air bubbles and the bubble pop sound from newer versions.
+- Change of Cart.
+- A Field Guide entry for the Living Pot.
+- Saplings can be crafted into Sticks, except Azaleas, Mangrove Propagules, Coconuts and Avocado Pits.
+- Low Durability Warning: a message and chime when a tool or piece of armour is about to break.
+- A Field Guide entry for Huge Glow Shrooms.
+- Copper, Bronze and Steel Sliding Doors, which open by themselves when an Elevator stops at a floor.
+- An advancement for making Obsidian cry by chopping Onions next to it.
 
 ### Changed
 
+- Spyglasses can be crushed for copper nuggets, like compasses.
+- A worn backpack's rows also show in furnaces, stonecutters, anvils, looms and other workstations.
+- Engineer's Wrenches can sneak-pick up taps and copper pipes.
 - Maps in a Bottle can lead to any Overworld landmark that has an explorer map.
 - Meeting points no longer have an explorer map.
 - Sulfur cave pools are filled with spring water.
@@ -74,7 +88,8 @@
 - Hammering Flux Ore or Diamond Ore on a Workstone gives Rough Flux or Rough Diamond.
 - Chutes are made from Cast Iron.
 - Honey Bread, Pumpkin Bread, Pumpkin Pie, and all eggs use matching textures.
-- Bread is now a Bread Loaf (with the Rustic Loaf's look) that cuts into 4 Bread Slices; sandwiches, burgers and toast use Bread Slices.
+- Bread is now a Bread Loaf (with the Rustic Loaf's look) that cuts into 4 Bread Slices; sandwiches, burgers and toast
+  use Bread Slices.
 - Toasts is now Toast; Buttered, Avocado and Jam Toast are spread on it.
 - All sandwiches share one art style.
 - Pizzas have new art.
@@ -117,8 +132,8 @@
   or cacao counts for Green Thumb.
 - Shipping Containers are grouped in EMI.
 - Sticky things are made with Honey Bottles or Snail Goo instead of slime: Sticky Pistons, Super Glue, Stickers, Package
-  Frogports, and Glowsticks, and Chassis sides are made sticky with them too.
-- Sticky Pistons, Super Glue, Stickers, and sticky Chassis faces look like honey instead of slime.
+  Frogports, Glowsticks, Sticky Grappling Hooks and Atlases, and Chassis sides are made sticky with them too.
+- Sticky Pistons, Super Glue, Stickers, Sticky Grappling Hooks, and sticky Chassis faces look like honey instead of slime.
 - Ashroot furniture, beehives, ladders, bookshelves, pickets, trellises, windows, shelves, posts, signs and boats match
   the paler Ashroot planks.
 - New inventory sprites for every wooden sled (thanks, RareSauce!).
@@ -129,8 +144,8 @@
 - Falling water no longer throws off clouds of spray droplets.
 - Every trapdoor is made from 6 of its material and makes 6, including iron, gold, steel, stone and tooth trapdoors.
 - Metal bars are made in the Stonecutter, 4 from each ingot.
-- Copper building blocks are cheap: 4 Copper Ingots make 4 Copper Blocks, Chiseled Copper is the 9-ingot storage block, and
-  copper blocks swap 1:1 in the Stonecutter.
+- Copper building blocks are cheap: 4 Copper Ingots make 4 Copper Blocks, Chiseled Copper is the 9-ingot storage block,
+  and copper blocks swap 1:1 in the Stonecutter.
 - Copper Golems drop 1 Copper Ingot.
 - The Salt of the Earth advancement is now Black Powder, for crafting Gunpowder.
 - Chest filtering visuals are less dark and support prefixes (`@` for mod, `#` for tag, `$` for tooltip, `-` to
@@ -146,7 +161,8 @@
 - Structure chests no longer have tools, weapons, or armour (raw materials instead), metals come as raw ore,
   and ruined portals no longer have obsidian.
 - Loot that used to have enchanted books, fishing included, has tablets instead.
-- New stack groups for dirt, citrine, onyx, metal, sandstone, quartz, obsidian, nether brick, packed ice, amber and other building block families.
+- New stack groups for dirt, citrine, onyx, metal, sandstone, quartz, obsidian, nether brick, packed ice, amber and
+  other building block families.
 - Valkyrium armor: every piece gives 5% speed (was 25% on leggings and boots only).
 - Valkyrium tools and weapons hit 2 harder while sprinting.
 - Oases are much smaller.
@@ -164,11 +180,44 @@
 - Fruit Salad takes Spongekin slices.
 - Anyone Can Cook is for eating a Meal; Master Chef is for eating every grand Meal.
 - Drinks give one effect at level I: teas give Invigorated and cure their effects, cocktails and juices give Speed,
-  Elderberry Wine and Maple Mead a short Regeneration.
+  Elderberry Wine and Maple Mead short Regeneration.
 - Only golden apples and golden eggs raise max stamina.
+- Rose Quartz Tiles are now Rose Gold Tiles, stonecut from Rose Gold blocks or crafted from Rose Gold Sheets.
+- The Rose Quartz Lamp is now a Rose Gold Lamp, made from Tin and Rose Gold Ingots.
+- Electron Tubes are made from Flux, Quartz, and an Iron Sheet.
+- Diamond Lamps craft 4.
+- Packed Dirt crafts into Polished Packed Dirt, which crafts into Dirt Bricks.
+- The dirt family converts in the Stonecutter.
+- Block of Powdery Cane is grouped with the other Powdery Cane blocks.
+- Wind chimes are made with a Bronze Plate instead of a slab or Iron Ingot, and have bronze tops.
+- New wind chime item sprites (thanks, crabbarition!).
+- Turtle Shells give 30 extra air bubbles instead of Water Breathing (ported from EquipMisc by ThePotatoArchivist).
+- Field Guide Notes only work while you carry a Field Guide.
+- Pulse Repeaters, Pulse Extenders and Pulse Timers use a Gold Sheet instead of a Steel Sheet.
+- Icicles can be placed under or on top of any solid block, not just ice.
+- Bearing tops look like honey instead of slime.
+- Spring water waterlogs blocks, hardens lava like water, and turns into regular water where it meets it.
+- Ghasts are more common in Soul Sand Valleys and always drop at least one Ghast Tear.
+- The Adventure, Husbandry, Industry and Nether advancement tabs branch out from the middle, so they fit on one screen.
+- Structure chests have more meals and food that suit the place (ice cream in ice boxes, rum on shipwrecks, s'mores at
+  camps, and so on).
+- Atlases can hold any number of maps.
+- Wax Brushes can be repaired with Honeycomb, and Glue Brushes with Honey Bottles or Snail Goo.
+- Summoning a Slime with dyed Slime Balls gives a Slime of that colour.
+- Oozing Potions can be brewed with any colour of Slime Block.
+- Roller Doors move with contraptions and roll open when an Elevator stops at a floor.
+- Slabs turn into vertical slabs, and back, when a contraption turns them on their side.
+- Crying Obsidian is grouped with Obsidian in the recipe viewer.
 
 ### Fixed
 
+- Re-forming dungeon pots no longer drop endless pots when broken with Rose Gold tools.
+- Pots you place yourself no longer re-form or release dungeon potions, silverfish, or slimes when broken.
+- Nourishment only appears once in EMI.
+- Dried Deepsilt no longer clicks at the end of its break, place and step sounds.
+- The Ancient Bronze Mask can no longer be trimmed.
+- Holding use on a mortar (and other usable blocks) keeps working with a block in the other hand.
+- Mineshaft entrances no longer cut into desert temples or other structures.
 - Every structure's Cartographer's Quill now shows in the creative inventory and turns up when you search "explorer".
 - Rough diamond shards no longer turn grindstones into diamond grindstones.
 - Distant lava in the Nether no longer turns a different shade of orange.
@@ -270,9 +319,28 @@
 - Walking out of a sit no longer sits you back down when you stop.
 - Dispensers no longer put tools onto an empty Workstone.
 - Abandoned camps no longer give maps to Trial Chambers or Woodland Mansions.
+- Pick-blocking walnuts on walnut trees gives the right walnuts.
+- Backpacks kept on death drop their contents instead of keeping them.
+- The Slime Sling snapping silently.
+- Slime blocks, slime balls and Slime Boots showing every recipe twice in the recipe viewer.
+- Slime Ball description; dyed slime balls now have one too.
+- An unused sticky crafting tag showing in the recipe viewer.
+- Broken tools being destroyed when used to craft posts.
+- Skeletons shooting removed Arrows of Stasis.
+- Lily pads and sticks being fished out of lava.
+- Torches in the offhand sometimes setting mobs on fire.
+- Mixed double slabs not turning with bearings and turntables.
+- Fluid pipes breaking with copper particles.
+- Pumps not pulling molten metal out of a Basin.
+- Recipes that take Slime Balls, like Bouncers, Magma Cream and Slime Boot repairs, only showing green ones in the recipe viewer.
+- Rotating a Roller Door with a Wrench crashing the game.
+- Pistons and contraptions passing straight through Roller Doors.
+- Beams being left behind by contraptions, or ending up in the wrong place after rotating.
 
 ### Removed
 
+- Music Disc Copies; Polyscrap in an anvil now copies the real disc.
+- Where Winds Blow and toucanLib; wind sway, banners, lanterns, and air streaks are built into Cider Core.
 - Dynamic meals (soups, pizzas, sandwiches, jams, and the rest).
 - Ebullience.
 - Rustic Loaf (Bread Loaf replaces it).
@@ -293,3 +361,11 @@
 - Saltpeter.
 - Leapers and Leapies, along with their spores, spore barrels and heads.
 - Moss Paste and Midori blocks.
+- Rose Quartz, Polished Rose Quartz, Rose Quartz Blocks, Small Rose Quartz Tiles.
+- Billhook Bass slices, Billhook Bass Rolls and Billhook Bass with Eggs.
+- Maize Bread, Honey Bread, Banana Bread, Pumpkin Bread, Squashberry Bread, Bread Blocks, and Bread Stairs.
+- Hollow Powdery Cane.
+- Architect's Palette info pages for hadaline and abyssaline.
+- Glass Wind Bells.
+- Cooking Resin into Slime Balls.
+- The "Dripping with a mysterious fluid" tooltip on Crying Obsidian.

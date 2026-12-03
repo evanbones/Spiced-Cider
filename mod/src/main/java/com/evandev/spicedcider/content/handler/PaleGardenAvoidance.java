@@ -4,6 +4,7 @@ import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.content.worldgen.PaleGarden;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -25,7 +26,10 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.EnumSet;
+import java.util.List;
 
 @EventBusSubscriber(modid = SpicedCider.MOD_ID)
 public class PaleGardenAvoidance {
@@ -33,7 +37,12 @@ public class PaleGardenAvoidance {
             ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "ignores_pale_garden_avoidance"));
 
     private static final int CHECK_INTERVAL = 10;
-    private static final int EXIT_SEARCH_RADIUS = 12;
+    private static final int EXIT_SEARCH_RADIUS = 16;
+    private static final int EXIT_SEARCH_HEIGHT = 3;
+    private static final int MAX_EXIT_CANDIDATES = 24;
+    private static final int MAX_PATH_ATTEMPTS = 6;
+    private static final double MIN_PARTIAL_GAIN = 4.0;
+    private static final int EXIT_CLEARANCE = 1;
 
     public static boolean enabled() {
         return SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.paleGardenMonsterAvoidance, false);
@@ -111,20 +120,17 @@ public class PaleGardenAvoidance {
             }
             this.cooldown = reducedTickDelay(20);
             if (this.mob.isPassenger() || this.mob.isLeashed() || !affects(this.mob) || !inPaleGarden(this.mob)) return false;
-            BlockPos exit = findExit();
-            if (exit == null) return false;
-            this.path = this.mob.getNavigation().createPath(exit, 1);
-            return this.path != null;
+            this.path = findExitPath();
+            if (this.path == null) {
+                this.cooldown = reducedTickDelay(100);
+                return false;
+            }
+            return true;
         }
 
         @Override
         public boolean canContinueToUse() {
-            return !this.mob.getNavigation().isDone() && inPaleGarden(this.mob) && affects(this.mob);
-        }
-
-        @Override
-        public void start() {
-            this.mob.getNavigation().moveTo(this.path, SPEED);
+            return !this.mob.getNavigation().isDone() && affects(this.mob);
         }
 
         @Override
@@ -132,30 +138,81 @@ public class PaleGardenAvoidance {
             this.path = null;
         }
 
-        private BlockPos findExit() {
+        @Override
+        public void start() {
+            this.mob.getNavigation().moveTo(this.path, SPEED);
+        }
+
+
+        private Path findExitPath() {
             Level level = this.mob.level();
             BlockPos pos = this.mob.blockPosition();
             int quartX = QuartPos.fromBlock(pos.getX());
             int quartY = QuartPos.fromBlock(pos.getY());
             int quartZ = QuartPos.fromBlock(pos.getZ());
+            List<long[]> ring = new ArrayList<>();
+            int attempts = 0;
+            Path partial = null;
+            double partialGain = MIN_PARTIAL_GAIN;
             for (int radius = 1; radius <= EXIT_SEARCH_RADIUS; radius++) {
-                BlockPos best = null;
-                double bestDistance = Double.MAX_VALUE;
+                ring.clear();
                 for (int dx = -radius; dx <= radius; dx++) {
                     for (int dz = -radius; dz <= radius; dz++) {
                         if (Math.max(Math.abs(dx), Math.abs(dz)) != radius) continue;
-                        for (int dy = -1; dy <= 1; dy++) {
-                            if (isPaleGardenQuart(level, quartX + dx, quartY + dy, quartZ + dz)) continue;
-                            BlockPos candidate = new BlockPos(QuartPos.toBlock(quartX + dx) + 2, QuartPos.toBlock(quartY + dy) + 2, QuartPos.toBlock(quartZ + dz) + 2);
-                            double distance = candidate.distSqr(pos);
-                            if (distance < bestDistance) {
-                                bestDistance = distance;
-                                best = candidate;
-                            }
+                        for (int dy = -EXIT_SEARCH_HEIGHT; dy <= EXIT_SEARCH_HEIGHT; dy++) {
+                            int qx = quartX + dx, qy = quartY + dy, qz = quartZ + dz;
+                            if (!level.hasChunk(QuartPos.toSection(qx), QuartPos.toSection(qz))) continue;
+                            if (isPaleGardenQuart(level, qx, qy, qz) || nearPaleGarden(level, qx, qy, qz)) continue;
+                            ring.add(new long[]{(long) dx * dx + (long) dy * dy * 4 + (long) dz * dz, qx, qy, qz});
                         }
                     }
                 }
-                if (best != null) return best;
+                ring.sort(Comparator.comparingLong(entry -> entry[0]));
+                int checked = 0;
+                for (long[] entry : ring) {
+                    BlockPos standable = standableIn(level, (int) entry[1], (int) entry[2], (int) entry[3]);
+                    if (standable != null) {
+                        Path candidate = this.mob.getNavigation().createPath(standable, 0);
+                        if (candidate != null && candidate.canReach()) return candidate;
+                        if (candidate != null && candidate.getEndNode() != null) {
+                            double gain = Math.sqrt(pos.distSqr(standable)) - Math.sqrt(candidate.getEndNode().asBlockPos().distSqr(standable));
+                            if (gain > partialGain) {
+                                partialGain = gain;
+                                partial = candidate;
+                            }
+                        }
+                        if (++attempts >= MAX_PATH_ATTEMPTS) return partial;
+                    }
+                    if (++checked >= MAX_EXIT_CANDIDATES) break;
+                }
+            }
+            return partial;
+        }
+
+        private static boolean nearPaleGarden(Level level, int quartX, int quartY, int quartZ) {
+            for (int dx = -EXIT_CLEARANCE; dx <= EXIT_CLEARANCE; dx++) {
+                for (int dz = -EXIT_CLEARANCE; dz <= EXIT_CLEARANCE; dz++) {
+                    if ((dx != 0 || dz != 0) && isPaleGardenQuart(level, quartX + dx, quartY, quartZ + dz)) return true;
+                }
+            }
+            return false;
+        }
+
+        private BlockPos standableIn(Level level, int quartX, int quartY, int quartZ) {
+            BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+            int baseX = QuartPos.toBlock(quartX), baseY = QuartPos.toBlock(quartY), baseZ = QuartPos.toBlock(quartZ);
+            for (int y = baseY; y < baseY + 4; y++) {
+                for (int x = baseX; x < baseX + 4; x++) {
+                    for (int z = baseZ; z < baseZ + 4; z++) {
+                        cursor.set(x, y - 1, z);
+                        if (!level.getBlockState(cursor).isFaceSturdy(level, cursor, Direction.UP)) continue;
+                        cursor.set(x, y, z);
+                        if (!level.getBlockState(cursor).getCollisionShape(level, cursor).isEmpty() || !level.getFluidState(cursor).isEmpty()) continue;
+                        cursor.set(x, y + 1, z);
+                        if (!level.getBlockState(cursor).getCollisionShape(level, cursor).isEmpty()) continue;
+                        return new BlockPos(x, y, z);
+                    }
+                }
             }
             return null;
         }

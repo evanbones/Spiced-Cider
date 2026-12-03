@@ -1,0 +1,81 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slime_time"
+    }
+  ],
+  "type": "modestmagic:summoning",
+  "base": {
+    "item": "minecraft:water_bucket"
+  },
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:slime_ball",
+      "components": {
+        "slime_time:dyed_color": "black"
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:slime_ball",
+      "components": {
+        "slime_time:dyed_color": "black"
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:slime_ball",
+      "components": {
+        "slime_time:dyed_color": "black"
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:slime_ball",
+      "components": {
+        "slime_time:dyed_color": "black"
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:slime_ball",
+      "components": {
+        "slime_time:dyed_color": "black"
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:slime_ball",
+      "components": {
+        "slime_time:dyed_color": "black"
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:slime_ball",
+      "components": {
+        "slime_time:dyed_color": "black"
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:slime_ball",
+      "components": {
+        "slime_time:dyed_color": "black"
+      }
+    }
+  ],
+  "consume_base": true,
+  "outcomes": [
+    {
+      "result_entity": "minecraft:slime",
+      "entity_nbt": {
+        "Tags": [
+          "spicedcider.slime_color.black"
+        ]
+      }
+    }
+  ]
+}

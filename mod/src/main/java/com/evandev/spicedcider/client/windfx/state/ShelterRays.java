@@ -9,6 +9,10 @@ public final class ShelterRays {
         float transmission(int x, int y, int z);
 
         int sky(int x, int y, int z);
+
+        default boolean hasSkyLight() {
+            return true;
+        }
     }
 
     private record Ray(float upwind, float across, float fan, boolean flank, float weight) {
@@ -28,6 +32,7 @@ public final class ShelterRays {
     private static final float ROOF_UPWIND = 0.28F;
     private static final float BLEND_OPEN = 0.58F;
     private static final float BLEND_ROOF = 0.42F;
+    private static final float SKY_ACCESS_SCALE = 2.5F;
 
     public static int range(double configured) {
         return Math.max(MIN_RANGE, Math.min(MAX_RANGE, (int) Math.floor(configured + 0.5)));
@@ -59,7 +64,8 @@ public final class ShelterRays {
         float skyHere = WindFxMath.unit(probe.sky(ox, oy, oz) / 15.0F);
         float skyUpwind = WindFxMath.unit(probe.sky(ox + nearest(ux * range), oy, oz + nearest(uz * range)) / 15.0F);
         float roof = ROOF_HERE * skyHere + ROOF_UPWIND * skyUpwind * open;
-        return WindFxMath.unit(WindFxMath.ease(BLEND_OPEN * open + BLEND_ROOF * roof));
+        float skyAccess = probe.hasSkyLight() ? WindFxMath.unit(Math.max(skyHere, skyUpwind) * SKY_ACCESS_SCALE) : 1.0F;
+        return WindFxMath.unit(WindFxMath.ease(BLEND_OPEN * open + BLEND_ROOF * roof)) * skyAccess;
     }
 
     public static int[] footprint(int ox, int oz, float dx, float dz, int range) {

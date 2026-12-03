@@ -2,6 +2,18 @@
   "replace": false,
   "values": [
     "nomansland:reeds",
-    "nomansland:cattail"
+    "nomansland:cattail",
+    {
+      "id": "quark:glow_shroom_block",
+      "required": false
+    },
+    {
+      "id": "quark:glow_shroom_stem",
+      "required": false
+    },
+    {
+      "id": "quark:glow_shroom_ring",
+      "required": false
+    }
   ]
 }

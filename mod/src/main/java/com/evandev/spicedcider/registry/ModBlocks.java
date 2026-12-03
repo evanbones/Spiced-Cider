@@ -197,6 +197,9 @@ public class ModBlocks {
         if (ModList.get().isLoaded("supplementaries") && ModList.get().isLoaded("upgrade_aquatic")) {
             com.evandev.spicedcider.compat.supplementaries.PrismarineRods.register(BLOCKS);
         }
+        if (ModList.get().isLoaded("chimes")) {
+            com.evandev.spicedcider.compat.chimes.RedBambooChimes.registerBlocks(BLOCKS);
+        }
     }
 
     public static final DeferredBlock<SaplingBlock> GLOAMWOOD_SAPLING = BLOCKS.register("gloamwood_sapling",

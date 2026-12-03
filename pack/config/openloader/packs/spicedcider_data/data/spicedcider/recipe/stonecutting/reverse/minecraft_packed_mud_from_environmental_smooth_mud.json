@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "environmental"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "environmental:smooth_mud"
+  },
+  "result": {
+    "id": "minecraft:packed_mud",
+    "count": 1
+  }
+}

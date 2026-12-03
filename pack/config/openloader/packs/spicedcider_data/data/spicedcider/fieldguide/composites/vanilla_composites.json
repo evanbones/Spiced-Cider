@@ -31,6 +31,16 @@
         "minecraft:flowering_azalea_leaves",
         "spicedcider:gloamwood_sapling"
       ]
+    },
+    {
+      "id": "quark:huge_glow_shroom",
+      "display": "quark:glow_shroom_block",
+      "structure_nbt": "quark:huge_glow_shroom",
+      "components": [
+        "quark:glow_shroom_block",
+        "quark:glow_shroom_stem",
+        "quark:glow_shroom_ring"
+      ]
     }
   ]
 }
