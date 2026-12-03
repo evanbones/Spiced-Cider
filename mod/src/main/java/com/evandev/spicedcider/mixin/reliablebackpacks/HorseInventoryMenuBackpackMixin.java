@@ -35,17 +35,17 @@ public abstract class HorseInventoryMenuBackpackMixin extends AbstractContainerM
     @Inject(method = "<init>", at = @At("TAIL"))
     private void spicedcider$addBackpackSlots(int containerId, Inventory inventory, Container horseContainer, AbstractHorse horse, int columns, CallbackInfo ci) {
         if ((Object) this.getClass() != HorseInventoryMenu.class || !WornBackpackContainer.enabled()) return;
-        WornBackpackSlots.addTo(inventory.player, this::addSlot);
+        WornBackpackSlots.addTo(inventory.player, slot -> this.addSlot(slot));
     }
 
     @WrapMethod(method = "quickMoveStack")
     private ItemStack spicedcider$quickMoveWithBackpack(Player player, int index, Operation<ItemStack> original) {
         if (WornBackpackSlots.first(this) < 0) return original.call(player, index);
         if (WornBackpackSlots.isBackpackSlot(this, index)) {
-            return WornBackpackSlots.moveFromBackpack(this, player, index, this::moveItemStackTo);
+            return WornBackpackSlots.moveFromBackpack(this, player, index, (stack, start, end, reverse) -> this.moveItemStackTo(stack, start, end, reverse));
         }
         if (index < this.horseContainer.getContainerSize() + 1) {
-            return WornBackpackSlots.moveIntoPlayer(this, player, index, this::moveItemStackTo);
+            return WornBackpackSlots.moveIntoPlayer(this, player, index, (stack, start, end, reverse) -> this.moveItemStackTo(stack, start, end, reverse));
         }
         return original.call(player, index);
     }

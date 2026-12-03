@@ -53,7 +53,11 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
         if (ModList.get().isLoaded("slime_time")) {
             SlimeColorCraftingEmiRecipes.register(registry);
         }
+        if (ModList.get().isLoaded("valhelsia_structures")) {
+            ToolCraftingEmiRecipes.register(registry);
+        }
         RepairMaterialTagEmiRecipes.register(registry);
+        RemovedRepairEmiRecipes.register(registry);
         TanningEmiRecipe.register(registry);
         LootEmiCategories.register(registry);
         if (SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.emiHideSmithingCategory, false)) {

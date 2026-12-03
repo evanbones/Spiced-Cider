@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.client.options;
 
 import com.evandev.spicedcider.client.options.entry.ButtonEntry;
+import com.evandev.spicedcider.config.LocatorBarStyle;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.client.options.entry.CategoryEntry;
 import com.evandev.spicedcider.client.options.entry.Entry;
@@ -60,6 +61,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
@@ -102,7 +104,8 @@ public final class SettingsPages {
                 sodium("sodium:general.attack_indicator", o.attackIndicator()),
                 sodium("sodium:general.autosave_indicator", o.showAutosaveIndicator()),
                 vanilla(o.notificationDisplayTime()),
-                ModList.get().isLoaded("item_descriptions") ? ItemDescriptionsSettings.mode() : null));
+                ModList.get().isLoaded("item_descriptions") ? ItemDescriptionsSettings.mode() : null,
+                ModList.get().isLoaded("vanillabackport") ? locatorBarStyle() : null));
         if (ModList.get().isLoaded("map_atlases")) {
             add(entries, category(screen, "minimap", MinimapSettings.position(), MinimapSettings.scale()));
         }
@@ -373,6 +376,20 @@ public final class SettingsPages {
             value.set(enabled);
             value.save();
         }).defaultValue(value.getDefault()).tooltip(Component.translatable("option.spicedcider." + key + ".tooltip")));
+    }
+
+    private static Entry locatorBarStyle() {
+        ModConfigSpec.EnumValue<LocatorBarStyle> value = SpicedCiderConfig.CLIENT.locatorBarStyle;
+        return setting(new CycleSetting<>(
+                Component.translatable("option.spicedcider.locatorBarStyle"),
+                () -> List.of(LocatorBarStyle.values()),
+                value::get,
+                style -> {
+                    value.set(style);
+                    value.save();
+                },
+                style -> Component.translatable("option.spicedcider.locatorBarStyle." + style.name().toLowerCase(Locale.ROOT))
+        ).defaultValue(value.getDefault()).tooltip(Component.translatable("option.spicedcider.locatorBarStyle.tooltip")));
     }
 
     private static Entry setting(Setting setting) {

@@ -56,12 +56,12 @@ public final class RoxyVoxyFogPatch {
         extendedFogMode = 0;
         boolean overridden = overridePending;
         overridePending = false;
-        if (!noFluid) return;
         if (RoxyBetterFogCompat.available()) return;
         if (overridden) {
             applyOverride();
             return;
         }
+        if (!noFluid) return;
 
         Accessors current = getAccessors();
         if (current == null) return;

@@ -29,7 +29,7 @@ public class VoxyBakeTextureMixin {
         }
         if (spicedcider$POLYTONE && state.getLightEmission() > 0) {
             int color = PolytoneLodLight.lightColor(state);
-            if (color >= 0) VoxyBakeTexels.tintByLight(outputBuffer, color);
+            if (color >= 0) VoxyBakeTexels.tintByLight(outputBuffer, color, PolytoneLodLight.lightmapColor(0), PolytoneLodLight.lightmapColor(state.getLightEmission()));
         }
     }
 }

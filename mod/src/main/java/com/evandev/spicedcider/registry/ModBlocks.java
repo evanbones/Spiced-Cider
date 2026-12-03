@@ -31,6 +31,8 @@ import com.evandev.spicedcider.content.block.GravestoneBlock;
 import com.evandev.spicedcider.content.block.TubewormBlock;
 import com.evandev.spicedcider.content.block.UnderwaterBrambleBlock;
 import com.evandev.spicedcider.content.block.VentBlock;
+import com.evandev.spicedcider.content.block.geyser.SmolderingBasaltBlock;
+import com.evandev.spicedcider.content.block.geyser.ThermalCalciteBlock;
 import com.evandev.spicedcider.content.block.MintCropBlock;
 import com.evandev.spicedcider.content.casting.CrucibleBlock;
 import com.evandev.spicedcider.content.casting.MouldBlock;
@@ -313,6 +315,10 @@ public class ModBlocks {
             () -> new VentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.TERRACOTTA_BLACK).noOcclusion(), ModParticleTypes.BLACK_VENT_SMOKE));
     public static final DeferredBlock<Block> CALCITE_VENT = BLOCKS.register("calcite_vent",
             () -> new VentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).noOcclusion(), ModParticleTypes.WHITE_VENT_SMOKE));
+    public static final DeferredBlock<Block> THERMAL_CALCITE = BLOCKS.register("thermal_calcite",
+            () -> new ThermalCalciteBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.TERRACOTTA_WHITE)));
+    public static final DeferredBlock<Block> SMOLDERING_BASALT = BLOCKS.register("smoldering_basalt",
+            () -> new SmolderingBasaltBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BASALT).lightLevel(state -> 3)));
     public static final DeferredBlock<Block> TUBEWORM = BLOCKS.register("tubeworm",
             () -> new TubewormBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_BLOCK).mapColor(MapColor.COLOR_RED).noOcclusion().strength(0.5F).sound(SoundType.CORAL_BLOCK)));
 

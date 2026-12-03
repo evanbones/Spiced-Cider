@@ -38,6 +38,10 @@ public class VentBlock extends RotatedPillarBlock implements SimpleWaterloggedBl
         this.registerDefaultState(this.defaultBlockState().setValue(AXIS, Direction.Axis.Y).setValue(WATERLOGGED, false));
     }
 
+    public ParticleOptions smoke() {
+        return this.smoke.get();
+    }
+
     @Override
     public @NotNull VoxelShape getShape(BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context) {
         Direction.Axis axis = state.getValue(AXIS);

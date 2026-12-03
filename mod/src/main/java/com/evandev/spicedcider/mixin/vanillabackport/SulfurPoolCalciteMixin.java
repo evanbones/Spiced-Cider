@@ -1,16 +1,19 @@
 package com.evandev.spicedcider.mixin.vanillabackport;
 
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
+import com.evandev.spicedcider.content.block.geyser.GeyserBlock;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.moulberry.mixinconstraints.annotations.IfModLoaded;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.LakeFeature;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 @IfModLoaded("vanillabackport")
@@ -34,10 +37,19 @@ public class SulfurPoolCalciteMixin {
     ) {
         if (state.is(ModBlocks.SULFUR.get())) {
             int originY = context.origin().getY();
+            long roll = (Mth.getSeed(pos.getX(), pos.getY(), pos.getZ()) >>> 16) & 15L;
             if (pos.getY() >= originY - 1 && pos.getY() <= originY) {
-                state = Blocks.CALCITE.defaultBlockState();
+                state = roll < 6 ? spicedcider$thermalCalcite(level, pos) : Blocks.CALCITE.defaultBlockState();
+            } else if (pos.getY() >= originY - 3 && roll < 3 && GeyserBlock.isWaterSource(level.getFluidState(pos.above()))) {
+                state = spicedcider$thermalCalcite(level, pos);
             }
         }
         return original.call(level, pos, state, flags);
+    }
+
+    @Unique
+    private static BlockState spicedcider$thermalCalcite(WorldGenLevel level, BlockPos pos) {
+        BlockState thermal = com.evandev.spicedcider.registry.ModBlocks.THERMAL_CALCITE.get().defaultBlockState();
+        return thermal.getBlock() instanceof GeyserBlock geyser ? geyser.withGeyserState(thermal, level, pos) : thermal;
     }
 }

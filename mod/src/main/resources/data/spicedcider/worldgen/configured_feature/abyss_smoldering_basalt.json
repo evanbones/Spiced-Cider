@@ -1,0 +1,25 @@
+{
+  "type": "spicedcider:geyser_patch",
+  "config": {
+    "state": {
+      "Name": "spicedcider:smoldering_basalt",
+      "Properties": {
+        "geyser": "idle"
+      }
+    },
+    "trigger": {
+      "Name": "minecraft:magma_block"
+    },
+    "replaceable": [
+      "spicedcider:deepsilt",
+      "spicedcider:dried_deepsilt",
+      "minecraft:basalt",
+      "minecraft:smooth_basalt",
+      "minecraft:magma_block",
+      "minecraft:gravel"
+    ],
+    "radius": 3,
+    "tries": 12,
+    "trigger_chance": 0.3
+  }
+}

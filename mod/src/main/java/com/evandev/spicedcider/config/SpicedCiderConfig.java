@@ -84,7 +84,6 @@ public class SpicedCiderConfig {
     public static class Startup {
         public final ModConfigSpec.BooleanValue skeletonHealthNerf;
         public final ModConfigSpec.BooleanValue unifiedPetArmor;
-        public final ModConfigSpec.BooleanValue leavesNotSuffocating;
         public final ModConfigSpec.BooleanValue torchflowerLight;
         public final ModConfigSpec.BooleanValue drinkIntoxication;
         public final ModConfigSpec.BooleanValue replaceFarmersDelightComfort;
@@ -106,11 +105,6 @@ public class SpicedCiderConfig {
                     .comment(tooltip("unifiedPetArmor"))
                     .translation("option.spicedcider.unifiedPetArmor")
                     .define("unifiedPetArmor", false);
-
-            leavesNotSuffocating = builder
-                    .comment(tooltip("leavesNotSuffocating"))
-                    .translation("option.spicedcider.leavesNotSuffocating")
-                    .define("leavesNotSuffocating", true);
 
             torchflowerLight = builder
                     .comment(tooltip("torchflowerLight"))
@@ -184,6 +178,7 @@ public class SpicedCiderConfig {
                 "wormyDirt",
                 "richGravel",
                 "springPools",
+                "smolderingBasalt",
                 "deadTrees",
                 "gravestones",
                 "cacaoTrees",
@@ -258,7 +253,6 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue spiderRangedWebAttacks;
         public final ModConfigSpec.BooleanValue removeQuasiConnectivity;
         public final ModConfigSpec.BooleanValue harmlessGhastFireballs;
-        public final ModConfigSpec.BooleanValue localizedBossSounds;
         public final ModConfigSpec.BooleanValue logsNeedAxe;
         public final ModConfigSpec.BooleanValue stepUp;
         public final ModConfigSpec.BooleanValue hammersCannotMine;
@@ -269,17 +263,17 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue blockDyeing;
         public final ModConfigSpec.BooleanValue composterWorms;
         public final ModConfigSpec.BooleanValue azaleaTreePrevention;
-        public final ModConfigSpec.BooleanValue noLeafSpawns;
         public final ModConfigSpec.BooleanValue zombieTorches;
+        public final ModConfigSpec.BooleanValue drownedRetrieveTridents;
         public final ModConfigSpec.BooleanValue darkMushrooms;
         public final ModConfigSpec.BooleanValue piglinWeaponSwap;
         public final ModConfigSpec.BooleanValue soulCampfireHaunting;
         public final ModConfigSpec.BooleanValue throwablePotionCooldown;
-        public final ModConfigSpec.BooleanValue privateAdvancementMessages;
         public final ModConfigSpec.BooleanValue accurateSignHitboxes;
         public final ModConfigSpec.IntValue bundleCapacity;
         public final ModConfigSpec.BooleanValue petsAvoidCreepers;
         public final ModConfigSpec.BooleanValue slimesSpawnInDark;
+        public final ModConfigSpec.BooleanValue paleGardenMonsterAvoidance;
         public final ModConfigSpec.IntValue fallDamageReduction;
         public final ModConfigSpec.IntValue naturalRegenerationLimit;
         public final ModConfigSpec.BooleanValue noNestedBundles;
@@ -319,6 +313,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.IntValue comfortSoupSecondsPerNutrition;
         public final ModConfigSpec.IntValue comfortSoupMaxSeconds;
         public final ModConfigSpec.IntValue comfortSleepSeconds;
+        public final ModConfigSpec.BooleanValue springWaterComfort;
         public final ModConfigSpec.BooleanValue gravestoneStoreExperience;
         public final ModConfigSpec.BooleanValue gravestoneKeepAllExperience;
         public final ModConfigSpec.BooleanValue gravestoneExperienceDecay;
@@ -615,11 +610,6 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.harmlessGhastFireballs")
                     .define("harmlessGhastFireballs", false);
 
-            localizedBossSounds = builder
-                    .comment(tooltip("localizedBossSounds"))
-                    .translation("option.spicedcider.localizedBossSounds")
-                    .define("localizedBossSounds", false);
-
             logsNeedAxe = builder
                     .comment(tooltip("logsNeedAxe"))
                     .translation("option.spicedcider.logsNeedAxe")
@@ -670,15 +660,15 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.azaleaTreePrevention")
                     .define("azaleaTreePrevention", false);
 
-            noLeafSpawns = builder
-                    .comment(tooltip("noLeafSpawns"))
-                    .translation("option.spicedcider.noLeafSpawns")
-                    .define("noLeafSpawns", true);
-
             zombieTorches = builder
                     .comment(tooltip("zombieTorches"))
                     .translation("option.spicedcider.zombieTorches")
                     .define("zombieTorches", false);
+
+            drownedRetrieveTridents = builder
+                    .comment(tooltip("drownedRetrieveTridents"))
+                    .translation("option.spicedcider.drownedRetrieveTridents")
+                    .define("drownedRetrieveTridents", false);
 
             darkMushrooms = builder
                     .comment(tooltip("darkMushrooms"))
@@ -700,11 +690,6 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.throwablePotionCooldown")
                     .define("throwablePotionCooldown", false);
 
-            privateAdvancementMessages = builder
-                    .comment(tooltip("privateAdvancementMessages"))
-                    .translation("option.spicedcider.privateAdvancementMessages")
-                    .define("privateAdvancementMessages", false);
-
             accurateSignHitboxes = builder
                     .comment(tooltip("accurateSignHitboxes"))
                     .translation("option.spicedcider.accurateSignHitboxes")
@@ -719,6 +704,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("slimesSpawnInDark"))
                     .translation("option.spicedcider.slimesSpawnInDark")
                     .define("slimesSpawnInDark", false);
+
+            paleGardenMonsterAvoidance = builder
+                    .comment(tooltip("paleGardenMonsterAvoidance"))
+                    .translation("option.spicedcider.paleGardenMonsterAvoidance")
+                    .define("paleGardenMonsterAvoidance", false);
 
             bundleCapacity = builder
                     .comment(tooltip("bundleCapacity"))
@@ -956,6 +946,11 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.comfortSleepSeconds")
                     .defineInRange("comfortSleepSeconds", 0, 0, 3600);
 
+            springWaterComfort = builder
+                    .comment(tooltip("springWaterComfort"))
+                    .translation("option.spicedcider.springWaterComfort")
+                    .define("springWaterComfort", false);
+
             builder.pop();
             builder.push("horses");
 
@@ -1080,7 +1075,6 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue inventoryModelRotation;
         public final ModConfigSpec.BooleanValue invertInventoryModelRotation;
         public final ModConfigSpec.BooleanValue musicToastPauseOnly;
-        public final ModConfigSpec.BooleanValue hideOwnEffectParticles;
         public final ModConfigSpec.BooleanValue tealStaminaOverflow;
         public final ModConfigSpec.BooleanValue minimapMovesOverlays;
         public final ModConfigSpec.BooleanValue hideArmorBar;
@@ -1132,6 +1126,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue createHideItemDescriptions;
         public final ModConfigSpec.BooleanValue quarkHideHints;
         public final ModConfigSpec.BooleanValue graveLocatorBar;
+        public final ModConfigSpec.EnumValue<LocatorBarStyle> locatorBarStyle;
         public final ModConfigSpec.BooleanValue goldenDandelionParticles;
         public final ModConfigSpec.BooleanValue carvingWheel;
         public final ModConfigSpec.BooleanValue jadeNeedsSpyglassOrMonocle;
@@ -1240,6 +1235,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("graveLocatorBar"))
                     .translation("option.spicedcider.graveLocatorBar")
                     .define("graveLocatorBar", false);
+
+            locatorBarStyle = builder
+                    .comment(tooltip("locatorBarStyle"))
+                    .translation("option.spicedcider.locatorBarStyle")
+                    .defineEnum("locatorBarStyle", LocatorBarStyle.HEAD);
 
             goldenDandelionParticles = builder
                     .comment(tooltip("goldenDandelionParticles"))
@@ -1365,11 +1365,6 @@ public class SpicedCiderConfig {
                     .comment(tooltip("tealStaminaOverflow"))
                     .translation("option.spicedcider.tealStaminaOverflow")
                     .define("tealStaminaOverflow", false);
-
-            hideOwnEffectParticles = builder
-                    .comment(tooltip("hideOwnEffectParticles"))
-                    .translation("option.spicedcider.hideOwnEffectParticles")
-                    .define("hideOwnEffectParticles", false);
 
             hideArmorBar = builder
                     .comment(tooltip("hideArmorBar"))

@@ -27,5 +27,6 @@ public class PaleGardenPost {
         effect.safeGetUniform("FogColor").set(fogColor[0], fogColor[1], fogColor[2]);
         effect.safeGetUniform("FogRange").set(PaleGardenFog.fogStart(), PaleGardenFog.fogEnd());
         effect.safeGetUniform("InvProjMat").set(INVERSE_PROJECTION);
+        effect.safeGetUniform("HeartProximity").set(PaleGardenFog.weight());
     }
 }

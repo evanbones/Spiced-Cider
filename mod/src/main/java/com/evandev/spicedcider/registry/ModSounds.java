@@ -73,6 +73,8 @@ public class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> SILT_STEP = block("silt.step");
     public static final DeferredHolder<SoundEvent, SoundEvent> DRIED_SILT_BREAK = block("dried_silt.break");
     public static final DeferredHolder<SoundEvent, SoundEvent> DRIED_SILT_STEP = block("dried_silt.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TUBEWORM_HIDE = block("tubeworm.hide");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TUBEWORM_EMERGE = block("tubeworm.emerge");
 
     public static final SoundType ALGAE = new DeferredSoundType(1.0F, 1.0F, ALGAE_BREAK, ALGAE_STEP, ALGAE_BREAK, ALGAE_BREAK, ALGAE_STEP);
     public static final SoundType ALGAL_GRAVEL = new DeferredSoundType(1.0F, 1.0F, ALGAL_GRAVEL_BREAK, ALGAL_GRAVEL_STEP, ALGAL_GRAVEL_BREAK, ALGAL_GRAVEL_BREAK, ALGAL_GRAVEL_STEP);

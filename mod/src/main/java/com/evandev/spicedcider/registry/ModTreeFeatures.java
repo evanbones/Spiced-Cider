@@ -7,6 +7,7 @@ import com.evandev.spicedcider.content.worldgen.CaveRootFeature;
 import com.evandev.spicedcider.content.worldgen.ConnectLogsDecorator;
 import com.evandev.spicedcider.content.worldgen.CrownTrunkPlacer;
 import com.evandev.spicedcider.content.worldgen.DeadTreeFeature;
+import com.evandev.spicedcider.content.worldgen.GeyserPatchFeature;
 import com.evandev.spicedcider.content.worldgen.HydrothermalVentFeature;
 import com.evandev.spicedcider.content.worldgen.MineshaftEntrance;
 import com.evandev.spicedcider.content.worldgen.PrismarineSpikeFeature;
@@ -65,6 +66,7 @@ public class ModTreeFeatures {
     public static final DeferredHolder<Feature<?>, TubewormPatchFeature> TUBEWORM_PATCH = FEATURES.register("tubeworm_patch", TubewormPatchFeature::new);
     public static final DeferredHolder<Feature<?>, UnderwaterPlantFeature> UNDERWATER_PLANT = FEATURES.register("underwater_plant", UnderwaterPlantFeature::new);
     public static final DeferredHolder<Feature<?>, SpringPoolFeature> SPRING_POOL = FEATURES.register("spring_pool", SpringPoolFeature::new);
+    public static final DeferredHolder<Feature<?>, GeyserPatchFeature> GEYSER_PATCH = FEATURES.register("geyser_patch", GeyserPatchFeature::new);
     public static final DeferredHolder<Feature<?>, DeadTreeFeature> DEAD_TREE = FEATURES.register("dead_tree", DeadTreeFeature::new);
     public static final DeferredHolder<Feature<?>, BananaDigSiteFeature> BANANA_DIG_SITE = FEATURES.register("banana_dig_site", BananaDigSiteFeature::new);
     public static final DeferredHolder<Feature<?>, TreeWithMobsFeature> TREE_WITH_MOBS = FEATURES.register("tree_with_mobs", TreeWithMobsFeature::new);

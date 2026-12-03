@@ -15,7 +15,7 @@
             "fluid": {
               "type": "minecraft:simple_state_provider",
               "state": {
-                "Name": "minecraft:water",
+                "Name": "spelunkery:spring_water",
                 "Properties": {
                   "level": "0"
                 }
@@ -53,7 +53,10 @@
                 },
                 {
                   "type": "minecraft:matching_fluids",
-                  "fluids": "minecraft:water",
+                  "fluids": [
+                    "minecraft:water",
+                    "spelunkery:spring_water"
+                  ],
                   "offset": [0, 1, 0]
                 }
               ]

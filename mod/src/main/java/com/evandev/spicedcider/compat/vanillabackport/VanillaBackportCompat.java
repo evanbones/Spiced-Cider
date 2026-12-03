@@ -8,6 +8,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
+import net.minecraft.world.level.Level;
 import net.neoforged.fml.ModList;
 
 public final class VanillaBackportCompat {
@@ -33,6 +34,12 @@ public final class VanillaBackportCompat {
 
     public static boolean canSprintWhileUsing(ItemStack stack) {
         return isLoaded() && VanillaBackportBridge.canSprintWhileUsing(stack);
+    }
+
+    public static boolean spawnGeyser(Level level, double x, double y, double z, int waterBlocks) {
+        if (!isLoaded()) return false;
+        VanillaBackportBridge.spawnGeyser(level, x, y, z, waterBlocks);
+        return true;
     }
 
     public static Item createLance(Tier tier, ResourceLocation reachId, Item.Properties properties) {

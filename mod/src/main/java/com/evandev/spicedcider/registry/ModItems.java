@@ -305,6 +305,8 @@ public class ModItems {
     public static final DeferredItem<BlockItem> SULFIDE = ITEMS.registerSimpleBlockItem(ModBlocks.SULFIDE);
     public static final DeferredItem<BlockItem> SULFIDE_VENT = ITEMS.registerSimpleBlockItem(ModBlocks.SULFIDE_VENT);
     public static final DeferredItem<BlockItem> CALCITE_VENT = ITEMS.registerSimpleBlockItem(ModBlocks.CALCITE_VENT);
+    public static final DeferredItem<BlockItem> THERMAL_CALCITE = ITEMS.registerSimpleBlockItem(ModBlocks.THERMAL_CALCITE);
+    public static final DeferredItem<BlockItem> SMOLDERING_BASALT = ITEMS.registerSimpleBlockItem(ModBlocks.SMOLDERING_BASALT);
     public static final DeferredItem<BlockItem> TUBEWORM = ITEMS.registerSimpleBlockItem(ModBlocks.TUBEWORM);
     public static final DeferredItem<BlockItem> CHROMATIC_BRAMBLE = ITEMS.registerSimpleBlockItem(ModBlocks.CHROMATIC_BRAMBLE);
     public static final DeferredItem<BlockItem> TALL_CHROMATIC_BRAMBLE = ITEMS.registerSimpleBlockItem(ModBlocks.TALL_CHROMATIC_BRAMBLE);

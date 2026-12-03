@@ -29,6 +29,8 @@
     "enable_cherry_leaves": true,
     "base_drag": 0.3,
     "max_drag": 0.7,
+    "leaves_not_suffocating": true,
+    "no_leaf_spawns": true,
     "enable_leaf_sounds": true
   },
   "vanilla_bugfixes": {
@@ -126,7 +128,9 @@
     "dispenser_shears_pumpkins": true,
     "water_bottles_on_concrete": true,
     "leaves_support_blocks": false,
-    "monsters_leave_boats": true
+    "monsters_leave_boats": true,
+    "localized_boss_sounds": true,
+    "private_advancement_messages": true
   },
   "vanilla_gui": {
     "ctrl_drag_to_crafting_grid": true,
@@ -148,6 +152,7 @@
     "legible_signs": true,
     "less_annoying_fire": true,
     "pixel_consistent_block_drops": false,
+    "hide_own_effect_particles": true,
     "smooth_light": true,
     "smooth_light_fade_out_only": true,
     "smooth_light_fade_speed": 2,
