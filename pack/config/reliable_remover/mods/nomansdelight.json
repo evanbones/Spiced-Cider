@@ -1,0 +1,43 @@
+[
+  {
+    "action": "remove",
+    "items": [
+      "nomansdelight:fermentation_barrel",
+      "nomansdelight:cleaver"
+    ]
+  },
+  {
+    "action": "remove",
+    "items": [
+      "nomansdelight:lavender_tea"
+    ],
+    "replace_with": "spicedcider:lavender_tea_mug"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "nomansdelight:orange"
+    ],
+    "replace_with": "bountifulfares:orange"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "nomansdelight:billhook_bass_slice"
+    ],
+    "replace_with": "tide:fish_slice"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "nomansdelight:cooked_billhook_bass_slice"
+    ],
+    "replace_with": "tide:cooked_fish_slice"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "nomansdelight:billhook_bass_roll"
+    ]
+  }
+]

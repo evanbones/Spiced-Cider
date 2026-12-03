@@ -1,0 +1,23 @@
+{
+  "berry_drape": {
+    "type": "hanging_foliage",
+    "priority": 80,
+    "sway_strength": 0.85,
+    "sway_start": 0.45,
+    "interaction_strength": 0.65,
+    "blocks": [
+      "upgrade_aquatic:mulberry_vine"
+    ]
+  },
+  "dune_grasses": {
+    "type": "grass",
+    "priority": 90,
+    "sway_strength": 1.1,
+    "sway_start": 0.25,
+    "interaction_strength": 1.1,
+    "blocks": [
+      "upgrade_aquatic:beachgrass",
+      "upgrade_aquatic:tall_beachgrass"
+    ]
+  }
+}

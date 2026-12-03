@@ -1,0 +1,22 @@
+{
+  "bean_sprouts": {
+    "type": "crop",
+    "priority": 70,
+    "sway_strength": 0.7,
+    "sway_start": 0.8,
+    "interaction_strength": 0.65,
+    "blocks": [
+      "culturaldelights:budding_beans"
+    ]
+  },
+  "corn_stalks": {
+    "type": "tall_foliage",
+    "priority": 95,
+    "sway_strength": 0.8,
+    "sway_start": 0.55,
+    "interaction_strength": 0.6,
+    "blocks": [
+      "culturaldelights:corn"
+    ]
+  }
+}

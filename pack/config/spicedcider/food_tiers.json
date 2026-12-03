@@ -1,0 +1,164 @@
+{
+  "tiers": {
+    "ingredient": {
+      "tag": "spicedcider:food_tiers/ingredient",
+      "health": 1,
+      "seconds_per_health": 5,
+      "nourishment_seconds": 0,
+      "bonus_scale": 0
+    },
+    "processed": {
+      "tag": "spicedcider:food_tiers/processed",
+      "health": 4,
+      "seconds_per_health": 2,
+      "nourishment_seconds": 0,
+      "bonus_scale": 0.25
+    },
+    "prepared": {
+      "tag": "spicedcider:food_tiers/prepared",
+      "health": 6,
+      "seconds_per_health": 1.5,
+      "nourishment_seconds": 30,
+      "bonus_scale": 0.5
+    },
+    "meal": {
+      "tag": "spicedcider:food_tiers/meal",
+      "health": 8,
+      "seconds_per_health": 1,
+      "nourishment_seconds": 60,
+      "bonus_scale": 1
+    },
+    "drink": {
+      "tag": "spicedcider:food_tiers/drink",
+      "keep_health": true,
+      "bonus_scale": 0.5
+    }
+  },
+  "nourishment": "modest_meals:stamina_nourishment",
+  "bonus_classes": {
+    "utility": {
+      "seconds": 240,
+      "effects": [
+        "minecraft:night_vision",
+        "minecraft:water_breathing",
+        "minecraft:dolphins_grace",
+        "minecraft:fire_resistance",
+        "minecraft:luck",
+        "minecraft:invisibility",
+        "minecraft:conduit_power",
+        "upgrade_aquatic:repellence",
+        "neapolitan:harmony",
+        "modest_meals:cold_resistance",
+        "modest_meals:heat_resistance"
+      ]
+    },
+    "mobility": {
+      "seconds": 120,
+      "effects": [
+        "minecraft:speed",
+        "minecraft:haste",
+        "minecraft:jump_boost",
+        "minecraft:slow_falling",
+        "neapolitan:agility",
+        "neapolitan:sugar_rush",
+        "spicedcider:invigorated"
+      ]
+    },
+    "combat": {
+      "seconds": 45,
+      "effects": [
+        "minecraft:strength",
+        "minecraft:resistance",
+        "minecraft:absorption",
+        "minecraft:regeneration",
+        "minecraft:health_boost"
+      ]
+    },
+    "comfort": {
+      "seconds": 180,
+      "effects": [
+        "spicedcider:comfort"
+      ]
+    }
+  },
+  "default_bonus": {
+    "tag": "c:foods/soup",
+    "effect": "spicedcider:comfort"
+  },
+  "bonuses": {
+    "bountifulfares:elderberry_wine_bottle": {
+      "effect": "minecraft:regeneration",
+      "seconds": 10
+    },
+    "nomansland:maple_mead_bottle": {
+      "effect": "minecraft:regeneration",
+      "seconds": 10
+    },
+    "nomansland:pear_juice": "minecraft:speed",
+    "farmersdelight:apple_cider": "minecraft:speed",
+    "culturaldelights:cola": "spicedcider:invigorated",
+    "spicedcider:cloud_meringue": "minecraft:slow_falling"
+  },
+  "cooldowns": {
+    "minecraft:golden_apple": 100,
+    "minecraft:enchanted_golden_apple": 240,
+    "minecraft:golden_carrot": 30,
+    "mynethersdelight:golden_egg": 100,
+    "mynethersdelight:enchanted_golden_egg": 240,
+    "caverns_and_chasms:bejeweled_apple": 100,
+    "neapolitan:strawberries": 60,
+    "neapolitan:white_strawberries": 60,
+    "neapolitan:chocolate_strawberries": 60
+  },
+  "eat_seconds": {
+    "abnormals_delight:cherry_cookie": 0.8,
+    "abnormals_delight:maple_cookie": 0.8,
+    "abundant_atmosphere:squashberry_cookie": 0.8,
+    "autumnity:foul_berries": 0.8,
+    "bountifulfares:candied_apple": 0.8,
+    "bountifulfares:candied_lemon": 0.8,
+    "bountifulfares:candied_orange": 0.8,
+    "bountifulfares:candied_plum": 0.8,
+    "bountifulfares:coconut_half": 0.8,
+    "bountifulfares:elderberries": 0.8,
+    "bountifulfares:hoary_apple": 0.8,
+    "bountifulfares:lemon": 0.8,
+    "bountifulfares:orange": 0.8,
+    "bountifulfares:passion_fruit": 0.8,
+    "bountifulfares:plum": 0.8,
+    "bountifulfares:spongekin_slice": 0.8,
+    "bountifulfares:walnut_cookie": 0.8,
+    "culturaldelights:avocado": 0.8,
+    "culturaldelights:caramelized_marshmallow_on_a_stick": 0.8,
+    "culturaldelights:charred_marshmallow_on_a_stick": 0.8,
+    "culturaldelights:cut_avocado": 0.8,
+    "culturaldelights:marshmallow": 0.8,
+    "culturaldelights:marshmallow_on_a_stick": 0.8,
+    "environmental:cherries": 0.8,
+    "farmersdelight:honey_cookie": 0.8,
+    "farmersdelight:sweet_berry_cookie": 0.8,
+    "minecraft:apple": 0.8,
+    "minecraft:cookie": 0.8,
+    "minecraft:glow_berries": 0.8,
+    "minecraft:melon_slice": 0.8,
+    "minecraft:sweet_berries": 0.8,
+    "neapolitan:banana": 0.8,
+    "neapolitan:chocolate_bar": 0.8,
+    "neapolitan:dried_banana": 0.8,
+    "neapolitan:mint_candies": 0.8,
+    "neapolitan:mint_chocolate": 0.8,
+    "neapolitan:strawberries": 0.8,
+    "neapolitan:white_strawberries": 0.8,
+    "nomansland:pear": 0.8,
+    "redomesticate:rotten_apple": 0.8,
+    "snowyspirit:candy_cane": 0.8,
+    "snowyspirit:gingerbread_cookie": 0.8,
+    "supplementaries:candy": 0.8,
+    "farmersdelight:pumpkin_slice": 0.8,
+    "nomansland:pine_nuts": 0.8,
+    "nomansland:walnuts": 0.8,
+    "neapolitan:chocolate_strawberries": 0.8,
+    "culturaldelights:popcorn": 0.8,
+    "nomansland:trail_mix": 0.8
+  }
+}

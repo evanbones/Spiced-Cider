@@ -1,0 +1,111 @@
+{
+  "field_crops": {
+    "type": "crop",
+    "priority": 90,
+    "sway_strength": 0.7,
+    "sway_start": 0.75,
+    "interaction_strength": 0.65,
+    "blocks": [
+      "bountifulfares:hoary_apple_sapling_crop",
+      "bountifulfares:leeks",
+      "bountifulfares:scorchkin_stem",
+      "bountifulfares:spongekin_stem",
+      "bountifulfares:wild_beetroots",
+      "bountifulfares:wild_carrots",
+      "bountifulfares:wild_leeks",
+      "bountifulfares:wild_potatoes",
+      "bountifulfares:wild_wheat"
+    ]
+  },
+  "fixed_fruit": {
+    "type": "none",
+    "priority": 90,
+    "blocks": [
+      "bountifulfares:coconut",
+      "bountifulfares:hanging_apple",
+      "bountifulfares:hanging_golden_apple",
+      "bountifulfares:hanging_hoary_apple",
+      "bountifulfares:hanging_lemon",
+      "bountifulfares:hanging_orange",
+      "bountifulfares:hanging_plum",
+      "bountifulfares:hanging_walnuts",
+      "bountifulfares:hanging_withered_golden_apple"
+    ]
+  },
+  "garden_plants": {
+    "type": "foliage",
+    "priority": 85,
+    "sway_strength": 0.85,
+    "sway_start": 0.8,
+    "interaction_strength": 0.8,
+    "blocks": [
+      "bountifulfares:apple_sapling",
+      "bountifulfares:chamomile_flowers",
+      "bountifulfares:golden_apple_sapling",
+      "bountifulfares:hoary_apple_sapling",
+      "bountifulfares:honeysuckle",
+      "bountifulfares:lemon_sapling",
+      "bountifulfares:orange_sapling",
+      "bountifulfares:palm_sapling",
+      "bountifulfares:plum_sapling",
+      "bountifulfares:prismarine_blossom",
+      "bountifulfares:tea_shrub",
+      "bountifulfares:violet_bellflower",
+      "bountifulfares:walnut_sapling"
+    ]
+  },
+  "orchard_canopy": {
+    "type": "leaves",
+    "priority": 110,
+    "sway_strength": 0.95,
+    "blocks": [
+      "bountifulfares:apple_leaves",
+      "bountifulfares:flowering_apple_leaves",
+      "bountifulfares:flowering_golden_apple_leaves",
+      "bountifulfares:flowering_lemon_leaves",
+      "bountifulfares:flowering_orange_leaves",
+      "bountifulfares:flowering_plum_leaves",
+      "bountifulfares:golden_apple_leaves",
+      "bountifulfares:hoary_leaves",
+      "bountifulfares:lemon_leaves",
+      "bountifulfares:orange_leaves",
+      "bountifulfares:palm_frond",
+      "bountifulfares:plum_leaves",
+      "bountifulfares:wall_palm_frond",
+      "bountifulfares:walnut_leaves"
+    ]
+  },
+  "sprout": {
+    "type": "crop",
+    "priority": 70,
+    "sway_strength": 0.7,
+    "sway_start": 0.8,
+    "interaction_strength": 0.65,
+    "blocks": [
+      "bountifulfares:spongekin_sprout"
+    ]
+  },
+  "tall_field_crops": {
+    "type": "tall_foliage",
+    "priority": 95,
+    "sway_strength": 0.8,
+    "sway_start": 0.55,
+    "interaction_strength": 0.6,
+    "blocks": [
+      "bountifulfares:maize_crop",
+      "bountifulfares:wild_maize"
+    ]
+  },
+  "trailing_vines": {
+    "type": "foliage",
+    "priority": 85,
+    "interactive": false,
+    "sway_strength": 0.85,
+    "sway_start": 0.8,
+    "interaction_strength": 0.0,
+    "blocks": [
+      "bountifulfares:wild_elderberry_vine",
+      "bountifulfares:wild_passion_fruit_vine"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "environmental"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "culturaldelights:baking_shaped",
+  "key": {
+    "C": {
+      "item": "environmental:cherries"
+    },
+    "E": {
+      "tag": "c:eggs"
+    },
+    "M": {
+      "item": "farmersdelight:milk_bottle"
+    },
+    "S": {
+      "item": "minecraft:sugar"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "EMS"
+  ],
+  "result": {
+    "id": "spicedcider:cherry_clafoutis",
+    "count": 2
+  },
+  "cookingtime": 200
+}

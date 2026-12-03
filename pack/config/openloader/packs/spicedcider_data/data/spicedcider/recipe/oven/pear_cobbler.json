@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "type": "culturaldelights:baking_shaped",
+  "key": {
+    "O": {
+      "tag": "c:foods/pie_crust"
+    },
+    "S": {
+      "item": "minecraft:sugar"
+    },
+    "X": {
+      "item": "nomansland:pear"
+    },
+    "Z": {
+      "item": "nomansland:walnuts"
+    }
+  },
+  "pattern": [
+    "XXZ",
+    "SOS"
+  ],
+  "result": {
+    "id": "nomansland:pear_cobbler",
+    "count": 1
+  },
+  "cookingtime": 200
+}

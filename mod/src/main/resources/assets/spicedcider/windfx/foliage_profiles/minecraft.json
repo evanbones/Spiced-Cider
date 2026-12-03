@@ -1,0 +1,169 @@
+{
+  "blooms_and_saplings": {
+    "type": "foliage",
+    "priority": 50,
+    "sway_strength": 0.9,
+    "interaction_strength": 0.8,
+    "blocks": [
+      "#minecraft:saplings",
+      "#minecraft:small_flowers",
+      "minecraft:bush",
+      "minecraft:crimson_fungus",
+      "minecraft:firefly_bush",
+      "minecraft:red_shrub",
+      "minecraft:sweet_berry_bush",
+      "minecraft:warped_fungus"
+    ]
+  },
+  "canopy": {
+    "type": "leaves",
+    "priority": 100,
+    "blocks": [
+      "#minecraft:leaves",
+      "minecraft:acacia_leaves",
+      "minecraft:azalea_leaves",
+      "minecraft:birch_leaves",
+      "minecraft:cherry_leaves",
+      "minecraft:dark_oak_leaves",
+      "minecraft:flowering_azalea_leaves",
+      "minecraft:jungle_leaves",
+      "minecraft:mangrove_leaves",
+      "minecraft:oak_leaves",
+      "minecraft:spruce_leaves"
+    ]
+  },
+  "cave_drapes": {
+    "type": "hanging_foliage",
+    "priority": 80,
+    "interactive": false,
+    "sway_strength": 0.85,
+    "sway_start": 0.45,
+    "interaction_strength": 0.0,
+    "blocks": [
+      "minecraft:cave_vines",
+      "minecraft:cave_vines_plant",
+      "minecraft:weeping_vines",
+      "minecraft:weeping_vines_plant"
+    ]
+  },
+  "ceiling_plants": {
+    "type": "hanging_foliage",
+    "priority": 80,
+    "sway_strength": 0.85,
+    "sway_start": 0.45,
+    "interaction_strength": 0.65,
+    "blocks": [
+      "minecraft:hanging_roots",
+      "minecraft:spore_blossom"
+    ]
+  },
+  "field_crops": {
+    "type": "crop",
+    "priority": 70,
+    "sway_strength": 0.7,
+    "sway_start": 0.8,
+    "interaction_strength": 0.65,
+    "blocks": [
+      "#minecraft:crops",
+      "minecraft:attached_melon_stem",
+      "minecraft:attached_pumpkin_stem",
+      "minecraft:beetroots",
+      "minecraft:carrots",
+      "minecraft:melon_stem",
+      "minecraft:nether_wart",
+      "minecraft:pitcher_crop",
+      "minecraft:potatoes",
+      "minecraft:pumpkin_stem",
+      "minecraft:torchflower_crop",
+      "minecraft:wheat"
+    ]
+  },
+  "low_grasses": {
+    "type": "grass",
+    "priority": 60,
+    "sway_strength": 1.15,
+    "sway_start": 0.25,
+    "interaction_strength": 1.15,
+    "blocks": [
+      "minecraft:crimson_roots",
+      "minecraft:dead_bush",
+      "minecraft:fern",
+      "minecraft:nether_sprouts",
+      "minecraft:short_dry_grass",
+      "minecraft:short_grass",
+      "minecraft:tall_dry_grass",
+      "minecraft:warped_roots"
+    ]
+  },
+  "nether_climbers": {
+    "type": "tall_foliage",
+    "priority": 80,
+    "interactive": false,
+    "sway_strength": 0.95,
+    "sway_start": 0.65,
+    "interaction_strength": 0.0,
+    "blocks": [
+      "minecraft:twisting_vines",
+      "minecraft:twisting_vines_plant"
+    ]
+  },
+  "pale_moss_drape": {
+    "type": "hanging_foliage",
+    "priority": 80,
+    "sway_strength": 0.85,
+    "sway_start": 0.45,
+    "interaction_strength": 0.65,
+    "blocks": [
+      "minecraft:pale_hanging_moss"
+    ]
+  },
+  "petal_carpets": {
+    "type": "foliage",
+    "priority": 80,
+    "sway_strength": 0.9,
+    "interaction_strength": 0.25,
+    "interaction_height_scale": 3.0,
+    "blocks": [
+      "minecraft:pink_petals",
+      "minecraft:wildflowers"
+    ]
+  },
+  "reed_canes": {
+    "type": "rigid_column",
+    "priority": 100,
+    "sway_strength": 0.7,
+    "sway_start": 0.8,
+    "interaction_strength": 0.55,
+    "blocks": [
+      "minecraft:sugar_cane",
+      "nomansland:cut_sugar_cane"
+    ]
+  },
+  "two_block_plants": {
+    "type": "tall_foliage",
+    "priority": 80,
+    "sway_strength": 0.95,
+    "sway_start": 0.65,
+    "interaction_strength": 0.75,
+    "blocks": [
+      "#minecraft:tall_flowers",
+      "minecraft:large_fern",
+      "minecraft:tall_grass"
+    ]
+  },
+  "wall_vines": {
+    "type": "hanging_foliage",
+    "priority": 80,
+    "interactive": false,
+    "sway_strength": 0.85,
+    "sway_start": 0.45,
+    "interaction_strength": 0.0,
+    "blocks": [
+      "minecraft:vine",
+      "nomansland:cut_vine",
+      "quark:cut_vine",
+      "valhelsia_structures:hanging_vines",
+      "valhelsia_structures:hanging_vines_body"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "clover_carpet": {
+    "type": "foliage",
+    "priority": 80,
+    "sway_strength": 0.9,
+    "interaction_strength": 0.25,
+    "interaction_height_scale": 3.0,
+    "blocks": [
+      "wilderflowers:clovers"
+    ]
+  },
+  "petal_carpets": {
+    "type": "foliage",
+    "priority": 80,
+    "sway_strength": 0.9,
+    "height_scale": 2.4,
+    "interaction_strength": 0.25,
+    "interaction_height_scale": 3.0,
+    "blocks": [
+      "wilderflowers:cheery_wildflower_petals",
+      "wilderflowers:hopeful_wildflower_petals",
+      "wilderflowers:moody_wildflower_petals",
+      "wilderflowers:playful_wildflower_petals"
+    ]
+  }
+}

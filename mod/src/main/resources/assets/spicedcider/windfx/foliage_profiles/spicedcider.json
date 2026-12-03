@@ -1,0 +1,49 @@
+{
+  "fixed_fruit": {
+    "type": "none",
+    "priority": 90,
+    "blocks": [
+      "spicedcider:hanging_avocado",
+      "spicedcider:hanging_banana",
+      "spicedcider:hanging_pear"
+    ]
+  },
+  "fronds": {
+    "type": "leaves",
+    "priority": 110,
+    "sway_strength": 0.95,
+    "blocks": [
+      "spicedcider:banana_frond",
+      "spicedcider:wall_banana_frond"
+    ]
+  },
+  "herb_crop": {
+    "type": "crop",
+    "priority": 70,
+    "sway_strength": 0.7,
+    "sway_start": 0.8,
+    "interaction_strength": 0.65,
+    "blocks": [
+      "spicedcider:mint_crop"
+    ]
+  },
+  "shrubs": {
+    "type": "foliage",
+    "priority": 50,
+    "sway_strength": 0.9,
+    "interaction_strength": 0.8,
+    "blocks": [
+      "spicedcider:pale_bush"
+    ]
+  },
+  "tall_shrubs": {
+    "type": "tall_foliage",
+    "priority": 80,
+    "sway_strength": 0.95,
+    "sway_start": 0.65,
+    "interaction_strength": 0.75,
+    "blocks": [
+      "spicedcider:tall_pale_bush"
+    ]
+  }
+}

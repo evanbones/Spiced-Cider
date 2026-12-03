@@ -1,0 +1,13 @@
+{
+  "id": "spicedcider:jams",
+  "type": "remi:group",
+  "name": "Jams & Marmalades",
+  "regexes": [
+    ".*:.*_(jam|marmalade)",
+    "spicedcider:apple_butter"
+  ],
+  "exclusions": [
+    "nirvana:music_disc_jam"
+  ],
+  "enabled": true
+}

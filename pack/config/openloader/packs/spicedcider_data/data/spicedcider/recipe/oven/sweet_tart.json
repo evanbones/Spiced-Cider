@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "type": "culturaldelights:baking_shaped",
+  "key": {
+    "O": {
+      "tag": "c:foods/pie_crust"
+    },
+    "S": {
+      "item": "minecraft:sugar"
+    },
+    "X": {
+      "item": "nomansland:pine_nuts"
+    },
+    "Y": {
+      "item": "minecraft:sweet_berries"
+    }
+  },
+  "pattern": [
+    "XYY",
+    "SOS"
+  ],
+  "result": {
+    "id": "nomansland:sweet_tart",
+    "count": 1
+  },
+  "cookingtime": 200
+}

@@ -1,0 +1,36 @@
+{
+  "giant_grass": {
+    "type": "tall_foliage",
+    "priority": 80,
+    "sway_strength": 0.95,
+    "sway_start": 0.65,
+    "interaction_strength": 0.75,
+    "blocks": [
+      "environmental:giant_tall_grass"
+    ]
+  },
+  "leaf_curtains": {
+    "type": "hanging_foliage",
+    "priority": 95,
+    "sway_strength": 0.8,
+    "sway_start": 0.4,
+    "interaction_strength": 0.5,
+    "blocks": [
+      "environmental:blue_hanging_wisteria_leaves",
+      "environmental:hanging_willow_leaves",
+      "environmental:pink_hanging_wisteria_leaves",
+      "environmental:purple_hanging_wisteria_leaves",
+      "environmental:white_hanging_wisteria_leaves"
+    ]
+  },
+  "shoots": {
+    "type": "grass",
+    "priority": 90,
+    "sway_strength": 1.1,
+    "sway_start": 0.25,
+    "interaction_strength": 1.1,
+    "blocks": [
+      "environmental:mycelium_sprouts"
+    ]
+  }
+}

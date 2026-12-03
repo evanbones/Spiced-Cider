@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansdelight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    }
+  ],
+  "type": "culturaldelights:baking_shaped",
+  "key": {
+    "V": {
+      "tag": "c:foods/cooked_venison"
+    },
+    "C": {
+      "tag": "c:foods/cheese"
+    },
+    "P": {
+      "item": "nomansland:pesto_bottle"
+    },
+    "D": {
+      "tag": "c:foods/dough/wheat"
+    }
+  },
+  "pattern": [
+    "VCV",
+    " P ",
+    " D "
+  ],
+  "result": {
+    "id": "nomansdelight:pesto_pizza",
+    "count": 1
+  },
+  "cookingtime": 200
+}

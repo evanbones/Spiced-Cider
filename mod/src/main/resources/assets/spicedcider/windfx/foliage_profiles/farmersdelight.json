@@ -1,0 +1,64 @@
+{
+  "dune_shrub": {
+    "type": "grass",
+    "priority": 90,
+    "sway_strength": 1.1,
+    "sway_start": 0.25,
+    "interaction_strength": 1.1,
+    "blocks": [
+      "farmersdelight:sandy_shrub"
+    ]
+  },
+  "field_crops": {
+    "type": "crop",
+    "priority": 90,
+    "sway_strength": 0.7,
+    "sway_start": 0.75,
+    "interaction_strength": 0.65,
+    "blocks": [
+      "farmersdelight:cabbages",
+      "farmersdelight:onions"
+    ]
+  },
+  "mushroom_clusters": {
+    "type": "foliage",
+    "priority": 85,
+    "sway_strength": 0.65,
+    "sway_start": 0.8,
+    "interaction_strength": 0.55,
+    "blocks": [
+      "farmersdelight:brown_mushroom_colony",
+      "farmersdelight:red_mushroom_colony"
+    ]
+  },
+  "tall_field_crops": {
+    "type": "tall_foliage",
+    "priority": 95,
+    "sway_strength": 0.8,
+    "sway_start": 0.55,
+    "interaction_strength": 0.6,
+    "blocks": [
+      "farmersdelight:budding_tomatoes",
+      "farmersdelight:rice",
+      "farmersdelight:rice_panicles",
+      "farmersdelight:tomatoes",
+      "farmersdelight:tomatoes_on_rope"
+    ]
+  },
+  "wild_field_crops": {
+    "type": "crop",
+    "priority": 90,
+    "sway_strength": 0.75,
+    "sway_start": 0.75,
+    "interaction_strength": 0.7,
+    "blocks": [
+      "farmersdelight:wild_beetroots",
+      "farmersdelight:wild_cabbages",
+      "farmersdelight:wild_carrots",
+      "farmersdelight:wild_onions",
+      "farmersdelight:wild_potatoes",
+      "farmersdelight:wild_rice",
+      "farmersdelight:wild_tomatoes"
+    ]
+  }
+}

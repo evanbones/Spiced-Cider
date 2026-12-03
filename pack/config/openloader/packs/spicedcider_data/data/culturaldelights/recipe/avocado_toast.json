@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mynethersdelight"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "culturaldelights:avocados"
+    },
+    {
+      "tag": "culturaldelights:avocados"
+    },
+    {
+      "item": "mynethersdelight:toasts"
+    },
+    {
+      "item": "mynethersdelight:toasts"
+    },
+    {
+      "item": "mynethersdelight:toasts"
+    },
+    {
+      "item": "mynethersdelight:toasts"
+    }
+  ],
+  "result": {
+    "id": "culturaldelights:avocado_toast",
+    "count": 4
+  }
+}

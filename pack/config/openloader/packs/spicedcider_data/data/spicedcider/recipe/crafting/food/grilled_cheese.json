@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mynethersdelight"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mynethersdelight:toasts"
+    },
+    {
+      "item": "mynethersdelight:toasts"
+    },
+    {
+      "tag": "c:foods/cheese"
+    }
+  ],
+  "result": {
+    "id": "spicedcider:grilled_cheese",
+    "count": 1
+  }
+}

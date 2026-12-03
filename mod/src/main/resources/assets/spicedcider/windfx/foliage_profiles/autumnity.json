@@ -1,0 +1,21 @@
+{
+  "berry_shrub": {
+    "type": "foliage",
+    "priority": 50,
+    "sway_strength": 0.9,
+    "interaction_strength": 0.8,
+    "blocks": [
+      "autumnity:foul_berry_bush"
+    ]
+  },
+  "tall_berry_shrub": {
+    "type": "tall_foliage",
+    "priority": 80,
+    "sway_strength": 0.95,
+    "sway_start": 0.65,
+    "interaction_strength": 0.75,
+    "blocks": [
+      "autumnity:tall_foul_berry_bush"
+    ]
+  }
+}

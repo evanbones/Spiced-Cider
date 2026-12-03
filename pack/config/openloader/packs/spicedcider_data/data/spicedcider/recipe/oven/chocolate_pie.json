@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "culturaldelights:baking_shaped",
+  "key": {
+    "O": {
+      "tag": "c:foods/pie_crust"
+    },
+    "S": {
+      "item": "minecraft:sugar"
+    },
+    "X": {
+      "item": "minecraft:cocoa_beans"
+    }
+  },
+  "pattern": [
+    "XXX",
+    "SOS"
+  ],
+  "result": {
+    "id": "farmersdelight:chocolate_pie",
+    "count": 1
+  },
+  "cookingtime": 200
+}

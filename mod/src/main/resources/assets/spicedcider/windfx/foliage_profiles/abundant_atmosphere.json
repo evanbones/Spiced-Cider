@@ -1,0 +1,26 @@
+{
+  "cave_shoots": {
+    "type": "grass",
+    "priority": 60,
+    "sway_strength": 1.15,
+    "sway_start": 0.25,
+    "interaction_strength": 1.15,
+    "blocks": [
+      "abundant_atmosphere:cave_sprouts",
+      "abundant_atmosphere:rust_moss_sprouts",
+      "abundant_atmosphere:short_cave_sprouts"
+    ]
+  },
+  "clover_carpet": {
+    "type": "foliage",
+    "priority": 90,
+    "sway_strength": 0.85,
+    "sway_start": 0.75,
+    "height_scale": 4.0,
+    "interaction_strength": 0.25,
+    "interaction_height_scale": 3.0,
+    "blocks": [
+      "abundant_atmosphere:creeping_clovers"
+    ]
+  }
+}

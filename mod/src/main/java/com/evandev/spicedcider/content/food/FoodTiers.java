@@ -1,0 +1,203 @@
+package com.evandev.spicedcider.content.food;
+
+import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.config.SpicedCiderConfig;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.fml.loading.FMLPaths;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+public final class FoodTiers {
+
+    public record Tier(String name, TagKey<Item> tag, float health, int ticksPerHealth, int nourishmentTicks, float bonusScale, boolean keepHealth) {
+        public int digestTicks() {
+            return (int) Math.ceil(health) * Math.max(0, ticksPerHealth - 1);
+        }
+    }
+
+    public record Bonus(Holder<MobEffect> effect, int ticks) {
+    }
+
+    private static final Path FILE = FMLPaths.CONFIGDIR.get().resolve("spicedcider/food_tiers.json");
+    private static final String NONE = "none";
+    private static FoodTiers instance;
+
+    private final List<Tier> tiers = new ArrayList<>();
+    private final Map<ResourceLocation, Integer> classSeconds = new HashMap<>();
+    private final Map<ResourceLocation, ResourceLocation> bonusOverrides = new HashMap<>();
+    private final Map<ResourceLocation, Integer> bonusOverrideSeconds = new HashMap<>();
+    private final Map<ResourceLocation, Integer> cooldowns = new HashMap<>();
+    private final Map<ResourceLocation, Float> eatSeconds = new HashMap<>();
+    private ResourceLocation nourishment;
+    private ResourceLocation defaultBonus;
+    private TagKey<Item> defaultBonusTag;
+
+    private FoodTiers() {
+    }
+
+    public static FoodTiers get() {
+        if (instance == null) instance = load();
+        return instance;
+    }
+
+    public static boolean enabled() {
+        return SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.foodTiers, false) && !get().tiers.isEmpty();
+    }
+
+    public Optional<Tier> tierOf(ItemStack stack) {
+        if (stack.isEmpty()) return Optional.empty();
+        for (Tier tier : tiers) {
+            if (stack.is(tier.tag())) return Optional.of(tier);
+        }
+        return Optional.empty();
+    }
+
+    public static Optional<Tier> activeTier(ItemStack stack) {
+        return enabled() ? get().tierOf(stack) : Optional.empty();
+    }
+
+    public static boolean replacesBonus(ItemStack stack, Holder<MobEffect> effect) {
+        return effect.value().getCategory() == MobEffectCategory.BENEFICIAL && activeTier(stack).isPresent();
+    }
+
+    public Optional<Holder<MobEffect>> nourishmentEffect() {
+        return effect(nourishment);
+    }
+
+    public Optional<Bonus> bonus(ItemStack stack, Tier tier, List<Holder<MobEffect>> candidates) {
+        if (tier.bonusScale() <= 0) return Optional.empty();
+        ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        ResourceLocation chosen = bonusOverrides.get(itemId);
+        if (chosen != null && chosen.getPath().equals(NONE) && chosen.getNamespace().equals(SpicedCider.MOD_ID)) {
+            return Optional.empty();
+        }
+        if (chosen == null) {
+            for (Holder<MobEffect> candidate : candidates) {
+                ResourceLocation id = candidate.unwrapKey().map(ResourceKey::location).orElse(null);
+                if (id != null && classSeconds.containsKey(id) && !id.equals(nourishment)) {
+                    chosen = id;
+                    break;
+                }
+            }
+        }
+        if (chosen == null && defaultBonus != null && defaultBonusTag != null && stack.is(defaultBonusTag)) {
+            chosen = defaultBonus;
+        }
+        if (chosen == null) return Optional.empty();
+        Integer fixed = bonusOverrideSeconds.get(itemId);
+        Integer seconds = fixed != null ? fixed : classSeconds.get(chosen);
+        if (seconds == null) return Optional.empty();
+        int ticks = fixed != null ? seconds * 20 : Math.round(seconds * 20 * tier.bonusScale());
+        if (ticks <= 0) return Optional.empty();
+        return effect(chosen).map(e -> new Bonus(e, ticks));
+    }
+
+    public int cooldown(Item item) {
+        return cooldowns.getOrDefault(BuiltInRegistries.ITEM.getKey(item), 0);
+    }
+
+    public Map<ResourceLocation, Float> eatSeconds() {
+        return eatSeconds;
+    }
+
+    private static Optional<Holder<MobEffect>> effect(ResourceLocation id) {
+        if (id == null) return Optional.empty();
+        return BuiltInRegistries.MOB_EFFECT.getHolder(id).map(h -> (Holder<MobEffect>) h);
+    }
+
+    private static FoodTiers load() {
+        FoodTiers tiers = new FoodTiers();
+        if (!Files.isRegularFile(FILE)) return tiers;
+        try {
+            JsonObject root = JsonParser.parseString(Files.readString(FILE, StandardCharsets.UTF_8)).getAsJsonObject();
+            tiers.read(root);
+        } catch (IOException | RuntimeException e) {
+            SpicedCider.LOGGER.error("Failed to read {}", FILE, e);
+            return new FoodTiers();
+        }
+        return tiers;
+    }
+
+    private void read(JsonObject root) {
+        JsonObject tierJson = root.getAsJsonObject("tiers");
+        if (tierJson != null) {
+            for (Map.Entry<String, JsonElement> e : tierJson.entrySet()) {
+                JsonObject t = e.getValue().getAsJsonObject();
+                TagKey<Item> tag = TagKey.create(Registries.ITEM, ResourceLocation.parse(t.get("tag").getAsString()));
+                tiers.add(new Tier(e.getKey(), tag,
+                        optFloat(t, "health"),
+                        Math.max(1, Math.round(optFloat(t, "seconds_per_health") * 20)),
+                        Math.round(optFloat(t, "nourishment_seconds") * 20),
+                        optFloat(t, "bonus_scale"),
+                        t.has("keep_health") && t.get("keep_health").getAsBoolean()));
+            }
+        }
+        JsonObject classes = root.getAsJsonObject("bonus_classes");
+        if (classes != null) {
+            for (Map.Entry<String, JsonElement> e : classes.entrySet()) {
+                JsonObject c = e.getValue().getAsJsonObject();
+                int seconds = c.get("seconds").getAsInt();
+                for (JsonElement effect : c.getAsJsonArray("effects")) {
+                    classSeconds.put(ResourceLocation.parse(effect.getAsString()), seconds);
+                }
+            }
+        }
+        if (root.has("nourishment")) nourishment = ResourceLocation.parse(root.get("nourishment").getAsString());
+        JsonObject fallback = root.getAsJsonObject("default_bonus");
+        if (fallback != null) {
+            defaultBonus = ResourceLocation.parse(fallback.get("effect").getAsString());
+            defaultBonusTag = TagKey.create(Registries.ITEM, ResourceLocation.parse(fallback.get("tag").getAsString()));
+        }
+        JsonObject bonuses = root.getAsJsonObject("bonuses");
+        if (bonuses != null) {
+            for (Map.Entry<String, JsonElement> e : bonuses.entrySet()) {
+                ResourceLocation item = ResourceLocation.parse(e.getKey());
+                String value;
+                if (e.getValue().isJsonObject()) {
+                    JsonObject o = e.getValue().getAsJsonObject();
+                    value = o.get("effect").getAsString();
+                    if (o.has("seconds")) bonusOverrideSeconds.put(item, o.get("seconds").getAsInt());
+                } else {
+                    value = e.getValue().getAsString();
+                }
+                bonusOverrides.put(item, value.equals(NONE) ? ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, NONE) : ResourceLocation.parse(value));
+            }
+        }
+        JsonObject cooldownJson = root.getAsJsonObject("cooldowns");
+        if (cooldownJson != null) {
+            for (Map.Entry<String, JsonElement> e : cooldownJson.entrySet()) {
+                cooldowns.put(ResourceLocation.parse(e.getKey()), e.getValue().getAsInt());
+            }
+        }
+        JsonObject fast = root.getAsJsonObject("eat_seconds");
+        if (fast != null) {
+            for (Map.Entry<String, JsonElement> e : fast.entrySet()) {
+                eatSeconds.put(ResourceLocation.parse(e.getKey()), e.getValue().getAsFloat());
+            }
+        }
+    }
+
+    private static float optFloat(JsonObject o, String key) {
+        return o.has(key) ? o.get(key).getAsFloat() : 0F;
+    }
+}

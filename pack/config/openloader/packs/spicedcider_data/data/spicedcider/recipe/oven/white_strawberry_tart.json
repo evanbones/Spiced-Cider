@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neapolitan"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "culturaldelights:baking_shaped",
+  "key": {
+    "W": {
+      "item": "neapolitan:white_strawberries"
+    },
+    "S": {
+      "item": "minecraft:sugar"
+    },
+    "O": {
+      "tag": "c:foods/pie_crust"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "SOS"
+  ],
+  "result": {
+    "id": "spicedcider:white_strawberry_tart",
+    "count": 2
+  },
+  "cookingtime": 200
+}

@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "quark"
+    }
+  ],
+  "type": "culturaldelights:baking_shaped",
+  "key": {
+    "E": {
+      "tag": "c:eggs"
+    },
+    "S": {
+      "item": "minecraft:sugar"
+    },
+    "B": {
+      "item": "quark:bottled_cloud"
+    }
+  },
+  "pattern": [
+    "ESE",
+    " B "
+  ],
+  "result": {
+    "id": "spicedcider:cloud_meringue",
+    "count": 2
+  },
+  "cookingtime": 200
+}

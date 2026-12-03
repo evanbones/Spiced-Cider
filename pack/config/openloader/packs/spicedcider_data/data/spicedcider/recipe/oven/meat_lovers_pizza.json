@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "culturaldelights:baking_shaped",
+  "key": {
+    "S": {
+      "item": "farmersdelight:tomato_sauce"
+    },
+    "D": {
+      "tag": "c:foods/dough/wheat"
+    },
+    "P": {
+      "item": "culturaldelights:cooked_sausage"
+    },
+    "H": {
+      "item": "farmersdelight:smoked_ham"
+    },
+    "B": {
+      "item": "minecraft:cooked_beef"
+    }
+  },
+  "pattern": [
+    "PHB",
+    " S ",
+    " D "
+  ],
+  "result": {
+    "id": "spicedcider:meat_lovers_pizza",
+    "count": 1
+  },
+  "cookingtime": 200
+}

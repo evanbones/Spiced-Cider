@@ -1,0 +1,10 @@
+{
+  "id": "spicedcider:sandwiches",
+  "type": "remi:group",
+  "name": "Sandwiches & Burgers",
+  "regexes": [
+    ".*:.*(sandwich|burger)",
+    "spicedcider:grilled_cheese"
+  ],
+  "enabled": true
+}

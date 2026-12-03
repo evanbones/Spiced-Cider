@@ -1,0 +1,21 @@
+{
+  "reed_canes": {
+    "type": "rigid_column",
+    "priority": 100,
+    "sway_strength": 0.7,
+    "sway_start": 0.8,
+    "interaction_strength": 0.55,
+    "blocks": [
+      "mynethersdelight:powdery_cane"
+    ]
+  },
+  "sapling": {
+    "type": "foliage",
+    "priority": 50,
+    "sway_strength": 0.9,
+    "interaction_strength": 0.8,
+    "blocks": [
+      "mynethersdelight:powdery_chubby_sapling"
+    ]
+  }
+}

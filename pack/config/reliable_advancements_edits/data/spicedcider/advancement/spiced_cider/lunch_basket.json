@@ -1,0 +1,32 @@
+{
+  "parent": "spicedcider:spiced_cider/crafting_table",
+  "display": {
+    "icon": {
+      "id": "supplementaries:lunch_basket"
+    },
+    "title": {
+      "text": "Pic-a-nic Basket"
+    },
+    "description": {
+      "text": "Pack a Lunch Basket. Smarter than the average bear!"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "lunch_basket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "supplementaries:lunch_basket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "lunch_basket"
+    ]
+  ]
+}
