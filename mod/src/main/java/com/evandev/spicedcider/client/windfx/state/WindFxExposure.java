@@ -148,6 +148,12 @@ public final class WindFxExposure {
             public int sky(int x, int y, int z) {
                 return level.getBrightness(LightLayer.SKY, cursor.set(x, y, z));
             }
+
+            @Override
+            public boolean hasSkyLight() {
+                ClientLevel current = Minecraft.getInstance().level;
+                return current == null || current.dimensionType().hasSkyLight();
+            }
         }, ox, oy, oz, dirX, dirZ, radius);
     }
 

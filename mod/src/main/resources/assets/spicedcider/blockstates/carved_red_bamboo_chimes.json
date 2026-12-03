@@ -1,0 +1,22 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "spicedcider:block/carved_red_bamboo_chimes"
+      }
+    },
+    {
+      "when": {
+        "half": "upper",
+        "tied": "true"
+      },
+      "apply":
+      [{"model": "chimes:block/chime_lead_bamboo", "y": 0},
+        {"model": "chimes:block/chime_lead_bamboo", "y": 180},
+        {"model": "chimes:block/chime_lead_bamboo", "y": 270},
+        {"model": "chimes:block/chime_lead_bamboo", "y": 270},
+        {"model": "chimes:block/chime_lead_bamboo", "y": 270}
+      ]
+    }
+  ]
+}

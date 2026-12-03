@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#",
+    "/",
+    "&"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:plates/bronze"
+    },
+    "/": {
+      "item": "minecraft:chain"
+    },
+    "&": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "chimes:iron_chimes"
+  }
+}

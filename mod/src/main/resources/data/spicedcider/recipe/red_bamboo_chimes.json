@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chimes"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "abundant_atmosphere"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#",
+    "/",
+    "&"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:plates/bronze"
+    },
+    "/": {
+      "item": "minecraft:string"
+    },
+    "&": {
+      "item": "abundant_atmosphere:red_bamboo"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "spicedcider:red_bamboo_chimes"
+  }
+}

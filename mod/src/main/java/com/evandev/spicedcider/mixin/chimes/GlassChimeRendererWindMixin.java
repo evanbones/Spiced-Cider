@@ -14,11 +14,11 @@ public class GlassChimeRendererWindMixin {
 
     @ModifyVariable(method = "render(Lcom/cicada/chimes/block/entity/WindBellBE;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V", at = @At("STORE"), name = "f1")
     private float spicedcider$windPhase(float time, WindBellBE chime, float partialTicks) {
-        return ChimesWindClient.phase(partialTicks, chime.getBlockPos());
+        return ChimesWindClient.phase(partialTicks, ChimesWindClient.anchor(chime));
     }
 
     @ModifyVariable(method = "render(Lcom/cicada/chimes/block/entity/WindBellBE;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V", at = @At("STORE"), name = "a")
     private float spicedcider$windAmplitude(float value, WindBellBE chime) {
-        return value * ChimesWindClient.amplitude(chime.getBlockPos());
+        return value * ChimesWindClient.amplitude(ChimesWindClient.anchor(chime));
     }
 }
