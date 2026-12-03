@@ -13,6 +13,6 @@ public final class WindFxSettings {
         return new SettingEntry(CycleSetting.toggle(Component.translatable("spicedcider.options.foliage_sway"), value::get, enabled -> {
             value.set(enabled);
             value.save();
-        }).defaultValue(value.getDefault()).tooltip(Component.translatable("spicedcider.options.foliage_sway.tooltip")));
+        }).defaultValue(true).tooltip(Component.translatable("spicedcider.options.foliage_sway.tooltip")));
     }
 }
