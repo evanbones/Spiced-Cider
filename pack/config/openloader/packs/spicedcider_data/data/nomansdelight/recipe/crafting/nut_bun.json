@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansdelight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    }
+  ],
+  "type": "culturaldelights:baking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "c:foods/nuts"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "tag": "c:foods/dough/wheat"
+    }
+  ],
+  "result": {
+    "id": "nomansdelight:nut_bun",
+    "count": 2
+  }
+}

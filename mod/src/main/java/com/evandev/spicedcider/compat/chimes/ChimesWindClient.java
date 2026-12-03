@@ -5,6 +5,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 public final class ChimesWindClient {
     private static final float CALM_SOUND_STRENGTH = 0.05F;
@@ -29,6 +33,13 @@ public final class ChimesWindClient {
             rate = ClientWind.active() ? 0.4F + 1.6F * ClientWind.strength() : 1.0F;
         }
         return (float) (phase + rate * partialTicks) + pos.getX() * 7 + pos.getZ() * 13;
+    }
+
+    public static BlockPos anchor(BlockEntity chime) {
+        BlockPos pos = chime.getBlockPos();
+        BlockState state = chime.getBlockState();
+        if (state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) && state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER) return pos.above();
+        return pos;
     }
 
     public static float strength(BlockPos pos) {

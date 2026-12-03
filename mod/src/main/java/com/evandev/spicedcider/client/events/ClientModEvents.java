@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.client.events;
 
+import com.evandev.spicedcider.content.item.HandLanternItem;
 import com.evandev.spicedcider.client.crudebow.CrudeBowClient;
 import com.evandev.spicedcider.client.renderer.TanningRackRenderer;
 import com.evandev.spicedcider.client.renderer.CastingRenderers;
@@ -339,6 +340,8 @@ public class ClientModEvents {
             ModItems.POCKET_JUKEBOXES.values().forEach(item -> ItemProperties.register(item.get(), PLAYING, PocketJukeboxClient::playingProperty));
             ItemProperties.register(Items.FILLED_MAP, MAP_ICON, MapIconProperty::get);
             CrudeBowClient.registerItemProperties();
+            ItemProperties.register(ModItems.HAND_LANTERN.get(), ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "lit"),
+                    (stack, level, entity, seed) -> HandLanternItem.isLit(stack) ? 1.0F : 0.0F);
             ModTierItems.JAVELINS.forEach(item -> ItemProperties.register(item.get(), ResourceLocation.fromNamespaceAndPath("modestmining", "throwing"),
                     (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F));
             if (ModItems.ADAMANTITE_FISHING_ROD != null) {
