@@ -11,22 +11,6 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:obsidian",
-          "weight": 40
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
                 "max": 4.0,
                 "min": 1.0
               },
@@ -95,15 +79,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:golden_sword",
+          "name": "minecraft:raw_gold",
           "weight": 3,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.2,
-                "max": 0.7
+                "min": 1,
+                "max": 3
               },
               "add": false
             }
@@ -111,15 +95,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:golden_axe",
+          "name": "minecraft:raw_gold",
           "weight": 3,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.2,
-                "max": 0.7
+                "min": 2,
+                "max": 4
               },
               "add": false
             }
@@ -127,15 +111,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:golden_hoe",
+          "name": "minecraft:raw_gold",
           "weight": 3,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.2,
-                "max": 0.7
+                "min": 1,
+                "max": 3
               },
               "add": false
             }
@@ -143,15 +127,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:golden_shovel",
+          "name": "minecraft:raw_gold",
           "weight": 3,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.2,
-                "max": 0.7
+                "min": 1,
+                "max": 3
               },
               "add": false
             }
@@ -159,15 +143,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:golden_pickaxe",
+          "name": "minecraft:raw_gold",
           "weight": 3,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.2,
-                "max": 0.7
+                "min": 2,
+                "max": 4
               },
               "add": false
             }
@@ -175,15 +159,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:golden_boots",
+          "name": "minecraft:raw_gold",
           "weight": 3,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.2,
-                "max": 0.7
+                "min": 1,
+                "max": 3
               },
               "add": false
             }
@@ -191,15 +175,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:golden_chestplate",
+          "name": "minecraft:raw_gold",
           "weight": 3,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.2,
-                "max": 0.7
+                "min": 2,
+                "max": 4
               },
               "add": false
             }
@@ -207,15 +191,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:golden_helmet",
+          "name": "minecraft:raw_gold",
           "weight": 3,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.2,
-                "max": 0.7
+                "min": 1,
+                "max": 3
               },
               "add": false
             }
@@ -223,15 +207,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:golden_leggings",
+          "name": "minecraft:raw_gold",
           "weight": 3,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.2,
-                "max": 0.7
+                "min": 2,
+                "max": 4
               },
               "add": false
             }
@@ -302,10 +286,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bell"
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:enchanted_golden_apple"
         },
         {
@@ -321,7 +301,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_block"
+          "name": "minecraft:raw_gold_block"
         }
       ],
       "rolls": {

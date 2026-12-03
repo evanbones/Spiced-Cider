@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spicedcider:deepslate_deposit"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "spicedcider:deepslate_geode",
+      "count": 3
+    },
+    {
+      "id": "spicedcider:deepslate_geode",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:cobbled_deepslate",
+      "chance": 0.125
+    }
+  ]
+}

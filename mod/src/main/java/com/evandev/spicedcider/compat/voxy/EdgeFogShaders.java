@@ -85,6 +85,7 @@ public final class EdgeFogShaders {
     public static String patchCore(String name, String source) {
         if (source == null || !source.contains(CORE_IMPORT) || !source.contains(CORE_DISTANCE)) return source;
         String path = name.startsWith("minecraft:") ? name.substring("minecraft:".length()) : name;
+        if (path.startsWith("spicedcider:windfx_cutout")) path = "rendertype_cutout";
         if (path.contains(":") || path.equals("rendertype_clouds") || !(path.startsWith("rendertype_") || path.equals("particle"))) {
             return source;
         }

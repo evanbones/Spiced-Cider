@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.content.item;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.entities.pathfinder.PathfinderQuills;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -19,7 +20,10 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.neoforged.fml.ModList;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.Optional;
 
 public class MapInABottleItem extends Item {
     private static final ResourceKey<LootTable> CONTENTS = ResourceKey.create(Registries.LOOT_TABLE,
@@ -36,6 +40,14 @@ public class MapInABottleItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         level.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 1.0F, 1.2F);
         if (level instanceof ServerLevel serverLevel) {
+            if (ModList.get().isLoaded("supplementaries") && ModList.get().isLoaded("quark")) {
+                Optional<ItemStack> picked = PathfinderQuills.bottleQuills(serverLevel.getServer().overworld()).getRandomValue(player.getRandom());
+                if (picked.isPresent()) {
+                    ItemStack quill = picked.get().copy();
+                    if (!player.getInventory().add(quill)) player.drop(quill, false);
+                    return InteractionResultHolder.sidedSuccess(ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE)), false);
+                }
+            }
             LootParams params = new LootParams.Builder(serverLevel)
                     .withParameter(LootContextParams.ORIGIN, player.position())
                     .withParameter(LootContextParams.THIS_ENTITY, player)

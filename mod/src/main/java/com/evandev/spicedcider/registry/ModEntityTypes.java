@@ -58,6 +58,15 @@ public class ModEntityTypes {
             0x8C6239, 0xE38A1D
     );
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.evandev.spicedcider.entities.pathfinder.PathfinderEntity>> PATHFINDER = registerEntity("pathfinder", () ->
+            EntityType.Builder.<com.evandev.spicedcider.entities.pathfinder.PathfinderEntity>of(com.evandev.spicedcider.entities.pathfinder.PathfinderEntity::new, MobCategory.MISC)
+                    .sized(0.6F, 2.1F)
+                    .eyeHeight(1.75F)
+                    .clientTrackingRange(10)
+                    .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "pathfinder").toString()),
+            0x2E3A4F, 0xE8C26A
+    );
+
     public static final DeferredHolder<EntityType<?>, EntityType<StrawGolem>> STRAW_GOLEM = registerEntity("straw_golem", () ->
             EntityType.Builder.<StrawGolem>of(StrawGolem::new, MobCategory.MISC)
                     .sized(0.6F, 0.9F)

@@ -2,14 +2,14 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "betterdungeons"
+      "modid": "mr_dungeons_andtaverns"
     }
   ],
   "type": "neoforge:add_table",
   "conditions": [
     {
       "condition": "neoforge:loot_table_id",
-      "loot_table_id": "betterdungeons:skeleton_dungeon/chests/common"
+      "loot_table_id": "nova_structures:chests/undead_crypts_grave"
     }
   ],
   "table": "spicedcider:inject/sentry_trim"

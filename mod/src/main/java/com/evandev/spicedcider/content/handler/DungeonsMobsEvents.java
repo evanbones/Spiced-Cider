@@ -22,6 +22,7 @@ public class DungeonsMobsEvents {
 
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(ModEntityTypes.WRAITH.get(), Wraith.createAttributes().build());
+        event.put(ModEntityTypes.PATHFINDER.get(), com.evandev.spicedcider.entities.pathfinder.PathfinderEntity.createAttributes().build());
         event.put(ModEntityTypes.WILDFIRE.get(), Wildfire.createAttributes().build());
     }
 
@@ -39,6 +40,7 @@ public class DungeonsMobsEvents {
         if (SpicedCiderConfig.feature("wildfires")) {
             insertEgg(event, ModEntityTypes.WILDFIRE.get(), Items.WITCH_SPAWN_EGG, true);
         }
+        insertEgg(event, ModEntityTypes.PATHFINDER.get(), Items.WANDERING_TRADER_SPAWN_EGG, false);
         if (SpicedCiderConfig.feature("wraiths")) {
             insertEgg(event, ModEntityTypes.WRAITH.get(), Items.WOLF_SPAWN_EGG, false);
         }

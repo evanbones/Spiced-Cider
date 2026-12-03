@@ -5,7 +5,6 @@ import com.evandev.spicedcider.compat.reliablegliders.GliderWind;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -30,7 +29,6 @@ public final class ClientWindEvents {
                 0.05F * SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.windParticleStrength, 100) / 100.0F);
         if (!ClientWind.active()) return;
         Vec3 camera = minecraft.gameRenderer.getMainCamera().getPosition();
-        WindExposure.refresh(level, Mth.floor(camera.x), Mth.floor(camera.z));
         if (SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.windMotes, true)) WindMotes.tick(minecraft, level, camera);
         if (GLIDERS && minecraft.player != null
                 && SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.windGliders, true)) GliderWind.tick(minecraft.player);
@@ -49,6 +47,5 @@ public final class ClientWindEvents {
     @SubscribeEvent
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         ClientWind.reset();
-        WindExposure.reset();
     }
 }

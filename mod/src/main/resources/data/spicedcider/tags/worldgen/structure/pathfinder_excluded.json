@@ -1,0 +1,48 @@
+{
+  "values": [
+    "#minecraft:mineshaft",
+    "#minecraft:ruined_portal",
+    "minecraft:buried_treasure",
+    "minecraft:nether_fossil",
+    {
+      "id": "spelunkery:cinnabar_wire",
+      "required": false
+    },
+    {
+      "id": "minecraft:desert_well",
+      "required": false
+    },
+    {
+      "id": "nomansland:meeting_point",
+      "required": false
+    },
+    {
+      "id": "nova_structures:deepslate_camp",
+      "required": false
+    },
+    {
+      "id": "nova_structures:well_spruce",
+      "required": false
+    },
+    {
+      "id": "nova_structures:well_birch",
+      "required": false
+    },
+    {
+      "id": "nova_structures:well_dark_oak",
+      "required": false
+    },
+    {
+      "id": "nova_structures:well_jungle",
+      "required": false
+    },
+    {
+      "id": "nova_structures:well_oak",
+      "required": false
+    },
+    {
+      "id": "nova_structures:well_savana",
+      "required": false
+    }
+  ]
+}

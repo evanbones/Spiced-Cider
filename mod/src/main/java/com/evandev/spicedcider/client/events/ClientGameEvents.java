@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.client.events;
 
+import com.evandev.spicedcider.entities.pathfinder.PathfinderQuillSync;
 import com.evandev.spicedcider.client.SceneEntities;
 import com.evandev.spicedcider.content.loot.LootDisplays;
 import com.evandev.spicedcider.SpicedCider;
@@ -23,6 +24,7 @@ public class ClientGameEvents {
         ServerLeakEvents.onClientLoggedOut();
         SceneEntities.clear();
         LootDisplays.clearReceived();
+        PathfinderQuillSync.clearReceived();
     }
 
     @SubscribeEvent

@@ -2,41 +2,23 @@
   "parent": "spicedcider:husbandry/cooking_pot",
   "display": {
     "icon": {
-      "id": "modest_meals:soup"
+      "id": "farmersdelight:beef_stew"
     },
     "title": {
       "text": "Anyone Can Cook"
     },
     "description": {
-      "text": "Cook a meal where the ingredients decide the dish's effect"
+      "text": "Eat a proper Meal"
     },
     "frame": "task"
   },
   "criteria": {
     "meal": {
-      "trigger": "minecraft:inventory_changed",
+      "trigger": "minecraft:consume_item",
       "conditions": {
-        "items": [
-          {
-            "items": [
-              "modest_meals:soup",
-              "modest_meals:ramen",
-              "modest_meals:pasta",
-              "modest_meals:salad",
-              "modest_meals:curry",
-              "modest_meals:jam",
-              "modest_meals:sandwich",
-              "modest_meals:wrap",
-              "modest_meals:pizza",
-              "modest_meals:roll",
-              "modest_meals:ice_cream",
-              "modest_meals:pie",
-              "modest_meals:cake",
-              "modest_meals:milkshake",
-              "modest_meals:ice_cream_bowl"
-            ]
-          }
-        ]
+        "item": {
+          "items": "#spicedcider:food_tiers/meal"
+        }
       }
     }
   },

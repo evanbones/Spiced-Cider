@@ -118,7 +118,7 @@ public class SmolderingBasaltBlock extends GeyserBlock {
                 level.addParticle(ParticleTypes.BUBBLE_COLUMN_UP, bx + (random.nextDouble() - 0.5) * 0.6, by + random.nextDouble() * plume.height(), bz + (random.nextDouble() - 0.5) * 0.6, 0.0, 0.2, 0.0);
             }
             if (phase % 40L == 0L) {
-                level.playLocalSound(bx, by, bz, SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE, SoundSource.BLOCKS, 1.0F, 0.6F, false);
+                level.playLocalSound(bx, by, bz, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 1.0F, 0.6F, false);
             }
             return;
         }

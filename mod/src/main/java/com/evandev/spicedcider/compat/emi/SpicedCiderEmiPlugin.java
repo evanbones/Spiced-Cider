@@ -89,6 +89,9 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
         if (ModList.get().isLoaded("supplementaries")) {
             registry.setDefaultComparison(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("supplementaries", "cartographers_quill")), Comparison.compareComponents());
         }
+        if (ModList.get().isLoaded("supplementaries") && ModList.get().isLoaded("quark")) {
+            PathfinderQuillEmi.register(registry);
+        }
     }
 
     private static boolean isRemovedIngredient(EmiIngredient ingredient) {

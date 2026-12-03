@@ -2,14 +2,14 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "betterwitchhuts"
+      "modid": "mr_dungeons_andtaverns"
     }
   ],
   "type": "neoforge:add_table",
   "conditions": [
     {
       "condition": "neoforge:loot_table_id",
-      "loot_table_id": "betterwitchhuts:chests/hut_0"
+      "loot_table_id": "nova_structures:chests/mangrove_witchhud"
     }
   ],
   "table": "spicedcider:inject/vex_trim"

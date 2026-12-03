@@ -78,7 +78,7 @@
 	#Eating never restores Modest Meals stamina directly, and food tooltips and the HUD preview stop showing it. Food can still give stamina effects. Requires Modest Meals.
 	noFoodStamina = true
 	#An ingredient never adds less health to a Modest Meals meal than it heals when eaten on its own. Requires Modest Meals.
-	mealIngredientsKeepHealth = true
+	mealIngredientsKeepHealth = false
 	#Percentage of Farmer's Delight Nourishment duration kept when Modest Meals turns it into stamina nourishment, in tooltips too. Requires Modest Meals and Farmer's Delight.
 	# Default: 100
 	# Range: 1 ~ 100
@@ -87,6 +87,12 @@
 	# Default: 0
 	# Range: 0 ~ 2400
 	forgeMinimumCookTime = 200
+	#Turns off Modest Meals' build-your-own meals. Dishes that were made as meals go back to their own recipes. Requires Modest Meals and a world reload.
+	noDynamicMeals = true
+	#Foods sorted into tiers (Ingredient, Processed, Prepared, Meal) heal a set amount at a set speed and give one bonus effect, scaled by tier. Needs config/spicedcider/food_tiers.json and the tier item tags. Requires Modest Meals.
+	foodTiers = true
+	#Healing food can't be eaten while your health plus the healing still being digested would reach your max health. Requires Modest Meals.
+	foodOvereatingCap = true
 
 [features]
 	#Cats that spawn naturally stay in the world like other animals instead of despawning when nobody is near.
@@ -267,6 +273,8 @@
 		noOpenSkyCaveBiomes = true
 		#Using a damaged tool on a grindstone sharpens it back up to 70% durability. Broken tools have to be repaired at an anvil instead.
 		grindstoneSharpening = true
+		#Valkyrium tools and weapons deal 2 extra damage when you hit while sprinting.
+		sprintStrikes = true
 		#Slimes only spawn naturally where hostile mobs could, so lit areas stay slime-free.
 		slimesSpawnInDark = true
 		#Skeletons spawn holding a Crude Bow instead of a Bow. Their arrows still fly as far as before.
@@ -275,6 +283,8 @@
 		petsAvoidCreepers = true
 		#Hostile mobs path around pale gardens, stop chasing players who shelter inside and walk back out if they end up in one. Creakings, bosses and mobs from spawners are unaffected.
 		paleGardenMonsterAvoidance = true
+		#Gem shards can't turn a grindstone into a diamond grindstone.
+		noDiamondGrindstones = true
 
 	[features.voidWater]
 		#Fluids at the bottom of the world spill into the void as fading trails you can swim in. Takes effect when a world is next loaded.
@@ -398,7 +408,7 @@
 		#Seconds of Comfort granted per nutrition point when eating a soup or stew (the spicedcider:comfort_foods tag). 0 disables it.
 		# Default: 0
 		# Range: 0 ~ 600
-		comfortSoupSecondsPerNutrition = 10
+		comfortSoupSecondsPerNutrition = 0
 		#The most seconds of Comfort a single soup or stew can grant.
 		# Default: 180
 		# Range: 0 ~ 3600

@@ -134,7 +134,7 @@ public abstract class GeyserBlock extends BaseEntityBlock {
         GeyserState geyser = state.getValue(GEYSER);
         boolean wasActive = oldState.is(this) && oldState.getValue(GEYSER).active();
         if (geyser.active() && !wasActive) {
-            level.playSound(null, pos, this.startSound(geyser, this.plume(level, pos)), SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, this.startSound(geyser, this.plume(level, pos)), SoundSource.BLOCKS, level.getFluidState(pos.above()).isEmpty() ? 1.0F : 0.5F, 1.0F);
             level.gameEvent(GameEvent.BLOCK_ACTIVATE, pos, GameEvent.Context.of(state));
         }
     }

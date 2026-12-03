@@ -14,28 +14,28 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "add": false,
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "max": 0.8,
-                "min": 0.15
+                "min": 1,
+                "max": 2
               },
-              "function": "minecraft:set_damage"
+              "add": false
             }
           ],
-          "name": "farmersdelight:diamond_knife"
+          "name": "spelunkery:rough_diamond_shard"
         },
         {
           "type": "minecraft:item",
-          "name": "farmersdelight:golden_knife",
+          "name": "minecraft:gold_nugget",
           "weight": 2,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.3,
-                "max": 0.8
+                "min": 4,
+                "max": 8
               },
               "add": false
             }

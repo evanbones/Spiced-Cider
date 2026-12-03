@@ -57,19 +57,14 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_horse_armor",
+          "name": "spicedcider:bronze_horse_armor",
           "weight": 10
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "weight": 10,
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "modestmagic:tablets",
+          "expand": true,
+          "weight": 10
         }
       ]
     },
@@ -364,15 +359,15 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:copper_sword",
+          "name": "minecraft:raw_copper",
           "weight": 4,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.2,
-                "max": 0.7
+                "min": 1,
+                "max": 3
               },
               "add": false
             }
@@ -380,15 +375,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:copper_shovel",
+          "name": "minecraft:raw_copper",
           "weight": 3,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.2,
-                "max": 0.7
+                "min": 1,
+                "max": 3
               },
               "add": false
             }
@@ -396,15 +391,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:copper_pickaxe",
+          "name": "minecraft:raw_copper",
           "weight": 4,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.2,
-                "max": 0.7
+                "min": 2,
+                "max": 4
               },
               "add": false
             }
@@ -412,15 +407,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:leather_helmet",
+          "name": "minecraft:leather",
           "weight": 2,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.2,
-                "max": 0.7
+                "min": 1,
+                "max": 3
               },
               "add": false
             }
@@ -428,14 +423,14 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:leather_chestplate",
+          "name": "minecraft:leather",
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.2,
-                "max": 0.7
+                "min": 2,
+                "max": 4
               },
               "add": false
             }
@@ -443,14 +438,14 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:leather_leggings",
+          "name": "minecraft:leather",
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.2,
-                "max": 0.7
+                "min": 2,
+                "max": 4
               },
               "add": false
             }
@@ -458,15 +453,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:leather_boots",
+          "name": "minecraft:leather",
           "weight": 2,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.2,
-                "max": 0.7
+                "min": 1,
+                "max": 3
               },
               "add": false
             }

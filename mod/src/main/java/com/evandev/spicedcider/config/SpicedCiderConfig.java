@@ -201,7 +201,6 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue fireRingNoPotions;
         public final ModConfigSpec.BooleanValue witchStewBasin;
         public final ModConfigSpec.BooleanValue copperGolemBuildingDisabled;
-        public final ModConfigSpec.BooleanValue whereWindsBlowNoBonemealGrass;
         public final ModConfigSpec.BooleanValue backpackInventoryRows;
         public final ModConfigSpec.BooleanValue backpackAcceptAnything;
         public final ModConfigSpec.BooleanValue incrementalMiningVanillaSpeed;
@@ -216,6 +215,9 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue ledgeClimbStamina;
         public final ModConfigSpec.BooleanValue sittingStaminaRegen;
         public final ModConfigSpec.BooleanValue noFoodStamina;
+        public final ModConfigSpec.BooleanValue noDynamicMeals;
+        public final ModConfigSpec.BooleanValue foodTiers;
+        public final ModConfigSpec.BooleanValue foodOvereatingCap;
         public final ModConfigSpec.BooleanValue mealIngredientsKeepHealth;
         public final ModConfigSpec.IntValue nourishmentDurationPercent;
         public final ModConfigSpec.BooleanValue quarkStoolSeats;
@@ -244,6 +246,8 @@ public class SpicedCiderConfig {
 
         public final ModConfigSpec.BooleanValue bedExplosionPrevention;
         public final ModConfigSpec.BooleanValue grindstoneSharpening;
+        public final ModConfigSpec.BooleanValue noDiamondGrindstones;
+        public final ModConfigSpec.BooleanValue sprintStrikes;
         public final ModConfigSpec.BooleanValue respawnAnchorExplosionPrevention;
         public final ModConfigSpec.BooleanValue endCrystalPlaceAnywhere;
         public final ModConfigSpec.BooleanValue endCrystalHealing;
@@ -368,11 +372,6 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.copperGolemBuildingDisabled")
                     .define("copperGolemBuildingDisabled", false);
 
-            whereWindsBlowNoBonemealGrass = builder
-                    .comment(tooltip("whereWindsBlowNoBonemealGrass"))
-                    .translation("option.spicedcider.whereWindsBlowNoBonemealGrass")
-                    .define("whereWindsBlowNoBonemealGrass", false);
-
             backpackInventoryRows = builder
                     .comment(tooltip("backpackInventoryRows"))
                     .translation("option.spicedcider.backpackInventoryRows")
@@ -442,6 +441,21 @@ public class SpicedCiderConfig {
                     .comment(tooltip("noFoodStamina"))
                     .translation("option.spicedcider.noFoodStamina")
                     .define("noFoodStamina", false);
+
+            noDynamicMeals = builder
+                    .comment(tooltip("noDynamicMeals"))
+                    .translation("option.spicedcider.noDynamicMeals")
+                    .define("noDynamicMeals", false);
+
+            foodTiers = builder
+                    .comment(tooltip("foodTiers"))
+                    .translation("option.spicedcider.foodTiers")
+                    .define("foodTiers", false);
+
+            foodOvereatingCap = builder
+                    .comment(tooltip("foodOvereatingCap"))
+                    .translation("option.spicedcider.foodOvereatingCap")
+                    .define("foodOvereatingCap", false);
 
             mealIngredientsKeepHealth = builder
                     .comment(tooltip("mealIngredientsKeepHealth"))
@@ -559,6 +573,16 @@ public class SpicedCiderConfig {
                     .comment(tooltip("grindstoneSharpening"))
                     .translation("option.spicedcider.grindstoneSharpening")
                     .define("grindstoneSharpening", false);
+
+            noDiamondGrindstones = builder
+                    .comment(tooltip("noDiamondGrindstones"))
+                    .translation("option.spicedcider.noDiamondGrindstones")
+                    .define("noDiamondGrindstones", false);
+
+            sprintStrikes = builder
+                    .comment(tooltip("sprintStrikes"))
+                    .translation("option.spicedcider.sprintStrikes")
+                    .define("sprintStrikes", false);
 
             bedExplosionPrevention = builder
                     .comment(tooltip("bedExplosionPrevention"))
@@ -1081,6 +1105,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue matchHeldLightColors;
         public final ModConfigSpec.BooleanValue matchChainLightColors;
         public final ModConfigSpec.BooleanValue chainDecorationSway;
+        public final com.evandev.spicedcider.client.windfx.WindFxConfig windfx;
         public final ModConfigSpec.BooleanValue windParticles;
         public final ModConfigSpec.IntValue windParticleStrength;
         public final ModConfigSpec.BooleanValue windMotes;
@@ -1239,7 +1264,7 @@ public class SpicedCiderConfig {
             locatorBarStyle = builder
                     .comment(tooltip("locatorBarStyle"))
                     .translation("option.spicedcider.locatorBarStyle")
-                    .defineEnum("locatorBarStyle", LocatorBarStyle.HEAD);
+                    .defineEnum("locatorBarStyle", LocatorBarStyle.DOT);
 
             goldenDandelionParticles = builder
                     .comment(tooltip("goldenDandelionParticles"))
@@ -1492,6 +1517,9 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.chainDecorationSway")
                     .define("chainDecorationSway", true);
 
+            builder.pop();
+            builder.push("windfx");
+            windfx = new com.evandev.spicedcider.client.windfx.WindFxConfig(builder, SpicedCiderConfig::tooltip);
             builder.pop();
             builder.push("voxy");
 

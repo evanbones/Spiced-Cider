@@ -220,14 +220,6 @@
   {
     "action": "replace_input",
     "filter": {
-      "id": "culturaldelights:buttered_toast"
-    },
-    "target": "#c:foods/bread",
-    "replacement": "#spicedcider:toastable_bread"
-  },
-  {
-    "action": "replace_input",
-    "filter": {
       "id": "/nomansland:food\\/grilled_mushrooms.*/"
     },
     "target": "#nomansland:edible_mushrooms",

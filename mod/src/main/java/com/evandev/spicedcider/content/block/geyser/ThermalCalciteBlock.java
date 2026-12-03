@@ -109,7 +109,7 @@ public class ThermalCalciteBlock extends GeyserBlock {
         BlockPos surface = plume.surface();
         long phase = time + Math.floorMod(pos.asLong(), 40L);
         if (phase % 40L == 0L) {
-            SoundEvent active = sound(state.getValue(GEYSER) == GeyserState.CONTINUOUS ? "block.potent_sulfur.geyser_continuous_eruption_active" : "block.potent_sulfur.geyser_eruption_active", SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE);
+            SoundEvent active = sound(state.getValue(GEYSER) == GeyserState.CONTINUOUS ? "block.potent_sulfur.geyser_continuous_eruption_active" : "block.potent_sulfur.geyser_eruption_active", SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT);
             level.playLocalSound(pos.getX() + 0.5, (surface != null ? surface.getY() : pos.getY() + 1) + 0.5, pos.getZ() + 0.5, active, SoundSource.BLOCKS, 1.0F, 1.0F, false);
         }
         if (surface != null && phase % 20L == 0L && VanillaBackportCompat.spawnGeyser(level, surface.getX() + 0.5, surface.getY(), surface.getZ() + 0.5, plume.waterBlocks())) {

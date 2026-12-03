@@ -29,6 +29,10 @@ public class HydrothermalVentFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos floor = level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, origin).below();
         if (!isWater(level, floor.above()) || !isWater(level, floor.above(6))) return false;
 
+        boolean calcite = random.nextInt(4) == 0;
+        BlockState rock = calcite ? Blocks.CALCITE.defaultBlockState() : ModBlocks.SULFIDE.get().defaultBlockState();
+        BlockState vent = (calcite ? ModBlocks.CALCITE_VENT : ModBlocks.SULFIDE_VENT).get().defaultBlockState()
+                .setValue(VentBlock.AXIS, Direction.Axis.Y).setValue(VentBlock.WATERLOGGED, true);
         int radius = 2 + random.nextInt(2);
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int dx = -radius; dx <= radius; dx++) {
@@ -41,7 +45,7 @@ public class HydrothermalVentFeature extends Feature<NoneFeatureConfiguration> {
                     pos.set(floor.getX() + dx, y, floor.getZ() + dz);
                     BlockState state = level.getBlockState(pos);
                     if (y <= top ? isFloor(state) : isWater(level, pos)) {
-                        level.setBlock(pos, ModBlocks.SULFIDE.get().defaultBlockState(), 2);
+                        level.setBlock(pos, rock, 2);
                     }
                 }
             }
@@ -52,9 +56,7 @@ public class HydrothermalVentFeature extends Feature<NoneFeatureConfiguration> {
             int x = floor.getX() + random.nextInt(radius * 2 - 1) - radius + 1;
             int z = floor.getZ() + random.nextInt(radius * 2 - 1) - radius + 1;
             BlockPos base = surface(level, x, floor.getY(), z);
-            if (isWater(level, base.below())) continue;
-            BlockState vent = (random.nextInt(4) == 0 ? ModBlocks.CALCITE_VENT : ModBlocks.SULFIDE_VENT).get().defaultBlockState()
-                    .setValue(VentBlock.AXIS, Direction.Axis.Y).setValue(VentBlock.WATERLOGGED, true);
+            if (!level.getBlockState(base.below()).equals(rock)) continue;
             int height = 1 + random.nextInt(4);
             for (int y = 0; y < height && isWater(level, base.above(y)) && isWater(level, base.above(y + 1)); y++) {
                 level.setBlock(base.above(y), vent, 2);
@@ -66,7 +68,7 @@ public class HydrothermalVentFeature extends Feature<NoneFeatureConfiguration> {
             int x = floor.getX() + random.nextInt(radius * 2 + 3) - radius - 1;
             int z = floor.getZ() + random.nextInt(radius * 2 + 3) - radius - 1;
             BlockPos base = surface(level, x, floor.getY(), z);
-            if (!level.getBlockState(base.below()).is(ModBlocks.SULFIDE.get())) continue;
+            if (!level.getBlockState(base.below()).equals(rock)) continue;
             int height = 1 + random.nextInt(3);
             for (int y = 0; y < height; y++) {
                 BlockPos at = base.above(y);

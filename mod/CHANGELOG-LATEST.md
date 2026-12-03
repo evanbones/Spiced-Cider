@@ -1,5 +1,13 @@
 ### Added
 
+- Wind effects groundwork: wind clock, biome wind profiles, foliage profiles and direction-aware wind shelter.
+- Wind streaks: faint lines of moving air outdoors, never in water or in mirror and TV feeds.
+- Wind-swayed hanging lanterns and their chains (any chain); still in water.
+- Banners that lift and flutter in the wind; still in water.
+- Wind-swayed plants and leaves, also under snow, and snow on leaves sways with them; no wind sway in water.
+- Wind sheen on grass tips.
+- Subtle grass colour variation.
+- Plants pushed aside by players, mobs, explosions, sweep attacks and lightning.
 - Banana trees for Neapolitan, replacing its banana plants in worldgen.
 - Wraiths and Wildfires, ported from Dungeons Mobs (off by default).
 - Basin Dyeing: dye water in Create Basins, with EMI category.
@@ -30,9 +38,25 @@
   dots.
 - `spicedcider:sluice_sift` advancement trigger.
 - `spicedcider:chassis_glue` item tag.
+- Field Guide Notes loot function: fills a page with a random entry the player hasn't unlocked.
+- Picking up or scanning only unlocks Field Guide entries while carrying a Field Guide (incl. bundles and backpacks).
+- Pathfinder: hooded trader (summoning only) selling structure and biome quills for plants; new map trades every day.
+- EMI lists a quill for every structure and biome the Pathfinder can sell.
+- Cartographer's Quills search a whole structure family (any abandoned camp, any shrine tier, etc.) and pick the nearest.
+- Maps in a Bottle can lead to dungeons, ruins and other structures.
+- Luminous boat, chest boat, furnace boat, and large boat (with Boatload and Infernal Expansion).
+- Sprinting Strikes option: tagged weapons deal 2 extra damage while sprinting.
+- Margherita, Mushroom, Meat Lover's and Veggie Pizzas: placeable, sliced with a knife or eaten off the block.
+- Jams and marmalades, Seafood Chowder, Truffle Risotto, Cherry Clafoutis, White Strawberry Tart and Cloud Meringue.
+- Fish Sandwich, Ham and Cheese Sandwich, Grilled Cheese and Jam Toast.
+- Pizzas use new art and block models.
+- Options: Disable Dynamic Meals, Standard Food Tiers (data-driven `food_tiers.json`), No Overeating.
+- `food_tiers.json`: `keep_health` tiers and fixed-length `bonuses` overrides.
+- Tool stats armor entries take `movement_speed` (per piece).
 
 ### Changed
 
+- Map in a Bottle gives a random Overworld Cartographer's Quill from the generated list, plus `#spicedcider:map_in_a_bottle_extras` (mineshafts) and `#spicedcider:map_in_a_bottle_common` (buried treasure, ruined portals, weight 3); No Man's Land meeting point is in `pathfinder_excluded`.
 - Catwalks renamed to Platforms.
 - Ledge climbing costs half a stamina bolt.
 - Explosions put out No Man's Land torches again.
@@ -54,6 +78,10 @@
 
 ### Fixed
 
+- Generated per-structure Cartographer's Quills appear in the Tools & Utilities creative tab and are named "<Structure> Explorer Map".
+- No Diamond Grindstones option stops Spelunkery gem shards turning grindstones into diamond grindstones.
+- Distant lava in the Nether better matches nearby lava.
+- Added resource packs now load above the modpack's built-in packs.
 - Gravestones kept in a backpack or bundle on death now make a grave.
 - Server freeze from Slime Time bounciness.
 - Startup crash with Miner's Delight.
@@ -107,6 +135,8 @@
 - Igloos getting two stacked sleds near LoD-generated terrain.
 - Armadillos showing a fully cracked shell in the Field Guide and after breeding.
 - Every Compat Boatload boats of raft woods not using raft models.
+- Dispensers no longer put tools onto an empty Workstone.
+- Lunch Basket open/closed tooltip line is white instead of grey.
 
 ### Removed
 

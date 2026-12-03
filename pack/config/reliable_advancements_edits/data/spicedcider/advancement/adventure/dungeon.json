@@ -13,7 +13,7 @@
     "frame": "task"
   },
   "criteria": {
-    "in_better_skeleton_dungeon": {
+    "in_undead_crypt": {
       "trigger": "minecraft:location",
       "conditions": {
         "player": [
@@ -22,14 +22,14 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structures": "betterdungeons:skeleton_dungeon"
+                "structures": "nova_structures:undead_crypt"
               }
             }
           }
         ]
       }
     },
-    "in_better_zombie_dungeon": {
+    "in_creeping_crypt": {
       "trigger": "minecraft:location",
       "conditions": {
         "player": [
@@ -38,14 +38,14 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structures": "betterdungeons:zombie_dungeon"
+                "structures": "nova_structures:creeping_crypt"
               }
             }
           }
         ]
       }
     },
-    "in_better_monster_room": {
+    "in_bunker": {
       "trigger": "minecraft:location",
       "conditions": {
         "player": [
@@ -54,14 +54,14 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structures": "betterdungeons:small_dungeon"
+                "structures": "nova_structures:bunker"
               }
             }
           }
         ]
       }
     },
-    "in_better_nether_dungeon": {
+    "in_shrine": {
       "trigger": "minecraft:location",
       "conditions": {
         "player": [
@@ -70,7 +70,13 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structures": "betterdungeons:small_nether_dungeon"
+                "structures": [
+                  "nova_structures:shrine_combat_tier_1",
+                  "nova_structures:shrine_combat_tier_2",
+                  "nova_structures:shrine_combat_tier_3",
+                  "nova_structures:shrine_combat_tier_4",
+                  "nova_structures:shrine_combat_tier_5"
+                ]
               }
             }
           }
@@ -96,10 +102,10 @@
   },
   "requirements": [
     [
-      "in_better_skeleton_dungeon",
-      "in_better_zombie_dungeon",
-      "in_better_monster_room",
-      "in_better_nether_dungeon",
+      "in_undead_crypt",
+      "in_creeping_crypt",
+      "in_bunker",
+      "in_shrine",
       "in_nml_dungeon"
     ]
   ]

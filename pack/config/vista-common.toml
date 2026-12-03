@@ -59,3 +59,9 @@
 	creeper_drop = true
 	#Whether loot chests could contain cassette tapes.
 	chest_drop = true
+
+[projector]
+	#In degrees. Default increases 1 block in size per depth
+	# Default: 53.13010025024414
+	# Range: 1.0 ~ 90.0
+	fov = 53.13010025024414

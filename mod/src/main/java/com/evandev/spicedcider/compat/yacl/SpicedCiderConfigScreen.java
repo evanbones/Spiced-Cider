@@ -45,6 +45,8 @@ public class SpicedCiderConfigScreen {
                         .option(toggle("wind", common.wind))
                         .option(toggle("bedExplosionPrevention", common.bedExplosionPrevention))
                         .option(toggle("grindstoneSharpening", common.grindstoneSharpening))
+                        .option(toggle("noDiamondGrindstones", common.noDiamondGrindstones))
+                        .option(toggle("sprintStrikes", common.sprintStrikes))
                         .option(toggle("respawnAnchorExplosionPrevention", common.respawnAnchorExplosionPrevention))
                         .option(toggle("endCrystalPlaceAnywhere", common.endCrystalPlaceAnywhere))
                         .option(toggle("endCrystalHealing", common.endCrystalHealing))
@@ -186,6 +188,7 @@ public class SpicedCiderConfigScreen {
                         .option(toggle("hangingFruitSway", client.hangingFruitSway))
                         .optionIf(ModVersions.connectibleChains(), toggle("chainDecorationSway", client.chainDecorationSway))
                         .build())
+                .category(windfx(client.windfx))
                 .categoryIf(ModList.get().isLoaded("roxy"), ConfigCategory.createBuilder()
                         .name(Component.translatable("category.spicedcider.voxy"))
                         .tooltip(Component.translatable("category.spicedcider.voxy.tooltip"))
@@ -302,6 +305,9 @@ public class SpicedCiderConfigScreen {
                 toggle("sittingStaminaRegen", common.sittingStaminaRegen));
         group(groups, List.of("modest_meals"),
                 toggle("noFoodStamina", common.noFoodStamina),
+                toggle("noDynamicMeals", common.noDynamicMeals),
+                toggle("foodTiers", common.foodTiers),
+                toggle("foodOvereatingCap", common.foodOvereatingCap),
                 toggle("mealIngredientsKeepHealth", common.mealIngredientsKeepHealth),
                 toggle("tealStaminaOverflow", client.tealStaminaOverflow));
         group(groups, List.of("immersiveoverlays", "map_atlases"),
@@ -326,8 +332,6 @@ public class SpicedCiderConfigScreen {
         group(groups, List.of("upgrade_aquatic"),
                 toggle("thrasherStruggling", common.thrasherStruggling),
                 intSlider("thrasherSpawnLimit", common.thrasherSpawnLimit, 0, 8, 1));
-        group(groups, List.of("where_winds_blow"),
-                toggle("whereWindsBlowNoBonemealGrass", common.whereWindsBlowNoBonemealGrass));
         group(groups, List.of("spelunkery"),
                 toggle("dustBunnySpawners", common.dustBunnySpawners));
         group(groups, List.of("nomansland", "supplementaries"),
@@ -361,6 +365,58 @@ public class SpicedCiderConfigScreen {
             if (!name.equals("grapplingHooks") || ModList.get().isLoaded("tide")) builder.option(toggle(name, value));
         });
         return builder.build();
+    }
+
+    private static ConfigCategory windfx(com.evandev.spicedcider.client.windfx.WindFxConfig windfx) {
+        return ConfigCategory.createBuilder()
+                .name(Component.translatable("category.spicedcider.windfx"))
+                .tooltip(Component.translatable("category.spicedcider.windfx.tooltip"))
+                .option(toggle("foliageWind", windfx.foliageWind))
+                .option(toggle("foliageWindOnSodium", windfx.foliageWindOnSodium))
+                .option(toggle("foliageMotion", windfx.foliageMotion))
+                .option(toggle("foliagePlantMotion", windfx.foliagePlantMotion))
+                .option(toggle("foliageLeafMotion", windfx.foliageLeafMotion))
+                .option(doubleSlider("foliageMotionScale", windfx.foliageMotionScale, 0.0, 3.0, 0.05))
+                .option(doubleSlider("foliageCalmMotion", windfx.foliageCalmMotion, 0.0, 5.0, 0.05))
+                .option(doubleSlider("foliageRainMotion", windfx.foliageRainMotion, 0.0, 5.0, 0.05))
+                .option(doubleSlider("foliageStormMotion", windfx.foliageStormMotion, 0.0, 5.0, 0.05))
+                .option(doubleSlider("foliageBendStart", windfx.foliageBendStart, 0.0, 1.0, 0.05))
+                .option(toggle("foliageSteppedAnimation", windfx.foliageSteppedAnimation))
+                .option(doubleSlider("foliageStepsPerSecond", windfx.foliageStepsPerSecond, 2.0, 30.0, 0.05))
+                .option(toggle("foliageShimmer", windfx.foliageShimmer))
+                .option(doubleSlider("foliageShimmerScale", windfx.foliageShimmerScale, 0.0, 3.0, 0.05))
+                .option(doubleSlider("foliageCalmShimmer", windfx.foliageCalmShimmer, 0.0, 5.0, 0.05))
+                .option(doubleSlider("foliageRainShimmer", windfx.foliageRainShimmer, 0.0, 5.0, 0.05))
+                .option(doubleSlider("foliageStormShimmer", windfx.foliageStormShimmer, 0.0, 5.0, 0.05))
+                .option(toggle("foliageTint", windfx.foliageTint))
+                .option(doubleSlider("foliageTintScale", windfx.foliageTintScale, 0.0, 1.0, 0.05))
+                .option(toggle("foliagePush", windfx.foliagePush))
+                .option(doubleSlider("foliagePushScale", windfx.foliagePushScale, 0.0, 3.0, 0.05))
+                .option(toggle("lanternSwing", windfx.lanternSwing))
+                .option(doubleSlider("lanternSwingScale", windfx.lanternSwingScale, 0.0, 3.0, 0.05))
+                .option(toggle("bannerFlapping", windfx.bannerFlapping))
+                .option(intSlider("bannerFlapRange", windfx.bannerFlapRange, 8, 256, 1))
+                .option(doubleSlider("bannerFlapScale", windfx.bannerFlapScale, 0.0, 3.0, 0.05))
+                .option(doubleSlider("bannerGustScale", windfx.bannerGustScale, 0.0, 3.0, 0.05))
+                .option(doubleSlider("bannerRippleScale", windfx.bannerRippleScale, 0.0, 3.0, 0.05))
+                .option(doubleSlider("bannerDroopScale", windfx.bannerDroopScale, 0.0, 3.0, 0.05))
+                .option(doubleSlider("bannerChurnScale", windfx.bannerChurnScale, 0.0, 3.0, 0.05))
+                .option(toggle("airStreaks", windfx.airStreaks))
+                .option(doubleSlider("airStreakAmount", windfx.airStreakAmount, 0.0, 4.0, 0.05))
+                .option(doubleSlider("airStreakDensity", windfx.airStreakDensity, 0.0, 4.0, 0.05))
+                .option(doubleSlider("airStreakOpacity", windfx.airStreakOpacity, 0.0, 1.0, 0.05))
+                .option(doubleSlider("airStreakWidth", windfx.airStreakWidth, 1.0, 4.0, 0.05))
+                .option(toggle("windShelter", windfx.windShelter))
+                .option(intSlider("windShelterRange", windfx.windShelterRange, 2, 8, 1))
+                .option(toggle("windBiomeVariation", windfx.windBiomeVariation))
+                .option(doubleSlider("windHeightBoost", windfx.windHeightBoost, 0.0, 2.0, 0.05))
+                .option(doubleSlider("windGustiness", windfx.windGustiness, 0.0, 3.0, 0.05))
+                .option(toggle("windWeatherGustiness", windfx.windWeatherGustiness))
+                .option(doubleSlider("windFallbackStrength", windfx.windFallbackStrength, 0.0, 3.0, 0.05))
+                .option(doubleSlider("windFallbackCalm", windfx.windFallbackCalm, 0.0, 5.0, 0.05))
+                .option(doubleSlider("windFallbackRain", windfx.windFallbackRain, 0.0, 5.0, 0.05))
+                .option(doubleSlider("windFallbackStorm", windfx.windFallbackStorm, 0.0, 5.0, 0.05))
+                .build();
     }
 
     private static Option<Boolean> toggle(String key, ModConfigSpec.BooleanValue value) {

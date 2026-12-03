@@ -120,3 +120,13 @@
 	#How a picture is fitted onto the TV screen when the two don't have the same shape
 	#Allowed Values: STRETCH, FIT_WIDTH, FIT_HEIGHT, CONTAIN, COVER
 	scaling_mode = "CONTAIN"
+
+[projector]
+	#Block entity render distance for projectors
+	# Default: 96
+	# Range: 1 ~ 2048
+	render_distance = 96
+	#Distance from a projector after which the feed will update in real time
+	# Default: 32.0
+	# Range: 1.0 ~ 512.0
+	update_distance = 32.0

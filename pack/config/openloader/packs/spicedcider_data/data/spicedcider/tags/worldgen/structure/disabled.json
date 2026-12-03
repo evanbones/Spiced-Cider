@@ -11,40 +11,417 @@
     "minecraft:village_savanna",
     "minecraft:village_snowy",
     "minecraft:village_taiga",
-    { "id": "caverns_and_chasms:vault", "required": false },
-    { "id": "caverns_and_chasms:tin_monolith", "required": false },
-    { "id": "caverns_and_chasms:mineshaft_lush", "required": false },
-    { "id": "explorify:badlands_pyramid", "required": false },
-    { "id": "explorify:black_spiral", "required": false },
-    { "id": "explorify:campsite", "required": false },
-    { "id": "explorify:dark_forest_settlement", "required": false },
-    { "id": "explorify:farmstead", "required": false },
-    { "id": "explorify:guide_post_cold", "required": false },
-    { "id": "explorify:guide_post_warm", "required": false },
-    { "id": "explorify:supply_cache/birch", "required": false },
-    { "id": "explorify:supply_cache/dark", "required": false },
-    { "id": "explorify:supply_cache/desert", "required": false },
-    { "id": "explorify:supply_cache/forest", "required": false },
-    { "id": "explorify:supply_cache/jungle", "required": false },
-    { "id": "explorify:supply_cache/mangrove", "required": false },
-    { "id": "explorify:supply_cache/taiga", "required": false },
-    { "id": "explorify:tavern", "required": false },
-    { "id": "explorify:watchtower/plains", "required": false },
-    { "id": "explorify:watchtower/savanna", "required": false },
-    { "id": "explorify:watchtower/taiga", "required": false },
-    { "id": "supplementaries:galleon", "required": false },
-    { "id": "supplementaries:road_sign", "required": false },
-    { "id": "valhelsia_structures:big_tree", "required": false },
-    { "id": "valhelsia_structures:castle", "required": false },
-    { "id": "valhelsia_structures:castle_ruin", "required": false },
-    { "id": "valhelsia_structures:deep_spawner_room", "required": false },
-    { "id": "valhelsia_structures:desert_house", "required": false },
-    { "id": "valhelsia_structures:forge", "required": false },
-    { "id": "valhelsia_structures:player_house", "required": false },
-    { "id": "valhelsia_structures:spawner_dungeon", "required": false },
-    { "id": "valhelsia_structures:spawner_room", "required": false },
-    { "id": "valhelsia_structures:tower_ruin", "required": false },
-    { "id": "valhelsia_structures:witch_hut", "required": false },
-    { "id": "betterdungeons:spider_dungeon", "required": false }
+    {
+      "id": "caverns_and_chasms:vault",
+      "required": false
+    },
+    {
+      "id": "caverns_and_chasms:tin_monolith",
+      "required": false
+    },
+    {
+      "id": "caverns_and_chasms:mineshaft_lush",
+      "required": false
+    },
+    {
+      "id": "explorify:badlands_pyramid",
+      "required": false
+    },
+    {
+      "id": "explorify:black_spiral",
+      "required": false
+    },
+    {
+      "id": "explorify:campsite",
+      "required": false
+    },
+    {
+      "id": "explorify:dark_forest_settlement",
+      "required": false
+    },
+    {
+      "id": "explorify:farmstead",
+      "required": false
+    },
+    {
+      "id": "explorify:guide_post_cold",
+      "required": false
+    },
+    {
+      "id": "explorify:guide_post_warm",
+      "required": false
+    },
+    {
+      "id": "explorify:supply_cache/birch",
+      "required": false
+    },
+    {
+      "id": "explorify:supply_cache/dark",
+      "required": false
+    },
+    {
+      "id": "explorify:supply_cache/desert",
+      "required": false
+    },
+    {
+      "id": "explorify:supply_cache/forest",
+      "required": false
+    },
+    {
+      "id": "explorify:supply_cache/jungle",
+      "required": false
+    },
+    {
+      "id": "explorify:supply_cache/mangrove",
+      "required": false
+    },
+    {
+      "id": "explorify:supply_cache/taiga",
+      "required": false
+    },
+    {
+      "id": "explorify:tavern",
+      "required": false
+    },
+    {
+      "id": "explorify:watchtower/plains",
+      "required": false
+    },
+    {
+      "id": "explorify:watchtower/savanna",
+      "required": false
+    },
+    {
+      "id": "explorify:watchtower/taiga",
+      "required": false
+    },
+    {
+      "id": "supplementaries:galleon",
+      "required": false
+    },
+    {
+      "id": "supplementaries:road_sign",
+      "required": false
+    },
+    {
+      "id": "valhelsia_structures:big_tree",
+      "required": false
+    },
+    {
+      "id": "valhelsia_structures:castle",
+      "required": false
+    },
+    {
+      "id": "valhelsia_structures:castle_ruin",
+      "required": false
+    },
+    {
+      "id": "valhelsia_structures:deep_spawner_room",
+      "required": false
+    },
+    {
+      "id": "valhelsia_structures:desert_house",
+      "required": false
+    },
+    {
+      "id": "valhelsia_structures:forge",
+      "required": false
+    },
+    {
+      "id": "valhelsia_structures:player_house",
+      "required": false
+    },
+    {
+      "id": "valhelsia_structures:spawner_dungeon",
+      "required": false
+    },
+    {
+      "id": "valhelsia_structures:spawner_room",
+      "required": false
+    },
+    {
+      "id": "valhelsia_structures:tower_ruin",
+      "required": false
+    },
+    {
+      "id": "valhelsia_structures:witch_hut",
+      "required": false
+    },
+    {
+      "id": "nova_structures:wild_ruin",
+      "required": false
+    },
+    {
+      "id": "nova_structures:desert_ruins",
+      "required": false
+    },
+    {
+      "id": "nova_structures:village_birch",
+      "required": false
+    },
+    {
+      "id": "nova_structures:village_jungle",
+      "required": false
+    },
+    {
+      "id": "nova_structures:village_swamp",
+      "required": false
+    },
+    {
+      "id": "nova_structures:illager_camp",
+      "required": false
+    },
+    {
+      "id": "nova_structures:illager_hideout",
+      "required": false
+    },
+    {
+      "id": "nova_structures:illager_manor",
+      "required": false
+    },
+    {
+      "id": "nova_structures:stray_fort",
+      "required": false
+    },
+    {
+      "id": "nova_structures:lone_citadel",
+      "required": false
+    },
+    {
+      "id": "nova_structures:hamlet",
+      "required": false
+    },
+    {
+      "id": "nova_structures:nether_keep",
+      "required": false
+    },
+    {
+      "id": "nova_structures:piglin_donjon",
+      "required": false
+    },
+    {
+      "id": "nova_structures:piglin_outstation",
+      "required": false
+    },
+    {
+      "id": "nova_structures:witch_villa",
+      "required": false
+    },
+    {
+      "id": "nova_structures:toxic_lair",
+      "required": false
+    },
+    {
+      "id": "nova_structures:trident_trial_monument",
+      "required": false
+    },
+    {
+      "id": "nova_structures:badlands_miner_outpost",
+      "required": false
+    },
+    {
+      "id": "nova_structures:end_ship",
+      "required": false
+    },
+    {
+      "id": "nova_structures:nether_skeleton_tower_waste",
+      "required": false
+    },
+    {
+      "id": "nova_structures:nether_skeleton_tower_warped",
+      "required": false
+    },
+    {
+      "id": "nova_structures:nether_skeleton_tower_crimson",
+      "required": false
+    },
+    {
+      "id": "nova_structures:nether_skeleton_tower_soul",
+      "required": false
+    },
+    {
+      "id": "nova_structures:tavern_acacia",
+      "required": false
+    },
+    {
+      "id": "nova_structures:tavern_birch",
+      "required": false
+    },
+    {
+      "id": "nova_structures:tavern_cherry",
+      "required": false
+    },
+    {
+      "id": "nova_structures:tavern_dark_oak",
+      "required": false
+    },
+    {
+      "id": "nova_structures:tavern_desert",
+      "required": false
+    },
+    {
+      "id": "nova_structures:tavern_jungle",
+      "required": false
+    },
+    {
+      "id": "nova_structures:tavern_mangrove",
+      "required": false
+    },
+    {
+      "id": "nova_structures:tavern_oak",
+      "required": false
+    },
+    {
+      "id": "nova_structures:tavern_snowy",
+      "required": false
+    },
+    {
+      "id": "nova_structures:tavern_spruce",
+      "required": false
+    },
+    {
+      "id": "nova_structures:tavern_swamp",
+      "required": false
+    },
+    {
+      "id": "nova_structures:firewatch_tower_birch",
+      "required": false
+    },
+    {
+      "id": "nova_structures:firewatch_tower_cherry",
+      "required": false
+    },
+    {
+      "id": "nova_structures:firewatch_tower_dark_oak",
+      "required": false
+    },
+    {
+      "id": "nova_structures:firewatch_tower_forest",
+      "required": false
+    },
+    {
+      "id": "nova_structures:firewatch_tower_jungle",
+      "required": false
+    },
+    {
+      "id": "nova_structures:firewatch_tower_savanna",
+      "required": false
+    },
+    {
+      "id": "nova_structures:firewatch_tower_mangrove",
+      "required": false
+    },
+    {
+      "id": "nova_structures:firewatch_tower_swamp",
+      "required": false
+    },
+    {
+      "id": "nova_structures:firewatch_tower_taiga",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_bee_keeper",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_big_remnant",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_big_remnant_2",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_big_remnant_3",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_bridge_remnant",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_birch_graveyard",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_bunny_base",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_desert_remnant",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_forest_smith",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_frog_ranch",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_graveyard",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_medium_remnant",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_medium_remnant_2",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_miner_hut",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_mud_brick_constructor",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_ominous_shop",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_ruin_farmer",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_ruin_smith",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_sawmill",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_school_remnant",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_taiga_castle",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_woodland_hud",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_zombie_horse_ranch",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_classic_village",
+      "required": false
+    },
+    {
+      "id": "explorify:mangrove_hut",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_pyramid",
+      "required": false
+    }
   ]
 }

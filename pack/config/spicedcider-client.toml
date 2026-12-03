@@ -115,7 +115,7 @@
 	graveLocatorBar = true
 	#How other players show in the locator bar.
 	#Allowed Values: HEAD, DOT
-	locatorBarStyle = "HEAD"
+	locatorBarStyle = "DOT"
 	#Run up full blocks without jumping.
 	stepUpEnabled = true
 	#The camera glides up and down steps instead of snapping, including while riding.
@@ -194,3 +194,155 @@
 	# Default: 100
 	# Range: 50 ~ 200
 	renderScale = 100
+
+[windfx]
+	#Plants and leaves are animated by the wind on the graphics card. Needed for foliage motion, shimmer, tint and pushing.
+	foliageWind = false
+	#Adds foliage wind animation to the optimised terrain renderer.
+	foliageWindOnSodium = true
+	#Grass, plants and leaves sway in the wind.
+	foliageMotion = true
+	#Grass, flowers, crops and other plants sway.
+	foliagePlantMotion = true
+	#Leaves flutter in the wind.
+	foliageLeafMotion = true
+	#How far foliage moves in calm weather.
+	# Default: 1.0
+	# Range: 0.0 ~ 3.0
+	foliageMotionScale = 1.0
+	#Least foliage sway in clear weather.
+	# Default: 0.0
+	# Range: 0.0 ~ 5.0
+	foliageCalmMotion = 0.0
+	#Least foliage sway while it rains.
+	# Default: 1.5
+	# Range: 0.0 ~ 5.0
+	foliageRainMotion = 1.5
+	#Least foliage sway during thunderstorms.
+	# Default: 2.0
+	# Range: 0.0 ~ 5.0
+	foliageStormMotion = 2.0
+	#Plants stay rigid below this share of their height.
+	# Default: 0.6
+	# Range: 0.0 ~ 1.0
+	foliageBendStart = 0.6
+	#Foliage moves in small steps a few times per second instead of smoothly.
+	foliageSteppedAnimation = false
+	#Steps per second for stop-motion foliage.
+	# Default: 10.0
+	# Range: 2.0 ~ 30.0
+	foliageStepsPerSecond = 10.0
+	#Light catches grass tips as gusts roll across them.
+	foliageShimmer = true
+	#How bright the shimmer is in calm weather.
+	# Default: 1.0
+	# Range: 0.0 ~ 3.0
+	foliageShimmerScale = 1.0
+	#Least shimmer in clear weather.
+	# Default: 0.0
+	# Range: 0.0 ~ 5.0
+	foliageCalmShimmer = 0.0
+	#Least shimmer while it rains.
+	# Default: 1.5
+	# Range: 0.0 ~ 5.0
+	foliageRainShimmer = 1.5
+	#Least shimmer during thunderstorms.
+	# Default: 2.0
+	# Range: 0.0 ~ 5.0
+	foliageStormShimmer = 2.0
+	#Grass and plants vary gently in shade from patch to patch.
+	foliageTint = true
+	#How much foliage shades vary.
+	# Default: 0.25
+	# Range: 0.0 ~ 1.0
+	foliageTintScale = 0.25
+	#Players, mobs, explosions and sweeping attacks push plants aside.
+	foliagePush = false
+	#How far plants are pushed aside.
+	# Default: 1.0
+	# Range: 0.0 ~ 3.0
+	foliagePushScale = 1.0
+	#Hanging lanterns and their chains swing in the wind.
+	lanternSwing = false
+	#How far hanging lanterns swing.
+	# Default: 1.0
+	# Range: 0.0 ~ 3.0
+	lanternSwingScale = 1.0
+	#Banners wave and ripple in the wind.
+	bannerFlapping = false
+	#Banners further away than this many blocks hang still.
+	# Default: 64
+	# Range: 8 ~ 256
+	bannerFlapRange = 64
+	#How far the wind lifts banners.
+	# Default: 1.0
+	# Range: 0.0 ~ 3.0
+	bannerFlapScale = 1.0
+	#How strongly banners answer gusts.
+	# Default: 1.0
+	# Range: 0.0 ~ 3.0
+	bannerGustScale = 1.0
+	#How much banners ripple and flutter.
+	# Default: 0.75
+	# Range: 0.0 ~ 3.0
+	bannerRippleScale = 0.75
+	#How much banners hang down in light wind.
+	# Default: 1.0
+	# Range: 0.0 ~ 3.0
+	bannerDroopScale = 1.0
+	#How strongly banners react to rough weather.
+	# Default: 0.65
+	# Range: 0.0 ~ 3.0
+	bannerChurnScale = 0.65
+	#Faint streaks of moving air drift by outdoors when it is windy.
+	airStreaks = false
+	#How many wind streaks appear.
+	# Default: 0.5
+	# Range: 0.0 ~ 4.0
+	airStreakAmount = 0.5
+	#Multiplies the number of wind streaks.
+	# Default: 1.0
+	# Range: 0.0 ~ 4.0
+	airStreakDensity = 1.0
+	#How visible each wind streak is.
+	# Default: 0.65
+	# Range: 0.0 ~ 1.0
+	airStreakOpacity = 0.65
+	#How wide wind streaks are drawn.
+	# Default: 2.25
+	# Range: 1.0 ~ 4.0
+	airStreakWidth = 2.25
+	#Walls, hills, roofs and hedges upwind block the wind for what is behind them.
+	windShelter = true
+	#How many blocks upwind are checked for shelter.
+	# Default: 5
+	# Range: 2 ~ 8
+	windShelterRange = 5
+	#Mountains and coasts are breezier, forests and swamps calmer.
+	windBiomeVariation = true
+	#How much stronger the wind gets far above the ground.
+	# Default: 0.5
+	# Range: 0.0 ~ 2.0
+	windHeightBoost = 0.5
+	#How irregular wind effects look, especially in rain and storms.
+	# Default: 1.0
+	# Range: 0.0 ~ 3.0
+	windGustiness = 1.0
+	#Wind effects grow more turbulent in rain and thunderstorms.
+	windWeatherGustiness = true
+	#Wind strength for wind effects while the world's own wind is turned off.
+	# Default: 1.0
+	# Range: 0.0 ~ 3.0
+	windFallbackStrength = 1.0
+	#Backup wind in clear weather, used while the world's own wind is turned off.
+	# Default: 0.25
+	# Range: 0.0 ~ 5.0
+	windFallbackCalm = 0.25
+	#Backup wind while it rains, used while the world's own wind is turned off.
+	# Default: 0.75
+	# Range: 0.0 ~ 5.0
+	windFallbackRain = 0.75
+	#Backup wind in thunderstorms, used while the world's own wind is turned off.
+	# Default: 2.0
+	# Range: 0.0 ~ 5.0
+	windFallbackStorm = 2.0

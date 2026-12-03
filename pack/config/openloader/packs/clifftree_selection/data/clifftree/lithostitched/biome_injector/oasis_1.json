@@ -4,25 +4,6 @@
   "targets": "minecraft:desert",
   "replacement": "clifftree:oasis",
   "parameters": {
-    "temperature": [
-      -2,
-      2
-    ],
-    "humidity": [
-      -2,
-      2
-    ],
-    "continentalness": [
-      -2,
-      2
-    ],
-    "erosion": [
-      0.25,
-      2
-    ],
-    "weirdness": [
-      -2,
-      -0.5
-    ]
+    "spicedcider:oasis_selector": [0.5, 10.0]
   }
 }

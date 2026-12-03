@@ -10,6 +10,7 @@ import com.evandev.spicedcider.registry.ModTierItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -225,6 +226,15 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             this.tag(ItemTags.BOATS).addOptional(ModItems.TWISTED_BOAT.getId());
             this.tag(ItemTags.CHEST_BOATS).addOptional(ModItems.TWISTED_CHEST_BOAT.getId());
         }
+        ResourceLocation luminousBoat = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "luminous_boat");
+        ResourceLocation luminousChestBoat = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "luminous_chest_boat");
+        ResourceLocation luminousFurnaceBoat = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "luminous_furnace_boat");
+        ResourceLocation largeLuminousBoat = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "large_luminous_boat");
+        this.tag(ItemTags.BOATS).addOptional(luminousBoat);
+        this.tag(ItemTags.CHEST_BOATS).addOptional(luminousChestBoat);
+        this.tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("boatload", "furnace_boats"))).addOptional(luminousFurnaceBoat);
+        this.tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("boatload", "large_boats"))).addOptional(largeLuminousBoat);
+        this.tag(ItemTags.NON_FLAMMABLE_WOOD).addOptional(luminousBoat).addOptional(luminousChestBoat).addOptional(luminousFurnaceBoat).addOptional(largeLuminousBoat);
         ModItems.BALLOONS.forEach((color, item) -> {
             this.tag(ModTags.Items.BALLOONS).add(item.get());
             this.tag(Tags.Items.DYED).add(item.get());

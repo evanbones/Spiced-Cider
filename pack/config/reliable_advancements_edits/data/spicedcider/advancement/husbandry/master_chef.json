@@ -2,178 +2,216 @@
   "parent": "spicedcider:husbandry/first_meal",
   "display": {
     "icon": {
-      "id": "modest_meals:ramen"
+      "id": "farmersdelight:roast_chicken"
     },
     "title": {
       "text": "Master Chef"
     },
     "description": {
-      "text": "Eat every kind of meal, from Soup to Ice Cream"
+      "text": "Eat every feast and grand Meal, from Roast Poultry to the Dune Platter"
     },
     "frame": "challenge"
   },
   "criteria": {
-    "ate_soup": {
+    "roast_chicken": {
       "trigger": "minecraft:consume_item",
       "conditions": {
         "item": {
-          "items": "modest_meals:soup"
+          "items": "farmersdelight:roast_chicken"
         }
       }
     },
-    "ate_ramen": {
+    "honey_glazed_ham": {
       "trigger": "minecraft:consume_item",
       "conditions": {
         "item": {
-          "items": "modest_meals:ramen"
+          "items": "farmersdelight:honey_glazed_ham"
         }
       }
     },
-    "ate_pasta": {
+    "shepherds_pie": {
       "trigger": "minecraft:consume_item",
       "conditions": {
         "item": {
-          "items": "modest_meals:pasta"
+          "items": "farmersdelight:shepherds_pie"
         }
       }
     },
-    "ate_salad": {
+    "stuffed_pumpkin": {
       "trigger": "minecraft:consume_item",
       "conditions": {
         "item": {
-          "items": "modest_meals:salad"
+          "items": "farmersdelight:stuffed_pumpkin"
         }
       }
     },
-    "ate_curry": {
+    "gleaming_salad": {
       "trigger": "minecraft:consume_item",
       "conditions": {
         "item": {
-          "items": "modest_meals:curry"
+          "items": "farmersdelight:gleaming_salad"
         }
       }
     },
-    "ate_jam": {
+    "eggplant_parmesan": {
       "trigger": "minecraft:consume_item",
       "conditions": {
         "item": {
-          "items": "modest_meals:jam"
+          "items": "culturaldelights:eggplant_parmesan"
         }
       }
     },
-    "ate_sandwich": {
+    "sausages_and_mash": {
       "trigger": "minecraft:consume_item",
       "conditions": {
         "item": {
-          "items": "modest_meals:sandwich"
+          "items": "culturaldelights:sausages_and_mash"
         }
       }
     },
-    "ate_wrap": {
+    "spicy_curry": {
       "trigger": "minecraft:consume_item",
       "conditions": {
         "item": {
-          "items": "modest_meals:wrap"
+          "items": "culturaldelights:spicy_curry"
         }
       }
     },
-    "ate_pizza": {
+    "crusted_beef": {
       "trigger": "minecraft:consume_item",
       "conditions": {
         "item": {
-          "items": "modest_meals:pizza_slice"
+          "items": "bountifulfares:crusted_beef"
         }
       }
     },
-    "ate_roll": {
+    "breakfast_sampler": {
       "trigger": "minecraft:consume_item",
       "conditions": {
         "item": {
-          "items": [
-            "modest_meals:roll",
-            "modest_meals:roll_slice"
-          ]
+          "items": "mynethersdelight:breakfast_sampler"
         }
       }
     },
-    "ate_ice_cream": {
+    "mashed_potatoes_with_mushrooms": {
       "trigger": "minecraft:consume_item",
       "conditions": {
         "item": {
-          "items": [
-            "modest_meals:ice_cream",
-            "modest_meals:ice_cream_bowl"
-          ]
+          "items": "nomansland:mashed_potatoes_with_mushrooms"
         }
       }
     },
-    "ate_pie": {
+    "seared_venison": {
       "trigger": "minecraft:consume_item",
       "conditions": {
         "item": {
-          "items": "modest_meals:pie_slice"
+          "items": "nomansland:seared_venison"
         }
       }
     },
-    "ate_cake": {
+    "witch_stew": {
       "trigger": "minecraft:consume_item",
       "conditions": {
         "item": {
-          "items": "modest_meals:cake_slice"
+          "items": "nomansland:witch_stew"
         }
       }
     },
-    "ate_milkshake": {
+    "plate_of_stuffed_hoglin": {
       "trigger": "minecraft:consume_item",
       "conditions": {
         "item": {
-          "items": "modest_meals:milkshake"
+          "items": "mynethersdelight:plate_of_stuffed_hoglin"
+        }
+      }
+    },
+    "plate_of_cold_striderloaf": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "mynethersdelight:plate_of_cold_striderloaf"
+        }
+      }
+    },
+    "plate_of_ghasta_with_cream": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "mynethersdelight:plate_of_ghasta_with_cream"
+        }
+      }
+    },
+    "motley_grill": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "onion_onion:motley_grill"
+        }
+      }
+    },
+    "dune_platter": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "abnormals_delight:dune_platter"
         }
       }
     }
   },
   "requirements": [
     [
-      "ate_soup"
+      "roast_chicken"
     ],
     [
-      "ate_ramen"
+      "honey_glazed_ham"
     ],
     [
-      "ate_pasta"
+      "shepherds_pie"
     ],
     [
-      "ate_salad"
+      "stuffed_pumpkin"
     ],
     [
-      "ate_curry"
+      "gleaming_salad"
     ],
     [
-      "ate_jam"
+      "eggplant_parmesan"
     ],
     [
-      "ate_sandwich"
+      "sausages_and_mash"
     ],
     [
-      "ate_wrap"
+      "spicy_curry"
     ],
     [
-      "ate_pizza"
+      "crusted_beef"
     ],
     [
-      "ate_roll"
+      "breakfast_sampler"
     ],
     [
-      "ate_ice_cream"
+      "mashed_potatoes_with_mushrooms"
     ],
     [
-      "ate_pie"
+      "seared_venison"
     ],
     [
-      "ate_cake"
+      "witch_stew"
     ],
     [
-      "ate_milkshake"
+      "plate_of_stuffed_hoglin"
+    ],
+    [
+      "plate_of_cold_striderloaf"
+    ],
+    [
+      "plate_of_ghasta_with_cream"
+    ],
+    [
+      "motley_grill"
+    ],
+    [
+      "dune_platter"
     ]
   ]
 }

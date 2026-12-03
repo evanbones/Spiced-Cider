@@ -60,9 +60,20 @@
           "type": "minecraft:item"
         },
         {
-          "name": "minecraft:stone_axe",
+          "name": "minecraft:flint",
           "weight": 2,
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              },
+              "add": false
+            }
+          ]
         },
         {
           "name": "minecraft:rotten_flesh",
@@ -70,7 +81,7 @@
           "type": "minecraft:item"
         },
         {
-          "name": "minecraft:emerald",
+          "name": "minecraft:raw_gold",
           "type": "minecraft:item"
         },
         {

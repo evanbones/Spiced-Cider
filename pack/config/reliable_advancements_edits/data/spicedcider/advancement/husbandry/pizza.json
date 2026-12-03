@@ -2,13 +2,13 @@
   "parent": "spicedcider:husbandry/first_meal",
   "display": {
     "icon": {
-      "id": "modest_meals:pizza"
+      "id": "spicedcider:margherita_pizza"
     },
     "title": {
       "text": "Pizza Time"
     },
     "description": {
-      "text": "Make a Pizza with whatever toppings you believe in"
+      "text": "Bake a whole Pizza, toppings of your choosing"
     },
     "frame": "task"
   },
@@ -18,7 +18,7 @@
       "conditions": {
         "items": [
           {
-            "items": "modest_meals:pizza"
+            "items": "#spicedcider:pizzas"
           }
         ]
       }

@@ -30,5 +30,58 @@
     ],
     "target": "#c:foods/dough/wheat",
     "replacement": "#c:flours/wheat"
+  },
+  {
+    "action": "replace_input",
+    "id": [
+      "farmersdelight:bacon_sandwich",
+      "mynethersdelight:cooking/scotch_eggs",
+      "culturaldelights:eggplant_parmesan_block",
+      "culturaldelights:tofu/hamburger",
+      "culturaldelights:eggplant_burger",
+      "culturaldelights:baking/eggplant_parmesan",
+      "farmersdelight:roast_chicken_block",
+      "mynethersdelight:crafting/breakfast_sampler",
+      "farmersdelight:egg_sandwich",
+      "culturaldelights:hot_dog",
+      "mynethersdelight:crafting/nether_burger",
+      "farmersdelight:cooking/onion_soup",
+      "farmersdelight:chicken_sandwich",
+      "culturaldelights:mutton_sandwich",
+      "farmersdelight:hamburger"
+    ],
+    "target": "#c:foods/bread",
+    "replacement": "culturaldelights:rustic_loaf_slice"
+  },
+  {
+    "action": "remove_recipe",
+    "id": [
+      "culturaldelights:rustic_loaf",
+      "culturaldelights:rustic_loaf_alt",
+      "culturaldelights:cutting/rustic_loaf"
+    ]
+  },
+  {
+    "action": "replace_input",
+    "id": [
+      "nomansdelight:crafting/frog_sandwich"
+    ],
+    "target": "#c:foods/bread",
+    "replacement": "culturaldelights:rustic_loaf_slice"
+  },
+  {
+    "action": "replace_input",
+    "id": [
+      "nomansdelight:crafting/horse_wrap"
+    ],
+    "target": "#c:foods/bread",
+    "replacement": "culturaldelights:tortilla"
+  },
+  {
+    "action": "remove_recipe",
+    "id": [
+      "nomansdelight:cooking/lavender_tea",
+      "nomansdelight:crafting/steak_with_sweet_sauce"
+    ]
   }
 ]

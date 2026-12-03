@@ -1,0 +1,26 @@
+{
+  "type": "modestmagic:summoning",
+  "base": {
+    "item": "minecraft:compass"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:map"
+    },
+    {
+      "item": "minecraft:spyglass"
+    },
+    {
+      "tag": "minecraft:saplings"
+    },
+    {
+      "tag": "minecraft:small_flowers"
+    }
+  ],
+  "consume_base": true,
+  "outcomes": [
+    {
+      "result_entity": "spicedcider:pathfinder"
+    }
+  ]
+}

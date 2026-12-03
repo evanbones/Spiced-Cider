@@ -33,13 +33,13 @@
     },
     "minecraft:music_disc_13": {
       "tables": [
-        "betterdungeons:skeleton_dungeon/chests/common"
+        "nova_structures:chests/undead_crypts_grave"
       ],
       "chance": 0.15
     },
     "minecraft:music_disc_blocks": {
       "tables": [
-        "betterdungeons:zombie_dungeon/chests/common"
+        "nova_structures:chests/creeping_crypt/crypt_hallway"
       ],
       "chance": 0.15
     },
@@ -145,7 +145,7 @@
     },
     "quark:music_disc_crickets": {
       "tables": [
-        "betterwitchhuts:chests/hut_0"
+        "nova_structures:chests/mangrove_witchhud"
       ],
       "chance": 0.3
     },

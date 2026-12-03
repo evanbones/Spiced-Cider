@@ -1,7 +1,10 @@
 package com.evandev.spicedcider.wind.client;
 
+import com.evandev.spicedcider.client.windfx.state.WindFxExposure;
 import com.evandev.spicedcider.networking.WindPayload;
 import com.evandev.spicedcider.wind.WindSample;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 
@@ -58,7 +61,9 @@ public final class ClientWind {
 
     public static float exposedStrength(double x, double y, double z) {
         float local = strengthAt(y);
-        return local <= 0.0F ? 0.0F : local * WindExposure.at(x, y, z);
+        if (local <= 0.0F) return 0.0F;
+        ClientLevel level = Minecraft.getInstance().level;
+        return level == null ? local : local * WindFxExposure.at(level, x, y, z, directionX, directionZ);
     }
 
     public static float exposedStrength(BlockPos pos) {

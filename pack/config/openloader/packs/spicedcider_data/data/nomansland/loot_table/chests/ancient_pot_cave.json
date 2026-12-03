@@ -114,7 +114,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:emerald",
+          "name": "minecraft:raw_gold",
           "weight": 150,
           "type": "minecraft:item"
         },
@@ -291,22 +291,6 @@
             }
           ],
           "name": "minecraft:redstone",
-          "weight": 75,
-          "type": "minecraft:item"
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "min": 1.0,
-                "max": 8.0,
-                "type": "minecraft:uniform"
-              },
-              "add": false,
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:lapis_lazuli",
           "weight": 75,
           "type": "minecraft:item"
         },

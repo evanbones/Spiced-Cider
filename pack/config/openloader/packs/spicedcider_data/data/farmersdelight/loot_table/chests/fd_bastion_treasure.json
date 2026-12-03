@@ -14,20 +14,31 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "add": false,
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "max": 1.0,
-                "min": 0.8
+                "min": 1,
+                "max": 2
               },
-              "function": "minecraft:set_damage"
+              "add": false
             }
           ],
-          "name": "farmersdelight:diamond_knife"
+          "name": "spelunkery:rough_diamond_shard"
         },
         {
           "type": "minecraft:item",
-          "name": "farmersdelight:diamond_knife"
+          "name": "spelunkery:rough_diamond_shard",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              },
+              "add": false
+            }
+          ]
         },
         {
           "type": "minecraft:empty",

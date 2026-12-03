@@ -114,7 +114,7 @@ public class SpicedCiderPonderPlugin implements PonderPlugin {
                 "frame_changer:crying_obsidian_pillar", "frame_changer:crying_chiseled_obsidian")
                 .addStoryBoard("misc/weeping_obsidian", PackScenes::weepingObsidian);
         if (has("create:basin", "manual_labour:ladle")) {
-            components(helper, "create:basin", "manual_labour:ladle", "minecraft:nether_wart")
+            components(helper, "create:basin", "manual_labour:ladle", "minecraft:nether_wart", "nomansland:awkward_residue")
                     .addStoryBoard("misc/basin_brewing", BasinScenes::basinBrewing);
         }
         if (has("create:basin", "manual_labour:ladle")) {

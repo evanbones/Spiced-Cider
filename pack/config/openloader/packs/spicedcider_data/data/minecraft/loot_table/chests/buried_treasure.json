@@ -106,7 +106,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:emerald",
+          "name": "minecraft:raw_gold",
           "weight": 5
         },
         {
@@ -137,18 +137,29 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:leather_chestplate"
+          "name": "minecraft:leather",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              },
+              "add": false
+            }
+          ]
         },
         {
           "type": "minecraft:item",
-          "name": "modestmining:bronze_sword",
+          "name": "caverns_and_chasms:raw_tin",
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.3,
-                "max": 0.8
+                "min": 1,
+                "max": 3
               },
               "add": false
             }
@@ -177,7 +188,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_cod"
+          "name": "tide:cooked_fish"
         },
         {
           "type": "minecraft:item",
@@ -192,7 +203,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_salmon"
+          "name": "tide:cooked_fish"
         }
       ],
       "rolls": 2.0

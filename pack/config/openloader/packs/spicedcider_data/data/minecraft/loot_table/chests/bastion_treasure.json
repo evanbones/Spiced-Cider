@@ -64,15 +64,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:diamond_sword",
+          "name": "spelunkery:rough_diamond_shard",
           "weight": 6,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.5,
-                "max": 0.9
+                "min": 1,
+                "max": 3
               },
               "add": false
             }
@@ -80,15 +80,27 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:diamond_chestplate",
+          "name": "spelunkery:rough_diamond",
           "weight": 5,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": 1,
+              "add": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "spelunkery:rough_diamond_shard",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.5,
-                "max": 0.9
+                "min": 1,
+                "max": 3
               },
               "add": false
             }
@@ -96,15 +108,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:diamond_helmet",
+          "name": "spelunkery:rough_diamond_shard",
           "weight": 5,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.5,
-                "max": 0.9
+                "min": 1,
+                "max": 3
               },
               "add": false
             }
@@ -112,32 +124,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:diamond_boots",
+          "name": "spelunkery:rough_diamond",
           "weight": 5,
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.5,
-                "max": 0.9
-              },
-              "add": false
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond_leggings",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.5,
-                "max": 0.9
-              },
+              "function": "minecraft:set_count",
+              "count": 1,
               "add": false
             }
           ]
@@ -204,7 +196,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_block"
+          "name": "minecraft:raw_gold_block"
         },
         {
           "type": "minecraft:item",
@@ -219,7 +211,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_block"
+          "name": "minecraft:raw_iron_block"
         },
         {
           "type": "minecraft:item",
@@ -328,16 +320,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:snout_armor_trim_smithing_template"
-        }
-      ],
-      "rolls": 1.0
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_upgrade_smithing_template"
         }
       ],
       "rolls": 1.0

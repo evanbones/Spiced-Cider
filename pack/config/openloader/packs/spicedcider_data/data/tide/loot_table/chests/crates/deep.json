@@ -119,17 +119,11 @@
           "weight": 8
         },
         {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:enchant_with_levels",
-              "levels": 30.0,
-              "options": "#minecraft:on_random_loot"
-            }
-          ],
-          "name": "minecraft:book",
-          "quality": 2,
-          "weight": 6
+          "type": "minecraft:tag",
+          "name": "modestmagic:tablets",
+          "expand": true,
+          "weight": 6,
+          "quality": 2
         }
       ],
       "rolls": {

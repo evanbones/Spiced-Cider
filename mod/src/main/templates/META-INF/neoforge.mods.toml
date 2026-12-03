@@ -381,13 +381,6 @@ ordering = "AFTER"
 side = "CLIENT"
 
 [[dependencies.${ mod_id }]]
-modId = "where_winds_blow"
-type = "optional"
-versionRange = "*"
-ordering = "AFTER"
-side = "BOTH"
-
-[[dependencies.${ mod_id }]]
 modId = "alltheleaks"
 type = "optional"
 versionRange = "*"

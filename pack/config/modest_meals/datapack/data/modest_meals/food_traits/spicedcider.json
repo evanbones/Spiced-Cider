@@ -275,6 +275,42 @@
       "suppress": [
         "modest_meals:stamina_no_regen"
       ]
+    },
+    {
+      "target": "#c:foods/raw_meat",
+      "traits": [
+        {
+          "type": "modest_meals:effect_grant",
+          "effect": "minecraft:hunger",
+          "duration": 600,
+          "probability": 0.3
+        }
+      ]
+    },
+    {
+      "target": "#c:foods/raw_fish",
+      "traits": [
+        {
+          "type": "modest_meals:effect_grant",
+          "effect": "minecraft:hunger",
+          "duration": 600,
+          "probability": 0.3
+        }
+      ]
+    },
+    {
+      "target": "minecraft:golden_carrot",
+      "traits": [],
+      "suppress": [
+        "modest_meals:stamina_capacity"
+      ]
+    },
+    {
+      "target": "bountifulfares:stone_stew",
+      "traits": [],
+      "suppress": [
+        "modest_meals:stamina_capacity"
+      ]
     }
   ]
 }

@@ -71,7 +71,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:emerald",
+          "name": "minecraft:raw_gold",
           "weight": 15
         },
         {
@@ -97,22 +97,6 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:spider_eye",
-          "weight": 25
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
                 "max": 7.0,
                 "min": 3.0
               },
@@ -129,7 +113,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_horse_armor",
+          "name": "spicedcider:bronze_horse_armor",
           "weight": 15
         },
         {
@@ -143,14 +127,9 @@
           "weight": 5
         },
         {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
-            }
-          ],
-          "name": "minecraft:book",
+          "type": "minecraft:tag",
+          "name": "modestmagic:tablets",
+          "expand": true,
           "weight": 20
         },
         {

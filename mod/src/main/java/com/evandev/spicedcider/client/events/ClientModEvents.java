@@ -129,6 +129,7 @@ public class ClientModEvents {
         event.registerEntityRenderer(ModEntityTypes.SPUTTER.get(), SputterRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.SPORAL.get(), SporalRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.STRAW_GOLEM.get(), StrawGolemRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.PATHFINDER.get(), com.evandev.spicedcider.client.renderer.pathfinder.PathfinderRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.WRAITH.get(), com.evandev.spicedcider.client.renderer.dungeonsmobs.WraithRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.WRAITH_FIREBALL.get(), com.evandev.spicedcider.client.renderer.dungeonsmobs.WraithFireballRenderers::create);
         event.registerEntityRenderer(ModEntityTypes.WILDFIRE.get(), com.evandev.spicedcider.client.renderer.dungeonsmobs.WildfireRenderer::new);
@@ -159,6 +160,7 @@ public class ClientModEvents {
         event.registerLayerDefinition(ModModelLayers.SPORAL, SporalModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.SPUTTER_ARROWFUL, SputterArrowfulModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.STRAW_GOLEM, StrawGolemModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.PATHFINDER, com.evandev.spicedcider.client.models.pathfinder.PathfinderModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.WRAITH, com.evandev.spicedcider.client.models.dungeonsmobs.WraithModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.WILDFIRE, com.evandev.spicedcider.client.models.dungeonsmobs.WildfireModel::createBodyLayer);
     }

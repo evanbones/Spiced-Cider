@@ -65,7 +65,7 @@ public class BasinScenes {
         clearItems(scene, basin);
         scene.overlay().showText(90)
                 .attachKeyFrame()
-                .text("Add Nether Wart to Water and stir it with a Spoon to make a Clear Potion")
+                .text("Add Nether Wart or Clear Residue to Water and stir it with a Spoon to make a Clear Potion")
                 .pointAt(util.vector().topOf(basin))
                 .placeNearTarget();
         scene.idle(100);

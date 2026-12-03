@@ -347,5 +347,11 @@
       "bountifulfares:maize_stuffed_potato"
     ],
     "replace_with": "farmersdelight:stuffed_potato"
+  },
+  {
+    "action": "remove_effect",
+    "effects": [
+      "bountifulfares:ebullience"
+    ]
   }
 ]

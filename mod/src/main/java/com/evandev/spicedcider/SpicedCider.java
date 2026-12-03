@@ -18,7 +18,6 @@ import com.evandev.spicedcider.client.mixing.BasinStirClient;
 import com.evandev.spicedcider.compat.voxy.VoxyFog;
 import com.evandev.spicedcider.compat.modernfix.CrucibleCampfireLazyModelWrapping;
 import com.evandev.spicedcider.compat.modernfix.HangingFruitLazyModelWrapping;
-import com.evandev.spicedcider.compat.wherewindsblow.WhereWindsBlowLazyModelWrapping;
 import com.evandev.spicedcider.compat.everycompat.BlockBoxEveryCompatAliases;
 import com.evandev.spicedcider.compat.infernalexp.InfernalExpansionCompat;
 import com.evandev.spicedcider.compat.embersandicicles.IceCubes;
@@ -45,6 +44,8 @@ import com.evandev.spicedcider.namingunconvention.RandomNameGenerator;
 import com.evandev.spicedcider.networking.BasinStirPayload;
 import com.evandev.spicedcider.networking.CloudCoverPayload;
 import com.evandev.spicedcider.networking.LootDisplayPayload;
+import com.evandev.spicedcider.networking.PathfinderQuillsPayload;
+import com.evandev.spicedcider.entities.pathfinder.PathfinderQuillSync;
 import com.evandev.spicedcider.content.loot.LootDisplays;
 import com.evandev.spicedcider.networking.GenerationEdgePayload;
 import com.evandev.spicedcider.networking.GravePositionsPayload;
@@ -72,6 +73,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -131,13 +133,11 @@ public class SpicedCider {
                 HangingFruitLazyModelWrapping.register();
                 CrucibleCampfireLazyModelWrapping.register();
             }
-            if (ModList.get().isLoaded("where_winds_blow") && ModList.get().isLoaded("modernfix")) {
-                WhereWindsBlowLazyModelWrapping.register();
-            }
             if (ModList.get().isLoaded("dynamiccrosshair")) {
                 DynamicCrosshairCompat.register(modEventBus);
             }
             StuckArrowsClient.register();
+            com.evandev.spicedcider.client.windfx.WindFxClient.init(modEventBus);
             ModDecoBlocks.registerClient(modEventBus);
         }
 
@@ -164,6 +164,7 @@ public class SpicedCider {
         ModArmorMaterials.ARMOR_MATERIALS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModDrinkware.register(modEventBus);
+        ModFoods.register(modEventBus);
         ModTierItems.register(modEventBus);
         ModRecipeSerializers.RECIPE_SERIALIZERS.register(modEventBus);
         ModRecipeSerializers.RECIPE_TYPES.register(modEventBus);
@@ -174,6 +175,7 @@ public class SpicedCider {
         ModMapDecorationTypes.MAP_DECORATION_TYPES.register(modEventBus);
         ModLootModifiers.LOOT_MODIFIER_SERIALIZERS.register(modEventBus);
         ModLootConditions.LOOT_CONDITION_TYPES.register(modEventBus);
+        ModLootFunctions.LOOT_FUNCTION_TYPES.register(modEventBus);
         ModCriteria.TRIGGERS.register(modEventBus);
         ModConditions.CONDITION_CODECS.register(modEventBus);
         ModDataComponents.DATA_COMPONENTS.register(modEventBus);
@@ -285,6 +287,15 @@ public class SpicedCider {
             if (ModItems.TWISTED_BOAT != null) {
                 event.insertAfter(new ItemStack(Items.BAMBOO_CHEST_RAFT), new ItemStack(ModItems.TWISTED_BOAT.get()), vis);
                 event.insertAfter(new ItemStack(ModItems.TWISTED_BOAT.get()), new ItemStack(ModItems.TWISTED_CHEST_BOAT.get()), vis);
+            }
+            ItemStack warpedAnchor = BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("boatload", "large_warped_boat")).map(ItemStack::new).orElse(ItemStack.EMPTY);
+            if (!warpedAnchor.isEmpty() && event.getParentEntries().stream().anyMatch(stack -> ItemStack.isSameItem(stack, warpedAnchor))) {
+                ItemStack luminousAnchor = warpedAnchor;
+                for (var boat : ModItems.LUMINOUS_BOATS) {
+                    ItemStack stack = new ItemStack(boat.get());
+                    event.insertAfter(luminousAnchor, stack, vis);
+                    luminousAnchor = stack;
+                }
             }
         }
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS && ModItems.MAIZE_BATTER != null) {
@@ -490,6 +501,11 @@ public class SpicedCider {
                 LootDisplayPayload.TYPE,
                 LootDisplayPayload.CODEC,
                 (payload, context) -> context.enqueueWork(() -> LootDisplays.receive(payload))
+        );
+        registrar.playToClient(
+                PathfinderQuillsPayload.TYPE,
+                PathfinderQuillsPayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> PathfinderQuillSync.receive(payload))
         );
         registrar.playToClient(
                 GenerationEdgePayload.TYPE,

@@ -29,7 +29,7 @@ import com.evandev.spicedcider.compat.particular.ParticularSettings;
 import com.evandev.spicedcider.compat.polytone.GodraysSettings;
 import com.evandev.spicedcider.compat.treeliable.TreeliableSettings;
 import com.evandev.spicedcider.compat.presencefootsteps.FootstepsVolumeSetting;
-import com.evandev.spicedcider.compat.wherewindsblow.FoliageSwaySettings;
+import com.evandev.spicedcider.client.windfx.WindFxSettings;
 import com.evandev.spicedcider.compat.sodium.SodiumSetting;
 import com.evandev.spicedcider.client.nether.NetherSettings;
 import com.evandev.spicedcider.compat.voxy.VoxyFogSettings;
@@ -203,7 +203,7 @@ public final class SettingsPages {
                 cirrus ? impact(CirrusSettings.shootingStars(), Impact.LOW) : null,
                 cirrus ? impact(CirrusSettings.aurora(), Impact.LOW) : null,
                 ModList.get().isLoaded("nomansland") ? impact(NoMansLandSettings.sunDogs(), Impact.LOW) : null,
-                ModList.get().isLoaded("where_winds_blow") ? impact(FoliageSwaySettings.foliageSway(), Impact.MEDIUM) : null,
+                impact(WindFxSettings.foliageSway(), Impact.MEDIUM),
                 impact(NetherSettings.mist(), Impact.LOW),
                 ModList.get().isLoaded("sodium") ? impact(configToggle("waterCaustics", SpicedCiderConfig.CLIENT.waterCaustics), Impact.LOW) : null,
                 configToggle("smoothStepUp", SpicedCiderConfig.CLIENT.smoothStepUp)));

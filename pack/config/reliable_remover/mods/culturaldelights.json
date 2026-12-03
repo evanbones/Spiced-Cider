@@ -44,5 +44,12 @@
       "culturaldelights:ice_cream"
     ],
     "replace_with": "modest_meals:ice_cream_bowl"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "culturaldelights:rustic_loaf"
+    ],
+    "replace_with": "minecraft:bread"
   }
 ]

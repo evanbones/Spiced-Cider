@@ -213,7 +213,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:straw_bed",
+          "name": "nomansland:straw_bed",
           "type": "minecraft:item"
         }
       ]
@@ -237,12 +237,16 @@
         {
           "functions": [
             {
-              "count": 1.0,
-              "add": false,
-              "function": "minecraft:set_count"
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              },
+              "add": false
             }
           ],
-          "name": "minecraft:wooden_axe",
+          "name": "minecraft:stick",
           "type": "minecraft:item"
         },
         {

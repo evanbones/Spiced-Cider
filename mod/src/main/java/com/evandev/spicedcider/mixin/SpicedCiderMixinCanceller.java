@@ -30,10 +30,6 @@ public class SpicedCiderMixinCanceller implements MixinCanceller {
             return true;
         }
 
-        if ("com.jvn.wherewindsblow.mixin.client.compat.snowrealmagic.SnowRealMagicVariantModelMixin".equals(mixinClassName)) {
-            return true;
-        }
-
         if ("tech.thatgravyboat.vanity.neoforge.mixin.geckolib.HumanoidArmorLayerMixin".equals(mixinClassName)) {
             return LoadingModList.get().getModFileById("geckolib") == null;
         }

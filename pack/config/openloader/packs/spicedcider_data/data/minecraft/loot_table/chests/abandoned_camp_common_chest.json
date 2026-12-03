@@ -231,12 +231,16 @@
         {
           "functions": [
             {
-              "count": 1.0,
-              "add": false,
-              "function": "minecraft:set_count"
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              },
+              "add": false
             }
           ],
-          "name": "minecraft:bow",
+          "name": "minecraft:string",
           "type": "minecraft:item"
         },
         {
@@ -264,89 +268,121 @@
         {
           "functions": [
             {
-              "count": 1.0,
-              "add": false,
-              "function": "minecraft:set_count"
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              },
+              "add": false
             }
           ],
-          "name": "minecraft:shears",
+          "name": "minecraft:raw_iron",
           "type": "minecraft:item"
         },
         {
           "functions": [
             {
-              "count": 1.0,
-              "add": false,
-              "function": "minecraft:set_count"
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              },
+              "add": false
             }
           ],
-          "name": "minecraft:copper_spear",
+          "name": "minecraft:raw_copper",
           "type": "minecraft:item"
         },
         {
           "functions": [
             {
-              "count": 1.0,
-              "add": false,
-              "function": "minecraft:set_count"
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              },
+              "add": false
             }
           ],
-          "name": "minecraft:copper_axe",
+          "name": "minecraft:raw_copper",
           "type": "minecraft:item"
         },
         {
           "functions": [
             {
-              "count": 1.0,
-              "add": false,
-              "function": "minecraft:set_count"
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              },
+              "add": false
             }
           ],
-          "name": "minecraft:leather_boots",
+          "name": "minecraft:leather",
           "type": "minecraft:item"
         },
         {
           "functions": [
             {
-              "count": 1.0,
-              "add": false,
-              "function": "minecraft:set_count"
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              },
+              "add": false
             }
           ],
-          "name": "minecraft:leather_chestplate",
+          "name": "minecraft:leather",
           "type": "minecraft:item"
         },
         {
           "functions": [
             {
-              "count": 1.0,
-              "add": false,
-              "function": "minecraft:set_count"
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              },
+              "add": false
             }
           ],
-          "name": "minecraft:leather_leggings",
+          "name": "minecraft:leather",
           "type": "minecraft:item"
         },
         {
           "functions": [
             {
-              "count": 1.0,
-              "add": false,
-              "function": "minecraft:set_count"
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              },
+              "add": false
             }
           ],
-          "name": "minecraft:copper_sword",
+          "name": "minecraft:raw_copper",
           "type": "minecraft:item"
         },
         {
           "functions": [
             {
-              "count": 1.0,
-              "add": false,
-              "function": "minecraft:set_count"
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              },
+              "add": false
             }
           ],
-          "name": "minecraft:copper_spear",
+          "name": "minecraft:raw_copper",
           "type": "minecraft:item"
         }
       ]

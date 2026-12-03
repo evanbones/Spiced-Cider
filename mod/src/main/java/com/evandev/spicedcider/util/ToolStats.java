@@ -29,7 +29,7 @@ import java.util.regex.PatternSyntaxException;
 public final class ToolStats {
 
     public record Stats(int durability, Optional<Float> speed, Optional<ResourceLocation> incorrect,
-                        Map<String, Integer> defense, Optional<Float> toughness) {
+                        Map<String, Integer> defense, Optional<Float> toughness, Optional<Float> movementSpeed) {
     }
 
     private record Entry(Stats stats, Set<ResourceLocation> ids, List<Pattern> patterns) {
@@ -184,6 +184,7 @@ public final class ToolStats {
             }
         }
         Optional<Float> toughness = !allowSpeed && obj.has("toughness") ? Optional.of(obj.get("toughness").getAsFloat()) : Optional.empty();
-        return new Stats(durability, speed, incorrect, Map.copyOf(defense), toughness);
+        Optional<Float> movementSpeed = !allowSpeed && obj.has("movement_speed") ? Optional.of(obj.get("movement_speed").getAsFloat()) : Optional.empty();
+        return new Stats(durability, speed, incorrect, Map.copyOf(defense), toughness, movementSpeed);
     }
 }

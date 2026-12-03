@@ -88,6 +88,7 @@ public class ModTags {
     public static class Structures {
         public static final TagKey<Structure> DISABLED = TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "disabled"));
         public static final TagKey<Structure> AVOIDS_OCEAN = TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "avoids_ocean"));
+        public static final TagKey<Structure> PATHFINDER_STANDALONE = TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "pathfinder_standalone"));
     }
 
     public static class Biomes {

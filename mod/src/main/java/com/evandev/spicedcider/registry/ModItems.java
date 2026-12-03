@@ -35,10 +35,13 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.ArrayList;
 import java.util.Map;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SpicedCider.MOD_ID);
+    public static final List<DeferredItem<Item>> LUMINOUS_BOATS = new ArrayList<>();
 
     public static final DeferredItem<Item> FIRE_STRIKER = ITEMS.register("fire_striker",
             () -> new FireStrikerItem(new Item.Properties()));
@@ -219,6 +222,9 @@ public class ModItems {
     static {
         if (ModList.get().isLoaded("supplementaries") && ModList.get().isLoaded("farmersdelight")) {
             com.evandev.spicedcider.compat.supplementaries.CanvasWaySigns.register(ITEMS);
+        }
+        if (ModList.get().isLoaded("boatload") && ModList.get().isLoaded("blueprint") && ModList.get().isLoaded("infernalexp")) {
+            LUMINOUS_BOATS.addAll(com.evandev.spicedcider.compat.boatload.LuminousBoats.register(ITEMS));
         }
     }
 

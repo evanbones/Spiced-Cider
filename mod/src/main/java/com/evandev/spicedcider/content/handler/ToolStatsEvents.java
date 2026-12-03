@@ -6,7 +6,9 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ArmorItem;
@@ -87,7 +89,7 @@ public class ToolStatsEvents {
     private static ItemAttributeModifiers retunedArmor(Item item, ToolStats.Stats stats) {
         if (!(item instanceof ArmorItem armorItem)) return null;
         Integer defense = stats.defense().get(armorItem.getType().getName());
-        if (defense == null && stats.toughness().isEmpty()) return null;
+        if (defense == null && stats.toughness().isEmpty() && stats.movementSpeed().isEmpty()) return null;
 
         ItemAttributeModifiers base = item.components().getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
         if (base.modifiers().isEmpty()) base = item.getDefaultAttributeModifiers();
@@ -95,12 +97,20 @@ public class ToolStatsEvents {
         ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder();
         for (ItemAttributeModifiers.Entry entry : base.modifiers()) {
             AttributeModifier modifier = entry.modifier();
+            if (stats.movementSpeed().isPresent() && entry.attribute().is(Attributes.MOVEMENT_SPEED)) {
+                continue;
+            }
             if (defense != null && entry.attribute().is(Attributes.ARMOR)) {
                 modifier = new AttributeModifier(modifier.id(), defense, modifier.operation());
             } else if (stats.toughness().isPresent() && entry.attribute().is(Attributes.ARMOR_TOUGHNESS)) {
                 modifier = new AttributeModifier(modifier.id(), stats.toughness().get(), modifier.operation());
             }
             builder.add(entry.attribute(), modifier, entry.slot());
+        }
+        if (stats.movementSpeed().isPresent() && stats.movementSpeed().get() != 0.0F) {
+            EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(armorItem.getEquipmentSlot());
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "armor_movement_speed." + slot.getSerializedName());
+            builder.add(Attributes.MOVEMENT_SPEED, new AttributeModifier(id, stats.movementSpeed().get(), AttributeModifier.Operation.ADD_MULTIPLIED_BASE), slot);
         }
         return builder.build();
     }

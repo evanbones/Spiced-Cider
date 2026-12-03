@@ -1,5 +1,6 @@
 ### Added
 
+- Luminous Boats, with chest, furnace and large versions.
 - Torches can be put out with a shovel or by explosions again. Sulfur, Glowlight, and Cupric Torches can be put
   out/relit too.
 - Sulfur, Glowlight and Cupric Fire Pits and Pyres.
@@ -36,9 +37,29 @@
 - Thermal Calcite and Smoldering Basalt geysers in springs, sulfur pools, the Abyss, and basalt deltas.
 - Other players show as their heads on the locator bar, with a setting to switch back to dots.
 - Deepers drop Geodes and Weepers drop Deepslate Geodes when killed by a player.
+- Deposits can be crushed into Geodes.
+- Dungeons and Taverns structures: bunkers, crypts, shrines, ruined towns, wells, conduit ruins, mangrove witch huts,
+  underground houses, Nether ports and camps.
+- Overhauled jungle temples, swamp huts and ancient cities.
+- Trial Keys.
+- Pottery sherds and armour trims can be fished up.
+- Shrine Towers and Creeping Crypts are easier to find.
+- Field Guide Notes can be found in structure chests and fished up, unlocking an entry you haven't found yet.
+- The Pathfinder, a hooded wanderer summoned at an altar, who trades maps to structures and biomes for plants.
+- Explorer Maps to dungeons, ruins and other structures turn up in structure chests and Maps in a Bottle.
+- Pizzas you place and share by the slice: Margherita, Mushroom, Meat Lover's and Veggie.
+- Jams and marmalades from berries, orchard fruit and citrus.
+- Seafood Chowder, Truffle Risotto, Cherry Clafoutis, White Strawberry Tart and Cloud Meringue.
+- Fish Sandwich, Ham and Cheese Sandwich, Grilled Cheese and Jam Toast.
+- No Man's Delight: venison, horse and Billhook Bass dishes, Pesto Pizza, S'mores and more.
+- Pies, tarts and cakes are baked in an Oven.
+- Clear Residue brews a Clear Potion like Nether Wart.
+- Lunch Basket advancement.
 
 ### Changed
 
+- Maps in a Bottle can lead to any Overworld landmark that has an explorer map.
+- Meeting points no longer have an explorer map.
 - Sulfur cave pools are filled with spring water.
 - Spring water gives Comfort instead of Regeneration.
 - Drowned must swim over and pick up their trident before throwing it again.
@@ -52,14 +73,17 @@
 - Copper Horns and Goat Horns are kept when you die.
 - Hammering Flux Ore or Diamond Ore on a Workstone gives Rough Flux or Rough Diamond.
 - Chutes are made from Cast Iron.
-- Bread, Honey Bread, Pumpkin Bread, Pumpkin Pie, the Egg Sandwich, and all eggs use matching textures.
+- Honey Bread, Pumpkin Bread, Pumpkin Pie, and all eggs use matching textures.
+- Bread is now a Bread Loaf (with the Rustic Loaf's look) that cuts into 4 Bread Slices; sandwiches, burgers and toast use Bread Slices.
+- Toasts is now Toast; Buttered, Avocado and Jam Toast are spread on it.
+- All sandwiches share one art style.
+- Pizzas have new art.
 - Tin Lanterns are 3D in the inventory.
 - Mossy Tuff Bricks match regular Tuff Bricks.
 - Scrolling over a quiver no longer pulls its arrows out.
 - All flowers, corals and other dye sources are ground into dye with a Mortar and Pestle, Millstone, or Crushing Wheels
   instead of crafted or cut on a Cutting Board.
 - Switched the default player model dragging direction, with an option in Controls to reverse it.
-- Pizza is baked in an Oven instead of crafted.
 - Tamed animals run away from creepers (except for cats).
 - The second layer of stamina is now teal.
 - All Forge recipes take at least 10 seconds (some were 7 before).
@@ -92,8 +116,6 @@
 - Bone meal on any fruit tree's leaves or a banana crown grows a fruit underneath, and picking pears, avocados, bananas,
   or cacao counts for Green Thumb.
 - Shipping Containers are grouped in EMI.
-- Lava fish are strong meal ingredients: Fire Resistance, Luck, Haste, Resistance, Speed, Jump Boost, Night Vision and
-  Strength, with the rarest Nether fish reaching Strength II and III.
 - Sticky things are made with Honey Bottles or Snail Goo instead of slime: Sticky Pistons, Super Glue, Stickers, Package
   Frogports, and Glowsticks, and Chassis sides are made sticky with them too.
 - Sticky Pistons, Super Glue, Stickers, and sticky Chassis faces look like honey instead of slime.
@@ -118,9 +140,39 @@
 - Rebalanced Hammer damage.
 - Every pickaxe's description says what it can mine.
 - The Haunted Tablet has its own sprite.
+- Wood items are grouped by wood type in EMI instead of by kind.
+- Beanstalk and Luminous planks and everything made from them have softer colours.
+- Picking up items only fills in Field Guide entries while you carry a Field Guide (bundles and backpacks count).
+- Structure chests no longer have tools, weapons, or armour (raw materials instead), metals come as raw ore,
+  and ruined portals no longer have obsidian.
+- Loot that used to have enchanted books, fishing included, has tablets instead.
+- New stack groups for dirt, citrine, onyx, metal, sandstone, quartz, obsidian, nether brick, packed ice, amber and other building block families.
+- Valkyrium armor: every piece gives 5% speed (was 25% on leggings and boots only).
+- Valkyrium tools and weapons hit 2 harder while sprinting.
+- Oases are much smaller.
+- Food comes in four tiers (Ingredient, Processed, Prepared, Meal): the more work goes into it, the more and the faster
+  it heals.
+- Prepared food and Meals give Nourishment and one bonus effect, lasting longer the weaker the effect; soups give
+  Comfort.
+- Healing food can't be eaten while what you're still digesting would already fill your health.
+- Raw meat and fish can give Hunger.
+- Fruit, berries, cookies and candy are eaten faster.
+- Golden apples, golden carrots and strawberries have a short cooldown.
+- Prepared food stacks to 64, bowls to 32.
+- Redstone and glowstone no longer boost basin potions.
+- Lunch Baskets are made with canvas.
+- Fruit Salad takes Spongekin slices.
+- Anyone Can Cook is for eating a Meal; Master Chef is for eating every grand Meal.
+- Drinks give one effect at level I: teas give Invigorated and cure their effects, cocktails and juices give Speed,
+  Elderberry Wine and Maple Mead a short Regeneration.
+- Only golden apples and golden eggs raise max stamina.
 
 ### Fixed
 
+- Every structure's Cartographer's Quill now shows in the creative inventory and turns up when you search "explorer".
+- Rough diamond shards no longer turn grindstones into diamond grindstones.
+- Distant lava in the Nether no longer turns a different shade of orange.
+- Flux Ore and Diamond Ore can be crushed again.
 - Hair no longer pokes through hats on the inventory player model when you turn it.
 - A Gravestone inside a backpack or bundle kept on death now ACTUALLY makes a grave (sorry anyone who died with a
   gravestone before this :c).
@@ -216,12 +268,18 @@
 - Armadillos showing black crack pixels in the Field Guide and as bred babies.
 - Lava fish showing Fire Resistance twice in their tooltip.
 - Walking out of a sit no longer sits you back down when you stop.
+- Dispensers no longer put tools onto an empty Workstone.
+- Abandoned camps no longer give maps to Trial Chambers or Woodland Mansions.
 
 ### Removed
 
+- Dynamic meals (soups, pizzas, sandwiches, jams, and the rest).
+- Ebullience.
+- Rustic Loaf (Bread Loaf replaces it).
+- YUNG's Better Dungeons and Better Witch Huts (replaced by Dungeons and Taverns).
+- Explorify Mangrove Huts.
 - Leftover unobtainable Spelunkery items (jade and nephrite bits, Crown of Fools, Handheld Compactor, and
   others).
-- Banana Bundles.
 - Oak Post description.
 - Duplicate Fish Stew recipe.
 - Fish Barrels.

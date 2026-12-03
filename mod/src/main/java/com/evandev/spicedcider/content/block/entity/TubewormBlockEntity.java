@@ -4,6 +4,7 @@ import com.evandev.spicedcider.content.block.TubewormBlock;
 import com.evandev.spicedcider.content.block.TubewormPart;
 import com.evandev.spicedcider.registry.ModBlockEntities;
 import com.evandev.spicedcider.registry.ModSounds;
+import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
@@ -12,8 +13,12 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
+import java.util.Map;
+import java.util.WeakHashMap;
+
 public class TubewormBlockEntity extends BlockEntity {
-    private static final float SOUND_CHANCE = 0.35F;
+    private static final long SOUND_COOLDOWN = 5L;
+    private static final Map<Level, Long2LongOpenHashMap> LAST_SOUND = new WeakHashMap<>();
 
     public TubewormBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.TUBEWORM.get(), pos, state);
@@ -41,10 +46,20 @@ public class TubewormBlockEntity extends BlockEntity {
 
         if (hasPlayerNearby != currentlyHiding) {
             level.setBlockAndUpdate(pos, state.setValue(TubewormBlock.HIDING, hasPlayerNearby));
-            if (level.random.nextFloat() < SOUND_CHANCE) {
+            if (claimSound(level, pos)) {
                 level.playSound(null, pos, hasPlayerNearby ? ModSounds.TUBEWORM_HIDE.get() : ModSounds.TUBEWORM_EMERGE.get(),
                         SoundSource.BLOCKS, 0.7F + level.random.nextFloat() * 0.3F, 0.85F + level.random.nextFloat() * 0.3F);
             }
         }
+    }
+
+    private static boolean claimSound(Level level, BlockPos pos) {
+        Long2LongOpenHashMap cells = LAST_SOUND.computeIfAbsent(level, l -> new Long2LongOpenHashMap());
+        long now = level.getGameTime();
+        if (cells.size() > 4096) cells.long2LongEntrySet().removeIf(e -> now - e.getLongValue() > 100L);
+        long cell = BlockPos.asLong(pos.getX() >> 2, pos.getY() >> 2, pos.getZ() >> 2);
+        if (cells.containsKey(cell) && now - cells.get(cell) < SOUND_COOLDOWN) return false;
+        cells.put(cell, now);
+        return true;
     }
 }
