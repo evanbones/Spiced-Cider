@@ -1,0 +1,15 @@
+{
+  "id": "spicedcider:blue_nether_bricks_blocks",
+  "type": "remi:group",
+  "name": "Blue Nether Bricks",
+  "priority": 10,
+  "contents": [
+    "quark:blue_nether_bricks",
+    "quark:blue_nether_bricks_wall",
+    "quark:blue_nether_bricks_slab",
+    "quark:blue_nether_bricks_stairs",
+    "clutternomore:quark/vertical_blue_nether_bricks_slab",
+    "clutternomore:quark/blue_nether_bricks_step"
+  ],
+  "enabled": true
+}
