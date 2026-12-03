@@ -39,15 +39,25 @@ public final class VoxyBakeTexels {
         }
     }
 
-    public static void tintByLight(long output, int color) {
+    public static void tintByLight(long output, int color, float[] ambient, float[] lit) {
         float red = (color >> 16 & 255) / 255.0F;
         float green = (color >> 8 & 255) / 255.0F;
         float blue = (color & 255) / 255.0F;
         float max = Math.max(red, Math.max(green, blue));
         if (max <= 0.0F) return;
-        red = LIGHT_GAIN * (LIGHT_FLOOR + (1.0F - LIGHT_FLOOR) * red / max);
-        green = LIGHT_GAIN * (LIGHT_FLOOR + (1.0F - LIGHT_FLOOR) * green / max);
-        blue = LIGHT_GAIN * (LIGHT_FLOOR + (1.0F - LIGHT_FLOOR) * blue / max);
+        red /= max;
+        green /= max;
+        blue /= max;
+        if (ambient != null && lit != null) {
+            float blockMax = Math.max(lit[0] - ambient[0], Math.max(lit[1] - ambient[1], lit[2] - ambient[2]));
+            red = lightmapTint(red, ambient[0], lit[0], blockMax);
+            green = lightmapTint(green, ambient[1], lit[1], blockMax);
+            blue = lightmapTint(blue, ambient[2], lit[2], blockMax);
+        } else {
+            red = LIGHT_GAIN * (LIGHT_FLOOR + (1.0F - LIGHT_FLOOR) * red);
+            green = LIGHT_GAIN * (LIGHT_FLOOR + (1.0F - LIGHT_FLOOR) * green);
+            blue = LIGHT_GAIN * (LIGHT_FLOOR + (1.0F - LIGHT_FLOOR) * blue);
+        }
         for (int i = 0; i < FACES * PIXELS; i++) {
             long address = output + i * 8L;
             int pixel = MemoryUtil.memGetInt(address);
@@ -57,6 +67,12 @@ public final class VoxyBakeTexels {
             int b = channel((pixel >> 16 & 255) * blue);
             MemoryUtil.memPutInt(address, pixel & 0xFF000000 | b << 16 | g << 8 | r);
         }
+    }
+
+    private static float lightmapTint(float hue, float ambient, float lit, float blockMax) {
+        if (lit <= 0.0F) return 1.0F;
+        float block = Math.max(lit - ambient, 0.0F);
+        return (ambient + (block + blockMax) * 0.5F * hue) / lit;
     }
 
     private static int channel(float value) {

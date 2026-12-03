@@ -1,5 +1,7 @@
 package com.evandev.spicedcider.compat.sodium;
 
+import com.evandev.spicedcider.weather.CloudCover;
+import com.evandev.spicedcider.weather.client.CloudCoverClient;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
@@ -94,6 +96,15 @@ public final class WaterDepthFog {
             flat in float v_SpicedCiderWater;
             in vec3 v_SpicedCiderPosition;
             in float v_SpicedCiderSky;
+            uniform vec4 u_SpicedCiderWaterUV[%2$d];
+
+            float spicedciderWaterAt(vec2 uv) {
+                for (int i = 0; i < %2$d; i++) {
+                    vec4 r = u_SpicedCiderWaterUV[i];
+                    if (all(greaterThan(uv, r.xy)) && all(lessThan(uv, r.zw))) return 1.0;
+                }
+                return 0.0;
+            }
 
             vec3 spicedciderUnproject(float depth) {
                 vec2 ndc = gl_FragCoord.xy / vec2(textureSize(u_SpicedCiderSceneDepth, 0)) * 2.0 - 1.0;
@@ -169,9 +180,10 @@ public final class WaterDepthFog {
                 float line = clamp(1.0 - e.x / width, 0.0, 1.0) * mix(0.35, 1.0, node * node);
                 float v = floor(line * 4.0 + 0.5) * 0.22 - 0.04;
                 return mix(v, 0.1, smoothstep(0.45, 1.1, px));
-            }""".formatted(CAUSTIC_TILE);
+            }""".formatted(CAUSTIC_TILE, SPRITE_SLOTS);
     private static final String FRAGMENT_BODY = """
-            if (v_SpicedCiderWater > 0.5 && (u_SpicedCiderWaterFog.a > 0.0 || u_SpicedCiderCausticLight.x > 0.0)) {
+            float spicedciderIsWater = v_SpicedCiderWater > 0.5 ? spicedciderWaterAt(v_TexCoord) : 0.0;
+                if (spicedciderIsWater > 0.5 && (u_SpicedCiderWaterFog.a > 0.0 || u_SpicedCiderCausticLight.x > 0.0)) {
                     float spicedciderSceneDepth = texelFetch(u_SpicedCiderSceneDepth, ivec2(gl_FragCoord.xy), 0).r;
                     bool spicedciderHasFloor = spicedciderSceneDepth < 0.99999;
                     vec3 spicedciderFloor = spicedciderHasFloor ? spicedciderUnproject(max(spicedciderSceneDepth, gl_FragCoord.z)) : v_SpicedCiderPosition * 2000.0;
@@ -195,7 +207,7 @@ public final class WaterDepthFog {
                         spicedciderFlat *= spicedciderFaceWeight(spicedciderFloorNormal);
                         float spicedciderView = smoothstep(0.0, 0.004, abs(v_SpicedCiderPosition.y) / max(spicedciderViewDistance, 0.0001));
                         float spicedciderFade = u_SpicedCiderCausticLight.x * v_SpicedCiderSky * v_SpicedCiderSky * spicedciderFlat * spicedciderView
-                                * smoothstep(0.0, 0.35, spicedciderDepth) * exp(-spicedciderDepth * u_SpicedCiderCausticLight.y)
+                                * smoothstep(0.0, 0.35, spicedciderDepth) * exp(-spicedciderDepth * u_SpicedCiderCausticLight.y) * (1.0 - smoothstep(4.0, 8.0, spicedciderDepth))
                                 * (1.0 - smoothstep(48.0, 96.0, spicedciderViewDistance));
                         vec3 spicedciderWorld = spicedciderFloor + u_SpicedCiderCaustics.xyz;
                         float spicedciderLight = spicedciderFade * spicedciderCaustic(spicedciderWorld, spicedciderFloorNormal, u_SpicedCiderCaustics.w);
@@ -203,14 +215,14 @@ public final class WaterDepthFog {
                         color.rgb = min(color.rgb + spicedciderBehind * vec3(1.0, 0.98, 0.9) * spicedciderLight * (1.0 - color.a) / max(color.a, 0.05), vec3(1.0));
                     }
                 }
-                if (u_SpicedCiderUnderwater.x > 0.0 && v_SpicedCiderWater < 0.5) {
+                if (u_SpicedCiderUnderwater.x > 0.0 && spicedciderIsWater < 0.5) {
                     float spicedciderDepth = u_SpicedCiderUnderwater.y - v_SpicedCiderPosition.y;
                     vec2 spicedciderEdge = min(v_SpicedCiderPosition.xz - u_SpicedCiderWaterBox.xy, u_SpicedCiderWaterBox.zw - v_SpicedCiderPosition.xz);
                     vec3 spicedciderFace = spicedciderFaceNormal(v_SpicedCiderPosition, v_SpicedCiderPosition);
                     float spicedciderUp = spicedciderFaceWeight(spicedciderFace);
                     float spicedciderSky = v_SpicedCiderSky > 0.01 ? clamp(v_SpicedCiderSky + max(spicedciderDepth, 0.0) / 15.0, 0.0, 1.0) : 0.0;
                     float spicedciderFade = u_SpicedCiderUnderwater.x * spicedciderSky * spicedciderSky * spicedciderUp
-                            * smoothstep(0.0, 0.3, spicedciderDepth) * exp(-max(spicedciderDepth, 0.0) * u_SpicedCiderUnderwater.z)
+                            * smoothstep(0.0, 0.3, spicedciderDepth) * exp(-max(spicedciderDepth, 0.0) * u_SpicedCiderUnderwater.z) * (1.0 - smoothstep(4.0, 8.0, spicedciderDepth))
                             * smoothstep(-0.5, 0.5, min(spicedciderEdge.x, spicedciderEdge.y))
                             * (1.0 - smoothstep(48.0, 96.0, length(v_SpicedCiderPosition)));
                     vec3 spicedciderWorld = v_SpicedCiderPosition + u_SpicedCiderCaustics.xyz;
@@ -228,6 +240,7 @@ public final class WaterDepthFog {
     private static final float[] UNDERWATER = new float[4];
     private static final float[] WATER_BOX = new float[4];
     private static float causticStrength;
+    private static float sunlight = 1.0F;
     private static BlockPos bodyOrigin;
     private static long bodyTime = Long.MIN_VALUE;
     private static int bodyMinX;
@@ -392,7 +405,16 @@ public final class WaterDepthFog {
         float strength = 0.0F;
         if (level.dimensionType().hasSkyLight()) {
             float day = Mth.clamp((level.getSkyDarken(partialTick) - 0.2F) / 0.8F, 0.0F, 1.0F);
-            strength = CAUSTIC_STRENGTH * Mth.lerp(day * day, CAUSTIC_NIGHT, 1.0F) * (1.0F - 0.5F * level.getRainLevel(partialTick));
+            CloudCover cover = CloudCoverClient.currentCover();
+            float target = cover == null ? 1.0F : switch (cover) {
+                case CLEAR -> 1.0F;
+                case MOSTLY_CLEAR -> 0.85F;
+                case PARTLY_CLOUDY -> 0.55F;
+                case CLOUDY -> 0.15F;
+            };
+            sunlight += (target - sunlight) * 0.02F;
+            float rain = level.getRainLevel(partialTick);
+            strength = CAUSTIC_STRENGTH * Mth.lerp(day * day, CAUSTIC_NIGHT, 1.0F) * sunlight * (1.0F - rain) * (1.0F - rain);
         }
         CAUSTICS[0] = (float) Mth.positiveModulo(cameraX, CAUSTIC_TILE);
         CAUSTICS[1] = (float) cameraY;
