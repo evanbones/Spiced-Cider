@@ -64,12 +64,12 @@
 - Slimes summoned with a `spicedcider.slime_color.<colour>` tag take that colour, also in the EMI summoning preview.
 - Caverns & Chasms roller doors move with Create contraptions, roll open at elevator floors and train stations, and animate on contraptions.
 - Contraptions turning on a horizontal axis swap slabs and Clutter No More vertical slabs.
-- Onion Onion obsidian weeping awards `spicedcider:nether/crying_obsidian` to nearby players.
+- Onion Onion obsidian weeping awards nearby players the `spicedcider:nether/crying_obsidian` advancement, if a datapack adds it.
 
 ### Changed
 
 - Worn backpack rows also show in furnaces, stonecutters, anvils, looms and other workstations.
-- Map in a Bottle gives a random Overworld Cartographer's Quill from the generated list, plus `#spicedcider:map_in_a_bottle_extras` (mineshafts) and `#spicedcider:map_in_a_bottle_common` (buried treasure, ruined portals, weight 3); No Man's Land meeting point is in `pathfinder_excluded`.
+- Map in a Bottle gives an explorer map to a random Overworld structure (plus `#spicedcider:map_in_a_bottle_extras` and `#spicedcider:map_in_a_bottle_common`).
 - Catwalks renamed to Platforms.
 - Ledge climbing costs half a stamina bolt.
 - Explosions put out No Man's Land torches again.
