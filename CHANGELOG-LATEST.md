@@ -66,6 +66,8 @@
 - A Field Guide entry for Huge Glow Shrooms.
 - Copper, Bronze and Steel Sliding Doors, which open by themselves when an Elevator stops at a floor.
 - An advancement for making Obsidian cry by chopping Onions next to it.
+- Lootr: loot chests, barrels and minecarts have their own loot for each player.
+- Packing Containers: Tin containers holding up to 16 stacks of a single item.
 
 ### Changed
 
@@ -208,6 +210,13 @@
 - Roller Doors move with contraptions and roll open when an Elevator stops at a floor.
 - Slabs turn into vertical slabs, and back, when a contraption turns them on their side.
 - Crying Obsidian is grouped with Obsidian in the recipe viewer.
+- Increased the Overworld build height to y=512, so mountains can grow far taller.
+- Rebalanced Ignis Powder outputs.
+- Lava Lamps count as High Heat for Crucibles.
+- Carpets and rugs can be placed on top of seats.
+- Chests can be opened while mobs are targeting you.
+- Spring water no longer pushes up into blocks placed on top of it.
+- Arrows can be pulled out of any mob, not just pets.
 
 ### Fixed
 
@@ -336,6 +345,11 @@
 - Rotating a Roller Door with a Wrench crashing the game.
 - Pistons and contraptions passing straight through Roller Doors.
 - Beams being left behind by contraptions, or ending up in the wrong place after rotating.
+- Spoons hang the right way up on tripwire hooks, knives hang straight, and Skillets can be hung.
+- Large storage screens like the Vault no longer tank FPS.
+- Taps on an empty Basin no longer pour endless water, lava or milkshake into whatever is below.
+- Duck, Turkey and Parrot Eggs stack to 512.
+- Small performance improvements.
 
 ### Removed
 

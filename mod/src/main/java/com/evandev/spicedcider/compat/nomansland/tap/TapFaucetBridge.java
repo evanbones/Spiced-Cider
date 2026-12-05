@@ -84,13 +84,18 @@ public class TapFaucetBridge {
         BlockPos target = target(level, pos, TapBlockEntity.findTarget(level, pos));
         if (target == null) return RETRY;
         FaucetBehaviorsManager behaviors = FaucetBehaviorsManager.getInstance(level);
-        Integer result = pourFrom(behaviors.getBlockInteractions(), tap, fluids, level, pos, facing, behind, back, target);
-        if (result != null) return result;
+        boolean tank = TapSources.hasTank(level, behind, back);
+        Integer result;
+        if (!tank) {
+            result = pourFrom(behaviors.getBlockInteractions(), tap, fluids, level, pos, facing, behind, back, target);
+            if (result != null) return result;
+        }
         BlockEntity tile = level.getBlockEntity(behind);
         if (tile != null) {
             result = pourFrom(behaviors.getTileInteractions(), tap, fluids, level, pos, facing, behind, tile, target);
             if (result != null) return result;
         }
+        if (tank) return RETRY;
         FluidState fluid = level.getFluidState(behind);
         result = pourFrom(behaviors.getSourceFluidInteractions(), tap, fluids, level, pos, facing, behind, fluid, target);
         return result != null ? result : RETRY;

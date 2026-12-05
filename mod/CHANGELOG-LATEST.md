@@ -65,6 +65,10 @@
 - Caverns & Chasms roller doors move with Create contraptions, roll open at elevator floors and train stations, and animate on contraptions.
 - Contraptions turning on a horizontal axis swap slabs and Clutter No More vertical slabs.
 - Onion Onion obsidian weeping awards nearby players the `spicedcider:nether/crying_obsidian` advancement, if a datapack adds it.
+- Lootr compatibility: converted modded chests keep their own texture (OBE included) and drop as themselves.
+- Packing Containers hold 16 stacks and work with Item Interactions.
+- Carpets placed on top of seats become Offgrid overlays.
+- `spicedcider:tool_hook/flipped`, `tool_hook/centered` and `tool_hook/upright` item tags for Amendments tool hooks.
 
 ### Changed
 
@@ -93,6 +97,9 @@
 - No Man's Land Clear Residue is no longer edible.
 - The Sticky Grappling Hook is made with a Honey Bottle and looks like honey.
 - EMI brewing groups ingredients that brew the same.
+- Sky-light caching.
+- Lava Lamps count as High Heat for Crucibles.
+- Stuck arrows can be pulled out of any mob, not just tamed ones.
 
 ### Fixed
 
@@ -173,6 +180,8 @@
 - EMI recipes and slime boot repairs that take slime balls show every Slime Time colour.
 - Vintage Beams anchors being skipped by contraptions; both ends of a beam now move together and rotate on disassembly.
 - Supplementaries wrench crashing on blocks without an item, like roller doors.
+- Spoons upside down and knives off-centre on Amendments tool hooks; Skillets can be hung.
+- Taps on a block with its own fluid tank read only that tank.
 
 ### Removed
 
@@ -181,4 +190,3 @@
   particles, and the chest-while-targeted reach check moved to Modulation.
 - Maize Batter, Bread Stairs and Rose Quartz Tile Wall.
 - Dimensional Tears' crying obsidian tooltip line.
-

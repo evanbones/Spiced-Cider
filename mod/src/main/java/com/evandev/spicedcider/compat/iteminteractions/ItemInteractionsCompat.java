@@ -11,6 +11,8 @@ public final class ItemInteractionsCompat {
 
     public static final DeferredHolder<ItemContentsProvider.Type, ItemContentsProvider.Type> POCKET_JUKEBOX = TYPES.register("pocket_jukebox",
             () -> new ItemContentsProvider.Type(PocketJukeboxProvider.CODEC));
+    public static final DeferredHolder<ItemContentsProvider.Type, ItemContentsProvider.Type> PACKING_CONTAINER = TYPES.register("packing_container",
+            () -> new ItemContentsProvider.Type(PackingContainerProvider.CODEC));
 
     public static void register(IEventBus modEventBus) {
         TYPES.register(modEventBus);

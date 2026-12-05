@@ -453,6 +453,9 @@ dependencies {
     // Polytone
     compileOnly "maven.modrinth:polytone:zCDNRiQK"
 
+    // OBE
+    compileOnly "maven.modrinth:obe:6Tkl8nyo"
+
     // Jade
     compileOnly "maven.modrinth:jade:15.10.6+neoforge"
 
@@ -479,6 +482,7 @@ dependencies {
 
     // Quark
     compileOnly "maven.modrinth:quark:4.1-489"
+    compileOnly "maven.modrinth:lootr:SPOrIzX8"
     runtimeOnly "maven.modrinth:quark:4.1-489"
     compileOnly "maven.modrinth:zeta:1.1-41"
     runtimeOnly "maven.modrinth:zeta:1.1-41"

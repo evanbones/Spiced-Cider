@@ -20,6 +20,9 @@ public class ModTags {
         public static final TagKey<Item> UNIVERSAL_REPAIR_MATERIALS = tag("universal_repair_materials");
         public static final TagKey<Item> HAMMER_TOOLS = tag("c", "tools/hammer");
         public static final TagKey<Item> TIDE_HOOKS = tag("tide", "hooks");
+        public static final TagKey<Item> TOOL_HOOK_FLIPPED = tag("tool_hook/flipped");
+        public static final TagKey<Item> TOOL_HOOK_CENTERED = tag("tool_hook/centered");
+        public static final TagKey<Item> TOOL_HOOK_UPRIGHT = tag("tool_hook/upright");
 
         public static final TagKey<Item> KEPT_WHEN_BROKEN = tag("kept_when_broken");
         public static final TagKey<Item> DESTROYED_WHEN_BROKEN = tag("destroyed_when_broken");
@@ -53,6 +56,9 @@ public class ModTags {
     }
 
     public static class Blocks {
+        public static final TagKey<Block> OFFGRID_CARPET_SEATS = tag("offgrid_carpet_seats");
+        public static final TagKey<Block> OFFGRID_OVERLAYS = tag("offgrid", "can_overlay");
+        public static final TagKey<Block> OFFGRID_LAYERS = tag("offgrid", "layers");
         public static final TagKey<Block> TAP_SUPPORTS = tag("tap_supports");
         public static final TagKey<Block> CAUSES_PERIODIC_GEYSERS = tag("causes_periodic_geysers");
         public static final TagKey<Block> CAUSES_CONTINUOUS_GEYSERS = tag("causes_continuous_geysers");

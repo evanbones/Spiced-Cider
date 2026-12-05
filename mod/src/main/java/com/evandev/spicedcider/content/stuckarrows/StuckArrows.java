@@ -18,9 +18,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.OwnableEntity;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
@@ -124,13 +122,7 @@ public final class StuckArrows {
 
     public static boolean canPull(Player player, Entity target) {
         if (!(target instanceof LivingEntity living) || !living.isAlive() || !player.isAlive() || player.isSpectator()) return false;
-        if (target == player) return true;
-        if (!(target instanceof OwnableEntity ownable)) return false;
-        return switch (target) {
-            case TamableAnimal tamable -> tamable.isTame();
-            case AbstractHorse horse -> horse.isTamed();
-            default -> ownable.getOwnerUUID() != null;
-        };
+        return target == player || target instanceof Mob;
     }
 
     public static void pull(ServerPlayer player, int entityId, int slotIndex, int part) {
