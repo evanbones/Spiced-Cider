@@ -217,6 +217,7 @@
 - Chests can be opened while mobs are targeting you.
 - Spring water no longer pushes up into blocks placed on top of it.
 - Arrows can be pulled out of any mob, not just pets.
+- New small lily pad models and texture (thanks, @proxillus!).
 
 ### Fixed
 

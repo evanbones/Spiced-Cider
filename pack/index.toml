@@ -25776,6 +25776,18 @@ file = "resourcepacks/spicedcider_resources/assets/abundant_atmosphere/models/bl
 hash = "7d28c2418c16cf30064a254cad9b93d38975cf85b65a1e5e347dc0aba0c4a5f6"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/abundant_atmosphere/models/block/vegetation/small_lily_pad0.json"
+hash = "2b49d3a58d0d2366f9eeba6b8e287343a843a7894bee49407a2856528d795bf3"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/abundant_atmosphere/models/block/vegetation/small_lily_pad1.json"
+hash = "9b75e10a2fed581ba3c00488c2c6798cfe79905081375c6d961b26963c0a429a"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/abundant_atmosphere/models/block/vegetation/small_lily_pad2.json"
+hash = "9abc56850e2bc75b5fdace9493fdc1315be37494946043ae5e886f58d55e61e0"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/abundant_atmosphere/models/item/puffball_mushroom.json"
 hash = "ac23cb87a79a750ad5f878f9928d0c590e28167698a5d70a7442fc179f1dbf87"
 
@@ -25946,6 +25958,10 @@ hash = "2e6306a4cd7512d3e7951ec9c0beef4b0064b7c14547d854f3b7750225c36db4"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/abundant_atmosphere/textures/block/vegetation/moss_clump.png"
 hash = "036eb11a3c9f87aa2c1cc70ed398b976a65c4ab2865246945dd7c7fec7887d7f"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/abundant_atmosphere/textures/block/vegetation/small_lily_pad0.png"
+hash = "36656c187dfb824ac7a66bd190b99e03f27fd8bd7b7c1a004de695cc4d723fb0"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/abundant_atmosphere/textures/entity/boat/ashroot.png"
@@ -26201,7 +26217,7 @@ hash = "2b7e684a3fd86371dd5614503a21b4abdf69edb970cab412528064b76985259d"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/alloyed/textures/block/steel_gearbox.png"
-hash = "74ec1c964cc2d1d41782f0f65c204ccb1059457272d6f4bcc84a31a4b22c7605"
+hash = "e85e932487655a261e5ff06114a8d96ce535eb3dc75edc117b8ce020dec5bbd2"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/alloyed/textures/block/steel_sheet_metal.png"
@@ -28812,6 +28828,34 @@ file = "resourcepacks/spicedcider_resources/assets/crafting_mats/lang/en_us.json
 hash = "e0611797bb8df11bafce51a7e6f2f75705441b50a7f977122f92ef9be59b5356"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/crafting_mats/models/block/crafting_mat.json"
+hash = "4e0116849034ced07ec10b84e04d8844cb628d9076cc4eab4ec342b0911ae36a"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/crafting_mats/textures/block/crafting_mat_bottom.png"
+hash = "a8418eaafa7481928a57f0d4a0d665f2c8f15a1808cb38efae5b8a7ea6ee1105"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/crafting_mats/textures/block/crafting_mat_side.png"
+hash = "e8aa7d79c3d11a3d32f467578e6273cca3fb5ec3d03bd27dda4abce1ddeab105"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/crafting_mats/textures/block/crafting_mat_top.png"
+hash = "9a7007e956a52b35fa4c7089937f2aaf098db3eb5cd90aaaaa686b7623141437"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/crafting_mats/textures/item/crafting_mat.png"
+hash = "38be5a9fb712cb81d81245d38f669df298b6e8490018f0617986489249ce0494"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/crafting_mats/textures/item/crafting_mat_grid.png"
+hash = "38be5a9fb712cb81d81245d38f669df298b6e8490018f0617986489249ce0494"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/crafting_mats/textures/item/crafting_mat_paper.png"
+hash = "1ea98e337b5d9d189712731334ef609b36b6fdeb5552bc1addf9d6c8ff45a47d"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/create/lang/en_us.json"
 hash = "823d95fe90d5b4ab16026adb2c8e8602b3242244034d0a8e0a6eaafd6c416f50"
 
@@ -29166,6 +29210,10 @@ hash = "644c9c1c61016c19f951419c1682c2c61172ab488dbce46a0ffd63fdb041458a"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/create/textures/block/chute_smart_top.png"
 hash = "45fb73872d56a716596bd2ade80ec225a3395cef3323981e3bcbd094fd93c21f"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/create/textures/block/clockwork_bearing_side.png"
+hash = "16b2d2f91c87a78d7ac7e93a62df56e1435083e10e142ce1d43010ec01d586ad"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/create/textures/block/clutch_off.png"
@@ -41288,6 +41336,10 @@ file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/block/bo
 hash = "aae436c83f6327f87c032b78911dd6f4c3b0eac3c9c296efcea3e8e3de74bfb4"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/block/carved_pale_pumpkin.png"
+hash = "82faf31d1f38adc19e60f1d03b361a0e9f85cafb624bbdc31354c0d604f85486"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/block/chiseled_lead.png"
 hash = "3d4a8cec02649afdc90cd475e5a3a1bcd2495a6b90927894e66cd8a094d6f881"
 
@@ -41362,6 +41414,10 @@ hash = "48e4dc049a6cc23cbbddbd9197a09c8b0c3f6b66a3fea6b77213f76c56cf7ce1"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/block/mint_crop_stage3.png"
 hash = "44a11d851708ddcc2b4adbdeab5d46dcc0cdc8dcaca2b5bab9692b2c982436aa"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/block/pale_pumpkin_side.png"
+hash = "1690198a1cb2c95acbd32e9ee297e333ea18d337c3a7c9d3571dde51a41c1864"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/block/sconce_sulfur.png"

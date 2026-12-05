@@ -83,7 +83,7 @@ DayTheMagpie. Additional textures contributed by [RareSauce](https://modrinth.co
 - Wokashi_Crea: [Redstone Torch Backport Supporter](https://modrinth.com/resourcepack/rstorch-backport-mod-supporter)
 - zpez: [Glowy Nether Portals](https://modrinth.com/resourcepack/glowy-nether-portals)
 - [CamKablam](https://modrinth.com/user/CamKablam): Additional shutter textures
-- Kevin (@proxillus): Pear textures/model
+- Kevin (@proxillus): Pear textures/model, small lily pad models/texture
 
 **Special thanks to the following people for their help in the development of this pack!**
 
