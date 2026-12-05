@@ -37,7 +37,7 @@ jobs:
       version: ${{ steps.check.outputs.version }}
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Check Cider Core Version
         id: check
@@ -56,14 +56,14 @@ jobs:
 
       - name: Setup Java
         if: steps.check.outputs.publish == 'true'
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
 
       - name: Setup Gradle
         if: steps.check.outputs.publish == 'true'
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
 
       - name: Publish Cider Core
         if: steps.check.outputs.publish == 'true'
@@ -79,7 +79,7 @@ jobs:
       publish: ${{ steps.publish.outcome }}
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Packwiz
         run: |
@@ -88,14 +88,14 @@ jobs:
 
       - name: Setup Java
         if: github.event_name != 'pull_request'
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
 
       - name: Setup Gradle
         if: github.event_name != 'pull_request'
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
 
       - name: Update Cider Core In Pack
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -171,7 +171,7 @@ jobs:
 
       - name: Upload Pack Artifact
         if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: './_site'
 
@@ -185,7 +185,7 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   publish-check:
     needs: [ pack, deploy ]
