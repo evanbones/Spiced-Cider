@@ -67,7 +67,7 @@ public final class RenderScale {
         ((MinecraftRenderTargetAccessor) minecraft).spicedcider$setMainRenderTarget(main);
         GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, target.frameBufferId);
         GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, main.frameBufferId);
-        GL30.glBlitFramebuffer(0, 0, target.width, target.height, 0, 0, main.width, main.height, GL11.GL_COLOR_BUFFER_BIT, GL11.GL_LINEAR);
+        GL30.glBlitFramebuffer(0, 0, target.width, target.height, 0, 0, main.width, main.height, GL11.GL_COLOR_BUFFER_BIT, target.width < main.width ? GL11.GL_NEAREST : GL11.GL_LINEAR);
         main.bindWrite(true);
         main = null;
     }
