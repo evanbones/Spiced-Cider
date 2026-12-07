@@ -1143,6 +1143,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.IntValue vistaMirrorFogEnd;
 
         public final ModConfigSpec.IntValue cloudCoverFadeSeconds;
+        public final ModConfigSpec.IntValue cloudHeightOffset;
         public final ModConfigSpec.IntValue cloudCoverCommandFadeSeconds;
         public final ModConfigSpec.BooleanValue sunDogs;
         public final ModConfigSpec.BooleanValue snowfallLeafWhitening;
@@ -1494,6 +1495,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("cloudCoverFadeSeconds"))
                     .translation("option.spicedcider.cloudCoverFadeSeconds")
                     .defineInRange("cloudCoverFadeSeconds", 40, 1, 300);
+
+            cloudHeightOffset = builder
+                    .comment(tooltip("cloudHeightOffset"))
+                    .translation("option.spicedcider.cloudHeightOffset")
+                    .defineInRange("cloudHeightOffset", 0, -64, 128);
 
             cloudCoverCommandFadeSeconds = builder
                     .comment(tooltip("cloudCoverCommandFadeSeconds"))

@@ -19,7 +19,8 @@ public class TooltipCleanupEvents {
             "quark.misc.repaired",
             "tooltip.bountifulfares.dyeable",
             "item.chalk.chalk.tooltip.dyeable",
-            "tooltip.farmersdelight.placeable"
+            "tooltip.farmersdelight.placeable",
+            "item.glass_wind_bell.customizable"
     );
 
     private static final Set<String> INDENTED_HEADER_KEYS = Set.of(

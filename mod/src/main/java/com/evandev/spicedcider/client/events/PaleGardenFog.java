@@ -39,6 +39,7 @@ public class PaleGardenFog {
     private static final float HEART_FADE_DISTANCE = 32.0F;
     private static final int SCAN_INTERVAL = 10;
     private static final int SCAN_CHUNK_RADIUS = 2;
+    private static final int FOG_COLOR = 0x817770;
     private static final ResourceLocation CREAKING_HEART = ResourceLocation.withDefaultNamespace("creaking_heart");
 
     private static float weight;
@@ -135,7 +136,7 @@ public class PaleGardenFog {
         if (level == null || event.getType() != FogType.NONE) return;
 
         Camera camera = event.getCamera();
-        float target = PaleGarden.contains(level, camera.getBlockPosition()) ? heartProximity(camera.getPosition()) : 0.0F;
+        float target = heartProximity(camera.getPosition());
         long now = System.nanoTime();
         if (lastLevel.get() != level || lastNanos == 0) {
             lastLevel = new WeakReference<>(level);
@@ -160,5 +161,17 @@ public class PaleGardenFog {
         event.setCanceled(true);
         fogStart = far * startRatio;
         fogEnd = far;
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onFogColor(ViewportEvent.ComputeFogColor event) {
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null || weight < 0.001F || event.getCamera().getFluidInCamera() != FogType.NONE) return;
+        if (PaleGarden.contains(level, event.getCamera().getBlockPosition())) return;
+        float daylight = Mth.clamp(Mth.cos(level.getTimeOfDay((float) event.getPartialTick()) * Mth.TWO_PI) * 2.0F + 0.5F, 0.0F, 1.0F);
+        Vec3 color = level.effects().getBrightnessDependentFogColor(Vec3.fromRGB24(FOG_COLOR), daylight);
+        event.setRed(Mth.lerp(weight, event.getRed(), (float) color.x));
+        event.setGreen(Mth.lerp(weight, event.getGreen(), (float) color.y));
+        event.setBlue(Mth.lerp(weight, event.getBlue(), (float) color.z));
     }
 }

@@ -20,9 +20,11 @@ public class SelectableContainerScrolling {
     private static void onScroll(ScreenEvent.MouseScrolled.Pre event) {
         if (!(event.getScreen() instanceof AbstractContainerScreen<?> screen) || event.getScrollDeltaY() == 0) return;
         Slot slot = screen.getSlotUnderMouse();
-        if (slot == null || !(slot.container instanceof Inventory) || !screen.getMenu().getCarried().isEmpty()) return;
+        if (slot == null || !screen.getMenu().getCarried().isEmpty()) return;
         if (!(slot.getItem().getItem() instanceof SelectableContainerItem<?, ?>)) return;
-        PacketDistributor.sendToServer(new ServerBoundCycleSelectableContainerItemPacket(event.getScrollDeltaY() > 0 ? -1 : 1, SlotReference.inv(slot.getContainerSlot())));
+        if (slot.container instanceof Inventory) {
+            PacketDistributor.sendToServer(new ServerBoundCycleSelectableContainerItemPacket(event.getScrollDeltaY() > 0 ? -1 : 1, SlotReference.inv(slot.getContainerSlot())));
+        }
         event.setCanceled(true);
     }
 }

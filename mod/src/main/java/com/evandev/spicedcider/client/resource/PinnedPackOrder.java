@@ -14,63 +14,74 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 public final class PinnedPackOrder {
     private static final Path RPO_CONFIG = FMLPaths.CONFIGDIR.get().resolve("resourcepackoverrides.json");
 
     public static List<Pack> apply(List<Pack> selected) {
+        List<String> order = readConfiguredOrder();
+        List<Pack> bottom = bottomBlock(selected, order);
+
         List<Pack> pinned = new ArrayList<>();
         for (Pack pack : selected) {
-            if (isPinned(pack)) {
+            if (isPinned(pack) && !bottom.contains(pack)) {
                 pinned.add(pack);
             }
         }
-        if (pinned.isEmpty()) {
-            return selected;
-        }
-
-        List<String> order = readConfiguredOrder();
         pinned.sort(Comparator.comparingInt(pack -> order.indexOf(pack.getId())));
 
-        List<Pack> rest = new ArrayList<>(selected);
         List<Pack> block = new ArrayList<>();
         for (Pack pack : pinned) {
             block.add(pack);
             for (Pack child : pack.getChildren()) {
-                if (rest.contains(child) && !block.contains(child)) {
+                if (selected.contains(child) && !block.contains(child) && !bottom.contains(child)) {
                     block.add(child);
                 }
             }
         }
+
+        List<Pack> rest = new ArrayList<>(selected);
+        rest.removeAll(bottom);
         rest.removeAll(block);
 
-        rest.addAll(bottomAnchor(rest), block);
-        return ImmutableList.copyOf(rest);
+        List<Pack> result = new ArrayList<>(bottom);
+        result.addAll(rest);
+        result.addAll(block);
+        return ImmutableList.copyOf(result);
+    }
+
+    private static List<Pack> bottomBlock(List<Pack> selected, List<String> order) {
+        List<Pack> children = new ArrayList<>();
+        for (Pack pack : selected) {
+            children.addAll(pack.getChildren());
+        }
+        List<Pack> fixedBottom = new ArrayList<>();
+        for (Pack pack : selected) {
+            if (pack.isFixedPosition() && pack.getDefaultPosition() == Pack.Position.BOTTOM && !children.contains(pack)) {
+                fixedBottom.add(pack);
+            }
+        }
+        fixedBottom.sort(Comparator.comparingInt(pack -> {
+            int index = order.indexOf(pack.getId());
+            return index < 0 ? Integer.MAX_VALUE : index;
+        }));
+
+        List<Pack> block = new ArrayList<>();
+        for (Pack pack : fixedBottom) {
+            block.add(pack);
+            for (Pack child : pack.getChildren()) {
+                if (selected.contains(child) && !block.contains(child)) {
+                    block.add(child);
+                }
+            }
+        }
+        return block;
     }
 
     private static boolean isPinned(Pack pack) {
         boolean hidden = pack.isHidden() || ((PackAccessor) pack).spicedcider$metadata().isHidden();
         return hidden && pack.getDefaultPosition() == Pack.Position.TOP;
-    }
-
-    private static int bottomAnchor(List<Pack> packs) {
-        Set<Pack> bottomChildren = new HashSet<>();
-        int index = 0;
-        while (index < packs.size()) {
-            Pack pack = packs.get(index);
-            boolean fixedBottom = pack.isFixedPosition() && pack.getDefaultPosition() == Pack.Position.BOTTOM;
-            if (!fixedBottom && !bottomChildren.contains(pack)) {
-                break;
-            }
-            if (fixedBottom) {
-                bottomChildren.addAll(pack.getChildren());
-            }
-            index++;
-        }
-        return index;
     }
 
     private static List<String> readConfiguredOrder() {

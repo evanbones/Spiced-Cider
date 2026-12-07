@@ -2,6 +2,7 @@ package com.evandev.spicedcider.compat.reliablebackpacks;
 
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.compat.reliablerequiem.KeptItems;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -17,15 +18,17 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 
 import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 
 @EventBusSubscriber(modid = SpicedCider.MOD_ID)
 public class BackpackDeathSpill {
     private static final int CHEST_INVENTORY_SLOT = 36 + EquipmentSlot.CHEST.getIndex();
 
+    private static final int MAIN_INVENTORY_SLOT = 9;
+
     private static Method markDeathDrop;
+    private static Method processItem;
+    private static boolean processResolved;
     private static boolean markResolved;
 
     @SubscribeEvent(priority = EventPriority.HIGH)
@@ -35,13 +38,36 @@ public class BackpackDeathSpill {
         Map<Integer, ItemStack> kept = KeptItems.of(player);
         ItemStack keptBackpack = kept.get(CHEST_INVENTORY_SLOT);
         if (keptBackpack == null || !WornBackpackContainer.hasContents(keptBackpack)) return;
-        List<ItemStack> contents = new ArrayList<>();
-        keptBackpack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyItemsCopy().forEach(contents::add);
-        keptBackpack.set(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
+        ItemContainerContents container = keptBackpack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
+        NonNullList<ItemStack> remaining = NonNullList.withSize(container.getSlots(), ItemStack.EMPTY);
+        for (int slot = 0; slot < container.getSlots(); slot++) {
+            ItemStack stack = container.getStackInSlot(slot).copy();
+            if (stack.isEmpty()) continue;
+            if (dropsOnDeath(stack, player)) {
+                event.getDrops().add(spill(player, stack));
+            } else if (!stack.isEmpty()) {
+                remaining.set(slot, stack);
+            }
+        }
+        ItemContainerContents left = ItemContainerContents.fromItems(remaining);
+        keptBackpack.set(DataComponents.CONTAINER, left);
         ItemStack worn = player.getInventory().getItem(CHEST_INVENTORY_SLOT);
-        if (WornBackpackContainer.hasContents(worn)) worn.set(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
-        for (ItemStack stack : contents) {
-            event.getDrops().add(spill(player, stack));
+        if (WornBackpackContainer.hasContents(worn)) worn.set(DataComponents.CONTAINER, left);
+    }
+
+    private static boolean dropsOnDeath(ItemStack stack, ServerPlayer player) {
+        if (!processResolved) {
+            processResolved = true;
+            try {
+                processItem = Class.forName("com.evandev.reliable_requiem.modules.RequiemModules").getMethod("processItemOnDeath", ItemStack.class, ServerPlayer.class, int.class);
+            } catch (ReflectiveOperationException ignored) {
+            }
+        }
+        if (processItem == null) return true;
+        try {
+            return (boolean) processItem.invoke(null, stack, player, MAIN_INVENTORY_SLOT);
+        } catch (ReflectiveOperationException e) {
+            return true;
         }
     }
 

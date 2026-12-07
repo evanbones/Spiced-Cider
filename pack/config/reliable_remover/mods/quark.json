@@ -1100,5 +1100,11 @@
       "quark:midori_block_stairs",
       "quark:midori_pillar"
     ]
+  },
+  {
+    "action": "remove_creative",
+    "patterns": [
+      "quark:(trapped_)?lootr_.*"
+    ]
   }
 ]

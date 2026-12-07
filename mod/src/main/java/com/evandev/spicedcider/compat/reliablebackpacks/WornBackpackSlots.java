@@ -15,8 +15,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.function.IntFunction;
 import java.util.function.Predicate;
-import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -59,10 +59,10 @@ public final class WornBackpackSlots {
         return menu;
     }
 
-    public static ItemStack quickMoveWorkstation(AbstractContainerMenu menu, Player player, int index, Supplier<ItemStack> original) {
+    public static ItemStack quickMoveWorkstation(AbstractContainerMenu menu, Player player, int index, IntFunction<ItemStack> original) {
         Mover mover = ((AbstractContainerMenuAccessor) menu)::spicedcider$moveItemStackTo;
-        if (isBackpackSlot(menu, index)) return moveFromBackpack(menu, player, index, mover);
-        ItemStack result = original.get();
+        if (isBackpackSlot(menu, index)) return moveFromBackpackIntoMenu(menu, index, original);
+        ItemStack result = original.apply(index);
         if (index < 0 || index >= menu.slots.size() || !isOpen(menu)) return result;
         Slot slot = menu.slots.get(index);
         if (slot.container instanceof Inventory || !slot.hasItem() || !slot.mayPlace(slot.getItem())) return result;
@@ -132,6 +132,24 @@ public final class WornBackpackSlots {
             }
         }
         return new int[]{start, end};
+    }
+
+    private static ItemStack moveFromBackpackIntoMenu(AbstractContainerMenu menu, int index, IntFunction<ItemStack> original) {
+        int[] range = playerRange(menu);
+        Slot from = menu.slots.get(index);
+        if (range[0] < 0 || !from.hasItem()) return ItemStack.EMPTY;
+        Slot proxy = menu.slots.get(range[0]);
+        ItemStack saved = proxy.getItem();
+        ItemStack moving = from.getItem();
+        ItemStack copy = moving.copy();
+        from.set(ItemStack.EMPTY);
+        proxy.set(moving);
+        original.apply(range[0]);
+        ItemStack left = proxy.getItem();
+        proxy.set(saved);
+        from.set(left);
+        if (left.getCount() == copy.getCount()) return ItemStack.EMPTY;
+        return copy;
     }
 
     public static ItemStack moveFromBackpack(AbstractContainerMenu menu, Player player, int index, Mover mover) {

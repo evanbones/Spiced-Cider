@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.registry;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.content.advancement.AttributeBaseValueTrigger;
 import com.evandev.spicedcider.content.advancement.SluiceSiftTrigger;
 import com.evandev.spicedcider.content.advancement.WorkstoneProcessTrigger;
 import net.minecraft.advancements.CriterionTrigger;
@@ -27,4 +28,7 @@ public class ModCriteria {
 
     public static final DeferredHolder<CriterionTrigger<?>, SluiceSiftTrigger> SLUICE_SIFT =
             TRIGGERS.register("sluice_sift", SluiceSiftTrigger::new);
+
+    public static final DeferredHolder<CriterionTrigger<?>, AttributeBaseValueTrigger> ATTRIBUTE_BASE_VALUE =
+            TRIGGERS.register("attribute_base_value", AttributeBaseValueTrigger::new);
 }

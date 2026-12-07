@@ -77,7 +77,7 @@ public class BrewingEmiRecipe extends BasicEmiRecipe {
 
         EmiStack clear = EmiStack.of(PotionContents.createItemStack(Items.POTION, Potions.AWKWARD));
         registry.addRecipe(new BrewingEmiRecipe(category, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "/brewing/clear"),
-                EmiStack.of(Fluids.WATER, 1000), List.of(new Entry(EmiStack.of(Items.NETHER_WART), Component.translatable("spicedcider.emi.brewing.clear"))),
+                EmiStack.of(Fluids.WATER, 1000), List.of(new Entry(clearBases(), Component.translatable("spicedcider.emi.brewing.clear"))),
                 List.of(clear), null));
         Map<ResourceKey<Potion>, List<Map.Entry<Item, ModDataMaps.BrewingIngredient>>> byPotion = new LinkedHashMap<>();
         List<Map.Entry<Item, ModDataMaps.BrewingIngredient>> boosters = new ArrayList<>();
@@ -129,6 +129,15 @@ public class BrewingEmiRecipe extends BasicEmiRecipe {
         registry.addRecipe(new BrewingEmiRecipe(category, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "/brewing/lingering"), sample,
                 List.of(new Entry(EmiIngredient.of(LINGERING), Component.translatable("spicedcider.emi.brewing.lingering"))),
                 List.of(EmiStack.of(brewed(Items.LINGERING_POTION, Potions.SWIFTNESS, 0, 0))), null));
+    }
+
+    private static EmiIngredient clearBases() {
+        List<EmiStack> bases = new ArrayList<>();
+        bases.add(EmiStack.of(Items.NETHER_WART));
+        BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("nomansland", "awkward_residue"))
+                .filter(item -> !ReliableRemoverCompat.isHiddenFromViewers(item))
+                .ifPresent(item -> bases.add(EmiStack.of(item)));
+        return EmiIngredient.of(bases);
     }
 
     private static List<EmiStack> variants(Item item) {

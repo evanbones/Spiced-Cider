@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.client.handlantern;
 
+import com.evandev.spicedcider.compat.polytone.HandLanternTint;
 import dev.lambdaurora.lambdynlights.api.behavior.DynamicLightBehavior;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -10,8 +11,9 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class HandLanternLight implements DynamicLightBehavior {
-    private static final double RADIUS = 8.0;
-    private static final double DEPTH = 20.0;
+    private static final double RADIUS = 10.0;
+    private static final double DEPTH = 50.0;
+    private static final double THROW = 16.0;
     private static final double HALF_DEPTH = DEPTH * 0.5;
     private static final double APEX_OFFSET = 3.0;
     private static final double AXIS_OFFSET = HALF_DEPTH - APEX_OFFSET;
@@ -41,6 +43,7 @@ public class HandLanternLight implements DynamicLightBehavior {
     private Vec3 spot;
     private double spotRadius;
     private double spotLevel;
+    private final Object[] tintKeys = {new Object(), new Object(), new Object()};
 
     public HandLanternLight(LivingEntity entity) {
         this.entity = entity;
@@ -81,7 +84,24 @@ public class HandLanternLight implements DynamicLightBehavior {
     }
 
     private static double intensity(double along) {
-        return Math.min(15.0, DEPTH / Math.pow(along, 1.5) * 15.0);
+        return Math.min(15.0, Math.pow(THROW / along, 1.5) * 15.0);
+    }
+
+    public void tint() {
+        Vec3 eye = this.entity.getEyePosition();
+        Vec3 spot = this.spot;
+        double end = spot != null ? this.reach - SPOT_PAST_HIT : REACH;
+        for (int i = 0; i < this.tintKeys.length; i++) {
+            double along = end * (i + 1) / this.tintKeys.length;
+            boolean last = i == this.tintKeys.length - 1;
+            Vec3 pos = last && spot != null ? spot : eye.add(this.forward.scale(along));
+            double radius = last && spot != null ? Math.max(coneRadius(along), this.spotRadius) : coneRadius(along);
+            HandLanternTint.set(this.tintKeys[i], pos, (float) radius + 2.0F);
+        }
+    }
+
+    public void untint() {
+        for (Object key : this.tintKeys) HandLanternTint.remove(key);
     }
 
     @Override

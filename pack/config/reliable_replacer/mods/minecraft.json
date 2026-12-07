@@ -143,5 +143,47 @@
       "minecraft:powder_snow_cauldron"
     ],
     "output": "create:basin"
+  },
+  {
+    "inputs": [
+      "minecraft:bell"
+    ],
+    "output": "create:peculiar_bell"
+  },
+  {
+    "inputs": [
+      "minecraft:emerald_block"
+    ],
+    "output": "minecraft:oxidized_copper"
+  },
+  {
+    "inputs": [
+      "minecraft:chipped_anvil"
+    ],
+    "output": "minecraft:anvil"
+  },
+  {
+    "inputs": [
+      "minecraft:damaged_anvil"
+    ],
+    "output": "minecraft:anvil"
+  },
+  {
+    "inputs": [
+      "minecraft:nether_quartz_ore"
+    ],
+    "output": "minecraft:netherrack"
+  },
+  {
+    "inputs": [
+      "minecraft:fletching_table"
+    ],
+    "output": "minecraft:crafting_table"
+  },
+  {
+    "inputs": [
+      "minecraft:enchanting_table"
+    ],
+    "output": "minecraft:lectern"
   }
 ]

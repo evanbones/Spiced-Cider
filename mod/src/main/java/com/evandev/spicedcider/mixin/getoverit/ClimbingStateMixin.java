@@ -21,7 +21,7 @@ public class ClimbingStateMixin {
                 return;
             }
             original.call(player, true);
-            LedgeClimb.started();
+            LedgeClimb.started(player);
             return;
         }
         original.call(player, climbing);

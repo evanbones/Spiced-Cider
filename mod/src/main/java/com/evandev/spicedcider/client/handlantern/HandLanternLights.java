@@ -6,6 +6,7 @@ import dev.lambdaurora.lambdynlights.api.behavior.DynamicLightBehaviorManager;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.fml.ModList;
 
 import java.util.IdentityHashMap;
 import java.util.Iterator;
@@ -13,6 +14,7 @@ import java.util.Map;
 
 final class HandLanternLights {
     private static final Map<LivingEntity, HandLanternLight> LIGHTS = new IdentityHashMap<>();
+    private static final boolean POLYTONE = ModList.get().isLoaded("polytone");
     private static DynamicLightBehaviorManager manager;
 
     private static DynamicLightBehaviorManager manager() {
@@ -42,7 +44,10 @@ final class HandLanternLights {
             LivingEntity entity = light.entity();
             if (entity.isRemoved() || entity.level() != level || !HandLanternItem.holdsLit(entity)) {
                 manager.remove(light);
+                if (POLYTONE) light.untint();
                 lights.remove();
+            } else if (POLYTONE) {
+                light.tint();
             }
         }
     }
@@ -51,6 +56,7 @@ final class HandLanternLights {
         if (LIGHTS.isEmpty()) return;
         DynamicLightBehaviorManager manager = manager();
         LIGHTS.values().forEach(manager::remove);
+        if (POLYTONE) LIGHTS.values().forEach(HandLanternLight::untint);
         LIGHTS.clear();
     }
 }

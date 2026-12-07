@@ -33,7 +33,7 @@ public final class WaterDepthFog {
     public static final String COLOR_UNIFORM = "u_SpicedCiderSceneColor";
     public static final String UNDERWATER_UNIFORM = "u_SpicedCiderUnderwater";
     public static final String WATER_BOX_UNIFORM = "u_SpicedCiderWaterBox";
-    public static final int SPRITE_SLOTS = 4;
+    public static final int SPRITE_SLOTS = 6;
     public static final int DEPTH_UNIT = 4;
     public static final int COLOR_UNIT = 5;
 
@@ -56,7 +56,9 @@ public final class WaterDepthFog {
             ResourceLocation.fromNamespaceAndPath("bigwater", "block/water_still"),
             ResourceLocation.fromNamespaceAndPath("bigwater", "block/water_flow"),
             ResourceLocation.withDefaultNamespace("block/water_still"),
-            ResourceLocation.withDefaultNamespace("block/water_flow")
+            ResourceLocation.withDefaultNamespace("block/water_flow"),
+            ResourceLocation.fromNamespaceAndPath("spelunkery", "block/spring_water"),
+            ResourceLocation.fromNamespaceAndPath("spelunkery", "block/spring_water_flowing")
     };
 
     private static final String VERTEX_DECLARATION = "uniform vec2 u_TexCoordShrink;";

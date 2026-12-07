@@ -3,6 +3,7 @@ package com.evandev.spicedcider.compat.mapatlases;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 import org.jetbrains.annotations.Nullable;
@@ -28,6 +29,7 @@ public final class MinimapRoom {
     private static Supplier<?> anchoring;
     private static Supplier<?> scale;
     private static Supplier<?> verticalOffset;
+    private static Supplier<?> effectOffset;
     private static Method activeAtlas;
     @Nullable
     private static Method overlayConfig;
@@ -39,8 +41,9 @@ public final class MinimapRoom {
             if (onLeft(overlay)) return position;
             if (!minimapOnRight()) return position - TOP_GAP;
             double size = ((Number) scale.get()).doubleValue();
-            int shift = (int) Math.round(MAP_HEIGHT * (size - 1.0)) + ((Number) verticalOffset.get()).intValue();
-            return position + shift + MINIMAP_MARGIN;
+            int vertical = ((Number) verticalOffset.get()).intValue();
+            int shift = (int) Math.round(MAP_HEIGHT * (size - 1.0)) + vertical;
+            return position + shift + MINIMAP_MARGIN + effectShift(vertical);
         } catch (ReflectiveOperationException | LinkageError | ClassCastException e) {
             broken = true;
             SpicedCider.LOGGER.warn("Couldn't line up overlays with the minimap", e);
@@ -57,6 +60,21 @@ public final class MinimapRoom {
         ItemStack atlas = (ItemStack) activeAtlas.invoke(null);
         if (atlas == null || atlas.isEmpty()) return false;
         return !(Boolean.TRUE.equals(hideWhenInHand.get()) && mc.player.isHolding(atlas.getItem()));
+    }
+
+    private static int effectShift(int vertical) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) return 0;
+        boolean beneficial = false;
+        boolean harmful = false;
+        for (MobEffectInstance effect : mc.player.getActiveEffects()) {
+            if (effect.getEffect().value().isBeneficial()) beneficial = true;
+            else harmful = true;
+        }
+        int offset = ((Number) effectOffset.get()).intValue();
+        int minimap = harmful ? Math.max(0, 2 * offset - vertical) : beneficial ? Math.max(0, offset - vertical) : 0;
+        int overlays = harmful ? 42 : beneficial ? 16 : 0;
+        return Math.max(0, minimap - overlays);
     }
 
     private static boolean onLeft(String overlay) throws ReflectiveOperationException {
@@ -79,6 +97,7 @@ public final class MinimapRoom {
         anchoring = (Supplier<?>) config.getField("miniMapAnchoring").get(null);
         scale = (Supplier<?>) config.getField("miniMapScale").get(null);
         verticalOffset = (Supplier<?>) config.getField("miniMapVerticalOffset").get(null);
+        effectOffset = (Supplier<?>) config.getField("activePotionVerticalOffset").get(null);
         activeAtlas = Class.forName("pepjebs.mapatlases.client.MapAtlasesClient").getMethod("getCurrentActiveAtlas");
         overlayConfig = Class.forName("cc.cassian.immersiveoverlays.config.ModConfig").getMethod("get");
         resolved = true;

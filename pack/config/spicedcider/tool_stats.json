@@ -66,7 +66,7 @@
     "rose_gold": {
       "durability": 1000,
       "speed": 14.0,
-      "incorrect": "spicedcider:incorrect_for_bronze_tool",
+      "incorrect": "spicedcider:incorrect_for_steel_tool",
       "items": [
         "oooh_pinky:rose_gold_(sword|shovel|pickaxe|axe|hoe|knife)",
         "?spicedcider:rose_gold_hammer",
@@ -141,6 +141,11 @@
       "defense": { "helmet": 2, "chestplate": 4, "leggings": 3, "boots": 1 },
       "items": ["minecraft:leather_.+"]
     },
+    "gold_armor": {
+      "durability": 150,
+      "movement_speed": 0.05,
+      "items": ["minecraft:golden_(helmet|chestplate|leggings|boots)"]
+    },
     "gold": {
       "durability": 150,
       "items": ["minecraft:golden_.+"]
@@ -198,7 +203,7 @@
     },
     "valkyrium": {
       "durability": 1750,
-      "movement_speed": 0.05,
+      "movement_speed": 0.1,
       "items": ["modestmining:valkyrium_.+"]
     },
     "turtle": {

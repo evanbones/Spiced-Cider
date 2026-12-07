@@ -182,6 +182,7 @@ public class SpicedCiderConfigScreen {
                         .name(Component.translatable("category.spicedcider.weather"))
                         .tooltip(Component.translatable("category.spicedcider.weather.tooltip"))
                         .option(intSlider("cloudCoverFadeSeconds", client.cloudCoverFadeSeconds, 1, 300, 1))
+                        .option(intSlider("cloudHeightOffset", client.cloudHeightOffset, -64, 128, 8))
                         .option(intSlider("cloudCoverCommandFadeSeconds", client.cloudCoverCommandFadeSeconds, 0, 60, 1))
                         .option(toggle("sunDogs", client.sunDogs))
                         .option(toggle("snowfallLeafWhitening", client.snowfallLeafWhitening))

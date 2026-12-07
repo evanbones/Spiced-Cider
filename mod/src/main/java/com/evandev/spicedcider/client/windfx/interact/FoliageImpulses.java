@@ -17,6 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 
@@ -160,7 +161,8 @@ public final class FoliageImpulses {
         var iterator = ACTIVE.long2ObjectEntrySet().iterator();
         while (iterator.hasNext()) {
             Long2ObjectMap.Entry<Active> entry = iterator.next();
-            if (targets.containsKey(entry.getLongKey())) continue;
+            long key = entry.getLongKey();
+            if (targets.containsKey(key)) continue;
             Active current = entry.getValue();
             double ox = current.value[0];
             double oz = current.value[1];
@@ -168,16 +170,18 @@ public final class FoliageImpulses {
             current.updated = now;
             if (!InteractMath.visible(current.value[0], current.value[1])) {
                 iterator.remove();
-                markDirty(minecraft, entry.getLongKey());
+                markDirty(minecraft, key);
             } else if (changed(ox, oz, current.value)) {
-                markDirty(minecraft, entry.getLongKey());
+                markDirty(minecraft, key);
             }
         }
         if (ACTIVE.size() > MAX_BLOCKS) {
-            List<Long2ObjectMap.Entry<Active>> entries = new ArrayList<>(ACTIVE.long2ObjectEntrySet());
-            entries.sort(Comparator.comparingDouble(entry -> priority(entry.getLongKey(), entry.getValue().value, px, py, pz)));
-            for (int i = MAX_BLOCKS; i < entries.size(); i++) {
-                long key = entries.get(i).getLongKey();
+            long[] keys = ACTIVE.keySet().toLongArray();
+            Long[] sorted = new Long[keys.length];
+            for (int i = 0; i < keys.length; i++) sorted[i] = keys[i];
+            Arrays.sort(sorted, Comparator.comparingDouble(key -> priority(key, ACTIVE.get((long) key).value, px, py, pz)));
+            for (int i = MAX_BLOCKS; i < sorted.length; i++) {
+                long key = sorted[i];
                 ACTIVE.remove(key);
                 markDirty(minecraft, key);
             }

@@ -1,0 +1,39 @@
+{
+  "parent": "spicedcider:adventure/dungeon",
+  "display": {
+    "icon": {
+      "id": "reliable_requiem:crystal_heart"
+    },
+    "title": {
+      "text": "Fighting Fit"
+    },
+    "description": {
+      "text": "Raise your maximum health and stamina as high as they go"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "max_health": {
+      "trigger": "spicedcider:attribute_base_value",
+      "conditions": {
+        "attribute": "minecraft:generic.max_health",
+        "min": 40.0
+      }
+    },
+    "max_stamina": {
+      "trigger": "spicedcider:attribute_base_value",
+      "conditions": {
+        "attribute": "modest_meals:stamina_capacity",
+        "min": 40.0
+      }
+    }
+  },
+  "requirements": [
+    [
+      "max_health"
+    ],
+    [
+      "max_stamina"
+    ]
+  ]
+}

@@ -17,6 +17,6 @@ public abstract class WorkstationMenuBackpackMixin {
     @WrapOperation(method = "doClick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/AbstractContainerMenu;quickMoveStack(Lnet/minecraft/world/entity/player/Player;I)Lnet/minecraft/world/item/ItemStack;"))
     private ItemStack spicedcider$quickMoveWithBackpack(AbstractContainerMenu menu, Player player, int index, Operation<ItemStack> original) {
         if (!WornBackpackSlots.hasWorkstationRows(menu)) return original.call(menu, player, index);
-        return WornBackpackSlots.quickMoveWorkstation(menu, player, index, () -> original.call(menu, player, index));
+        return WornBackpackSlots.quickMoveWorkstation(menu, player, index, slot -> original.call(menu, player, slot));
     }
 }

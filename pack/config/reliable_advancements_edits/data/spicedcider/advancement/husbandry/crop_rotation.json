@@ -156,11 +156,11 @@
       },
       "trigger": "minecraft:placed_block"
     },
-    "cocoa": {
+    "cacao": {
       "conditions": {
         "location": [
           {
-            "block": "minecraft:cocoa",
+            "block": "spicedcider:cacao_sapling",
             "condition": "minecraft:block_state_property"
           }
         ]
@@ -253,7 +253,7 @@
       "kelp"
     ],
     [
-      "cocoa"
+      "cacao"
     ],
     [
       "nether_wart"

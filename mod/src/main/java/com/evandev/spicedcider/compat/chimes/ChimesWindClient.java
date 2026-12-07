@@ -10,9 +10,16 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
+import java.util.Map;
+import java.util.WeakHashMap;
+
 public final class ChimesWindClient {
     private static final float CALM_SOUND_STRENGTH = 0.05F;
     private static final float BASELINE_STRENGTH = 0.35F;
+    private static final float RING_BOOST = 2.0F;
+    private static final float RING_TICKS = 200.0F;
+    private static final double RING_SMOOTHING_TICKS = 3.0;
+    private static final Map<BlockEntity, double[]> RINGS = new WeakHashMap<>();
 
     private static double phase;
     private static float rate = 1.0F;
@@ -49,6 +56,25 @@ public final class ChimesWindClient {
 
     public static float amplitude(BlockPos pos) {
         return Mth.clamp(0.15F + 2.4F * strength(pos), 0.15F, 2.5F);
+    }
+
+    public static float ringBoost(BlockEntity chime, boolean swinging, int ticks, float partialTicks) {
+        float target = 1.0F;
+        if (swinging) {
+            float fade = 1.0F - Mth.clamp((ticks + partialTicks) / RING_TICKS, 0.0F, 1.0F);
+            target += RING_BOOST * fade * fade;
+        }
+        if (chime.getLevel() == null) return target;
+        double now = chime.getLevel().getGameTime() + partialTicks;
+        double[] ring = RINGS.get(chime);
+        if (ring == null) {
+            RINGS.put(chime, new double[]{target, now});
+            return target;
+        }
+        double elapsed = Mth.clamp(now - ring[1], 0.0, 20.0);
+        ring[0] += (target - ring[0]) * (1.0 - Math.exp(-elapsed / RING_SMOOTHING_TICKS));
+        ring[1] = now;
+        return (float) ring[0];
     }
 
     public static float soundFactor(BlockPos pos) {

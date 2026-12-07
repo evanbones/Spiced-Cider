@@ -62,7 +62,7 @@ hash = "872fe00296b85fff55abf7c6d99caa08102feeae78e561e13d1c44a3108e3a2b"
 
 [[files]]
 file = "config/amendments-client.toml"
-hash = "65094da3f962054fe58890f87db65d0de8e932f49b999e5f532a6cdc35d2adba"
+hash = "e2762f53f9eef27a09fdc691741635dc4e351c5ab8065b77834073a78234cd67"
 
 [[files]]
 file = "config/amendments-common.toml"
@@ -193,6 +193,14 @@ file = "config/blueprint-common.toml"
 hash = "251f732f07620eab2bb5e56eb068e39e6d651d26aaa7094f59d090d9ce82ede7"
 
 [[files]]
+file = "config/boatload-client.toml"
+hash = "fb1535fd35aeb2cf132e34861f0df0ad2d5f2b59a33c445690322d6c03392dd6"
+
+[[files]]
+file = "config/boatload-common.toml"
+hash = "df6496f11155e34564a272cc37eb606e90860126afc2d5eb21ad069f7a4b254a"
+
+[[files]]
 file = "config/bountifulfares-client.toml"
 hash = "d98d8fa6f5041f7bf648bdcd8b15a82e28be163c80c6f18e5942ed718e61d5be"
 
@@ -234,7 +242,7 @@ hash = "0e460a9a3f85635055dbf2a6ce0cbd02a9b73816013babeebdf95e93691679a2"
 
 [[files]]
 file = "config/caverns_and_chasms-common.toml"
-hash = "894eb2e421f641b0e1c2e28e7d231e1d0b931be3d0d3a6e72ba7e80b89455d90"
+hash = "6130b151cd897eb9d8e3269cd38b29c48bb35477d591ad7c8200e11253cadadd"
 
 [[files]]
 file = "config/celesteconfig-client.toml"
@@ -254,11 +262,11 @@ hash = "562155eaf2e3aa21474112865a0262597b5e1a959fa65d5a59c6d56a190eb3fa"
 
 [[files]]
 file = "config/change_of_cart-client.toml"
-hash = "ce3341602d2416a367251d533d9bc1853858393ad07ec9298da219453094968f"
+hash = "c054ac11df8a72c328016cc9c0319407522ae1a623033dfb022d3e4b92bc945d"
 
 [[files]]
 file = "config/change_of_cart-common.toml"
-hash = "23d27b16c05ba8fdf0bf5789516a337e3e9d0b0682c0e18b5e09db7c450a1331"
+hash = "9f2502a5cd8a348801917f328cc1e6adb5521123b3004e44ca4b80867bf0dc07"
 
 [[files]]
 file = "config/chatanimation.json"
@@ -942,7 +950,7 @@ hash = "22b4560c3dc05da35a70bb6611da0ce04cff295ab8c663afd58e725c396a24b3"
 
 [[files]]
 file = "config/jade/plugins.json"
-hash = "1976228b6f9892f2798a64d759a7483104a9e886d13de171044b427961a8e0a2"
+hash = "e0d641621443d04df312c6acd87f34d9df7036c8ef5b20f075d3219ec61249bf"
 
 [[files]]
 file = "config/jade/sort-order.json"
@@ -1135,6 +1143,10 @@ hash = "a6d5e783dc1469e925d4cf62f17a94ee2dff4ff025d9ed9e61b129581019cdf3"
 [[files]]
 file = "config/mortaar-server.toml"
 hash = "1dfd4a46cc8594feb05ba1f63f65474e50193297912348ae93b682dd399f6600"
+
+[[files]]
+file = "config/mosaic_cosmetics-client.toml"
+hash = "36b1c677738d0a607fe68b4a9f0e70af36e2a0ed9932622131bbf52c95633c6a"
 
 [[files]]
 file = "config/mynethersdelight-common.toml"
@@ -2094,7 +2106,7 @@ hash = "8458dc43e1937ababa47fa5b1fc735b5d10371425fdbb2e8e5f476391c5827cf"
 
 [[files]]
 file = "config/openloader/packs/hybrid_beta_cascades/data/minecraft/worldgen/noise_settings/overworld.json"
-hash = "2d3b360e963c96cc6625062a9417cb3a97166bc83867fa69623500d4a384e152"
+hash = "9e3112a9bfcacaea8fe6912abe835a660008ac00afa62743ddb1a9e5b050f9ae"
 
 [[files]]
 file = "config/openloader/packs/hybrid_beta_cascades/data/spicedcider/worldgen/density_function/base_offset.json"
@@ -3226,11 +3238,11 @@ hash = "26036b2503a25a96eb796c6ea91a561c6b920dc689a2b7f035717d32fc4f9f80"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/loot_table/entities/deeper.json"
-hash = "2a4acb59b7dc5b1026bc056219b691aaaeb6e9f1b59e33057846bf2305aedae7"
+hash = "e24ba888ff2aa64210eb3fc3d83ea7c5ed99805b6d2349f30fb1fe3012d392cd"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/loot_table/entities/evendeeper.json"
-hash = "22769c1094b5d28c3dc5f888e245abf1d2451de3f6f3f4a8fc94a81575c45b75"
+hash = "ac0806634adceddd9a7ba81be2f965a64d6c3e37b1c9cb3c9aac8186e2bc51e3"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/loot_table/entities/glare.json"
@@ -3406,7 +3418,7 @@ hash = "187e422ea6df873a3a1d8276f6897064c41b30c0033efa85a09ae42d24293347"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/remolders/loot_table/chests/ancient_city.json"
-hash = "d60345f001b9a7abfe7179839528d6d4e1557c1e8dcc67358b7350481b161c38"
+hash = "5aee6571aaffe5826ddd21b7485aa688eab94b3d421ac3c12ee0f843b357f7a2"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/remolders/loot_table/chests/bastion_bridge.json"
@@ -3434,7 +3446,7 @@ hash = "47cbcc6a4d20dfbd798cf3b39a96ce2b13906aee5c209b661d3d0cd8067f730e"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/remolders/loot_table/chests/kousa_sanctum.json"
-hash = "306ec30e476fec944585cadef9dde5bcae2a1f0886d0ee2c49007a85521262be"
+hash = "f645182ea0cdee4478eeddc2dfd85ab4c17dde679964e2dc74fc5e40a6de4ead"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/remolders/loot_table/chests/nether_bridge.json"
@@ -3442,7 +3454,7 @@ hash = "c7a8ef5a69f2262ecef8c8826a33b30ce4ba6573268e375ceda34c0bcd3157c3"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/remolders/loot_table/chests/pillager_outpost.json"
-hash = "bd721a8e9f2d40284c10aeede91c239bba0e48f81ed0a976a2d9ca38073061cd"
+hash = "69f27c79ba61b026717fefddfa3a28d7f3538ae1d9e63df193602bb4975081bc"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/remolders/loot_table/chests/shipwreck_treasure.json"
@@ -3454,27 +3466,27 @@ hash = "8b73f42143caa5e8e719ed82571d85fb4a8a482192dc21c93ce72bcdd65cb9fa"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/remolders/loot_table/chests/stronghold_corridor.json"
-hash = "58752b3adead542b64e20b5e64f78d955a878811db63ce4a3c8446485ccfe6d0"
+hash = "15a2dcd1e1e92df6548a07780edb84fa52ab2580a8ee7798b94ac57da2cbfb8c"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/remolders/loot_table/chests/stronghold_crossing.json"
-hash = "8886f4965dc9d7b62271b0bba2f2ffbf60daaf3fe922d9139211f751452487ae"
+hash = "ae5413e79f35f5bcb5946242956f1e01a26c1077e363af01257dfd6eb23a78fa"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/remolders/loot_table/chests/village/village_temple.json"
-hash = "892fe35941014e92d869d76744bd2624d80812bb35ca4e4194413e288b314402"
+hash = "365cbfe12144e056e1f6856dca8b5f63a4a3f9ec9fc5c395af2ec4efada3b8d6"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/remolders/loot_table/chests/village/village_toolsmith.json"
-hash = "d845f5a886157ca88eeac45bf533974592b8c0deeafa8e45f59981b3ec84ae7e"
+hash = "5bbe403a06a57387c588e534ae010ef237edd407fc5b426db63f2d09e937b019"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/remolders/loot_table/chests/village/village_weaponsmith.json"
-hash = "913ff65a50ab5a7323d95179bba2aebc0da9f5dc85901dbaf445fc3856c740a3"
+hash = "e2a655dbc334862b5c504d49974b5d268b2e20cf65a54d901cc31c867223b1a2"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/remolders/loot_table/chests/woodland_mansion.json"
-hash = "048dc8166bfd826b0f0633dd6e9ae6342359c13506293e89df908f641cd46519"
+hash = "e09485da7588c2183d7d65d02133d6148b18ccac10873738163cb33301c09506"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/tags/item/experience_boost_items.json"
@@ -4270,27 +4282,27 @@ hash = "e419fe11be18dfd8de8a989a79f9a1ae696ddd9b76864209461ed49e00c4c285"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/create/recipe/milling/crushed_raw_copper_from_raw_copper.json"
-hash = "dfa08340a69c192be3564f5153699c686347fd6f98f5b46514c83eb57071a6c7"
+hash = "a67513f2a579db36ca7ec166afe051b65766aefe1aac2863749b94ade37ffeaf"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/create/recipe/milling/crushed_raw_gold_from_raw_gold.json"
-hash = "c292b50d5898aca500e4b903610b48e4228a9c44c13965a921b9fcc7e58b726b"
+hash = "6c081b41969ebd30a22e0d75c922a7a5f2002b7b2a6dbf14151cb2ce48d65b92"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/create/recipe/milling/crushed_raw_iron_from_raw_iron.json"
-hash = "b3be682348d798848c78d1524e51d711a7b42335f44f0296af9fa4915682e9af"
+hash = "2bf8671cc784e2725dcbc126dfac4940125c5a1c50383f864c091cd88f31427e"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/create/recipe/milling/crushed_raw_lead_from_raw_lead.json"
-hash = "644f848ce6c252d5f7a9bd8e59ebef324235655a6740f8d79a92367c9d9da985"
+hash = "6f4de7431edd0c82c727a310649effa99eb502122134a5e66c4b282dcb0fb330"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/create/recipe/milling/crushed_raw_silver_from_raw_silver.json"
-hash = "a787146a6b8e0f5cf3fd92a669803a36b80475c6efa5f1f8ac6bd19f7165a3b5"
+hash = "ec6cc1c48eab995c9428a91ff4de926690db69a4d4c43f0bd7c9bca02ad388d1"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/create/recipe/milling/crushed_raw_tin_from_raw_tin.json"
-hash = "2e9425634a879a044fe0926f8d4bbd8ea79fab8cd1d17c696aa744f8afe5ebe4"
+hash = "692411e6fec3bbc5d241e3af0d4329cd159c8a8fbfb07221d9f0b3e504e9f948"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/create/recipe/milling/feldspar_from_andesite.json"
@@ -5462,7 +5474,7 @@ hash = "c8c79795ff647a16cf7988356dc9ca4378a362f1749ff1c707aefe3348c52ad0"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/archaelogy/ancient_city.json"
-hash = "22ca937730f7c44283dde0f11bec3ad5192a183dddf6d4b687004d033f11eb41"
+hash = "ccfce1e9ffcd9a1cfef5b80699988ffbbe45d675dd04fe7b520c736c21d43246"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/archaelogy/jungle_ruins.json"
@@ -5634,7 +5646,7 @@ hash = "10668328942d9f432c6c03438fb8ac2778b447e08687fc6a372740941506fe9b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/chests/illager_mansion/ancient_city_raid_chest.json"
-hash = "05f5dbb7e54f614869acff50354323adc0293b090e37509a01fc27b4e0359a5c"
+hash = "63d0d101c0c560c5b8f2376ae224d72e6d3499840f7cb4b92d5adcb9fa2d2bd2"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/chests/jungle_temple.json"
@@ -5666,7 +5678,7 @@ hash = "8627b412a5a7a561b8b8bdd17b1d000ea43c84dcc8470334dc590fa70d241028"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/chests/underwater_ruin_big.json"
-hash = "edca4c2a4f8c99949e087361fe11fae53854739bb2cc0903a83092fa85688379"
+hash = "2934139ebc7c83dd5e321b7cec533d1f70e134c91eb6e79c42c732fa4d27c900"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/chests/underwater_ruin_small.json"
@@ -5762,7 +5774,7 @@ hash = "85265431deacbab6d332527aaabae2d863ccf94a2d1c57b939b12bb05d6b585e"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/gameplay/fishing/treasure.json"
-hash = "e485be90da266157a4a2825cc062283aa25425a99643d777b5b6f095a84ca8f8"
+hash = "8c3e509127babc7dc052d99c06fe79034a850e80a15b60372a37aea91ea5f95d"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/recipe/acacia_trapdoor.json"
@@ -6857,6 +6869,10 @@ file = "config/openloader/packs/spicedcider_data/data/minecraft/worldgen/structu
 hash = "01e9d0bbe186fd3024b4113c26da4020023309d4c6aa5082304050adccb3b6ae"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/modest_meals/food_traits/no_mans_land.json"
+hash = "e64798ad7e22cce94b87af9f20a7b6ccdb83a0e7b4579f84e3c3687ee53d4e24"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/modestmagic/recipe/enchantment_tablet.json"
 hash = "a5645005e5b6472ddc6e712db3213816b747367280ad4a84d5703f11299024da"
 
@@ -7165,6 +7181,10 @@ file = "config/openloader/packs/spicedcider_data/data/modestmining/recipe/millin
 hash = "1bdc4ba6969d89ea5f7bc270099e3fca2ce7e28fff58c4511e98b65c41c8272c"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/modestmining/recipe/milling/dripstone.json"
+hash = "cf89cde2b3efce910722691243476204416e6145cdef05d298ee28ce80e89eb9"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/modestmining/recipe/smelting/copper_nugget.json"
 hash = "2c0e7d74f171f8fa9d0e1b74f7ab5990e5fd6c5ee08a9a700b27b87343c3f16f"
 
@@ -7382,7 +7402,7 @@ hash = "525828647fd3ea2f5a84246b6d690aaa181396a362f1f451b0616c0f168ba228"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nomansland/loot_table/chests/alchemist_pot_alchemy.json"
-hash = "60ecfae335c8c3abdf36f758250769196897dd48510d127b666b7cc6d3270394"
+hash = "7b27e9f2dbb9970630ace61225cabe803ca55afa8e0bc675b2cb58069dd563c0"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nomansland/loot_table/chests/alchemist_pot_artisanship.json"
@@ -7390,11 +7410,11 @@ hash = "bd381e0bc51a1ba9ee00e5e49328f2387578256a1a9b27a7491b7f02557f12f1"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nomansland/loot_table/chests/alchemist_pot_potions.json"
-hash = "b7e01e8b891d98275d6e6b5d09e390087b262bf0b43dfe1c9683cc5d085ede5c"
+hash = "65b6350b6f0ac7ba9ebf644898cd02a1cb259430f6f477d001f33127673c87f0"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nomansland/loot_table/chests/alchemist_pot_treasure.json"
-hash = "4b0f7ef71f263f951d991f109dc885f480f02a537363787126398fdb2760aebd"
+hash = "d944304cc834c91ceab82233ab4d3c39942c33cfeaeb1270ecb1c70ec1bdeacf"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nomansland/loot_table/chests/ancient_pot_cave.json"
@@ -7410,11 +7430,11 @@ hash = "ee7ceae4caf98cd9fcb37338bc224acea787c4614b9955156e171c548be8971b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nomansland/loot_table/chests/small_dungeon_core.json"
-hash = "feaefe87282759b72fdc13b419998bac4bd8efed007ddf1c2a663d45f8aec3ee"
+hash = "f354f6340dc9d86b11f371f5c32c90e215f51ba8566924b66464a9a1fc1e4307"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nomansland/loot_table/chests/sniffer_monument.json"
-hash = "51bae8f2eb525c93a0205f8dacff1176ea257e9dfb121282a6d04c603fd866e8"
+hash = "e45f85cd9933d7c5b50a92a3c349b77df4f6414f614b6bfa2e96720e0b1943bc"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nomansland/loot_table/chests/water_well.json"
@@ -7543,6 +7563,10 @@ hash = "3dc7a74edbb7da9345ef60f239b22b4ea47279418f6cd7f43fd56f8146ad8628"
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nomansland/recipe/integration/create/resin_oil_mixing.json"
 hash = "44d662b2e29e0cd09a0def0484f9576a5335dc2273a7710a870c24bf29144d16"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nomansland/recipe/pointed_dripstone.json"
+hash = "090727bda2b689ea14d8a8c3ec542ff53288499cddf7b63e78a6baa3fced3554"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nomansland/recipe/red_sandstone.json"
@@ -7786,7 +7810,7 @@ hash = "af6d5f1dd1a3cd6d10528cd8b22bad0801f58075fb182b7fb094d13b7a7d1ee6"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/ancient_city.json"
-hash = "300831cd46319e03b90e15f234c306c95fb5b6c54fb0e5677d251519a01ac6e0"
+hash = "4279c23a58a951016d179a05edae3d8ffd42a8a4550a5f520c496c05dd9f29e2"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/ancient_city_ice_box.json"
@@ -7830,7 +7854,7 @@ hash = "0d9e132209f5e9e638038c757d5f2e6b4d5742a8ec8ca92942dba2040c4b8b36"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/dungeon_2.json"
-hash = "384e724500b6af59d6cddf230d11526e1a62e0d687ddaf9acc7956251d3f4803"
+hash = "ad35e3cad7f1360e90cf457f3b70a4a07b2a08a9cc0e7ba1735e129ab6922c62"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/dungeon_3.json"
@@ -7894,35 +7918,35 @@ hash = "da388967832e725be4d01729b81ecffada3cdd9f7b5b799283fff39b3f8254ab"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/shrine/combat_treasure_1.json"
-hash = "962168255acb4c988ac20e3c74358cc16d443d418f5a67f9d06867dd4b08873f"
+hash = "7c22b5369ac4d6994fb0ee595beca5d2fde1afb12665235c3fb519991d0d331c"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/shrine/combat_treasure_2.json"
-hash = "2eb12796be8477661db226d4220bd27ef535f60d65a43637b99e66f587739277"
+hash = "d7c43e2d22c7d8d097136570c95b6ae00a846f7b5ff5a6cbeb53a19a694f30ad"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/shrine/combat_treasure_3.json"
-hash = "43649af81a3a27457dab2f283adff0ad7f00a0ca85ccd225d1966ae5c6216090"
+hash = "b96cd02ffd827f880cd9b3dff969fbd449bcd92e1120ed383be26b5eb7feadf3"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/shrine/combat_treasure_4.json"
-hash = "9e8db96b446ce6fc38384b73381e5b4bf13bd8657ff803a441bb7b76d7de48dd"
+hash = "a5772041030455fa443cfda97123f2975d4c0a38f6599ad70f189d7b4a33f7d1"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/shrine/combat_treasure_5.json"
-hash = "9e8db96b446ce6fc38384b73381e5b4bf13bd8657ff803a441bb7b76d7de48dd"
+hash = "a5772041030455fa443cfda97123f2975d4c0a38f6599ad70f189d7b4a33f7d1"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/shrine/shrine_lesser_ominous.json"
-hash = "34cfd9d1bceade590f70de3517d4ea569433fa18d2bd051cd160d36b55c3cdc0"
+hash = "6410abb136fe6c6f2983c828870bd6a7ff32ece18ec2a83e47acaf04a823067f"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/shrine/shrine_lesser_treasure.json"
-hash = "09e7de820d313a67f9f6473da6c1899b9574b71b31b3b3ce2680fa88e4937b37"
+hash = "e5b74ff75d6e1ecb90b88c1793a2afb0d276916d97c02e5f9d102afd88b4294a"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/shrine/vault_shrine_ominous.json"
-hash = "73c5ed3f5fc205f454dd223de6b85f5204bfe33d1b08d5a73bbbb53d320afc6a"
+hash = "f099e253be3c8ec9ece119ec0a96a2b4f2076ed3beb9e5931725b354836eab61"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/undead_crypts_grave.json"
@@ -7930,7 +7954,7 @@ hash = "7e91ffe70d70b6a1a771b6193ba9f48b5753abfdb7086b85bcc6cbca3ea2effa"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/pots/pot_ancient_city.json"
-hash = "4f84d7c701a112cc23914348f700f7966ce3d099f055e26be8f6ce1c36d13d76"
+hash = "9235529e90f8c34968c00fac6e83ad68929d50e5c40f72837b9a92c0364978c4"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/pots/pot_bunker.json"
@@ -7946,11 +7970,11 @@ hash = "c7f4bc0bbb55c36b7e9ccd310e6646f17d231b987a202f0b492730ea400b6247"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/pots/pot_generic_ruin.json"
-hash = "68cab12014baffb37fdf95fb8c2780e01b9de8edcf8b7bcbd4d6d255c6be8469"
+hash = "fa258c68d4cd2e7928638375d32c8267a4089fadaf0268318133413766d3f030"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/pots/pot_jungle_ruin.json"
-hash = "125983591339a67c9aa6e1434a682b9a2e8009f86b0a2f9c4eb6fcaea2c353b3"
+hash = "1064395730c54c25681b3a265b24bb74f353b3fbcd497bce41ee483642d74135"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/pots/pot_nether_skeleton.json"
@@ -7966,11 +7990,11 @@ hash = "227e1ec3b90ff042754c90def58a01e57a92d0f1c9aae16d82844fa8001a24b3"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/worldgen/structure_set/jungle_ruins.json"
-hash = "89f427f71a3804ae5d0776b3dde03dcc2e695ce3706d91eb187ba9d53f0a2320"
+hash = "aa8b9777070c15073395034fa41f84fefe235567e931c7e47692f58433093d49"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/worldgen/structure_set/shrine_tower.json"
-hash = "306486f2ca744c294f7f0870a0a63a8aafe60ab4c4d8f95f630777fb0aadace4"
+hash = "7b07930a67e61b98076c0360e19f71c00c1324f9bc268a4807dc3ef524d57152"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/offgrid/tags/block/blockloggable.json"
@@ -7982,7 +8006,7 @@ hash = "c763dc2b183b0f5e91509d6dd0176a26882f3a9a5b6a01ace92491f6aa5def94"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/offgrid/tags/block/can_overlay.json"
-hash = "3a09ec2093874114d261cd8357886c8e2e7c61a87fee1af8eb7cdda347ca62e3"
+hash = "35999bba2095c293e8bac36f4cc8311b0fb9c25f1f0060292895eff2ab861654"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/offgrid/tags/block/facing_attaching.json"
@@ -8310,7 +8334,7 @@ hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/quark/tags/worldgen/structure/nether_brick_chest_structures.json"
-hash = "2a16cdc2c638fcf2854b170a03f8939f88d630b09fc3f5725caa3fcc94fd7889"
+hash = "d51cb87c831bc9b18f1bb99a52571002d469706d04bc1d6c4730c9d172b42336"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/quark/tags/worldgen/structure/oak_chest_structures.json"
@@ -8374,7 +8398,7 @@ hash = "2af4a561a49a4cb276a8e1d3b8af51c18c8aff8bf1e2eed2e0fdf53284a47240"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/reliable_requiem/tags/item/retained_on_death.json"
-hash = "189c29881077e241dc845b8833acea59c80dc5e535d3d8081c4712c13368eb53"
+hash = "9232c9f5c633910260e160c4c3195ade09e331f9036df9c71ebf3be23f4b0208"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/sage_brush/tags/block/reduced_dust.json"
@@ -8674,11 +8698,11 @@ hash = "dfa30f520bad3971540f49da1a7d6575d65fe7ac6880aa813487e118c82a2158"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/chest_variants/fallback_dark_oak.json"
-hash = "6b13652f03d22a94f61b123dcbc7735736f1333111c0951f642a5ddfa39f5ee0"
+hash = "7096f1f39d3046190128d8135ba4b7bac4a0151b406a87809fc54b3acdef0218"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/chest_variants/fallback_spruce.json"
-hash = "00066e4c9313feba0dd7bb0adc5320305e5486964c83657ff99da3805045f32b"
+hash = "9318a41be10b72885cd06f62f2cd85ad69c3b3ac888fd0d325795ba56dad798c"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/chest_variants/heaven_portal.json"
@@ -8694,51 +8718,51 @@ hash = "a55b00922e5cd5397124d4bbbb1e11b52ad77f4fdf7066da30cc236c927f0bda"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/chests/acacia.json"
-hash = "f9856124fc907c713e1476dbb7d68c7849f5b935f160ca74550aa1ee53196a96"
+hash = "dba60fc800f761800ed170fae36896a07069c604d91cb4811435cec975bb939d"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/chests/azalea.json"
-hash = "418d36d07640ad8ee55554eae9a2f66251191ec4b173fb1308d4151969cd94e3"
+hash = "0a722c00b908c591b8cde6d419cb6a2fe6a17b127de8407c067f030999b438e4"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/chests/bamboo.json"
-hash = "669b9934648aad918b8ab0a43a003be6ca0aed7dadcffaa0231c38652a33766b"
+hash = "a02df7fadb8bd908f5242a6908a8e53f7d9558ee6c196edb1b0a74f6dba801c9"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/chests/birch.json"
-hash = "f08d8f171c63381de5b6aca1d19b8d8a15ed77c4ab870c2d66c19f0fbeb94b39"
+hash = "b986cb838e29546994f529b43799d07acde23dc1cf8c3783185c85a08aa98def"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/chests/cherry.json"
-hash = "4d7d51a1271a0b82e6ad5d891f5d6ea55adb1bdd888bdc1fb79812fa879524ab"
+hash = "efa060d23a08ec17e1e90d855963770d74937d5a09e6c106a8f540bb156517c4"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/chests/dark_oak.json"
-hash = "fcb9f4735b853a4da738cb6de7f565240d606212021dd399353a350ffb0eed38"
+hash = "fd112fcb7d5986147394b1ad2aae70223d8ec49661841266d9b539aea8529068"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/chests/jungle.json"
-hash = "a9bbdf878037239704da29b5ea953147f65585b082555c74835e1772c1159c30"
+hash = "359d7068b20350af63bbd2e0ef870258967fe1c5d56b828d168cdae4ea77d059"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/chests/mangrove.json"
-hash = "234ef715f3b2fcf6c854d308b47e0d7dabcfd78795eafc8a21c7faf1abe25ae3"
+hash = "d4e79fe6157287b12488970e63d24bce8e7918b9ccfa90ba12da28b812eb67ed"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/chests/maple.json"
-hash = "c4b9a249da7ded94e9f1f07a6454bd62eaa9f3b896b53cd1e54b05b6713c2512"
+hash = "7341179d187abec63c74412b2d6fc2433a9d5446d0a008ffc10939f97c7e2d0f"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/chests/pine.json"
-hash = "22852ca8ce36f87e64d7f3516ce943f0b8885fe1f5fc7c48b83803d3781baeb4"
+hash = "c30849c6728e04dd80331e026f71b2a2d0a549f4edcb5d2ea3d1156a745b8d17"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/chests/spruce.json"
-hash = "e2b09bae799d3a12bdc10ab783f39342f447334b410594887bb8867834e1ca0e"
+hash = "4d243b111c04a3f352b7a706feb3c9169bb711ec99b8af72afb5233fabd10806"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/chests/willow.json"
-hash = "a99e6561d2321485113d6738a4907d005a37d2c0d6c1db414a58021c74fd7fa5"
+hash = "0357086f1ccbfad2a7e75f566152801b9dd46327ab12dc77dc0726b1e08c5f42"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/explorify/desert_shrine.json"
@@ -8798,7 +8822,7 @@ hash = "b0be00081997e7f04029918d2f013a23ea701cbc58353b5604bcaca847559f24"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/swamp/witch_hut_willow.json"
-hash = "ccda61dd29e05fba737ac739b14d35a3d1ff967ab9ad83021f42154bc4d84fcb"
+hash = "c13166ff57d191bfd3d885121b9456dafd4cb80abe99bf08b39fef8127cc9b0b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/blueprint/structure_repaletters/woodworks_chests/acacia.json"
@@ -8886,7 +8910,7 @@ hash = "0746707887a1864fd21371d1b5405f47dfb01bd661bdadb17b77dd43543f5ad7"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/fishing/loot/sherds_and_trims.json"
-hash = "33f0cbe6a71c74a146f0012733de511f88ff1415dab9c6071128bda2e4bd6c86"
+hash = "c0b74ef5ff9c4a173854eabba2daa4f4777d68ce874099c7dd6a7e2797c0148d"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/lithostitched/biome_injector/abyss.json"
@@ -9014,11 +9038,11 @@ hash = "d19e736531dfd6f6038f1013f38ee4aca7f1e9df99d4701cc4919fd9776eeb37"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_modifiers/explorer_map_chests.json"
-hash = "f657c246767bb2d6ce0cedd8f6b7815252b9cfe34ca8316e9f201401937e480e"
+hash = "b8fac6be0046ea3ee65a6905e45db83dd621725dad2e0aeca87e55db2f8beb9b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_modifiers/field_guide_notes.json"
-hash = "3ee1ed2183cb24a196c86e95e088628f3ac0682b5dbee8f28c9538d99ded6f35"
+hash = "c92a01b4296fa8ee2cf1e547f94021b2ead61894668e5508e6605cfa1b58ca21"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_modifiers/fireflies_from_grass_at_night.json"
@@ -9186,7 +9210,7 @@ hash = "caefd9a3579ff1ea7ce06fef6e1a484d37935a93ddf780d0688fbf3eadf30707"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_table/gameplay/fishing/sherds_and_trims.json"
-hash = "8db1d360105209ce211041c304c695f074710e6aa084da1c9d696bb8f3eabea4"
+hash = "8ccfc56893b9e89d49763e193e3a9fef8b950dbc67641d7a896023355abf2bd5"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_table/gameplay/travelers_pouch.json"
@@ -9210,11 +9234,11 @@ hash = "b53fa9b1d01f066e2c922294429a4d37538c3b892c4a601f74cc2828ad0c43eb"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_table/inject/explorer_map.json"
-hash = "52b6b8c6715f99db2b3cbfc7142057b5861e7d55aa83690aca5867e8a70a898c"
+hash = "5c577781ca4e816c858b272555369f38593ad644ff2390e43eb661b0f179fe4f"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_table/inject/field_guide_notes.json"
-hash = "47b7d486f5b3515191b010062ab7a4729d57564c6363557b77fa0f12a5db016b"
+hash = "8492d3ca68d090a9a256cf401504f65bb35555e49c46f76bdd3a9a573d8d536a"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_table/inject/raw_nuggets_nether.json"
@@ -11022,7 +11046,7 @@ hash = "e64a481e94d93ec7985a47425ad115e47cc3cd39326fe6bb003045739c8e99c0"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/crushing/blackstone_deposit.json"
-hash = "4b22db2743155248cc862fbdbd2142c21804fdd2356e96f3c7ef53a80f92be13"
+hash = "b3a763eb5fb84fa413dfc32320f6863110455b6d3ba629a3fb65696cba5a8680"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/crushing/blackstone_geode.json"
@@ -11034,7 +11058,7 @@ hash = "03af08524f9128accec8a7284dd2abca18397a855e93ed850b937b8e3d3ed94f"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/crushing/deepslate_deposit.json"
-hash = "2fd02abcfca2150da114dd068a483034ed916cb8dc196fc85819baadc92b0b47"
+hash = "addef246b2cd3ea001b06e11c17abce3da498411eebd0fc808416c8236dc7319"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/crushing/deepslate_geode.json"
@@ -11042,7 +11066,7 @@ hash = "e8e53a7d03cae229e6b5e0995115d1058af1e37cb017983d98e38212221fad7b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/crushing/deposit.json"
-hash = "d7f1f19fd93b8c93df7e5474654f2978251718884550da79801d33bf7a9d7cde"
+hash = "5cd1e67b41bf7994303472d7bd805275dbc5a706cfe047a6d42904bba05f36b4"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/crushing/flux_dust_from_flux_gem.json"
@@ -11078,7 +11102,7 @@ hash = "f44a76c5c5458b19c41b3ad79ff271b2862b178948130d8b0f0444a16082093d"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/crushing/stone/cobbled_dripstone.json"
-hash = "728665cd22102deb5b7418cfd874ddbe3ddf67230384cdb0d44a9d2deef71d20"
+hash = "a3cbc259a6942dd74582c2247193135cb194a6c6cf0888e15f1f2687c3cb094b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/crushing/stone/cobbled_dullstone.json"
@@ -12794,7 +12818,7 @@ hash = "a78e61ad97a91846490b689f60af0491c014985325f008a9db9bc085c01a3cb8"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/oven/sweet_berry_cheesecake.json"
-hash = "e1f629e4dad5246916336bcf3dd077b8647c03b206d71ab3376b9bafad39e069"
+hash = "313528b05d456656202f13e57e14f2fc9da51b1f74f1d16a2a221ee1edc1c69b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/oven/sweet_berry_tart.json"
@@ -13025,12 +13049,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "2f0e302f6cdb7723aa175337bcfab52db98d698fe2f4c2e0862ac03859161ec3"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_ashroot_boards_to_planks.json"
+hash = "d685c2f6f7475aca4ce1c2ca5488971559d79d44b6bcacedb018f989eb5c1bc1"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_ashroot_pillar_from_logs.json"
 hash = "ef7c6dbdfd5ff414f0c673db874a134860e2e1e6fa13082d59efee4eeebd159a"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_ashroot_pillar_from_planks.json"
 hash = "fa95fb8d00ff24f32bc52c485de0c91cc0e0c6a70bcea7208964e8ccdb2fbb86"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_ashroot_pillar_to_planks.json"
+hash = "38684ac7232c37f2ed6d379661f6f7388c9b9624bae4ed4c711481554338f03b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_ashroot_tiles_from_logs.json"
@@ -13041,12 +13073,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "1a0c2206fbf2015728b05b47724c04c67996674097463d4fd030de4cf31c6ff6"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_ashroot_tiles_to_planks.json"
+hash = "0cc71abe5cbf40ed2168b304843f1ca0856f52474469043336b4719f9f858cef"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_carved_ashroot_planks_from_logs.json"
 hash = "7ef22d15e04a419c635efc8ae90ad1ea208b31b0ecc6050a949b9754891a3383"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_carved_ashroot_planks_from_planks.json"
 hash = "3f88af4699cb0cdd32b428826c452fbd2d4696d050ce0ee23192b0581f494f85"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_carved_ashroot_planks_to_planks.json"
+hash = "d098b73e2b22fd1a131523bb6f5baeba9140fd76e7a759158f64f52b1c1a4103"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_carved_gourdrot_planks_from_logs.json"
@@ -13057,12 +13097,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "be7a426fdef0bec37266b23990a21a7cb73e9a70168647d81a0755b9cfb3b24d"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_carved_gourdrot_planks_to_planks.json"
+hash = "b40742cb80890e92a024d1c322eb5079e01d2582fe53f1d29f683052ba290923"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_carved_red_bamboo_planks_from_logs.json"
 hash = "6a37f76bcff8b5ec8c4bbac31fc6717cd58ab27f5402f885637ca9a3b73aab98"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_carved_red_bamboo_planks_from_planks.json"
 hash = "458417477d6afb30618d16b131c108b6536c3199054aec75d3cf8321bf592a3d"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_carved_red_bamboo_planks_to_planks.json"
+hash = "d30e3b697c0611eb8fdae7e8c97eb87223b8b63eb079441fc56cc052a62571a8"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_chiseled_ashroot_planks_from_logs.json"
@@ -13073,12 +13121,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "dcb9ade74dbf6300cb0018552715454c3083302a19953871daa80cfac722fc1a"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_chiseled_ashroot_planks_to_planks.json"
+hash = "013526af27d2356b03e763110375321c969bcca2c908a376ee68e51a71cb6eee"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_chiseled_gourdrot_planks_from_logs.json"
 hash = "28fedd2c3e323f0d0b73bfac4423d4f105d4add13fa5a1a137790f1449521d22"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_chiseled_gourdrot_planks_from_planks.json"
 hash = "20271115af9607666bf67bbfaa9da6a2d515081ecddcdd8cae9a59af7bcb8f4e"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_chiseled_gourdrot_planks_to_planks.json"
+hash = "963a727ebffa9af2a0a56634699f778bf4d0c00aa6f95d7bee3b3e3964194d1a"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_chiseled_red_bamboo_planks_from_logs.json"
@@ -13089,12 +13145,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "9d3ffdde92c87daeeb0c70ac3dcd379835bfb37bf0953c2e8206b04897a7eed8"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_chiseled_red_bamboo_planks_to_planks.json"
+hash = "a339f1cf74fa127509a5b791189af8ecc94545ef6260dbed6fc6a92d3c04a915"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_gourdrot_boards_from_logs.json"
 hash = "a523e2cfd900287972d3d616648f69bfebef32192423a292e8234607313eb133"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_gourdrot_boards_from_planks.json"
 hash = "3303539cf8117d92dd24189f4e1254a693132375ee14e8541448180f04ad892e"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_gourdrot_boards_to_planks.json"
+hash = "6c1ac1c9c933ec1c903bde38dc3cc105101aa46d5de03f7616727e44bb5e0d4f"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_gourdrot_pillar_from_logs.json"
@@ -13105,12 +13169,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "5a2df62e862b8162dd789edbc17ef1e624d9c70e968ff588745f50886c1eefd7"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_gourdrot_pillar_to_planks.json"
+hash = "57d1986734183312976a78f710981dfc26283c9801fba3d5deb4695801f24578"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_gourdrot_tiles_from_logs.json"
 hash = "ed02266e0fdcece98a0330df199c34a41ca5469b79b2c8246ece0eb7409d6ed1"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_gourdrot_tiles_from_planks.json"
 hash = "876a43ae3f4d6e65596a00d1c651a441a691742dee731c429b8f7cdda520ec00"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_gourdrot_tiles_to_planks.json"
+hash = "e1196e947d8ccfca01fd0cfc96c8b30bcf0fed9603da03660287ae4c243ec095"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_red_bamboo_boards_from_logs.json"
@@ -13121,12 +13193,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "991b2295d8ccc59d0eed6a7084cfe35125af58339bdabb7a1826d5cc8a6cb38d"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_red_bamboo_boards_to_planks.json"
+hash = "becec26be587c8bfb3acc7fc7a519d2ce1a0986e0b3c93d170b4712fb7320b8e"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_red_bamboo_pillar_from_logs.json"
 hash = "ac3705ef476b2cb018d35af11de3dd624d6f2821a59af6de2f3567a03c93e6c8"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_red_bamboo_pillar_from_planks.json"
 hash = "3fa6533554e47751c5343e4f9a44c61992405649414adcf3b5ff6f38d828c126"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_red_bamboo_pillar_to_planks.json"
+hash = "69a6de9448cff32020547bcad24c9fd70e8910d455a4b6c9efa8087b4bb836e5"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_red_bamboo_tiles_from_logs.json"
@@ -13137,12 +13217,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "655f421a43f6b8934a8cd2cac3e870e6600042ba72cf119026994d1bf345dc28"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_abundant_atmosphere_red_bamboo_tiles_to_planks.json"
+hash = "6627871ddbd237ac731744e715bb9f33321d4adcbcda4c36e13337d8a5dab37a"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_architects_palette_carved_twisted_planks_from_logs.json"
 hash = "d2f290bd7c435462eaa9d2d4d5ebb0a4721eb43797de7367f3b528ce171ae521"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_architects_palette_carved_twisted_planks_from_planks.json"
 hash = "33d71938a6328ea50d89b51aa1db9f0d74bb1bbd59925b160c2876895a7a8485"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_architects_palette_carved_twisted_planks_to_planks.json"
+hash = "4635569b1f1ba987eef1aee18ca21e1d38fbdc170c9603247244008f5b7b0b72"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_architects_palette_chiseled_twisted_planks_from_logs.json"
@@ -13153,12 +13241,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "5e7b122ac3f22ee72046c5e100919dec1da8506ebe7f7fe7b3080643eff9361c"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_architects_palette_chiseled_twisted_planks_to_planks.json"
+hash = "2fa381dd4f748ab198bb49d9882407dc4d80c47577783dfd760e2478dc96d4fc"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_architects_palette_twisted_boards_from_logs.json"
 hash = "0dbb71d46ce1fa6d43018a87e813fac5827a25f1a378ef0b806ae446209beba0"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_architects_palette_twisted_boards_from_planks.json"
 hash = "701da6d9c0ce17a078bd1cdc4c7d9f8c07b38aa8e365c3fc70cacf56aefb2bcd"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_architects_palette_twisted_boards_to_planks.json"
+hash = "177d682cb3f0f81e2b01b3be4d8f0cccc02ca79fca84feb859b90557dc7b6146"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_architects_palette_twisted_pillar_from_logs.json"
@@ -13169,12 +13265,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "1ce8f6be464eca51b1d3f98ca7a22336be50dfa1fbba745b528c7c4edb8c96bf"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_architects_palette_twisted_pillar_to_planks.json"
+hash = "e576332b413045cd15513685fdf63f793ae375700ec99c5cc38a4dae1cbc5112"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_architects_palette_twisted_tiles_from_logs.json"
 hash = "cc71120d5159046ad2bcd5d83771d1d121ffe843c34822d83697bd2d70da04b4"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_architects_palette_twisted_tiles_from_planks.json"
 hash = "ed5fa4c3db88654d5df47d4fc6252add75404090e04057ac22eaa077b1f6a7d4"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_architects_palette_twisted_tiles_to_planks.json"
+hash = "08a3c93c12072cbeb3cd2c770a494478a00cfcd08c945d34153855356afcd525"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_bountifulfares_carved_hoary_planks_from_logs.json"
@@ -13185,12 +13289,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "40e1cc9dd608863720614bf000918232906e6040c46cb534449103c6261c1cee"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_bountifulfares_carved_hoary_planks_to_planks.json"
+hash = "a7406aab043b6d7a3f4ea393d36814ce6e73c8dcffeac858aba1a4dfa2b7ea34"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_bountifulfares_chiseled_hoary_planks_from_logs.json"
 hash = "f259605654364f98a391fbe295373e5efb706e5a1af2eb2e06523a93802e260a"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_bountifulfares_chiseled_hoary_planks_from_planks.json"
 hash = "8443c7a6655998a1c3d7ae91a55a19594f4c60040fb0dc3a196cd473e2782a92"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_bountifulfares_chiseled_hoary_planks_to_planks.json"
+hash = "269ae59002c0c01b6e68bbea1f3e678d88ec680ea47c04a48c71a353fb27a752"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_bountifulfares_hoary_boards_from_logs.json"
@@ -13201,12 +13313,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "74097ebeac48445202be0fccc99f24510d89520aa639a3e0394a426df056646b"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_bountifulfares_hoary_boards_to_planks.json"
+hash = "8dfd9758ecd495b5cfd63c4bdb3500754b5005275793ae479d800aa82c40539b"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_bountifulfares_hoary_pillar_from_logs.json"
 hash = "386e92bfe842859e4e68c1fded2d857b2e5f7c741e00cea969d90e2375c0d5a2"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_bountifulfares_hoary_pillar_from_planks.json"
 hash = "10b642770bb81b7c004dadfb6b41b50f15328f8235603983107941aa80dcdca6"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_bountifulfares_hoary_pillar_to_planks.json"
+hash = "ece1595e0a4f288a11a5cd3c80facdedf104eb50d0a6ee0051336f212acf4737"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_bountifulfares_hoary_tiles_from_logs.json"
@@ -13217,12 +13337,24 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "4fd3b066df8c11acf8368455fc5bddc5bd348688821cac5f016d62c232810fac"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_bountifulfares_hoary_tiles_to_planks.json"
+hash = "8a58396005d5e3a7d57acd6ab356934404ef96c59e514ec02f077d8142feae54"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_caverns_and_chasms_azalea_boards_to_planks.json"
+hash = "f173e87cdb93364278d8aab54d571cb6f616adb32036db8df3945115c7d516d0"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_caverns_and_chasms_azalea_pillar_from_logs.json"
 hash = "1cb19c05d72fca0c4b0b3e0b37b5b327419fe41bdf86a61a71aa109d613696ba"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_caverns_and_chasms_azalea_pillar_from_planks.json"
 hash = "c97985fec0b5bd4af5bbef05a109fb63a3135efc22f19e9af5c61d4360010dfe"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_caverns_and_chasms_azalea_pillar_to_planks.json"
+hash = "52e031cf883041674e3a5a3e1a4377d06fdb80f80b2963ddd799b8d23e249f0f"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_caverns_and_chasms_azalea_tiles_from_logs.json"
@@ -13233,12 +13365,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "95bddb409dd444f8a7cc5a8c87165e8f5f70c7ffdd662c3f7f9a3390633f2769"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_caverns_and_chasms_azalea_tiles_to_planks.json"
+hash = "ef5c3dd4b12c377c0a2e43ca3f9662cdd97f41d5eb55facfe8e329cb0db205bc"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_caverns_and_chasms_carved_azalea_planks_from_logs.json"
 hash = "c3d9f7252d175395f8f5f8af998af1c7de18f3a60bfaffca40f9f1d1cb3c3e18"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_caverns_and_chasms_carved_azalea_planks_from_planks.json"
 hash = "a892006727fad6e068199b517af1a30031e5e44014fb84c7fd9a81aef98cf776"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_caverns_and_chasms_carved_azalea_planks_to_planks.json"
+hash = "446b75354eb4e5fab12df6835955fe2b96b5a8dd40dfc3033994381bfc897027"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_caverns_and_chasms_chiseled_azalea_planks_from_logs.json"
@@ -13249,12 +13389,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "5fd363613705ee8f4b0ea909a693cca85c195803422b8af8ac7a821c8849c54b"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_caverns_and_chasms_chiseled_azalea_planks_to_planks.json"
+hash = "82a671b46af9c693903c6fff807f43a99e67e997875c6c5d3be89c881d8cdfe4"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_culturaldelights_beanstalk_boards_from_logs.json"
 hash = "752278380ae9e2bbcdfc223678b75e95ea6881d18c5155c3c0bb0db9c39e7a1f"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_culturaldelights_beanstalk_boards_from_planks.json"
 hash = "a6d09b1b6d00742c531d996fbd3d543abd899a7d807b91a4ab42a6b6811a89f1"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_culturaldelights_beanstalk_boards_to_planks.json"
+hash = "f6845bcd049000feb0f3e9f06a2215df624a8b68962e5ddd443b6f1b545e2611"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_culturaldelights_beanstalk_pillar_from_logs.json"
@@ -13265,12 +13413,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "8c5de14d63f231d1f84e32a16d9f3a7f374fc7b7a4d24b4d690269bc1796b554"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_culturaldelights_beanstalk_pillar_to_planks.json"
+hash = "4b577f902ab0807f982b0abbee1834932bb7a4bd8458f3fce3f39130d806cf52"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_culturaldelights_beanstalk_tiles_from_logs.json"
 hash = "46e8d490ede9cb7ccda4e1e67096fe76e90ba36b51f97cc548fb0c916c815e17"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_culturaldelights_beanstalk_tiles_from_planks.json"
 hash = "19a7d36331b0e533ad0426e089c81a118368e8a46497646104472b930019e6ce"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_culturaldelights_beanstalk_tiles_to_planks.json"
+hash = "b32a1b882ff962995eeffa604b71d95dac79770ac808d9c6c680eb9793da00cd"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_culturaldelights_carved_beanstalk_planks_from_logs.json"
@@ -13281,12 +13437,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "71bf76dd6600d63e3564c7749badc179b879e608fd3b966bd7f72b1a0ba21363"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_culturaldelights_carved_beanstalk_planks_to_planks.json"
+hash = "22e84c68f09fe64e784868a7c3af6536b2a1cb92580feea43a3da7915b3ba88c"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_culturaldelights_chiseled_beanstalk_planks_from_logs.json"
 hash = "f8269d2626fc7266cf0d7ae6cf1c69462b9bb76bd24fde5a0592f91f61bd61cf"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_culturaldelights_chiseled_beanstalk_planks_from_planks.json"
 hash = "399be95e09072592a69dba1215dc50dd9c53b3151dda5b27b767819882b73c52"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_culturaldelights_chiseled_beanstalk_planks_to_planks.json"
+hash = "f9d3dcd338e70bb56e73029a8306007d8ced649c98d05a9a07e1045775515419"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_environmental_carved_wisteria_planks_from_logs.json"
@@ -13297,12 +13461,24 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "64680c68f87f4194365ff612dad3e405ea438f634b3f18e32bb934861ad8d4ae"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_environmental_carved_wisteria_planks_to_planks.json"
+hash = "ba9826a3491723500339bbc458916c7b1d44821e20fd585ad6afe67e270b614d"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_environmental_chiseled_wisteria_planks_from_logs.json"
 hash = "906398b62ef7fdb3fb87ae3cdd118e8064ea147e3f2945926955d33391cb9023"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_environmental_chiseled_wisteria_planks_from_planks.json"
 hash = "56948eae7fcde727dff56a9f896ebd1fda097405ec2d461b499a18ee7a56f2b7"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_environmental_chiseled_wisteria_planks_to_planks.json"
+hash = "1783af9df9d7cf9e79944c80f2a5ff812a5104a3b3a9d4ffba0d2da3d81b0d5b"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_environmental_wisteria_boards_to_planks.json"
+hash = "7718a66c39204a1ef1104f2bd77a8b8293787499aed5c7eb083464a26e48bb88"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_environmental_wisteria_pillar_from_logs.json"
@@ -13313,12 +13489,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "36f02ae08e99da5d1767f35c59c2a9dbbcf099d2c66082888128aa775ceea1a6"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_environmental_wisteria_pillar_to_planks.json"
+hash = "65463ff91b3dd8b43a59b743a598ed191dde0f44d86b62a33f30aaeec2206c14"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_environmental_wisteria_tiles_from_logs.json"
 hash = "fabf25b7fdf9359e0f46a7c7ca80bea7fa660ccf3bcedf966f4213b2dc31db91"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_environmental_wisteria_tiles_from_planks.json"
 hash = "4486a25255053ac19d5ca3b8c6c3e27a5f1a4e2cf96e41315dcdc0e90f5e827d"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_environmental_wisteria_tiles_to_planks.json"
+hash = "474bcbb0bf03a1c254e4e8b97c67fa13755f3c27d77d4814e5ec0df21c5e9b94"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_infernalexp_carved_luminous_planks_from_logs.json"
@@ -13329,12 +13513,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "3146a862c7e2e4e3159f7e77bc9a1b3948988b05653469fa02fd7a0cbad4a6fa"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_infernalexp_carved_luminous_planks_to_planks.json"
+hash = "1a543e5614b7025dec4825d39a1f7de0dcc55da008b2f88c6445a99e078c3896"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_infernalexp_chiseled_luminous_planks_from_logs.json"
 hash = "ac5f621d18dcd3bcaac9d3333777c93ffd06ce4d857e55e9baa40553d322ba56"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_infernalexp_chiseled_luminous_planks_from_planks.json"
 hash = "6259afa4fe024f219be6d6cade69c817bacc42a89f0a5d2a85d3c38d41fe43ff"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_infernalexp_chiseled_luminous_planks_to_planks.json"
+hash = "b420c737f4aabd9c3a171d8cf9ea3d7dac75341fe8359c1c101a550c5b0a3f63"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_infernalexp_luminous_boards_from_logs.json"
@@ -13345,12 +13537,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "6b3bab29d15b0d73d7ec45378526d7144b2e9d3b5fac79ade39967234cf3a88c"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_infernalexp_luminous_boards_to_planks.json"
+hash = "cd0cee95a0cbba2610171c99c2090cd301da0cb66a5e5f4083678fbf6d205533"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_infernalexp_luminous_pillar_from_logs.json"
 hash = "d20da26254747889aaf957531f87b921a94f7b79a8920dd34cbf0df798400c1f"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_infernalexp_luminous_pillar_from_planks.json"
 hash = "499c340cae43d97dac96b8348c9235e2c34192ef6f43e66fd4ad72a3a729b78a"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_infernalexp_luminous_pillar_to_planks.json"
+hash = "506af4ff834fc496cf5b1a8b1babaa0faf68dd232b11c424080b48e4ea979bdd"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_infernalexp_luminous_tiles_from_logs.json"
@@ -13361,12 +13561,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "d7ed9cd23ae59845f6311ec1c75723372dd2a40d81e7fee27a1845b0e4ad0cce"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_infernalexp_luminous_tiles_to_planks.json"
+hash = "5e7f9426e92030d01b0fb648227b412685e6558f99da268281ae2539774f6544"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_bamboo_boards_from_logs.json"
 hash = "fe5654cf15e8c048cb0a07968e470229e0f849f100751d439a498a9a4be33fb7"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_bamboo_boards_from_planks.json"
 hash = "42f254d27b91a591eb10029b2680e85da2d2a5df58702b991b55ebce8665ef7a"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_bamboo_boards_to_planks.json"
+hash = "043e34dcf20b77566880e7cba74abe67f89ca5bc082c384b87619e92e38c526c"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_bamboo_pillar_from_logs.json"
@@ -13377,12 +13585,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "ab020f723e177a4b20ca5b78d16eb0e5ec3dd9a992b36cb7428f0a1220213efe"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_bamboo_pillar_to_planks.json"
+hash = "1d783a52218ef99d66d6db3f44f4c4bff472b258eda813757256dca707cb55f0"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_bamboo_tiles_from_logs.json"
 hash = "b141b9f77b8996b8398f60d64267c3ce07c9f8b9cf041461f0ff0d804c6b1400"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_bamboo_tiles_from_planks.json"
 hash = "ff4bc042f3157515e8237b5523e7fd3101e59db2bab5cd99301484c7f276b944"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_bamboo_tiles_to_planks.json"
+hash = "791dd322fcdd2369ac2bab8224abf0c93b10335536b7862b58ff67aa8775391a"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_carved_bamboo_planks_from_logs.json"
@@ -13393,12 +13609,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "866f368728b79bcd0f6640a09b5d4a09ea8d45b8cfb7af19080abebdca7e636d"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_carved_bamboo_planks_to_planks.json"
+hash = "85a99dda8957036912484da4044b5ece5498e6fb92c534783e64a37f35b5e59f"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_carved_cherry_planks_from_logs.json"
 hash = "a8af7d3346dc852d0ce4e742fdaae85bba4a2755432fac049bc9722c370eb0c2"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_carved_cherry_planks_from_planks.json"
 hash = "7016a1f66f47a5265f5a44e3e3cd88f9998df3c3a5cfd382979a05919cfa6a6b"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_carved_cherry_planks_to_planks.json"
+hash = "cd3f28342240a8858c8955fd686e89f913c24a0930da1b4b934935d8787d1356"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_carved_pale_oak_planks_from_logs.json"
@@ -13409,12 +13633,24 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "fafb31842dec677979650b1a221684a8d1155d5634727d8f1aa355b72105be73"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_carved_pale_oak_planks_to_planks.json"
+hash = "405d029c1ed45c4ccfd88ee7b3205d9acd9e507acf22433694471e3506f2b792"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_cherry_boards_to_planks.json"
+hash = "02c118b4e0949cb640c83b0e0e6028c7ae60b880ce393e56f0adf8ffcc1d3b72"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_cherry_pillar_from_logs.json"
 hash = "d424f6dc6cb14b6fcff45372c8e8b1218424b117c4ac664225c147e453c3ee95"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_cherry_pillar_from_planks.json"
 hash = "cbacb28892e1901e0c27c52e066c93aced58386554872316e1c3b4129a8a4f99"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_cherry_pillar_to_planks.json"
+hash = "9ab0b31dcc3b297caa358d848700ee8bb666b260e8760d936c503771147ddf67"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_cherry_tiles_from_logs.json"
@@ -13425,12 +13661,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "d1a6cfdee3d941dff3cc04d352fb040e3f176a14b6f4a53801df7d94cc02d4e3"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_cherry_tiles_to_planks.json"
+hash = "033bc1b0671a0021a196c04f0b5bb325d1897344fd7646474576c27fdc6b972e"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_chiseled_bamboo_planks_from_logs.json"
 hash = "0ac17831a8050f5d071e63c96dcf4bb94daa3eb538cc0b0f69763d0232cc16f8"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_chiseled_bamboo_planks_from_planks.json"
 hash = "29415e3f7a59276c116ff9bf563cfb9c8eedb7d9938085902d5d539a40fbaf94"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_chiseled_bamboo_planks_to_planks.json"
+hash = "dd12cbf7b07e2eab6f3bf076c17174ae57c95a6a41cdce730936979f63be3638"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_chiseled_cherry_planks_from_logs.json"
@@ -13441,12 +13685,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "68019d68b7b387b488ef4ef0bcb418b22a613f8b8dcf138b717b48ae43cf1517"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_chiseled_cherry_planks_to_planks.json"
+hash = "2030e25ac4b12deb3365e5e5dff5f73c9cb6641c0bc91131a118005bad8a13bd"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_chiseled_pale_oak_planks_from_logs.json"
 hash = "2d68f1e528920fcdbcb2b3726b5c421be5ad113e1d33a5a18a61f4f5f6d1571b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_chiseled_pale_oak_planks_from_planks.json"
 hash = "0cd5a3610eefa2b7237b9e1bf99ac25413647f98e5060fe0af275490606e4cab"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_chiseled_pale_oak_planks_to_planks.json"
+hash = "8f35f0b01b60b4b231d9e23fa0b6ea3534da6ad34c6647facf52067a19596bbd"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_pale_oak_boards_from_logs.json"
@@ -13457,12 +13709,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "4521f02e255b65f17bb78c3bf98c952c6a5bb7ae363c606cdcb7deeff0e101b2"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_pale_oak_boards_to_planks.json"
+hash = "5f250b53875fd44ae02b3ab15d3e551e047fb2ec489a0073618fb760b5d12b28"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_pale_oak_pillar_from_logs.json"
 hash = "e603753af6c8373918a7014a3e3f8a76777e686b2ca6bbb9f87adb806b9785a5"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_pale_oak_pillar_from_planks.json"
 hash = "0733f30a499ced09a4a3e74aa433ff51b1fa90bcf219557ff88acc52255e8f45"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_pale_oak_pillar_to_planks.json"
+hash = "99315086fcca96bc14377df8f1d776b64c27957c2389d9e33435fe5fafe6a6ff"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_pale_oak_tiles_from_logs.json"
@@ -13473,12 +13733,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "b363ff7e739d14e94e2c895ad755f5283bc985d3cdf851726f98fa81d6dbdeb2"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_minecraft_pale_oak_tiles_to_planks.json"
+hash = "a08106b16d7fba89f47336a69f54e46079b8bc5096542acab77c51c9fad2cb0f"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_mynethersdelight_carved_powdery_planks_from_logs.json"
 hash = "e38c83c02726e5954e3567e32da85d93899f9ea8d51e1c4de4a0c13b0afc48c8"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_mynethersdelight_carved_powdery_planks_from_planks.json"
 hash = "2c4f9a3368052b36794789bb9b58949fb2a225f83333b472e583ebd6ef12951f"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_mynethersdelight_carved_powdery_planks_to_planks.json"
+hash = "2f02ffd3f92480b97f23c14acf70ae7475728bd4af7d3606c9b0843535fea705"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_mynethersdelight_chiseled_powdery_planks_from_logs.json"
@@ -13489,12 +13757,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "3575cba3a314446c3893cfa31d25aba137a2b60dd33db0639e7268fc76f65cda"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_mynethersdelight_chiseled_powdery_planks_to_planks.json"
+hash = "8536825d4466f5d0379446cb73d2fd3c6a4aa59fcb13883372d0afbe886f7626"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_mynethersdelight_powdery_boards_from_logs.json"
 hash = "a921df8154b4225e923a23e564f2719bdd196537ce32ee089afc98f3755a849b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_mynethersdelight_powdery_boards_from_planks.json"
 hash = "9cd4cb01a61e460f75cbe53b3d3aa71a89d0e2ca70e44450016f205e2b2b614b"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_mynethersdelight_powdery_boards_to_planks.json"
+hash = "c2c3a4096780c481e1ff047c9eea8e6ebc849e3fff19cbd57de491fc48f70c5e"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_mynethersdelight_powdery_pillar_from_logs.json"
@@ -13505,12 +13781,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "867faf7c310d234234a3b6af268b104126143681712b2d10c4102a0632977470"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_mynethersdelight_powdery_pillar_to_planks.json"
+hash = "2879cc1bf0185598bfb3d57e2cd38d0c61e4d3a1c31925b03f3e41b3eb050276"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_mynethersdelight_powdery_tiles_from_logs.json"
 hash = "779326f19b9c0f73738b5827f5564eb893b3bdd2b579e6f1630ddf6464099747"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_mynethersdelight_powdery_tiles_from_planks.json"
 hash = "609f3af23c4dad8517967845c7a8462a180485a569d5d72ecc8e5a429026412f"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_mynethersdelight_powdery_tiles_to_planks.json"
+hash = "99fa2f73e2ff08b7df7b616390168d45de6663f2d85ab954f7aed61a81882553"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_carved_maple_planks_from_logs.json"
@@ -13521,12 +13805,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "6ff04c11b1b13de563eb6cfcfa67f74bbe542d521f6f655ebeb5a1656732f9dd"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_carved_maple_planks_to_planks.json"
+hash = "7d56875a7a65a8b31cc04cc579448947891c800222407c2c5ed80f00adfae84a"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_carved_pine_planks_from_logs.json"
 hash = "f7b99a39e380e02a8c583981c98cd7fe4ae9d00a61feca3d8130ae35fda75031"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_carved_pine_planks_from_planks.json"
 hash = "4de3805432b2346871b6d143dd7b623b04e161878b4faa91667aad66828b6d55"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_carved_pine_planks_to_planks.json"
+hash = "b1cdad91c2e2dab489130c3ffd7764748f1c01df9d224b737089309ea90ff315"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_carved_walnut_planks_from_logs.json"
@@ -13537,12 +13829,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "fa1778aa11ec9e1d60565df106e2d8dd58d81f3ec1f97880ad5a87b5815fc498"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_carved_walnut_planks_to_planks.json"
+hash = "da00c1c987be8477229290725a679aa5710cb76e9d2103cfe0c910bf32c60af8"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_carved_willow_planks_from_logs.json"
 hash = "9cd07929f82a1873a1117bb9e299b59a07196babbd5cc1c83b909fbe17200650"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_carved_willow_planks_from_planks.json"
 hash = "eeb6a883144dfd854112f0f7a0e631399cfa9a2a203d55dcb0f8302560829936"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_carved_willow_planks_to_planks.json"
+hash = "d6132ab8b9e39579cc300843e7497b84c0bf3a888a757def870ebaaf1976a9fb"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_chiseled_maple_planks_from_logs.json"
@@ -13553,12 +13853,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "0287dde88670d5a32b8bd5ba34ae1ee9b3d669e85411707d14f4dcbc43daa40d"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_chiseled_maple_planks_to_planks.json"
+hash = "bd20aa384de6b7b7f35d24876a16383e7e1a0c85e8c976cae8aabc098d6a4385"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_chiseled_pine_planks_from_logs.json"
 hash = "ae611f924b22ee3b9b771b18b12313e6857df950f7cd117bc30ef8db0fce92d5"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_chiseled_pine_planks_from_planks.json"
 hash = "4e53183fcbbd7f78ce9ca13bcc46388119ec0d94f1ac64059754bbf283cd9f2d"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_chiseled_pine_planks_to_planks.json"
+hash = "47157d7ee6abff5c9cadb08765e996b5d02f6e6f45a3e83fdfa20aa0283627c8"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_chiseled_walnut_planks_from_logs.json"
@@ -13569,12 +13877,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "af49a41a2a238954e5120bc04b061d4147bd3f6311f8b937ce4ffc35924f4529"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_chiseled_walnut_planks_to_planks.json"
+hash = "7eacc247a065f173040f403960546728d2c0e37f591458d36b0f2235e4ae29c9"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_chiseled_willow_planks_from_logs.json"
 hash = "a0b3c4aa742925044efd6fe35a1cf8f36f4a298d1bc974788f28d506fd10bfaa"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_chiseled_willow_planks_from_planks.json"
 hash = "a0662c9893d6f35988c6b50dc20f4b604d4d2ba593615cd5fc6124af24256a33"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_chiseled_willow_planks_to_planks.json"
+hash = "4c47b7b7a3f79ef7628cfe595c62278b960862b09e00aae7eb50e362f5f72b62"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_maple_boards_from_logs.json"
@@ -13585,12 +13901,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "12437d93d8dca11a57f6f060ae4c40cdf2e1f0e49b36e0d7ebaa572c0465dad4"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_maple_boards_to_planks.json"
+hash = "b526439aef64db1c03bbed39dbd3bc623e0d515509274d40f9fd8762f82a4a61"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_maple_pillar_from_logs.json"
 hash = "c6c53f7247e2a66a4bd7c89d187d96bb6137777425c1bdc14d8795a0b1209c57"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_maple_pillar_from_planks.json"
 hash = "fd53bd1fbf0418a8e53e2f166341c14c0bbd0b866645ef41b5914859b4b32269"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_maple_pillar_to_planks.json"
+hash = "6cbab6f9cca1885e919bc5f185d10e478413476de63baef9e18fcd7e58a484f2"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_maple_tiles_from_logs.json"
@@ -13601,12 +13925,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "8d7c82d219f976b43f8fced3902b4abc7fee0fddf7b903c731e8f0802e5602c4"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_maple_tiles_to_planks.json"
+hash = "eb858b6b264a8ee4cf94763c977e3536a7aac9f5cb4351a6d843c53579ab7451"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_pine_boards_from_logs.json"
 hash = "e972db1ced5ca4128b6a14752c0c5ff1533ec4043782f5a07e7bc19e337e3e75"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_pine_boards_from_planks.json"
 hash = "9a5f98e9ce39a563786ba046019e2d7dd055d517a1969b14ddbb3ed694061759"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_pine_boards_to_planks.json"
+hash = "77e8a6eaebfe6b1fd9becba70b3c2dfe45c85b723ff0084676442af710cd3886"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_pine_pillar_from_logs.json"
@@ -13617,12 +13949,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "5d55c8fed5c3c63853b5d1e7fb204ba8f51408645fba15b8f3ce9c1bc1ab1444"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_pine_pillar_to_planks.json"
+hash = "dce160920e8c061b4e9b87e315831aed6568e86583b0df2d06d3dd8850dad7f4"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_pine_tiles_from_logs.json"
 hash = "332d41bca1254845769239a74720b2c071041a53315d62065ac0d30e031028dc"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_pine_tiles_from_planks.json"
 hash = "638d0129bcb512afc64059ee15e4fe3f293d99908ae54df19aca95db89cec9b1"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_pine_tiles_to_planks.json"
+hash = "5d3ad156a6f0bca5e6115bd57a7670f7e168c4f461a7e250d6940330dd42ce6f"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_walnut_boards_from_logs.json"
@@ -13633,12 +13973,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "adcf0195bfe4fed850641fcaa005d78fa4d067d5127e0cc7a7107f7abf8bcae2"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_walnut_boards_to_planks.json"
+hash = "3e8e5d1d8c911a124735e28e75eaf8b8359a409ab47483fb44a377a7ea9777ba"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_walnut_pillar_from_logs.json"
 hash = "eaff252837fa338996f73eff91eb4535839cc0238de1e50cd58bce2ba72e56e6"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_walnut_pillar_from_planks.json"
 hash = "6ff9b485728a6bb4a5500d6ccd578a08bde61a1d0eb04df5b6d2ea48b52a9233"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_walnut_pillar_to_planks.json"
+hash = "ee5f14d7f507d4f97ebb9d1477e099efdc0403689a20a385f9d62e0e3b1fa739"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_walnut_tiles_from_logs.json"
@@ -13649,12 +13997,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "1a3f0e9dd935730e5ef217b4b56c108f538df7572b95c0b2cac1c08e9047f27f"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_walnut_tiles_to_planks.json"
+hash = "6e94a0b06fa486173607a8b2fe00f4f5edfe4adf5611bf7acc4b089450a4069b"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_willow_boards_from_logs.json"
 hash = "6d70b1a090e3f572c5961c39be23f79dc56b3023631e0f86c209bf910e55d871"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_willow_boards_from_planks.json"
 hash = "bb6c66dabb356ec00fc7f519ed367c73285a241b15fea01c9b235012e678dd7a"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_willow_boards_to_planks.json"
+hash = "80da3425ea30847d0aba098157ad4b2348ce42be88ba25cddc0028fcdc7de766"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_willow_pillar_from_logs.json"
@@ -13665,12 +14021,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "bbb190351da8194d3e0dfb53731ee51b1f7de38ee154f512c21be21e8c6e4b40"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_willow_pillar_to_planks.json"
+hash = "dbf8bd68cae59cea078e16183b154ca4f6ae8fe0b95d8ef4df361c947e6aff2d"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_willow_tiles_from_logs.json"
 hash = "97e9ff5646d9552c876de39585f433f316b6cfab2e1620e90c655de716ea8998"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_willow_tiles_from_planks.json"
 hash = "d19f42ebb68fce6a5ef2c99f609d87281e634dd258ff6a7d6372a8e508545744"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_nomansland_willow_tiles_to_planks.json"
+hash = "1f5a24886fdf719665b933a5360eed2ad3a47045c2e9f8eafea4e2cdb19d6bd9"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_upgrade_aquatic_carved_driftwood_planks_from_logs.json"
@@ -13681,12 +14045,24 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "5b4b278c7b469985eb7a6603617462cd0b40d09ad1eeb8e6df7847e94b1fe27f"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_upgrade_aquatic_carved_driftwood_planks_to_planks.json"
+hash = "6ac8dd5772aeba364b77c59548c74e99531e5deb8addf989b1cca0b655924108"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_upgrade_aquatic_chiseled_driftwood_planks_from_logs.json"
 hash = "345d923cd7d1968e242f266881b21a781848842870ae9f825613913e22c7765b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_upgrade_aquatic_chiseled_driftwood_planks_from_planks.json"
 hash = "7cdf40416e08d852c6066f5e32e1e234475e223d2a560d20521853d4fbb10832"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_upgrade_aquatic_chiseled_driftwood_planks_to_planks.json"
+hash = "e3439a72da73dcf6e54c8cfedc85ae62031444a22c7cb3122c80f326a56e9741"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_upgrade_aquatic_driftwood_boards_to_planks.json"
+hash = "6fc57f7bc7738909d619d94a4df8d447e168ffd2b0666f5e1d9a158fc732db3d"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_upgrade_aquatic_driftwood_pillar_from_logs.json"
@@ -13697,12 +14073,24 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "87875d7963d3b6ec01744af737c1bd5520aea1a53e783fc7d8b1756261122562"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_upgrade_aquatic_driftwood_pillar_to_planks.json"
+hash = "e9bca1faccb3c789ca217f5aa8f68e56cce84e3f60ec244a1c46a00f2886cc73"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_upgrade_aquatic_driftwood_tiles_from_logs.json"
 hash = "2f4106e622b1dd0b96491efb37ad42ef771e289651a8de06b857b797d13fafd0"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_upgrade_aquatic_driftwood_tiles_from_planks.json"
 hash = "3fbf96d93ab521de878fa11cf600e95237bebb53f37431eabc6b0b74b6c33323"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/everycomp_mm_upgrade_aquatic_driftwood_tiles_to_planks.json"
+hash = "73acc8e5f9c43f71d1510129fe1c12a338c6afdc3618a23e8061c6517bd59f5f"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_acacia_boards_to_planks.json"
+hash = "014643ce8d6268449712672902bb4c17fa8030c773678e296f306332da4bd8c6"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_acacia_pillar_from_logs.json"
@@ -13713,12 +14101,24 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "01eb4da32ff5d13e615877d54c171772ed53b7f860bd5f59ca76d3904f0b6e31"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_acacia_pillar_to_planks.json"
+hash = "eaab3d18e72801c9b367077d83ea6dcf1ff5de2458e79c3fbbeca75bbc2a314d"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_acacia_tiles_from_logs.json"
 hash = "3c686ec6f44cd61844ca1b3533314f627303c6aa435662bb1c868e2617b7e8a8"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_acacia_tiles_from_planks.json"
 hash = "43d1351e90ba187bda4426de451b336f53becebd05898c552bf424e094cef43b"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_acacia_tiles_to_planks.json"
+hash = "b79ef4abf370b20fce7e6ffee2c83a0a17c261daaa67c275822f9bb096f5ef52"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_birch_boards_to_planks.json"
+hash = "2de79f3a258ae7e6121ed370b0cb3b517b45e082e688b99d7c387e97874a2045"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_birch_pillar_from_logs.json"
@@ -13729,12 +14129,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "1404524b1fe57eb72ad7ebc123fd1bbaac4686823f6ac54a238a3457e24f8ef5"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_birch_pillar_to_planks.json"
+hash = "a7eb1e06baff4caa7a3e977d83bd7be6dff7d0648a1c056fd256099f7d114094"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_birch_tiles_from_logs.json"
 hash = "94d0dcb70f9cbc970fa86bab883287416691bb39af8b6a74bd36ec309c031bcb"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_birch_tiles_from_planks.json"
 hash = "d40893438afc9f511925d57325a9e5da7f9930f1d04b14b3129ce672d854780b"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_birch_tiles_to_planks.json"
+hash = "7504bda22675ed520a3dfd7959b6bc6c0d85ac3bef7780d4d7350fb2f745a873"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_acacia_planks_from_logs.json"
@@ -13745,12 +14153,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "bf782c27955aa68368f8bd416404d55839a74b029de72198025ae5d0c2dd4664"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_acacia_planks_to_planks.json"
+hash = "4c15b9cf4ba305cbde7d86f34d896a4cd3742a7b14e6e200989ba8b92ef39915"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_birch_planks_from_logs.json"
 hash = "86bfed1dda425dbe4a5392b55425246e28a4bc9178d9d060c5a3bdb08d39276a"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_birch_planks_from_planks.json"
 hash = "719da5eff762bd2e666c70f03967ab028596bca517806207fa66ef8a13d50466"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_birch_planks_to_planks.json"
+hash = "015dade3eb3ec4a0acad823f96391446d6da8216ad26a0f58914140fe341ef7c"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_crimson_planks_from_logs.json"
@@ -13761,12 +14177,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "4c16ef65cc99c98cade26b61295e2431c1141c57fa6494099c6f050eeb258d82"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_crimson_planks_to_planks.json"
+hash = "95a0ead8dc0e3717c209dc5727b53c5a3bd15aded249a76462889723321138a8"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_dark_oak_planks_from_logs.json"
 hash = "c78b5eb11583219e353f18f3059c1807b6240214c99ff122db883d93ecef41a1"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_dark_oak_planks_from_planks.json"
 hash = "6eb7716b05bb68fd490a730e2a16d130c603079f92e134da95c7e78953d54339"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_dark_oak_planks_to_planks.json"
+hash = "0b0ee295c58d5138402741eeebd2ed6a9616226572a40af3b3db66b5ad44d1f9"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_jungle_planks_from_logs.json"
@@ -13777,12 +14201,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "803f28e0a2b058f854f99dd5ba4f3f6ed2cf768123dfb2df574eff38b3e8e45b"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_jungle_planks_to_planks.json"
+hash = "abe269ab3201540a6ab9ea047d3e05050840c6eec4b33ec7536125bca313846f"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_mangrove_planks_from_logs.json"
 hash = "845fc715b626195884cfa361cbca6bdb0b952657cf490d666852e845e4375333"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_mangrove_planks_from_planks.json"
 hash = "dcec58d1fc743a6ffe26ce98544fae0ead37a5046f1a02506c57e23b864a5a1b"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_mangrove_planks_to_planks.json"
+hash = "17c6938ac7ebb19fbc2cc275f24d538b9b35eadef7516521671f2cd7a74bc9d3"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_oak_planks_from_logs.json"
@@ -13793,12 +14225,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "770adc88ea3af6ea9cd0e6938439f1e3bd8469cf80dcc3deb2fa8854c299df87"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_oak_planks_to_planks.json"
+hash = "4e47fd8800b0f1b600568930929c313071cbc75f7527f62099a626f8bd0e18da"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_spruce_planks_from_logs.json"
 hash = "00a4372d1e65522fd04c4b64fe24645c39235811fffca1b5ac0c2ca7285204d7"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_spruce_planks_from_planks.json"
 hash = "6fcb0656236fb386466549a52d50acf182190b3a4dd5fc1a00cd2fd916f5e0ec"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_spruce_planks_to_planks.json"
+hash = "e8f9e49bf7d3de0e4972c1494636b9e84e03c578e9eafeb54c7b17b6ebaf193c"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_warped_planks_from_logs.json"
@@ -13809,12 +14249,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "3ca45d9ac666a07bb6409ae96fc41d7eb1018beb2a93e842e5081496a0a635f3"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_carved_warped_planks_to_planks.json"
+hash = "137a596bd2b3cc3424114664cbd12ab1256dc3a949223b0497e47a0db3b7e889"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_acacia_planks_from_logs.json"
 hash = "eaf557ec9f96dc0e6cfd4cc79ee2fb3510388c05c29fcaad930553ea52162291"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_acacia_planks_from_planks.json"
 hash = "bdeddd2a79aca8a7696589c87aa94ab9705a132b547bd02d5cdba4ceb1683c30"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_acacia_planks_to_planks.json"
+hash = "acb6cf334f2153b67eeb842d874f699f2d52931265716c70bad4fc1d9b6cc4a0"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_birch_planks_from_logs.json"
@@ -13825,12 +14273,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "eaee60806aa134636534666b082651277c7997d3ba429f939f80fa0627509c8c"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_birch_planks_to_planks.json"
+hash = "82a2b3db0cfe3f6352184965f51d69dc6b6124f2fee7c6b2d72df316bf2b3a3a"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_crimson_planks_from_logs.json"
 hash = "98f6978b22e1c40554205cd95a826bb24927ad374eaeeedba547dfc1152a810e"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_crimson_planks_from_planks.json"
 hash = "dea4f300dc447a6f1a66bbe67525e370450de82304970fa9c410565717786ff4"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_crimson_planks_to_planks.json"
+hash = "4167fe7753e7d15a82238d99669137ff8a7e43d3bff63815513220e3be569241"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_dark_oak_planks_from_logs.json"
@@ -13841,12 +14297,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "44e097f77cab6bf4927a756d9da3090de07a8e39f5f59e7e58e5a8b06ba1b855"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_dark_oak_planks_to_planks.json"
+hash = "1cd35f52c5435b530c567dc3047d4e1b0ea87d78b38515ce3bb705aaf0a68881"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_jungle_planks_from_logs.json"
 hash = "d53b8dd36179020b44ccb1b13b97568d1d003c2cbbdc888b9f7e822f386584c9"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_jungle_planks_from_planks.json"
 hash = "23a21ef2930a0215dac54e72c32ea6afb6573f59f97870d629e2dbdb578b98c4"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_jungle_planks_to_planks.json"
+hash = "d4764cf69b0cf05477970d95a275aa1e6298b91d3dfc667d93af702de3af2a31"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_mangrove_planks_from_logs.json"
@@ -13857,12 +14321,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "b3c993555671746ccac34c5ac121439e29c7ded7c4201cde0958702843eb87f9"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_mangrove_planks_to_planks.json"
+hash = "aa8b7aacac35785a30680a1f59cb2cf489ab5327b50af488b6350b16b14118e7"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_oak_planks_from_logs.json"
 hash = "0628094b1b9986cdb5d333ef85a67068747d5b0688145479984499268f602f90"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_oak_planks_from_planks.json"
 hash = "835953062c3cc19b650db49ff8b5bf9c1ecdd37de874c9cc90f90a833def899c"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_oak_planks_to_planks.json"
+hash = "39b89e3b24d2966968732082630a14a6a176be5b08784030e6dc1bc95546ee61"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_spruce_planks_from_logs.json"
@@ -13873,12 +14345,24 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "2aa69fb92728b09e3b2467e55624cd01a1cf02ff25979361c5d61a01dfe67ef2"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_spruce_planks_to_planks.json"
+hash = "dc395f500b32d331522cfd4cd58312f431936b7237e4dcaa70891eddd2af7b42"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_warped_planks_from_logs.json"
 hash = "cde145190fe38b6a260f0331204692e311d469d8ec755f7c4f85b4815614a430"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_warped_planks_from_planks.json"
 hash = "d1cbb45d3bbb53921ba973f94998b724115ac1aec9c10fa61116ed6d92a777c4"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_chiseled_warped_planks_to_planks.json"
+hash = "45f1b9c64853ddce9ed668100772771c27a716e81fccf3a149255eaa3bebd8e8"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_crimson_boards_to_planks.json"
+hash = "65580d3df8d78eb26d6acbd00c9798635b517e91649dcd07b9a9b12d448fa165"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_crimson_pillar_from_logs.json"
@@ -13889,12 +14373,24 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "e8f090f9a62bfb1a7470fc4d2a19ebee4b04aa3f894f4a7ff90fa3de1117786c"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_crimson_pillar_to_planks.json"
+hash = "6f979e34c642dd752bd799c789b23d6eea0d8abecaa77cf98353b1917c8bbf68"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_crimson_tiles_from_logs.json"
 hash = "c0402b684ea3bdb650849c37291eeaf0758f366ee4ab61c03d8c5c1c5b6f60f5"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_crimson_tiles_from_planks.json"
 hash = "974ff5f192032f0ac6dbc15bc09b70c5a52f6275dc5517e3d0e86dac92a5f1ee"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_crimson_tiles_to_planks.json"
+hash = "ca69b0ce01c0821a99da756ad8555f059480f6c9d9c97a75616f23318686bd75"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_dark_oak_boards_to_planks.json"
+hash = "3738f194ef531ba796d88ff5a4b148662859da45cdac7db06ec5b4bbbd78a45d"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_dark_oak_pillar_from_logs.json"
@@ -13905,12 +14401,24 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "1532911eba7a1906f9096f6c2412d9c6d5798a8f1970ec32656ffad078684b5b"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_dark_oak_pillar_to_planks.json"
+hash = "3936729b2ec219364e45f4cb0ff7f6fd12126443ae1ced7262ecc2a7940c1e77"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_dark_oak_tiles_from_logs.json"
 hash = "2278931f94863d0639df6263bbf62c5e7888fb889ae61f5080bde8b5ba66f0ef"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_dark_oak_tiles_from_planks.json"
 hash = "e133424d165244ceaef8486e7ee13df3b5afb9eb89f3cc5865e6671db5b538f7"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_dark_oak_tiles_to_planks.json"
+hash = "4f2777ac6780553ea6227a448aa37ff21bc34c899543e2f59e3e8e36294c5f08"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_jungle_boards_to_planks.json"
+hash = "71753c812d6e74bdb4fae4bc5fa1bd584d7489f8905397cdb65a92e84f264982"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_jungle_pillar_from_logs.json"
@@ -13921,12 +14429,24 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "10f8ccc083680c57731cdedf9110008544d61fd116da6bfe97331505862c18c6"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_jungle_pillar_to_planks.json"
+hash = "8d15d7f00aae63dd5b0cd5ff04f3f5716afe2f96eacefa9ede16935697dc1b2c"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_jungle_tiles_from_logs.json"
 hash = "7319ace00dbe74c0635d7cde07f035a8ec83950723fd2eb3bf81cb2dde9040f8"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_jungle_tiles_from_planks.json"
 hash = "46747fba63a83ce9b77969ec4fcc300be8281a7ef7a1577e4388593046604ed5"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_jungle_tiles_to_planks.json"
+hash = "0f4435bf28c7c54b3c4ce78c4f1fdadc95e3e8d8440dbeb59d12396cb60182db"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_mangrove_boards_to_planks.json"
+hash = "55e90a0079fe21249cb6da25ca984bbd83a106642a43a771f74cf1fc53d4a463"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_mangrove_pillar_from_logs.json"
@@ -13937,12 +14457,24 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "e7d30c8cd0a60ca639082f97bbf52c18142a0b16bf87f6d3d35f67a2499c6288"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_mangrove_pillar_to_planks.json"
+hash = "e2af2f595545d7ab0f92fd8a3e03f86b8dce0871c873c25cb9328362e1ca0916"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_mangrove_tiles_from_logs.json"
 hash = "116f99a90b8c20ba569c49277f41af315f30b7ebdb5146c501b839acb6b6e5fd"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_mangrove_tiles_from_planks.json"
 hash = "b543b45162b397ed74444d48a1710e9f485088dc71174f6c9b0e77772259a90b"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_mangrove_tiles_to_planks.json"
+hash = "78f6113c5c3443944b1d86ecd39eef5b73b67934c114082d3db3e7436e3b2b63"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_oak_boards_to_planks.json"
+hash = "67dead09fc3b10ffa9e30612f06c3cc8b3a744441eaae11cbe63fd2271c163aa"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_oak_pillar_from_logs.json"
@@ -13953,12 +14485,24 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "161ccdd2f8441b12d55047cbdbca37c0cc85c16b668256ec2c72bc28cbce73f2"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_oak_pillar_to_planks.json"
+hash = "f20f7e98b00ca79e3387ab72dc27302694f749b18a6d1814cc5fcbdb5b5c1b69"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_oak_tiles_from_logs.json"
 hash = "7b50ad58da66599b336b70efa1b80b5ffe8bca1d169f73bf53132cbcd53b49fc"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_oak_tiles_from_planks.json"
 hash = "e25d70a3c85a60b873a80d2ddf38aa3c4daab21e62acf0c96596bd5a5749a82c"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_oak_tiles_to_planks.json"
+hash = "037cbd5ae3be20326560ad0748b608aeb8e30aadc566d192ffce1b348a367fe5"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_spruce_boards_to_planks.json"
+hash = "47746b068f682eaa53586c27282522df87398573b5f359a8a2e15b44e05f9da5"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_spruce_pillar_from_logs.json"
@@ -13969,12 +14513,24 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "662f646f4c36b7afe80c9c4d68c12af4a168220b3626629b83debbfc673cc7d4"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_spruce_pillar_to_planks.json"
+hash = "f4b4191d7b7a990960dc40b0a4f8c414cefc3113bff2cdc322f7462ea1bff1a0"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_spruce_tiles_from_logs.json"
 hash = "73b00750df1fca934e727bfacd7b25e493c2b7991697a091e77b93985827bbf3"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_spruce_tiles_from_planks.json"
 hash = "4a21b87b1040d3c27e5fb50e30f67cb1b8d953d2994d596bc58bef9ca9b49f09"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_spruce_tiles_to_planks.json"
+hash = "ccc1f79a6289d443535e95775cfe0d1ca58259e418d8fcbfcf070607aa43847c"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_warped_boards_to_planks.json"
+hash = "d72312f0d19fa744ffdb621f0eb10a44a3d0fa13356a2de043d6ff6bdf8b2968"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_warped_pillar_from_logs.json"
@@ -13985,12 +14541,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "cbb9dba01d1e7fc1dbf0a8404f95ce697430d18742ce912d5ecc59f66f82b974"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_warped_pillar_to_planks.json"
+hash = "cfc429e1ef24702a5799b5658814725562d978bea8e0c90f52e0953e9e6440d0"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_warped_tiles_from_logs.json"
 hash = "3d36b19f93a4159bd4e1f00954338ce7a01d5d8ec70dbb1d82405f341ac3c077"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_warped_tiles_from_planks.json"
 hash = "8660d2e4ee4837b6561e17e7f7ef35e8a55fcd9f3079c971365c4a72f60e5bc6"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/modest_masonry/modestmasonry_warped_tiles_to_planks.json"
+hash = "77dc41108a40124c68f4e1418086851ffa4d834873f62e1b987141c28a1671c9"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/pale_oak_pressure_plate_from_logs.json"
@@ -18897,6 +19461,10 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/block/pic
 hash = "522d493da24276081d005e4739e7d4d405fb39685ceab94dadaf8886d211eda8"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/block/sword_harvestable.json"
+hash = "b570a15875f7c640ec6fa3c41f67b8cb12e65718a0c714c1341b6de2cce8aca3"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/entity_type/allowed_in_restricted_biomes.json"
 hash = "0c615d27d6e7932dab70603593b0d4b2098f06e605c17c7e8549a677ec84ef94"
 
@@ -19050,7 +19618,7 @@ hash = "ef68fa6b347c168e3f51ac2deed08b0b7e9f283bce97ede5616d72b0e7d58acd"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/worldgen/structure/disabled.json"
-hash = "7a547d93661002e1068fa328cf1c1301a57da4c3101dc4831292dc353cf05699"
+hash = "a28dcd706b401b4838a0e49e71b11aef0f7ceedaa8b6aef7fde8abff8b7271ea"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/worldgen/structure/wildfire_spawns.json"
@@ -19070,7 +19638,7 @@ hash = "2870a7166597e088f20649943fde9c7d84b3d620a7bcbb6c24659a3422b46179"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/worldgen/structure/woodworks_chests/crimson.json"
-hash = "aeabc16a8a3b2354ee68446a42293a7f7ee11f5035cda2ff37b28baad1082ed1"
+hash = "5919cf9104d442b7e6128a1b3c4470a61763facd04b5db4fa298da7a09b5c0d3"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/worldgen/structure/woodworks_chests/dark_oak.json"
@@ -19078,15 +19646,15 @@ hash = "51a6012e6362f99e0530b418b1353aff7c866b1f324c3d7451c73c484d2216f4"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/worldgen/structure/woodworks_chests/jungle.json"
-hash = "776257bb853263b9cd2c54ba4a4bce785f8e6530a3f50794eaf9299af32ad3b1"
+hash = "8cffed7249359b58ead755d40cdbdb925bb459ba99895ee74773260e244a930c"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/worldgen/structure/woodworks_chests/mangrove.json"
-hash = "34e91ef921ef3cdfdd68108f15996adcdf3caa7746549c92fac17d73f2e5e980"
+hash = "42615e945388b8940dc42eb89ccc6073d09947662460eb59483f88f951cdcd4d"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/worldgen/structure/woodworks_chests/oak.json"
-hash = "c064d2420aa5ac8e2b236274f69c52b572e98ab2526d3c78e62a167273a2bc06"
+hash = "05b3afb0ac4398acac2e28121edb2b8ec77b321613142fe8b0703200a434b990"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/worldgen/structure/woodworks_chests/spruce.json"
@@ -19094,7 +19662,7 @@ hash = "e3c1e587d70a4d0aaf96ffb2b613bf92f54988080fc636bf48d4ef6bb080eb0e"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/worldgen/structure/woodworks_chests/warped.json"
-hash = "fcaf88a9e714aa1a907f337be59790f1ef825b39b612b4e0fa98c1dc245589d4"
+hash = "5bc83aa51eee1614e2617a457d44a522f9988028d590cb8a8e314b063c115786"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/worldgen/biome/abyss.json"
@@ -19874,11 +20442,11 @@ hash = "115bd6eda6ee2dc930054904e57bbd43dd8c4d4e4756b6c2952d7786d3ebd040"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/tide/loot_table/chests/crates/deep.json"
-hash = "9739a2198a2676fe1909c051c1c40b66bfcb2c758956a6baf2d78e26898abf39"
+hash = "e690b88cf2c44e35075f7f3654148e695357ece3c6423b005541a7f08e64f468"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/tide/loot_table/chests/crates/nether.json"
-hash = "7bf6a91eda7070b352867401c235581803cd7549784d26ac947f155f2dfb90cf"
+hash = "4371a4310cb99adaa4a7a684b78249bbda57c2ed79ed0e8e50e350f4ec34726f"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/tide/loot_table/chests/fishing_boat.json"
@@ -19890,7 +20458,7 @@ hash = "8617b811d2611ab4ad7eea2f680b349a8010970fe4bd7ece05b7202741d88850"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/tide/loot_table/gameplay/fishing/treasure_underground.json"
-hash = "3d85cd83231e3285a89e27dc6025c98e635a1bd4eddb861c293020322db362e8"
+hash = "e5931c19fdb4a48f83da68b412af21d5c78a6a8f1882de0730b177f2c1fe3744"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/tide/recipe/bobbers/duck_bobber.json"
@@ -20410,7 +20978,7 @@ hash = "600d882d92418966d5d72d0c460119212cc2a08e12e212bdde972e3f7dfdd6dc"
 
 [[files]]
 file = "config/recreative/remove_tabs.json"
-hash = "2f09edcf9669f06bdf3a057e31dc161a36c96de7310df80edee5c44b71e1b9db"
+hash = "45d36202a15b0903468055a199ad69ad40d005b283f3e7064af5b096fcb66619"
 
 [[files]]
 file = "config/recreative/tab_icons.json"
@@ -20418,7 +20986,7 @@ hash = "2edbf62b60165a7ebbea68d5babc9b1991c73ece3e00c57832d6e99529ed69ef"
 
 [[files]]
 file = "config/recreative/tab_layout.json"
-hash = "ecf06b6e5f487cf28f998528670781cf646d6e439ebc95c523951c0c76ae387e"
+hash = "98e6f55ec34368a5f58fa935f58d544e6f9ddbc1a81ec31bcb0e67969e80c02e"
 
 [[files]]
 file = "config/recreative/tab_order.json"
@@ -20890,7 +21458,7 @@ hash = "77e8f475a77e418656a0bd0d69232f5873d8f30bdaa4352a30cc7608a962741d"
 
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/adventure/all_dungeons.json"
-hash = "ff932c40f9f12c652d5f3e988f7b78a3953ba20cd6eb61320bed1e478d008f98"
+hash = "2c656d12468ad759f0e4e2234956bc86a9594496a0864b33c7840be275af865b"
 
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/adventure/all_trims.json"
@@ -20970,7 +21538,7 @@ hash = "8f0928c9deb677b0823591e7e34c9cfcd3e1b7971c452ff8ab310a8f73c0f3bc"
 
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/adventure/dungeon.json"
-hash = "8ccd922f9930b97fb06765f91ba0d9ad5acd5184442e06508e1c67522f46ba38"
+hash = "c516b1ce088e0e43833cce8e1c8ee9abe26aee6f6f62fc8d1a0b910576bb451b"
 
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/adventure/exposure.json"
@@ -20987,6 +21555,10 @@ hash = "dd82990cc3f4eb560ce00d0469201d1027c4598762a5ae5df9df9981e34c717f"
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/adventure/forgotten_hat.json"
 hash = "da69015f1b97774d39d98c075170926db70b75adb1b65f119fa4f6bf6cde9137"
+
+[[files]]
+file = "config/reliable_advancements_edits/data/spicedcider/advancement/adventure/full_strength.json"
+hash = "1832418e107d4f8bc2f34849c75a11ba4a42ad44f3d16929e81d037ac0118b8e"
 
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/adventure/glider.json"
@@ -21174,7 +21746,7 @@ hash = "767ca205663c4310ba30f6eb43b0ae74255f35fc8e899b1a8f28029128da969e"
 
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/husbandry/crop_rotation.json"
-hash = "5485f3793dfe1aca0dde7e2d8f61d9b7bfebd1716cfb59c3b048f25ee6dfad69"
+hash = "388b717b6b01c8722e76b494a9184b0816322a0b35062489c63791611f16e78a"
 
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/husbandry/crossfaded.json"
@@ -21334,7 +21906,7 @@ hash = "a1344a8a3c5a9f52d907a52921ea47b7f147befbe49a308ea4d964236bd44b5b"
 
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/husbandry/tall_tomato.json"
-hash = "c46c4b07b44b162ce3b3c15113e6f3a319ff0566abf4deb54e77e2f7c5aaa6a1"
+hash = "d9dc549e3d5ae0ffc6d2d1310634d5979feb353131e21cc5d08a3e0d965d8158"
 
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/husbandry/tallow.json"
@@ -22086,7 +22658,7 @@ hash = "400f5879985ffb784f88fdf883faa9178142e85c28c1dddf9a0fc1ec37deb3e2"
 
 [[files]]
 file = "config/reliable_advancements_edits/tabs.json"
-hash = "00ddabedaf5c578a977f48db572b8d9d2927c7d563e17d9f77296917ca12d797"
+hash = "f2c9b0d5722e063c3a7c32663f790c6ef358338a1c42c280a3a811d5422edecd"
 
 [[files]]
 file = "config/reliable_advancements_layout.json"
@@ -22142,7 +22714,7 @@ hash = "056ce7f55473ecb4b012ee30ecd51a1cb210743d8b83e9a858f3a4bb09c6019e"
 
 [[files]]
 file = "config/reliable_recipes/duplicates.json"
-hash = "f500695207e9261695ba8d23dfe4e50a404dcab9897deb35ec306ea502e986ad"
+hash = "cd14839fb2d00b06d6f8194cbd3427afed28358ccbafafa6b613908df1ba24eb"
 
 [[files]]
 file = "config/reliable_recipes/dyes.json"
@@ -22178,7 +22750,7 @@ hash = "da7db165cb39f8bc33ba4dc2c62da64a3f79420b48d850d1d7b28b7a483e17a5"
 
 [[files]]
 file = "config/reliable_recipes/merged_item_leftovers.json"
-hash = "87526c70c9fbbb793dfb10a28044cc247b9f56da11cc79e37f374060bfb91b54"
+hash = "d64ef2b2396e7ea16ad1279eb4db809f6a55b3e0394c2ca0483c04b8170d1d48"
 
 [[files]]
 file = "config/reliable_recipes/missing_results.json"
@@ -22218,7 +22790,7 @@ hash = "345f028c90addbcf3a4778c2325656ce0e64498093b4fe8ea198dfd45ccc16aa"
 
 [[files]]
 file = "config/reliable_recipes/spelunkery_create_overrides.json"
-hash = "96ae89d7d5abd727a5fb76afc5266577630aa158d869fe8a372b3459d7b2bf7d"
+hash = "0444e3ddde8d032600ea4d59f9a64638238d151a60e0f6806177a157d5c4c9fb"
 
 [[files]]
 file = "config/reliable_recipes/stone_crafting.json"
@@ -22305,6 +22877,10 @@ file = "config/reliable_remover/mods/blockbox.json"
 hash = "57248bc4751020dc5980efbd83838560fa074132bd71634d80a91f9b23ac9987"
 
 [[files]]
+file = "config/reliable_remover/mods/boatload.json"
+hash = "bd3338c1d3194350fc0a9f763615394747e9e3e7dfd56d78b7067b43db35fa21"
+
+[[files]]
 file = "config/reliable_remover/mods/bountifulfares.json"
 hash = "31d555f11da8a9bab7fcb93269e102c751936b169fad1fcb70d41f6a43baf9dd"
 
@@ -22315,10 +22891,6 @@ hash = "c91eb68717d4779f360abb5acd59d33972cb557681b924219badd2f5dc0795f3"
 [[files]]
 file = "config/reliable_remover/mods/caverns_and_chasms.json"
 hash = "7dfc4c16ced9373363b7e099e332ef62ff0045b52557fbc31b74940685330652"
-
-[[files]]
-file = "config/reliable_remover/mods/chimes.json"
-hash = "8f3550cb64afe617bdb266e676ab0e0d98f6abf8ea14293620fedf8e1a27ce6d"
 
 [[files]]
 file = "config/reliable_remover/mods/clayworks.json"
@@ -22379,6 +22951,10 @@ hash = "e00133c0e52c4066e9e0c49201379883f115349aa5c680270840dd8d6f9f14af"
 [[files]]
 file = "config/reliable_remover/mods/infernalexp.json"
 hash = "206618e23d6228186098c6c0b52a3e0f4ac2a63dccf2daf4867dc19874623209"
+
+[[files]]
+file = "config/reliable_remover/mods/lootr.json"
+hash = "1af6bad5e745370dcdf9cb55915f52e59635e16188261542eb54d275eaebb571"
 
 [[files]]
 file = "config/reliable_remover/mods/manual_labour.json"
@@ -22442,7 +23018,7 @@ hash = "bbbe2df69f6ce8d7613e91a2327e6e0612a61f68ad07f451905a57e0e3fcd76b"
 
 [[files]]
 file = "config/reliable_remover/mods/nova_structures.json"
-hash = "36bc292cda1801c0ba7f1a29312c3259708f9ebdeee9642c9bbcd8188a2f3529"
+hash = "9bf47544f93bf747dd824463170e7bc30b3085a1fa117de0910244ddb6c89925"
 
 [[files]]
 file = "config/reliable_remover/mods/piglinproliferation.json"
@@ -22450,7 +23026,7 @@ hash = "6c6832897ffa132bc8c6e83d4440204e0738e3c8321ec2a898c04fa053b60630"
 
 [[files]]
 file = "config/reliable_remover/mods/quark.json"
-hash = "675d0df1694970e2656f750bf4de8ba731d33f5c0e2291dfcfd7271d0c7993bb"
+hash = "f8a8d3f685d8d9422bd634a2e5597d3f80ea371013e9b5f113e8369bbc062d80"
 
 [[files]]
 file = "config/reliable_remover/mods/redomesticate.json"
@@ -22490,7 +23066,7 @@ hash = "636c92c18bc5826f8cc9f838ed5ea3fd8e43ccc048c036e6c8230f212becff31"
 
 [[files]]
 file = "config/reliable_remover/mods/supplementaries.json"
-hash = "a48943d83657c60a2c61a0c82fae485180d6ad9d7d04e6e394e5a21fb6d0cb61"
+hash = "33d30abaa772bcdcf85817c816b479862dc848218cd236f164c1de2b8b6d2006"
 
 [[files]]
 file = "config/reliable_remover/mods/suppsquared.json"
@@ -22574,7 +23150,7 @@ hash = "d2cd72e88fcbe330cb55fd0527b0a8b84967723457cada4f6034f02258c391c5"
 
 [[files]]
 file = "config/reliable_replacer/mods/minecraft.json"
-hash = "cbb2a3c3a595c63875074dad5e5650044a1d44d26ae2e9101d262d6a79434821"
+hash = "0f465a3225d9027c08ac0467ed2515560fd54eb9b8ed009b3be029eeeed730cb"
 
 [[files]]
 file = "config/reliable_replacer/mods/mynethersdelight.json"
@@ -22582,7 +23158,7 @@ hash = "c37e5a44cb618d869df34d5cc491fc6e7aa4256ef6ebabf0c2097ec800821104"
 
 [[files]]
 file = "config/reliable_replacer/mods/neapolitan.json"
-hash = "9efadb814b805b19198586c3903124a35f1818498f1742092e7f8e425aafa793"
+hash = "8e0d916a213e7164f2915502d81aea8d123bc1a27ea905e8e4c88fb60c46fcba"
 
 [[files]]
 file = "config/reliable_replacer/mods/nomansland.json"
@@ -22638,7 +23214,7 @@ hash = "886be125f8b05c6a31deb47417754c8e29327611fe42fb011a6d48cfe4f8899c"
 
 [[files]]
 file = "config/remi/stack_groups/another_furniture_tables.json"
-hash = "e264dd8f105af92b039478f573a535a9f77686b79c690fca02d558f1530f5483"
+hash = "99d1783bd60af0f910588f82616fe52280deccafae125f8ed7221b096cb4a4ff"
 
 [[files]]
 file = "config/remi/stack_groups/armor_boots.json"
@@ -23106,7 +23682,7 @@ hash = "929cb001fe3fdac9f7e7aedba2dec3f3830b7037af66f1bbe4737558aa537739"
 
 [[files]]
 file = "config/remi/stack_groups/food_pizza_slices.json"
-hash = "f0d97ef90e457d2bf73f004f3b8664ffe152b0d672ab0149a2972d75d28c74a6"
+hash = "30367394afa3bb7c7f4d3cd23c162d018be5fc3535695e03ed52ae3f34262a27"
 
 [[files]]
 file = "config/remi/stack_groups/food_pizzas.json"
@@ -23221,6 +23797,10 @@ file = "config/remi/stack_groups/nml_fish_barrels.json"
 hash = "d86997f12d3057359d15ed33abffa4b6e792f23f32673cac4cf34166ae610891"
 
 [[files]]
+file = "config/remi/stack_groups/pathfinders_quills.json"
+hash = "02c3a0461bb089accdad7ae1c6a48c50ae3e503d261d1c2d87133f4b815cf588"
+
+[[files]]
 file = "config/remi/stack_groups/pyres.json"
 hash = "f3535f75bb08bcef4834dd0147a5b4a11f68d4ae744ca14e380edd5bf71e14c7"
 
@@ -23326,83 +23906,83 @@ hash = "e7855436bf1ef23be7829b8bc29cba7c36d7f9b8f9b5242ed3d161fe0a9714d0"
 
 [[files]]
 file = "config/remi/stack_groups/stone_andesite.json"
-hash = "5cd58d5d472dbe06556bd0e9adfdf1a1aa53cabbd624e9a83658d981962fe29a"
+hash = "6771806084c273447ba8f8f1320495f5f835f9d304b7d2ce9b8cf4d7d17dac2d"
 
 [[files]]
 file = "config/remi/stack_groups/stone_basalt.json"
-hash = "2626007e5cfa94cf6f2fa4e0b6ef8d32bd5a480a6bfb6b31f66f763b5af8d3a6"
+hash = "5ff49fc5d3d6fb37f829d322f38ced37174107b0457140e5e564a6b2b15cea17"
 
 [[files]]
 file = "config/remi/stack_groups/stone_blackstone.json"
-hash = "51e01787006fc1691dc082f835de79f830e8a6c3ce017fc9e04d3291da0ac031"
+hash = "1c06838aa218f7f4702911440bd84fa0c526c55a538bc1ad09e4074e41444732"
 
 [[files]]
 file = "config/remi/stack_groups/stone_calcite.json"
-hash = "e827d2e4c47467fbe4b78d6a0d7a4cf111d8db5d5be2b45ff6792dbc0074a9c3"
+hash = "dfb8080860d37fd96e46f738929a84888aaf53aba37efb87e9e93a5717c27bd1"
 
 [[files]]
 file = "config/remi/stack_groups/stone_deepslate.json"
-hash = "a243eb7a38b4b0bbc57a08d284e6b195ef6fcca7b39f7aaedf4027d7abb3e72a"
+hash = "902e0a0577e1565961ec6253a16b6e915a7aa7a15f5171d58984d5f8a3d4e665"
 
 [[files]]
 file = "config/remi/stack_groups/stone_dimstone.json"
-hash = "9f37f51514f0066cb68f5a2bb4247a96e20efdaef92010127ebc7f24c99291d7"
+hash = "cd6d2642148992d371e298cd633a9bcef641cf7b6ca0a861bfd7c4ce4bffaaea"
 
 [[files]]
 file = "config/remi/stack_groups/stone_diorite.json"
-hash = "e6c6894658929ff4afba6c522bcd6e3e5dc219c494064b372f76d57bbca4e7ca"
+hash = "47dbfd8e921ac5654dfa118423e32ca0c3e7044fe769036ea86ec8bbe8438d40"
 
 [[files]]
 file = "config/remi/stack_groups/stone_dripstone.json"
-hash = "8d04ceea7b11ee01a037c65d77af74ad6591f85057b176cf1ecc65ca9b299093"
+hash = "b648310eab1890705cfd48622072f60481ed1a0ed67fbb2735c76507c14c35bc"
 
 [[files]]
 file = "config/remi/stack_groups/stone_dullstone.json"
-hash = "87a2d4252d8470742c329244ebbd52d2217b75eb68a7df1d6c02c65392b2e00e"
+hash = "0ddb837e7659fb85d0841468dfeb3316b258df186dec20222281164ac99251da"
 
 [[files]]
 file = "config/remi/stack_groups/stone_granite.json"
-hash = "ca5d3a5cb2dcdb560894c863e6592dfbd07cfde9b759f7f3988c508393c3fc9f"
+hash = "d17ca8be2337e399addd10e1e38a88eb93273ff02471f480c358a700bcd00ccb"
 
 [[files]]
 file = "config/remi/stack_groups/stone_jasper.json"
-hash = "02a1cc3acac5048968aadbf9f868ebb6309f0d387b74c99c4ba892c48adeaed3"
+hash = "a1c17a867cc186cd91acbf3e65ba2fb2860fffafa3c0772d95f0b402ca329dc6"
 
 [[files]]
 file = "config/remi/stack_groups/stone_limestone.json"
-hash = "f5d9809f006ae5f831309c0d2b4aa465e570b510caf133702909d648e2a03ac9"
+hash = "2bf1c621c147b8403f541e301216023ded4794e11d01ccb962ec1e8b6a2adc91"
 
 [[files]]
 file = "config/remi/stack_groups/stone_netherrack.json"
-hash = "7fffb52a2b9b99ecb4072e41348208236615227cd963741dcd8dfb5b3cf61b18"
+hash = "36d6778ee79f6dc0ae63c8840aa17e7f09cae3c1c5b11e48c30a005444442502"
 
 [[files]]
 file = "config/remi/stack_groups/stone_permafrost.json"
-hash = "2abec1b8ca83d877620e2f11a2544abbf9c464ebf07e8dd240cd43708223a23e"
+hash = "8580bc3578eeafe3d2f2716c1f26c49b9a19f2cc9ea7e607ae53ececdb49b0a0"
 
 [[files]]
 file = "config/remi/stack_groups/stone_shale.json"
-hash = "bac37e5a9da3451928882d86c09838b8f35fa46b4a6d25b0fc30d230a75cb26b"
+hash = "3a7de05a400c097573da0bb460c06bfb345b45d6e59926a60f8f04653022ae24"
 
 [[files]]
 file = "config/remi/stack_groups/stone_siltstone.json"
-hash = "0bbc36588aa8224ca88723381ecabbe8690afde953d4db4da8c9fcdc845a2f82"
+hash = "2e7f6546c1cf98cdd53cbd9b203327f2aaa5fd09150931aa57b94941c9052e37"
 
 [[files]]
 file = "config/remi/stack_groups/stone_stone.json"
-hash = "f539ee25faa3e464fd4aae28820f42ed10a5c68f621d620588dd7c157ce06876"
+hash = "77a12676f6a9764d2bfcbf0418c7dacdb0296dad07bf219deb9bfa7a0078ae9d"
 
 [[files]]
 file = "config/remi/stack_groups/stone_sugilite.json"
-hash = "ef4980808ad4d9b573706958b1e98cdc0c1590f36d96a3303999fb63173204d7"
+hash = "50dfe7749832ed1b98af16f43fe48f9564d7a9d099319f1e65e886c6832beedd"
 
 [[files]]
 file = "config/remi/stack_groups/stone_sulfur.json"
-hash = "c5f64c91aaf6f1bc79124d30bc9db1fa2238af8cb473086a394e62e0c25f7c27"
+hash = "ebff6326babbaf7e961d1f73cee29cef623682500037c3228682da0cd2f84784"
 
 [[files]]
 file = "config/remi/stack_groups/stone_tuff.json"
-hash = "7b0fadc47cc4a541cd66114e9b19c79ef95f502619b983a0f7e68bd51ea3b33d"
+hash = "65908565d0fede5099b47521f7ce6b34c8e3e89dd4e2506c8a9e68226e1a3616"
 
 [[files]]
 file = "config/remi/stack_groups/stools.json"
@@ -23506,7 +24086,7 @@ hash = "8c170c71d7b5796e3d998163d3c73591f05bd3384175879b4fc21e5f7c930e19"
 
 [[files]]
 file = "config/remi/stack_groups/wind_chimes.json"
-hash = "6c76f121f61f63ebaa2be455cf00642f108aabf70b480bed2e20eaeaabe7e2d3"
+hash = "fa562964072f00cd6d53cea0adcf8f2278d04e901adc0dfba9f3ffcdd08f0abc"
 
 [[files]]
 file = "config/remi/stack_groups/wood_closets.json"
@@ -23514,7 +24094,7 @@ hash = "696c2be486595a1aab2d37eb026c6f5aecd8800a429c54aa9aac9734211acb64"
 
 [[files]]
 file = "config/remi/stack_groups/wood_fruit_logs.json"
-hash = "939e72359052a58c2eb396ec41f4752b276a4d254448667c1629021270b6ab85"
+hash = "091f8a2eb5011a71dce951a5922825d145a3076169e5afab722e6c9fac064fde"
 
 [[files]]
 file = "config/remi/stack_groups/wood_hollow_logs.json"
@@ -23530,15 +24110,15 @@ hash = "28d09480221f443f57c0d5c3aec86a6a5acad23fd144580a0c2586b975ecd65f"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_acacia.json"
-hash = "67581e9da4df9bb5be78a36ef4193b2363a2de7b77b1d2ddf7d4ae0bf8da72eb"
+hash = "c725f66f1c95146d841c1676dc21e63ae1ddad9b6046df16d31bc1946802e976"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_ashroot.json"
-hash = "5b20afa21070d39096eaf2edf9a94a60c5351ae5ef0dd887c60501b4d6f786f8"
+hash = "905cce9526e2687f9362ef12391cd1a68c2f7b3f6fd0bdfbc9f145b8cf27fa34"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_azalea.json"
-hash = "556f22e9a5553e4e6b10a7ee20a916e3e0b3dc015f4f14ecc26ab0bad2a2d6b4"
+hash = "72c1db9c0f8474ba0f3f4fbd7ab721215fd0e234be86c3d80dd3ccb3ec69368a"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_bamboo.json"
@@ -23550,35 +24130,35 @@ hash = "05140df63cace51f9fd179355054550ea569d6e3003e1da4c6a2ad6529b9dc6d"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_birch.json"
-hash = "4ee355191ff86bb2bc1076982e42d4767dac68254c59561df006ebb927902b99"
+hash = "b2057c4b79fa26ee2356d2e8235a40601484d9d39ff7b93ba79cfc3d318f25d9"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_cherry.json"
-hash = "aff128521d65bec31d0c481a08d3363fd90db60ea61bc8c78a5a83a5f422d9af"
+hash = "fa7e38da8cd190fc6f7f8996a7cffee3a4a4d7286d4bf8187d1890b9b61ea395"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_crimson.json"
-hash = "3bda6ca4c42dddc53b7ad13d809d4863dec79f096908b0f43b193a5d0d03d5f1"
+hash = "cba84aeff9fd1b17056150a00c2b977302bc81fc071c7726d23d405f87a5bcdb"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_dark_oak.json"
-hash = "54a5ab217c6adb5cacea6cba8c8458795eaa4c7c4cad8d5305ab5a6a01b2e157"
+hash = "8943744867ba60a885707fc63ff8e87cb996bdb78496c05f4465c94dbbcb587a"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_driftwood.json"
-hash = "b871c2a03e6272223163e28c3b3ccab6661258d1f694f4599f5af6f8577ac12d"
+hash = "bf613d922408b46810f587fae1f82a1c7e49052679a2d2d4304af0bb3aef3046"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_gourdrot.json"
-hash = "dc55ca3fab98a0c434e1f0eb03ceb70cb706e625dd109d8db04eb55ff53fd325"
+hash = "6ecb95d09c815c0c4aea8e4b3028dc09a8f27654be3b2bacf1affb1f85d00e7b"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_hoary.json"
-hash = "ed1dd257c65893bb47c43f813c678f2f0805231cf7b12496d4836d044e556c09"
+hash = "e42f2cf1701206db4a86105ad892f94070fe2859f8db791cc45c1452428d696f"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_jungle.json"
-hash = "f48ac41cad36718fb2c05bfdf6ab3701c9111fcf83e032d8ee50c18e4dd8ea7a"
+hash = "529e6b75e03b08ae2779bc01c1ee802a3d9b7b5e3946c64c13ade21246eab33a"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_luminous.json"
@@ -23586,23 +24166,23 @@ hash = "cfd7479ab7e954b3afb1e8cd7910aa868783649f9793da5416ccb660e0f11d43"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_mangrove.json"
-hash = "1398a3a9675efa0044171887a04c66b078ffc2e7f6cefbad1a2fb1e2283f21dd"
+hash = "a2c30825948d73a9df73d53683021e60cc4dfc8f70c83709d83da63830115ab7"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_maple.json"
-hash = "d2fef8c81dd3c236a8ca75f25dd8f339174c324e1512c5039aee5f0b6d769259"
+hash = "4f07a1ba9cefa0ccc3ea8d7c1878e576bb0f821df4a3ff7af2ee5116c5e25e74"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_oak.json"
-hash = "0ff9441e074b3e972893928c73efde2297c3c0be2d922447a5d9975175879179"
+hash = "4f4f62de050ba230679dc73f6ebcbab6c079a6815ded2a7f7269b5b41785ebe1"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_pale_oak.json"
-hash = "5ca2494e0d3e07faf2d7fdf49ab2e00f89d8793bad6c7a56495b5fa91bac8614"
+hash = "7c69d0c171e95985c5ce6c7402ace0af43452ee15c6e7bd4b9002f9003fd979a"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_pine.json"
-hash = "81b076e4ad9a79d398b33b8000bcb2ea0b5b938d486caf8a1fd1f1ce5b15b8ff"
+hash = "59bafd4e221f7d7636434a9af0f3b57cc67176d3a4d22ee96aaeff0f3fc29f5b"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_powdery.json"
@@ -23614,27 +24194,27 @@ hash = "681e7cf49246b425c088cb4bf5aff245ad7c0ea98652bcec4e86779031ae2edf"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_spruce.json"
-hash = "e9121471b6b50809dbce28a475588f6d5a13d5c30b6693e09b323855ca9ff221"
+hash = "f8c189b1c0222605fac475ae05a44ead0322596d82693115d5680835708c2d9c"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_twisted.json"
-hash = "96bf08e4509864342dcf90f73e96c4d3256b01b4b892f3f3f11ee25d324db59e"
+hash = "416ea0d7998ef69949618a759bcdc49b900ca08e5d90347c36c303cdfdd925e0"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_walnut.json"
-hash = "274ec7941b6e8ca41cdaf8aac428dd4bfbe7d04f4a32c613aec4f734e122a40c"
+hash = "bf82d80cf3fd14f6494c7853f3e9bc9bf48fef291eb8760268a4d8d8f7bc95ec"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_warped.json"
-hash = "4c7c91e43e39e28a6ca51aaf6e30164dbf3439eb5dc19e71c15da898b49c77d5"
+hash = "085048173b49d8f98f7a653b0259f305c244031b87e0419ccc807815ab8b6bd4"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_willow.json"
-hash = "726ad2427d3af41e571af9e03c771a78267a56ded3941544d3c4dbb76dac3c50"
+hash = "5657aa84136d05261dd16c4c52f87d8313c89fce8b31b98291d071498bb026cb"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_wisteria.json"
-hash = "796b0d279e91120a07856207f8b061759e95a7ba9642a0f56f5676810f9f53a2"
+hash = "c88daaa6ff12f2a514c681f2e04f82943304ecb8ec62efd99cf8119c3fef2212"
 
 [[files]]
 file = "config/remi/stack_groups/wood_window_panes.json"
@@ -23658,7 +24238,7 @@ hash = "1c970fc0cc8a3989889a43fdc6c40c89cabf81ffac2405f92c6abf489a410674"
 
 [[files]]
 file = "config/resourcepackoverrides.json"
-hash = "6114d82d859ad41b13ce139e479b95a2f76ebbbb498e8dc61b258db993b1bea0"
+hash = "d44a7e88159d31f14b9a059172f4c22adb1450806bc821839f3f6e8e8d67bf79"
 
 [[files]]
 file = "config/roxy-fog.json"
@@ -23822,11 +24402,11 @@ hash = "20054029e0014a38add4a1f49f3709dab64de66cb5457277a774407952e66d88"
 
 [[files]]
 file = "config/spicedcider-client.toml"
-hash = "68e5a5d3d5d58391ef10740e1e8fc9dd64bf3e86859af6bec6680352d36af479"
+hash = "b8d376fc9b40644fce5a5f733bc946057963cf3dad85401be326e4ccf359dca4"
 
 [[files]]
 file = "config/spicedcider-common.toml"
-hash = "fb0d72030a5c0dfa9266dac4c400b8e0fea33601c82a878bc04697cb47071583"
+hash = "911cf7f8f077fe07e8106fdbc744e4a15d28870b252da488ff33f5250e98db9a"
 
 [[files]]
 file = "config/spicedcider-startup.toml"
@@ -23838,19 +24418,19 @@ hash = "a9a916de5d8c94b235c9eac1d23117d553ec20f77c9cf767d4cd03eca99e0181"
 
 [[files]]
 file = "config/spicedcider/spicedcider_manifest.json"
-hash = "5c22a839d7ab18c8afd75b248efc201a5443f9e00c1af34addaecb90b5536a87"
+hash = "858b4503db7cffb409c283f808c55649fd1324ecd44c766dd92f57ed206feab7"
 
 [[files]]
 file = "config/spicedcider/tips.txt"
-hash = "8c297d36c471947af1a862b86f395fc212821e5b2ed74a86adcf7cd467f70731"
+hash = "047e4b74c952e1bc96b2e31dcc10b6c3a36b728efa211ab1319090ad42cf84a5"
 
 [[files]]
 file = "config/spicedcider/tool_stats.json"
-hash = "5747ebc4cc234ac8c390b08e4b7ad2f83ea7f4c13a2fa109a7a2eadaba9c3b7c"
+hash = "86bf2873a45183523a54526b78021da8c1a2f43103928636f87e2838bce9c4c1"
 
 [[files]]
 file = "config/stacksizetweaks.json5"
-hash = "8d5ab0090bd8de6ff43c1933695edcaaa21edac04bc2c9feb7d6eb2df8a246ad"
+hash = "d73743d8eaa78c08da750ac87e12160032a876df98266beb78383752ba4a535d"
 
 [[files]]
 file = "config/stoneworks-common.toml"
@@ -23982,7 +24562,7 @@ hash = "a1299d0198c5c1963351489e67d4d53822ff17891f9a3e7868836eac1a54449c"
 
 [[files]]
 file = "config/vista-client.toml"
-hash = "aa73b2875b0f684af58b525f603e4afe3a935a8c6dbe191e3678bc22221ba619"
+hash = "6942059b8379387409922edde084c2d9bc20a4a42d6e77935e9ec14ac2fbd722"
 
 [[files]]
 file = "config/vista-common.toml"
@@ -24130,7 +24710,7 @@ hash = "e74f1b5881608d7d4ee98068d67bb5729b1390e0f0181897883af730aea95b7a"
 
 [[files]]
 file = "config/yosbr/config/map_atlases-client.toml"
-hash = "59ce4c015248ab74d14ccd8b116aaa9609f8fb3ac5333b965a0cd8c6d6af5339"
+hash = "ab9e581687dc78d0e5422a0615af3006e46c9cb54cbb3a776293c25c14bd545b"
 
 [[files]]
 file = "config/yosbr/config/music_tweaks.json"
@@ -24225,7 +24805,7 @@ metafile = true
 
 [[files]]
 file = "mods/amendments.pw.toml"
-hash = "77a64771394392c291b5eca89943972f3e9d42c0f66c01fc755d07c7a1bbc5cd"
+hash = "c2fb51dbf87b9d684fb3ce3a09bb15d210f8d65bd113e9de0e4d72ac36bf8a11"
 metafile = true
 
 [[files]]
@@ -24255,12 +24835,12 @@ metafile = true
 
 [[files]]
 file = "mods/asphodel-api.pw.toml"
-hash = "2bdadff3438931ca86a168192245049188ceb07aafd12760ff5ebe427cc86e71"
+hash = "c8130f5ec873d0ebe3a401f875e8c3d267459747b1b226ab0777a9ee584c2941"
 metafile = true
 
 [[files]]
 file = "mods/asyncparticles.pw.toml"
-hash = "63ffd5c06e3dd114e945d57a995f36c118a6d009dd6bc99197a222101202977b"
+hash = "63a480658fe7579453ce3e18d9a1622d062767ecfb09fdf18ceb6db47b560f23"
 metafile = true
 
 [[files]]
@@ -24276,6 +24856,11 @@ metafile = true
 [[files]]
 file = "mods/backup-straw-beds.pw.toml"
 hash = "3ee3be4de547cc37de1f634199723e2a2da9584a9c9988de6645ab5f0e386c39"
+metafile = true
+
+[[files]]
+file = "mods/balm.pw.toml"
+hash = "a680f13dea4ffe89f04607877ea30ed670097500ca16ecbfaa72af8b4f547ea7"
 metafile = true
 
 [[files]]
@@ -24340,12 +24925,12 @@ metafile = true
 
 [[files]]
 file = "mods/blueprint.pw.toml"
-hash = "932b1f0df544525e277b4f75fc47dc9c01d0481d773f026082f1cae5c4afdb69"
+hash = "62b4cae19a9ee5904d6ef541485d8e5eaa0b94f53c266d082566ae0fad2d1526"
 metafile = true
 
 [[files]]
 file = "mods/boatload.pw.toml"
-hash = "3e4ef8a1b4a51f845e60751b2431cc599aa52b6a43a79dacaa5fc7aadc15fe1c"
+hash = "65263ca78bd0fe2116d667d59ab289ff3fded8aa439e6e9dfcacb7824bae3bfa"
 metafile = true
 
 [[files]]
@@ -24419,11 +25004,6 @@ hash = "c8b720dda31f66111e495493a4ead4a2027c67724388a519b1e45b66d46df129"
 metafile = true
 
 [[files]]
-file = "mods/cider-core.pw.toml"
-hash = "d94e6c6320ee476cabe7efe5366a465ed8d58eb3e98aa55886b323313a954bf8"
-metafile = true
-
-[[files]]
 file = "mods/cirrus.pw.toml"
 hash = "340449593258ecdcfb3230c9e0be4f4d6fe78b283c6e24b953fd997728885867"
 metafile = true
@@ -24450,7 +25030,7 @@ metafile = true
 
 [[files]]
 file = "mods/clutternomore.pw.toml"
-hash = "d2434420644b485a7fd4b4ffc593e25bf353412ced6aae048eaf628224fbd1e3"
+hash = "5d3e669cbeb3fbce7c36ece6941ffd785a9a0b88f7073fabd4a883554c448488"
 metafile = true
 
 [[files]]
@@ -24534,12 +25114,12 @@ metafile = true
 
 [[files]]
 file = "mods/drippy-early-loading-module.pw.toml"
-hash = "5fea3c19a3984ad752fd965510c4f8847c5100d001c31cbe46373628de729e06"
+hash = "e43e0eb3378fdcba0063f16cf401c5625293830408847b3512cae72023d97d5c"
 metafile = true
 
 [[files]]
 file = "mods/drippy-loading-screen.pw.toml"
-hash = "d89b50af502aab4416e07fa8f92433a18fac11285fe1c39ebccea610dbfdd1e7"
+hash = "5b0e9216eec9e85d82fdf796629c41f74596ddd6ab94bf0296c7a53a73d761da"
 metafile = true
 
 [[files]]
@@ -24644,7 +25224,7 @@ metafile = true
 
 [[files]]
 file = "mods/every-compat.pw.toml"
-hash = "31883083979e7bb9439af3bf036ceefafd6c22ed3d98881dada573f7cdde9c98"
+hash = "99857db04ebd4c6fedbff4dede7032163f15ecd355699b3a496018e87bb967c5"
 metafile = true
 
 [[files]]
@@ -24678,7 +25258,7 @@ hash = "0c592e3df4073809620b9f6615b872dcddba6325a815d20bda5a59d166596e0e"
 
 [[files]]
 file = "mods/fancymenu.pw.toml"
-hash = "72f26d326ead793f8728f957a7b9976e59a66c4feb26feb6367d822ac50b3670"
+hash = "5b33f133558b601c773c701ee1d2f8b085ddfa63a95a6cb9f272cdf03956e1ac"
 metafile = true
 
 [[files]]
@@ -24708,7 +25288,7 @@ metafile = true
 
 [[files]]
 file = "mods/field-guide.pw.toml"
-hash = "64fd28d0796952ecef05d3c755a71749b8f418a31c1f069ceb3bc7264a50fddf"
+hash = "889ccb6eeb5726e77940271a9077f421a1e3bfff6c5f5fe9d14972505a97ac55"
 metafile = true
 
 [[files]]
@@ -24763,7 +25343,7 @@ metafile = true
 
 [[files]]
 file = "mods/horseman.pw.toml"
-hash = "018e97e8393dd17294a49693063a8dd4f42b2930708c4cc745ee9751f2f279c3"
+hash = "48a90e4fb9f09c27e0cd4d7a202d2b22806bcfe7ee2d3d99ddff214838cc2da3"
 metafile = true
 
 [[files]]
@@ -24778,7 +25358,7 @@ metafile = true
 
 [[files]]
 file = "mods/immersive-overlays.pw.toml"
-hash = "f749b285b2ef2b2fe470c6fdbce03bc46970101f61dac6560af02b9cc1619171"
+hash = "73fc78e74e74573f98ce846139eb3ea66892a9a29d2980074ecea82498ee193a"
 metafile = true
 
 [[files]]
@@ -24873,7 +25453,7 @@ metafile = true
 
 [[files]]
 file = "mods/manual-labour.pw.toml"
-hash = "0ced9e96f55d872b4c513219f8eb6509dfda029509738c138f9fc06cf8d5cf93"
+hash = "f04b4319cf5f8e5674d6852c148c3c5400cb4ee1f9cffa3c43ec9da3b7c21356"
 metafile = true
 
 [[files]]
@@ -24953,7 +25533,7 @@ metafile = true
 
 [[files]]
 file = "mods/moonlight.pw.toml"
-hash = "4023d2b03e2aa543ea666bfdb12fbaa81d921ce1098f12313fcb7a0b15362acd"
+hash = "bb5f6ca342d78b5ca5a1c1fd0d31f0be6af40c0a9355fd5a75ee275c4b93e1c8"
 metafile = true
 
 [[files]]
@@ -24977,6 +25557,11 @@ hash = "e68a5fa89a2b2c17a3f807875c8f32b5f69d7c083a8c88e8f29f3832c9bb4385"
 metafile = true
 
 [[files]]
+file = "mods/netherportalfix.pw.toml"
+hash = "d4dd6e84bf81e3f13089d578c0b75e61db4d1d3b36c95c66c4b65e3a8657bc8c"
+metafile = true
+
+[[files]]
 file = "mods/nexuslib.pw.toml"
 hash = "0a29f120d7f9b6789464da247d539252fd4c0a95abd8a1797f20b4608454128b"
 metafile = true
@@ -24988,7 +25573,7 @@ metafile = true
 
 [[files]]
 file = "mods/no-mans-delight.pw.toml"
-hash = "822f90545fb2a5fa2e674247c0e3ae6b0c8a6aaca0280562fe8ac750f0e8bc8d"
+hash = "235fe34fc17d09f0430f3aed7e1a3cef2d3375a599e6da15f74367d1a615ffe0"
 metafile = true
 
 [[files]]
@@ -25052,6 +25637,11 @@ hash = "84cb0dcad9ac46d22adba4fb7924951affa6ac5e46027a3b25fa9a0db8d91b2b"
 metafile = true
 
 [[files]]
+file = "mods/paintersinc.pw.toml"
+hash = "b8b26a570f9ae36c11f5cf159eb236579adcd441047a2c8708a2e86f8ce9099a"
+metafile = true
+
+[[files]]
 file = "mods/particle-core.pw.toml"
 hash = "7333c29c224d843384e26b2c7d9af1d31dada870d776fb1ad8f3d8c3040b313d"
 metafile = true
@@ -25068,7 +25658,7 @@ metafile = true
 
 [[files]]
 file = "mods/particular-reforged.pw.toml"
-hash = "45d6f9ac203536d03136d75dff52c381daf72311af19bc12805a007b31c8f112"
+hash = "db41a7c1468ea4b50fbcb2635c299620e4564d9cc7b363f0f1e116cc4db827ed"
 metafile = true
 
 [[files]]
@@ -25104,6 +25694,11 @@ metafile = true
 [[files]]
 file = "mods/polytone.pw.toml"
 hash = "9d937a18c45d97e551c97677f5ed65c0a31837ba63e3767dbca7a498dadb9d58"
+metafile = true
+
+[[files]]
+file = "mods/portfolio.pw.toml"
+hash = "a76b0f00e2a4616ab74ba56a5e6d3fd77e29ce4912b1d682c094e5b547da1845"
 metafile = true
 
 [[files]]
@@ -25198,7 +25793,7 @@ metafile = true
 
 [[files]]
 file = "mods/reliable-remover.pw.toml"
-hash = "1a3af0bdd6849434939b7a1b79089d714e436ccc9b4f088ad6976bc974e7f93d"
+hash = "bde437f9cdf9eabec3e46c0f42b4631476f730a318c41f459bde189ef074ae30"
 metafile = true
 
 [[files]]
@@ -25332,6 +25927,10 @@ hash = "95403fa5c63be51713b744c98f1907b68b2ac0ce2d70e8fb28e9c86c4c044985"
 metafile = true
 
 [[files]]
+file = "mods/spicedcider-5.1.1-dev.jar"
+hash = "ba188f5da6f2a1934745d856d52757753c4575a137be76c357e211b44622ffd7"
+
+[[files]]
 file = "mods/spyglass-improvements.pw.toml"
 hash = "03c32079e39cf21efb8d0b5f0d24f004b9221c1455d460fdcb621821f7285239"
 metafile = true
@@ -25462,7 +26061,7 @@ metafile = true
 
 [[files]]
 file = "mods/vista_tv.pw.toml"
-hash = "dd13669d249e3618292a99bb93ca6d2e8b8302d1d2ff8e3e23645e367837821a"
+hash = "971bc865a3dd7c97b14f3a1f412f1367545c41571a2ac48869dafae24d3b1e64"
 metafile = true
 
 [[files]]
@@ -25482,7 +26081,7 @@ metafile = true
 
 [[files]]
 file = "mods/wilder-flowers.pw.toml"
-hash = "1da6ef8cc3565bb6328b5f99f74f272816703577d2f2ccaed59636c531207260"
+hash = "f890a0835f21735c68bed0372cd1310c6dba6900076fd7033d4c0968ca1e356d"
 metafile = true
 
 [[files]]
@@ -26689,6 +27288,10 @@ file = "resourcepacks/spicedcider_resources/assets/berry_good/lang/en_us.json"
 hash = "daa387fe52848964b5f41002e9dfa710505ac3b380b958e6f33b8d44a5e3c9e3"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/bigwater/config/spelunkery/spring_water.json"
+hash = "d6aeee5d419088519dc15c5936562b6e17aa444b9ff3f5682e7fb0e1ed33a6e9"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/blockbox/lang/en_us.json"
 hash = "33a26383a34f90c8dff5240c1793526e256b26a71259ba709d5bf50cc4c860b0"
 
@@ -27158,7 +27761,7 @@ hash = "221951d84cd982226fe85a4713f3bb06790ab612749ebf4d6a6edc04ee27cc4d"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/caverns_and_chasms/lang/en_us.json"
-hash = "a2fa44bb5becf29180924d83b55b63791183b9ce2e43542ff5f357d64d7ff962"
+hash = "ad388ad86d6ef35f8d150bbd29f32e88287eb12f01c146a3b37a96714ad2041e"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/caverns_and_chasms/models/block/deepslate_silver_ore.json"
@@ -27798,7 +28401,11 @@ hash = "ad88edd4452947facfca172f727ecf32c5acde7ab53cc59cdb5c28295e7b61ef"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/chimes/lang/en_us.json"
-hash = "ac327df324b49a98587b67216580164a21f8716e2cdceb3b26b52d4cf13118ca"
+hash = "eb88cbd1bee6e681a29888243d19b8ffc03e6144a5c5a35ad7befe1de96e1136"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/chimes/sounds.json"
+hash = "4137c5015cc50c4f8b16937820a4f8fd9a85a1adc5e0aa39d3a0cbb418383cca"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/chimes/textures/block/amethyst_chimes.png"
@@ -27827,6 +28434,10 @@ hash = "fc7a96be54972586dcdfabfe15d01d54429e578b49846cb9df64a1f454430693"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/chimes/textures/block/metal_chimes.png"
 hash = "ac952418c84e46325fe13722d8569a34e7b1415f88e4e25719b596433b5eb31d"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/chimes/textures/item/bell_glass.png"
+hash = "c912b6a1ad7041d6ffce848d0238bfa3a0a2f350bb9b05fa997569f8da5cb97b"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/chimes/textures/item/chimes_amethyst.png"
@@ -31614,7 +32225,7 @@ hash = "a7e80061645c9aebcc79a6c4fa655228b36fb5ae21002e95a7b5e7b21d456dd1"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/item_descriptions/lang/en_us.json"
-hash = "64c2e3e8aceb551d77e5641ed15c98f5b7289c2846934484d550c7524b93c37a"
+hash = "1fe201e87edc2532c6e628288a9e026e61c6cd009b550c36b4b29dfeffd1f475"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/jade/textures/gui/sprites/progress_base.png"
@@ -31698,7 +32309,7 @@ hash = "ffbf72fb1ff5f886fdd90a8348ce00a3d8bb8bcb6578f8b11a048cd7af244634"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/lootr/lang/en_us.json"
-hash = "8cb7abca7c62cd063f9ac3443e382571fdf6f6695f2e495b0f98f583cb7681d2"
+hash = "1ddb7d4fd0876e4e734df84f6de8b313e51f0e8946128d020b08ab0d84bf223f"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/mannequins/lang/en_us.json"
@@ -32486,7 +33097,7 @@ hash = "b8d5687125f35a0d7b35c7e4a737582f5f9158b8d3b9eda3f25cce04280075ff"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/block/deepslate_diamond_ore_top.png"
-hash = "d6b92238392094ca309a15af4eb1859d93bb5b988df2614477d3b6b13e7a0fe9"
+hash = "36fdf990ebe999c088d109a674d64bcaf54a7e58563a6dcc485ae3ffc72c75c3"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/block/deepslate_gold_ore_top.png"
@@ -34346,7 +34957,7 @@ hash = "53eb790fbe9913eb116e71ac0bd055983ac89f0f2e56e3c2764397ff6ab34024"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/modestmining/lang/en_us.json"
-hash = "2abdb0856829ce0e0b8549dd74fca4a28a5883d05f86d69b1e48df3c884ece21"
+hash = "a6fd535469799fc862a533fc6e043c37291aef4d871c025116fee4cb357d9b12"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/modestmining/models/block/deepslate_lead_ore.json"
@@ -35114,7 +35725,7 @@ hash = "4c07fd51775ca40307630182e6c5cf87f99eb902444b462ad721e1f541f5de0f"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/oooh_pinky/lang/en_us.json"
-hash = "4e1c3108ea7c099de8d142980e4e9e45c118c93eac3861b8c457441ae4982dac"
+hash = "7665648c9c96a4dc6e08809ccc9eb8e27549568c754ff5c6ce80c7d3558d4076"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/oooh_pinky/textures/block/rose_gold_block.png"
@@ -36583,6 +37194,22 @@ hash = "8fc0dcfac7a4c0a315f7b0d190295db6dd122561d6481e470555c44f438aedd6"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spelunkery/models/item/depth_gauge/lead_47.json"
 hash = "93652c89dc51c324aca8793975a61e771bf16706c73baa784f10ed9062c3a49e"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spelunkery/textures/block/spring_water.png"
+hash = "4f563134e098ee795a44a74671e805afc0c2f311a223ff10c755235cfc272d17"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spelunkery/textures/block/spring_water.png.mcmeta"
+hash = "d947e6371a5bb46ab733722fac72f7aae2832fc94ecc8a1ab55c3e1471cbf4f4"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spelunkery/textures/block/spring_water_flowing.png"
+hash = "2554613785754af69fe49f0b38143e87c0bfb053d993de0b50f8c9aea994eaa8"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spelunkery/textures/block/spring_water_flowing.png.mcmeta"
+hash = "d947e6371a5bb46ab733722fac72f7aae2832fc94ecc8a1ab55c3e1471cbf4f4"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spelunkery/textures/block/wooden_rail.png"
@@ -39458,7 +40085,7 @@ hash = "6979a89e329d225cb8748ebfc0dcf0e01ac2db8b84327e33e9c8d9e7a07c5a53"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/shaders/program/pale_garden.fsh"
-hash = "0ed63f44720f516b59b8467abe6eb29b501daa033d61731bbf8b087cbc26e17b"
+hash = "3592a500d1210341563c9a117baa8c404fb497194e17e0e748099645c2e971aa"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/shaders/program/pale_garden.json"

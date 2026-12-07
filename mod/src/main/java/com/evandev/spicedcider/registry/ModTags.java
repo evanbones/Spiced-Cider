@@ -17,6 +17,7 @@ public class ModTags {
     public static class Items {
         public static final TagKey<Item> HAMMERS = tag("hammers");
         public static final TagKey<Item> GRINDSTONE_SHARPENABLE = tag("grindstone_sharpenable");
+        public static final TagKey<Item> GRINDSTONE_UNSHARPENABLE = tag("grindstone_unsharpenable");
         public static final TagKey<Item> UNIVERSAL_REPAIR_MATERIALS = tag("universal_repair_materials");
         public static final TagKey<Item> HAMMER_TOOLS = tag("c", "tools/hammer");
         public static final TagKey<Item> TIDE_HOOKS = tag("tide", "hooks");
@@ -66,6 +67,7 @@ public class ModTags {
         public static final TagKey<Block> BLAST_RESISTANT_LEAD = tag("blast_resistant_lead");
         public static final TagKey<Block> FAST_POUR_SOURCES = tag("fast_pour_sources");
         public static final TagKey<Block> NEEDS_AXE_TO_HARVEST = tag("needs_axe_to_harvest");
+        public static final TagKey<Block> SWORD_HARVESTABLE = tag("sword_harvestable");
         public static final TagKey<Block> DROPS_BARK_WHEN_STRIPPED = tag("drops_bark_when_stripped");
         public static final TagKey<Block> NEEDS_HOE_TO_HARVEST = tag("needs_hoe_to_harvest");
         public static final TagKey<Block> CACAO_LOGS = tag("cacao_logs");

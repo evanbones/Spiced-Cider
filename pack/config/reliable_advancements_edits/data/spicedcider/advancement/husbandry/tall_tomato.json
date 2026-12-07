@@ -13,28 +13,37 @@
     "frame": "task"
   },
   "criteria": {
-    "harvest_ropelogged_tomato": {
+    "rope_above_tomato": {
+      "trigger": "minecraft:placed_block",
       "conditions": {
         "location": [
           {
             "condition": "minecraft:location_check",
             "predicate": {
               "block": {
-                "blocks": "farmersdelight:tomatoes_on_rope",
-                "state": {
-                  "age": "0"
-                }
+                "blocks": "#farmersdelight:ropes"
+              }
+            }
+          },
+          {
+            "condition": "minecraft:location_check",
+            "offsetY": -1,
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "farmersdelight:tomatoes",
+                  "farmersdelight:tomatoes_on_rope"
+                ]
               }
             }
           }
         ]
-      },
-      "trigger": "minecraft:default_block_use"
+      }
     }
   },
   "requirements": [
     [
-      "harvest_ropelogged_tomato"
+      "rope_above_tomato"
     ]
   ]
 }

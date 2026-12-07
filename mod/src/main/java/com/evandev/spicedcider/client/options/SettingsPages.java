@@ -17,6 +17,7 @@ import com.evandev.spicedcider.client.options.setting.Impact;
 import com.evandev.spicedcider.client.options.setting.Setting;
 import com.evandev.spicedcider.client.options.setting.VanillaSetting;
 import com.evandev.spicedcider.compat.bettercloudshadows.CloudShadowSettings;
+import com.evandev.spicedcider.weather.client.CloudHeightSetting;
 import com.evandev.spicedcider.compat.cirrus.CirrusSettings;
 import com.evandev.spicedcider.compat.controlify.ControlifySettings;
 import com.evandev.spicedcider.compat.lambdynlights.DynamicLightsSetting;
@@ -189,6 +190,7 @@ public final class SettingsPages {
                 sodium("sodium:quality.graphics", o.graphicsMode()),
                 sodium("sodium:quality.ao", o.ambientOcclusion()),
                 sodium("sodium:quality.clouds", o.cloudStatus()),
+                impact(CloudHeightSetting.entry(), Impact.LOW),
                 ModList.get().isLoaded("better_cloud_shadows") ? impact(CloudShadowSettings.enabled(), Impact.MEDIUM) : null,
                 ModList.get().isLoaded("better_cloud_shadows") ? impact(CloudShadowSettings.strength(), Impact.LOW) : null,
                 sodium("sodium:quality.weather", null),

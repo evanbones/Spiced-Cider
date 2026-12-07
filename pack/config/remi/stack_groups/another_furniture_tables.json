@@ -1,6 +1,10 @@
 {
-  "type": "remi:tag",
   "id": "another_furniture:tables",
-  "tag": "another_furniture:tables",
+  "type": "remi:group",
+  "name": "Tables",
+  "contents": [
+    "#another_furniture:tables"
+  ],
+  "regex": "everycomp:af/.*_table",
   "enabled": true
 }

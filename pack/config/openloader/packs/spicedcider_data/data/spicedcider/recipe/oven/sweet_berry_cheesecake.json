@@ -19,11 +19,15 @@
     },
     "X": {
       "item": "minecraft:sweet_berries"
+    },
+    "C": {
+      "tag": "c:foods/cheese"
     }
   },
   "pattern": [
     "XXX",
-    "SOS"
+    "CSC",
+    " O "
   ],
   "result": {
     "id": "farmersdelight:sweet_berry_cheesecake",

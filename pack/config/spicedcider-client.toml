@@ -182,6 +182,10 @@
 	hangingFruitSway = true
 	#Lanterns, banners and buntings hung from chains and ropes sway in the wind. Requires the Wind option.
 	chainDecorationSway = true
+	#Raises or lowers every cloud layer in the Overworld, in blocks.
+	# Default: 0
+	# Range: -64 ~ 128
+	cloudHeightOffset = 0
 
 [nether]
 	#Distant terrain in the Nether shimmers in the heat, more strongly and closer up near lava. Also scaled by the Distortion Effects accessibility option.
@@ -192,7 +196,7 @@
 	# Default: 60
 	# Range: 0 ~ 100
 	netherAmbientTint = 60
-	#Renders the world at a different resolution than the window. Above 100% smooths jagged edges at a large performance cost. Below 100% runs faster but looks blurrier.
+	#Renders the world at a different resolution than the window. Above 100% smooths jagged edges at a large performance cost. Below 100% runs faster but looks more pixelated.
 	# Default: 100
 	# Range: 50 ~ 200
 	renderScale = 100

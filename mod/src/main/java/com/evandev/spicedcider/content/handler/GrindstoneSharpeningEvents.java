@@ -32,7 +32,7 @@ public class GrindstoneSharpeningEvents {
         if (!level.getBlockState(pos).is(Blocks.GRINDSTONE)) return;
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
-        if (player.isSecondaryUseActive() || !stack.isDamageableItem() || !stack.isDamaged() || !stack.is(ModTags.Items.GRINDSTONE_SHARPENABLE)) return;
+        if (player.isSecondaryUseActive() || !stack.isDamageableItem() || !stack.isDamaged() || !stack.is(ModTags.Items.GRINDSTONE_SHARPENABLE) || stack.is(ModTags.Items.GRINDSTONE_UNSHARPENABLE)) return;
         int max = stack.getMaxDamage();
         int target = max - (int) Math.floor(max * MAX_SHARPENED);
         if (stack.getDamageValue() <= target) return;
