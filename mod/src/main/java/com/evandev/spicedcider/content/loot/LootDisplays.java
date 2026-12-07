@@ -330,8 +330,9 @@ public class LootDisplays {
             this.keys = Set.copyOf(holder.getKeys(Registries.LOOT_TABLE));
             this.params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.ZERO).create(LootContextParamSets.CHEST);
             this.disabledStructures = new HashSet<>();
-            level.registryAccess().registryOrThrow(Registries.STRUCTURE).getTagOrEmpty(StructureLootIndex.DISABLED)
-                    .forEach(structure -> structure.unwrapKey().ifPresent(key -> disabledStructures.add(key.location().toString())));
+            level.registryAccess().registryOrThrow(Registries.STRUCTURE).holders()
+                    .filter(DisabledStructures::isDisabled)
+                    .forEach(structure -> disabledStructures.add(structure.key().location().toString()));
         }
 
         List<Drop> drops(List<ResourceLocation> ids) {

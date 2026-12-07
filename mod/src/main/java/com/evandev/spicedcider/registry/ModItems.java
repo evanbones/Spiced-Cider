@@ -250,6 +250,10 @@ public class ModItems {
     @Nullable
     public static final DeferredItem<BlockItem> PASSION_FRUIT_CRATE = ModBlocks.PASSION_FRUIT_CRATE != null ? ITEMS.registerSimpleBlockItem(ModBlocks.PASSION_FRUIT_CRATE) : null;
     @Nullable
+    public static final DeferredItem<BlockItem> WALNUT_SACK = ModBlocks.WALNUT_SACK != null ? ITEMS.registerSimpleBlockItem(ModBlocks.WALNUT_SACK) : null;
+    @Nullable
+    public static final DeferredItem<BlockItem> PINE_NUT_SACK = ModBlocks.PINE_NUT_SACK != null ? ITEMS.registerSimpleBlockItem(ModBlocks.PINE_NUT_SACK) : null;
+    @Nullable
     public static final DeferredItem<BlockItem> PUFFBALL_MUSHROOM_CRATE = ModBlocks.PUFFBALL_MUSHROOM_CRATE != null ? ITEMS.registerSimpleBlockItem(ModBlocks.PUFFBALL_MUSHROOM_CRATE) : null;
     @Nullable
     public static final DeferredItem<Item> BEASTLY_TABLET = tablet("beastly");

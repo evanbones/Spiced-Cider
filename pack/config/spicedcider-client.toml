@@ -55,6 +55,8 @@
 	waterCaustics = true
 	#A message and a chime when a tool or piece of armour is about to break.
 	lowDurabilityWarning = true
+	#Super Glue selection outlines are honey-coloured instead of green.
+	honeySuperGlue = false
 
 [vista]
 	#Applies performance fixes to Vista's mirror/TV reflection rendering (better culling, better shared-states, re-render throttling). Requires Vista (obviously).

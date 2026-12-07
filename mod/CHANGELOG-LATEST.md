@@ -5,6 +5,9 @@
 - Cloud height offset setting.
 - Block tag for blocks swords can harvest when axes are required.
 - Shift-clicking from worn backpack slots into workstation menus.
+- Walnut and Pine Nut Sacks.
+- Honey Super Glue setting for honey-coloured Super Glue outlines.
+- Structures disabled in Structurify are skipped by explorer maps, Pathfinder Quills, locate and loot displays.
 
 ### Changed
 
@@ -14,6 +17,7 @@
 - Water depth fog and caustics apply to Spring Water.
 - Render Scale uses nearest-neighbour upscaling below 100%.
 - Ledge climbing grabs a ledge at any point in the jump, and only costs stamina once you make it up.
+- Sulfur, Glowlight and Cupric Fire Rings are made of Calcite, Dimstone and Dripstone (old IDs carry over).
 
 ### Fixed
 
@@ -29,8 +33,15 @@
 - Slabfish backpack advancement not triggering when the chest is put in through the Slabfish's inventory.
 - Crash when interactive foliage is disabled.
 - Glass Wind Bells snapping between their ring and wind sway animations.
+- Crash with Modest Meals older than 3.8.0.
+- Thrown Sticky Grappling Hook using the slime texture.
+- Recipe viewer Effects tab listing food effects that differ from what Modest Meals gives.
+- Structurify, Vanity and Beams keeping the last world in memory after leaving it.
+- No Man's Land crag rocks generating through structures.
+- Rare crash when resizing the window with Ixeris and Minecraft Cursor.
 
 ### Removed
 
 - Manual Labour mortar goggle, millstone goggle, workstone deployer and dispenser mixins (now in Manual Labour; needs Manual Labour 2.7.0+).
 - Glass Wind Bell "Customizable" tooltip line.
+- Mineshaft entrances' own structure overlap check (Structurify's overlap prevention covers it).

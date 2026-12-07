@@ -240,7 +240,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         optional(BlockTags.create(ResourceLocation.fromNamespaceAndPath("supplementaries", "candle_holders")),
                 "candle_holder_sulfur", "candle_holder_glowlight", "gold_candle_holder_sulfur", "gold_candle_holder_glowlight");
         optional(BlockTags.create(ResourceLocation.fromNamespaceAndPath("caverns_and_chasms", "braziers")), "sulfur_brazier");
-        String[] pits = {"stone_sulfur_fire_ring", "stone_glowlight_fire_ring", "stone_cupric_fire_ring"};
+        String[] pits = {"calcite_sulfur_fire_ring", "dimstone_glowlight_fire_ring", "dripstone_cupric_fire_ring"};
         String[] pyres = {"sulfur_pyre", "glowlight_pyre", "cupric_pyre"};
         optional(BlockTags.MINEABLE_WITH_PICKAXE, pits);
         optional(BlockTags.MINEABLE_WITH_PICKAXE, pyres);

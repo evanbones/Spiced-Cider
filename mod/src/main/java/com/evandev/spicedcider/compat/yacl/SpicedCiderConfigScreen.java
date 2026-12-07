@@ -232,6 +232,7 @@ public class SpicedCiderConfigScreen {
         group(groups, List.of("clutternomore"),
                 toggle("clutterNoMoreShapeWheel", client.clutterNoMoreShapeWheel));
         group(groups, List.of("create"),
+                toggle("honeySuperGlue", client.honeySuperGlue),
                 toggle("soulCampfireHaunting", common.soulCampfireHaunting),
                 toggle("windCreateWindmills", common.windCreateWindmills),
                 toggle("createTankHandFluids", common.createTankHandFluids),

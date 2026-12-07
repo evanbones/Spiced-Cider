@@ -1118,6 +1118,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue musicToastPauseOnly;
         public final ModConfigSpec.BooleanValue lowDurabilityWarning;
         public final ModConfigSpec.BooleanValue tealStaminaOverflow;
+        public final ModConfigSpec.BooleanValue honeySuperGlue;
         public final ModConfigSpec.BooleanValue minimapMovesOverlays;
         public final ModConfigSpec.BooleanValue hideArmorBar;
         public final ModConfigSpec.BooleanValue matchHeldLightColors;
@@ -1414,6 +1415,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("tealStaminaOverflow"))
                     .translation("option.spicedcider.tealStaminaOverflow")
                     .define("tealStaminaOverflow", false);
+
+            honeySuperGlue = builder
+                    .comment(tooltip("honeySuperGlue"))
+                    .translation("option.spicedcider.honeySuperGlue")
+                    .define("honeySuperGlue", false);
 
             hideArmorBar = builder
                     .comment(tooltip("hideArmorBar"))

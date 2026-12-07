@@ -6,6 +6,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "nomansland.BorderStripBiomesMixin",
+    "nomansland.CragRockStructureClearanceMixin",
     "nomansland.BeehiveTapExitMixin",
     "horseman.HorseHitchedSaveMixin",
     "nomansland.IciclesNoContactDamageMixin",
@@ -305,7 +306,9 @@
     "nomansland.TapBlockEntityRemainderMixin",
     "nomansland.TapBlockEntityCastingMixin",
     "nomansland.TapBlockEntityInvoker",
+    "leaks.BeamTargetingAccessor",
     "leaks.BiolithEvaluatingWorldMixin",
+    "leaks.StructurifyHeightCacheMixin",
     "leaks.ExposureServerAccessor",
     "leaks.VoiceChatChannelAccessor",
     "lithostitched.SampleDensityPlacementConditionMixin",
@@ -397,6 +400,7 @@
     "minecraft.SimpleBlockFeatureMushroomMixin"
   ],
   "client": [
+    "ixeris.WindowResizeRenderThreadMixin",
     "cavernsandchasms.client.RollerDoorRendererStateMixin",
     "modestmagic.SummoningEmiSlimeColorMixin",
     "accurateblockplacement.AcpCommonAccessor",
@@ -541,6 +545,7 @@
     "create.FanHauntingCategoryDisplayMixin",
     "create.CrushingCategoryNoMillingMixin",
     "create.ItemDescriptionTooltipMixin",
+    "create.SuperGlueHoneyOutlineMixin",
     "create.PonderDisplayBoardTextMixin",
     "create.SpoutFoodsAdvancementMixin",
     "ponder.ItemRendererPonderMixin",
@@ -553,6 +558,7 @@
     "emi.EmiRegistryHauntingMixin",
     "modestmining.ForgingEmiRecipeHandlerMixin",
     "modestmeals.StaminaOverflowColorMixin",
+    "jeed.EffectInfoFoodEffectsMixin",
     "bigwater.BigWaterModdedFluidScaleMixin",
     "bigwater.LiquidBlockRendererVoxyMixin",
     "continuity.ContinuityModelBakingMixin",

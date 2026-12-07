@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.entities.pathfinder;
 
+import com.evandev.spicedcider.content.loot.DisabledStructures;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.registry.ModTags;
 import net.mehvahdjukaar.supplementaries.integration.platform.QuarkCompatImpl;
@@ -83,7 +84,7 @@ public class PathfinderQuills {
         Set<Holder<Biome>> possible = level.getChunkSource().getGenerator().getBiomeSource().possibleBiomes();
         Registry<StructureSet> sets = level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET);
         level.registryAccess().registryOrThrow(Registries.STRUCTURE).getTagOrEmpty(tag).forEach(structure -> {
-            if (structure.unwrapKey().isEmpty() || structure.is(ModTags.Structures.DISABLED) || !structure.is(PathfinderTrades.EXCLUDED_STRUCTURES)) return;
+            if (structure.unwrapKey().isEmpty() || DisabledStructures.isDisabled(structure) || !structure.is(PathfinderTrades.EXCLUDED_STRUCTURES)) return;
             if (structure.value().biomes().stream().noneMatch(possible::contains)) return;
             StructureSet set = sets.stream().filter(candidate -> candidate.structures().stream().anyMatch(entry -> entry.structure().equals(structure))).findFirst().orElse(null);
             if (set != null && !usedSets.add(set)) return;
@@ -100,7 +101,7 @@ public class PathfinderQuills {
             if (set.structures().stream().noneMatch(entry -> entry.structure().equals(target))) continue;
             List<Holder<Structure>> members = set.structures().stream()
                     .map(StructureSet.StructureSelectionEntry::structure)
-                    .filter(structure -> structure.equals(target) || (!structure.is(ModTags.Structures.DISABLED)
+                    .filter(structure -> structure.equals(target) || (!DisabledStructures.isDisabled(structure)
                             && !structure.is(ModTags.Structures.PATHFINDER_STANDALONE)))
                     .distinct()
                     .toList();
@@ -111,7 +112,7 @@ public class PathfinderQuills {
 
     private static boolean isListed(Holder<Structure> structure) {
         return structure.unwrapKey().isPresent()
-                && !structure.is(ModTags.Structures.DISABLED)
+                && !DisabledStructures.isDisabled(structure)
                 && !structure.is(PathfinderTrades.EXCLUDED_STRUCTURES);
     }
 

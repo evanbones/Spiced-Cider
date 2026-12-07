@@ -186,6 +186,10 @@ public class ModBlocks {
     @Nullable
     public static final DeferredBlock<Block> PASSION_FRUIT_CRATE = fruitCrate("passion_fruit_crate");
     @Nullable
+    public static final DeferredBlock<Block> WALNUT_SACK = nutSack("walnut_sack");
+    @Nullable
+    public static final DeferredBlock<Block> PINE_NUT_SACK = nutSack("pine_nut_sack");
+    @Nullable
     public static final DeferredBlock<Block> PUFFBALL_MUSHROOM_CRATE = ModList.get().isLoaded("abundant_atmosphere")
             ? BLOCKS.register("puffball_mushroom_crate", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL)))
             : null;
@@ -413,6 +417,12 @@ public class ModBlocks {
     }
 
     @Nullable
+    private static DeferredBlock<Block> nutSack(String name) {
+        return ModList.get().isLoaded("nomansland")
+                ? BLOCKS.register(name, () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(0.5F).sound(SoundType.WOOL).ignitedByLava()))
+                : null;
+    }
+
     private static DeferredBlock<Block> fruitCrate(String name) {
         return BountifulFaresCompat.isLoaded()
                 ? BLOCKS.register(name, () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL)))

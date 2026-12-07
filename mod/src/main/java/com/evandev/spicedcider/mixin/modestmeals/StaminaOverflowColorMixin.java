@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
-@IfModLoaded("modest_meals")
+@IfModLoaded(value = "modest_meals", minVersion = "3.8.0")
 @Mixin(targets = "com.evandev.modest_meals.client.StaminaRenderer", remap = false)
 public class StaminaOverflowColorMixin {
 

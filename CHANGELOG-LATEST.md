@@ -9,6 +9,7 @@
 - Cloud Height setting in Video settings to raise or lower the clouds.
 - Shift-clicking items from a worn backpack into furnaces, anvils, and other workstations.
 - Loading tips for where iron, gold, coal, flux and copper ore are more common.
+- Walnut and Pine Nut Sacks.
 
 ### Changed
 
@@ -28,6 +29,9 @@
 - Ledge climbing grabs a ledge at any point in the jump, and only costs stamina once you make it up.
 - Swords can harvest bamboo, red bamboo, beanstalks and powdery cane as well as axes.
 - Copper Ore description mentions it's more common in dripstone caves.
+- Sulfur, Glowlight and Cupric Fire Pits are made of Calcite, Dimstone and Dripstone.
+- Super Glue outlines are honey-coloured.
+- Structures no longer overlap each other.
 
 ### Fixed
 
@@ -59,7 +63,19 @@
 - Pestles grinding fast recipes on their own after letting go.
 - Mixing in a mortar not using fluid made by an earlier mixing step.
 - Dispensers placing items with no recipe onto a Workstone.
+- Blackstone Soul Fire Pit being bigger than the other fire pits.
+- Walnut Mulch and Walnut Mulch Blocks not being compostable.
+- Thrown Sticky Grappling Hook looking like slime.
+- Magma Cake having a duplicate crafting recipe.
+- Effects tab in the recipe viewer listing the wrong effects for many foods.
+- Oak Trellis not grouped with the other Oak wood blocks.
+- Hand Lantern not grouped with Lanterns.
+- Flux and Citrine Dust descriptions mentioning potion brewing.
+- Leaving a world keeping it loaded in memory.
+- Crag rocks generating through structures.
+- Rare crash when resizing the game window.
 
 ### Removed
 
 - Removed the Lootr and Another Furniture creative tabs.
+- Vista's FFmpeg download prompt on startup.

@@ -326,6 +326,9 @@ dependencies {
     compileOnly "maven.modrinth:lithostitched:sPmtDq1X"
     runtimeOnly "maven.modrinth:lithostitched:sPmtDq1X"
 
+    // Structurify
+    compileOnly "maven.modrinth:structurify:KDqZzIc2"
+
     // Valhelsia Structures
     compileOnly "maven.modrinth:valhelsia-structures:etDLE3xP"
     compileOnly "maven.modrinth:valhelsia-core:cttRekq9"
