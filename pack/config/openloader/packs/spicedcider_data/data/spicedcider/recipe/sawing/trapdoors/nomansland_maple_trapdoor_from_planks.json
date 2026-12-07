@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "nomansland:maple_trapdoor"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "nomansland:maple_planks"
+  },
+  "result": {
+    "id": "nomansland:maple_trapdoor",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "minecraft:spruce_trapdoor"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "minecraft:spruce_planks"
+  },
+  "result": {
+    "id": "minecraft:spruce_trapdoor",
+    "count": 1
+  }
+}

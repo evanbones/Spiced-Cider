@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "minecraft:crimson_trapdoor"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "minecraft:crimson_planks"
+  },
+  "result": {
+    "id": "minecraft:crimson_trapdoor",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "bountifulfares:hoary_trapdoor"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "bountifulfares:hoary_planks"
+  },
+  "result": {
+    "id": "bountifulfares:hoary_trapdoor",
+    "count": 1
+  }
+}

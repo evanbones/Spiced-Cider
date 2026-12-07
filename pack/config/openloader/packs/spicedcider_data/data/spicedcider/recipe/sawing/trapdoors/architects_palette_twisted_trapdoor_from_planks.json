@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "architects_palette:twisted_trapdoor"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "architects_palette:twisted_planks"
+  },
+  "result": {
+    "id": "architects_palette:twisted_trapdoor",
+    "count": 1
+  }
+}

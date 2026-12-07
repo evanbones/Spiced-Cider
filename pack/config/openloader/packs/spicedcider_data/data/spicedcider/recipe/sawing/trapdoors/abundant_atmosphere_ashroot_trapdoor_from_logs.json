@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "abundant_atmosphere:ashroot_trapdoor"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "abundant_atmosphere:stripped_ashroot_log"
+  },
+  "result": {
+    "id": "abundant_atmosphere:ashroot_trapdoor",
+    "count": 4
+  }
+}

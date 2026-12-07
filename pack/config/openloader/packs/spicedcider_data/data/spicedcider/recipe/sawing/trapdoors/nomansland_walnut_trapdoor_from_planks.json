@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "nomansland:walnut_trapdoor"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "nomansland:walnut_planks"
+  },
+  "result": {
+    "id": "nomansland:walnut_trapdoor",
+    "count": 1
+  }
+}

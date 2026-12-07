@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "nomansland:willow_trapdoor"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "nomansland:stripped_willow_log"
+  },
+  "result": {
+    "id": "nomansland:willow_trapdoor",
+    "count": 4
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "upgrade_aquatic:driftwood_trapdoor"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "upgrade_aquatic:driftwood_planks"
+  },
+  "result": {
+    "id": "upgrade_aquatic:driftwood_trapdoor",
+    "count": 1
+  }
+}

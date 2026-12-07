@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "abundant_atmosphere:red_bamboo_trapdoor"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "abundant_atmosphere:red_bamboo_planks"
+  },
+  "result": {
+    "id": "abundant_atmosphere:red_bamboo_trapdoor",
+    "count": 1
+  }
+}

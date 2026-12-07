@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "nomansland:walnut_trapdoor"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": [
+    {
+      "item": "bountifulfares:walnut_log"
+    },
+    {
+      "item": "bountifulfares:stripped_walnut_log"
+    },
+    {
+      "item": "bountifulfares:stripped_walnut_log"
+    }
+  ],
+  "result": {
+    "id": "nomansland:walnut_trapdoor",
+    "count": 4
+  }
+}

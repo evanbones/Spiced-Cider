@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "infernalexp:luminous_trapdoor"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "infernalexp:luminous_planks"
+  },
+  "result": {
+    "id": "infernalexp:luminous_trapdoor",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "culturaldelights:beanstalk_trapdoor"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "culturaldelights:beanstalk_planks"
+  },
+  "result": {
+    "id": "culturaldelights:beanstalk_trapdoor",
+    "count": 1
+  }
+}

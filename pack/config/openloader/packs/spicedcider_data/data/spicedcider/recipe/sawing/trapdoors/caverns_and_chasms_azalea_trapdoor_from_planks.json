@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "caverns_and_chasms:azalea_trapdoor"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "caverns_and_chasms:azalea_planks"
+  },
+  "result": {
+    "id": "caverns_and_chasms:azalea_trapdoor",
+    "count": 1
+  }
+}

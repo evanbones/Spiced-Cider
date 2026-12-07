@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "environmental:wisteria_trapdoor"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "environmental:wisteria_planks"
+  },
+  "result": {
+    "id": "environmental:wisteria_trapdoor",
+    "count": 1
+  }
+}
