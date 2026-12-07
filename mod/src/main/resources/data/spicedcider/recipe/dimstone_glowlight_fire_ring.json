@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "piglinproliferation"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "infernalexp"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "infernalexp:glowcoke"
+    },
+    "B": {
+      "item": "infernalexp:dimstone"
+    }
+  },
+  "pattern": [
+    " C ",
+    "BBB"
+  ],
+  "result": {
+    "id": "spicedcider:dimstone_glowlight_fire_ring"
+  }
+}

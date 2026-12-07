@@ -1,0 +1,80 @@
+{
+  "parent": "block/campfire",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "piglinproliferation:block/new_fire_ring/blackstone_fire_ring_side",
+    "bottom": "piglinproliferation:block/new_fire_ring/blackstone_fire_ring_bottom",
+    "top": "piglinproliferation:block/new_fire_ring/blackstone_fire_ring",
+    "particle": "piglinproliferation:block/new_fire_ring/blackstone_fire_ring_side"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        4,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            12,
+            15,
+            16
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            1,
+            12,
+            15,
+            16
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            1,
+            12,
+            15,
+            16
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            1,
+            12,
+            15,
+            16
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            15,
+            15,
+            1,
+            1
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            15,
+            15,
+            1,
+            1
+          ],
+          "texture": "#bottom"
+        }
+      }
+    }
+  ]
+}
