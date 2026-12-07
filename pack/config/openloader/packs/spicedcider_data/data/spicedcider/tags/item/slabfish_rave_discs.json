@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:music_discs",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "environmental:music_disc_slabrave",
+      "required": false
+    }
+  ]
+}
