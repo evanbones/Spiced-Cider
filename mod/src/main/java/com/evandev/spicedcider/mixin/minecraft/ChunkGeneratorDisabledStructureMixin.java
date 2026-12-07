@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.mixin.minecraft;
 
+import com.evandev.spicedcider.content.loot.DisabledStructures;
 import com.evandev.spicedcider.registry.ModTags;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -37,7 +38,7 @@ public class ChunkGeneratorDisabledStructureMixin {
     private boolean spicedcider$skipDisabled(StructureSet.StructureSelectionEntry entry, StructureManager structureManager, RegistryAccess registryAccess,
                                              RandomState random, StructureTemplateManager templateManager, long seed, ChunkAccess chunk,
                                              ChunkPos chunkPos, SectionPos sectionPos, Operation<Boolean> original) {
-        if (entry.structure().is(ModTags.Structures.DISABLED)) return false;
+        if (DisabledStructures.isDisabled(entry.structure())) return false;
         if (entry.structure().is(ModTags.Structures.AVOIDS_OCEAN) && this.spicedcider$isUnderOcean(chunk, chunkPos, random)) return false;
         return original.call(entry, structureManager, registryAccess, random, templateManager, seed, chunk, chunkPos, sectionPos);
     }
@@ -62,10 +63,10 @@ public class ChunkGeneratorDisabledStructureMixin {
     private Pair<BlockPos, Holder<Structure>> spicedcider$locateEnabledOnly(ServerLevel level, HolderSet<Structure> structures, BlockPos pos,
                                                                           int searchRadius, boolean skipKnownStructures,
                                                                           Operation<Pair<BlockPos, Holder<Structure>>> original) {
-        if (structures.stream().noneMatch(holder -> holder.is(ModTags.Structures.DISABLED))) {
+        if (structures.stream().noneMatch(DisabledStructures::isDisabled)) {
             return original.call(level, structures, pos, searchRadius, skipKnownStructures);
         }
-        List<Holder<Structure>> enabled = structures.stream().filter(holder -> !holder.is(ModTags.Structures.DISABLED)).toList();
+        List<Holder<Structure>> enabled = structures.stream().filter(holder -> !DisabledStructures.isDisabled(holder)).toList();
         if (enabled.isEmpty()) return null;
         return original.call(level, HolderSet.direct(enabled), pos, searchRadius, skipKnownStructures);
     }

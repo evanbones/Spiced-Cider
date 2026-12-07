@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.mixin.minecraft;
 
+import com.evandev.spicedcider.content.loot.DisabledStructures;
 import com.evandev.spicedcider.registry.ModTags;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -13,7 +14,7 @@ public class ChunkGeneratorStructureStateMixin {
 
     @WrapMethod(method = "hasBiomesForStructureSet")
     private static boolean spicedcider$skipDisabledSets(StructureSet structureSet, BiomeSource biomeSource, Operation<Boolean> original) {
-        if (structureSet.structures().stream().allMatch(entry -> entry.structure().is(ModTags.Structures.DISABLED))) return false;
+        if (structureSet.structures().stream().allMatch(entry -> DisabledStructures.isDisabled(entry.structure()))) return false;
         return original.call(structureSet, biomeSource);
     }
 }
