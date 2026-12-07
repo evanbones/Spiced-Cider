@@ -1,0 +1,36 @@
+{
+  "parent": "spicedcider:adventure/atlas",
+  "display": {
+    "icon": {
+      "id": "minecraft:map"
+    },
+    "title": {
+      "text": "The Art of the Deal"
+    },
+    "description": {
+      "text": "Trade with a Pathfinder"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "trade_with_pathfinder": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "spicedcider:pathfinder"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "trade_with_pathfinder"
+    ]
+  ]
+}

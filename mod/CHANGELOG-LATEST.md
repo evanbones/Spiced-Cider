@@ -8,6 +8,7 @@
 - Walnut and Pine Nut Sacks.
 - Honey Super Glue setting for honey-coloured Super Glue outlines.
 - Structures disabled in Structurify are skipped by explorer maps, Pathfinder Quills, locate and loot displays.
+- Graphics presets (Potato, Low, Medium, High) in Video settings and on the first launch screen.
 
 ### Changed
 
@@ -18,6 +19,12 @@
 - Render Scale uses nearest-neighbour upscaling below 100%.
 - Ledge climbing grabs a ledge at any point in the jump, and only costs stamina once you make it up.
 - Sulfur, Glowlight and Cupric Fire Rings are made of Calcite, Dimstone and Dripstone (old IDs carry over).
+- Super Glue particles are honey when Super Glue is made with honey.
+- Sticky Grappling Hook hits use honey particles and sounds.
+- Thermal Calcite gives off gentle steam instead of a smoke pillar.
+- Adjusted Calcite and Sulfur geyser particles.
+- Adjusted Smoldering Basalt eruptions.
+- Tool stats with 1 attack damage remove the item's attack damage and speed bonuses.
 
 ### Fixed
 
@@ -39,6 +46,8 @@
 - Structurify, Vanity and Beams keeping the last world in memory after leaving it.
 - No Man's Land crag rocks generating through structures.
 - Rare crash when resizing the window with Ixeris and Minecraft Cursor.
+- Particular waterfall particles on fully submerged flowing water.
+- Sage Brush mob brushing cooldowns never running out on dedicated servers.
 
 ### Removed
 

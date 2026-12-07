@@ -70,9 +70,14 @@ public class ToolStatsEvents {
         if (base.modifiers().isEmpty()) base = item.getDefaultAttributeModifiers();
 
         boolean changed = false;
+        boolean unarmed = damage <= 1.0F;
         ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder();
         for (ItemAttributeModifiers.Entry entry : base.modifiers()) {
             AttributeModifier modifier = entry.modifier();
+            if (unarmed && (modifier.id().equals(Item.BASE_ATTACK_DAMAGE_ID) || modifier.id().equals(Item.BASE_ATTACK_SPEED_ID))) {
+                changed = true;
+                continue;
+            }
             if (entry.attribute().is(Attributes.ATTACK_DAMAGE) && modifier.id().equals(Item.BASE_ATTACK_DAMAGE_ID)) {
                 modifier = new AttributeModifier(modifier.id(), damage - 1.0, modifier.operation());
                 changed = true;

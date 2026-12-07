@@ -25,6 +25,6 @@ final class VanillaBackportBridge {
     }
 
     static void spawnGeyser(Level level, double x, double y, double z, int waterBlocks) {
-        level.addParticle(new GeyserParticleOptions(ModParticles.GEYSER.get(), Math.max(1, waterBlocks)), x, y, z, 0.0, 0.0, 0.0);
+        GeyserTint.run(GeyserTint.CALCITE, () -> level.addParticle(new GeyserParticleOptions(ModParticles.GEYSER.get(), Math.max(1, waterBlocks)), x, y, z, 0.0, 0.0, 0.0));
     }
 }

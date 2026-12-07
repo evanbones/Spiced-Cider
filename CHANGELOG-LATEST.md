@@ -10,6 +10,9 @@
 - Shift-clicking items from a worn backpack into furnaces, anvils, and other workstations.
 - Loading tips for where iron, gold, coal, flux and copper ore are more common.
 - Walnut and Pine Nut Sacks.
+- Graphics presets (Potato, Low, Medium, High) on the first launch screen and in Video settings.
+- The Art of the Deal advancement for trading with a Pathfinder.
+- Snails can be brushed for Snail Shell Pieces.
 
 ### Changed
 
@@ -29,9 +32,21 @@
 - Ledge climbing grabs a ledge at any point in the jump, and only costs stamina once you make it up.
 - Swords can harvest bamboo, red bamboo, beanstalks and powdery cane as well as axes.
 - Copper Ore description mentions it's more common in dripstone caves.
-- Sulfur, Glowlight and Cupric Fire Pits are made of Calcite, Dimstone and Dripstone.
+- Sulfur, Glowlight and Cupric Fire Pits are made of Calcite, Dim Citrine and Dripstone.
 - Super Glue outlines are honey-coloured.
 - Structures no longer overlap each other.
+- Ghast Tears are now Soul Tears, and Wraiths can drop them.
+- Renamed Dimstone, Dullstone, and Dullrocks to Dim Citrine, Dull Citrine and Citrine Rubble.
+- Retextured Wax Brush.
+- Turtles can be brushed for scutes once a day.
+- Cutting Ignis Rods gives as much powder as other methods.
+- Where the Magic Happens comes after bronze tools.
+- Advancement tabs are more spread out and show arrows again.
+- Thermal Calcite steams gently across the water instead of smoking.
+- Calcite geysers are pale blue-white and Sulfur geysers pale yellow.
+- Smoldering Basalt eruptions are bigger, and fire eruptions spray lava.
+- Ladders are grouped with their wood types in the recipe viewer.
+- Lootr no longer converts suspicious sand, suspicious gravel, and decorated pots.
 
 ### Fixed
 
@@ -74,8 +89,14 @@
 - Leaving a world keeping it loaded in memory.
 - Crag rocks generating through structures.
 - Rare crash when resizing the game window.
+- Super Glue and the Sticky Grappling Hook making slime particles.
+- Builder's Wrench working as a weapon.
+- Waterfall particles on fully underwater flowing water.
+- Brushing mobs never working on servers.
 
 ### Removed
 
 - Removed the Lootr and Another Furniture creative tabs.
 - Vista's FFmpeg download prompt on startup.
+- Lootr items from the recipe viewer.
+- Combat shrines, whose trial spawners never spawned anything.

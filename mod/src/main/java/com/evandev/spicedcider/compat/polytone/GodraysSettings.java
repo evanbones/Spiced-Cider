@@ -36,7 +36,7 @@ public final class GodraysSettings {
         return null;
     }
 
-    private static boolean enabled() {
+    public static boolean enabled() {
         OptionHolder<Boolean> holder = holder();
         return holder == null || holder.get();
     }

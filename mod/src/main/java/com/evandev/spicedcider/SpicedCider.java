@@ -28,6 +28,7 @@ import com.evandev.spicedcider.config.LogReconfiguration;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.compat.nomansland.NoMansLandCreate;
 import com.evandev.spicedcider.compat.create.BasinStirring;
+import com.evandev.spicedcider.compat.sagebrush.SageBrushCooldowns;
 import com.evandev.spicedcider.compat.slimetime.SummonedSlimeColor;
 import com.evandev.spicedcider.compat.create.VaultInterface;
 import com.evandev.spicedcider.content.handler.BucketCapabilities;
@@ -185,6 +186,7 @@ public class SpicedCider {
         if (ModList.get().isLoaded("nomansland")) ExtinguishedTorches.register(modEventBus);
         if (ModList.get().isLoaded("create")) BasinStirring.register();
         if (ModList.get().isLoaded("slime_time")) SummonedSlimeColor.register();
+        if (ModList.get().isLoaded("sage_brush") && FMLEnvironment.dist.isDedicatedServer()) SageBrushCooldowns.register();
         if (ModList.get().isLoaded("create")) VaultInterface.register();
         if (ModList.get().isLoaded("treeliable") && ModList.get().isLoaded("modest_meals")) ChopStamina.register();
         modEventBus.addListener(EventPriority.HIGHEST, ChestCapabilities::register);

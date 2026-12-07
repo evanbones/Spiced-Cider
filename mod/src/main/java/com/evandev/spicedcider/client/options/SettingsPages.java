@@ -173,6 +173,7 @@ public final class SettingsPages {
         List<Entry> entries = new ArrayList<>();
         boolean cirrus = ModList.get().isLoaded("cirrus");
         add(entries, category(screen, "display",
+                new SettingEntry(new PresetSetting(screen)),
                 fullscreen(o),
                 sodium("sodium:general.fullscreen_resolution", null),
                 sodium("sodium:general.vsync", o.enableVsync()),

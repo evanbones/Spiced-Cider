@@ -5,12 +5,14 @@ import com.evandev.spicedcider.content.effect.AmbientComfort;
 import com.evandev.spicedcider.registry.ModParticleTypes;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -23,6 +25,8 @@ import org.jetbrains.annotations.Nullable;
 public class ThermalCalciteBlock extends GeyserBlock {
     public static final MapCodec<ThermalCalciteBlock> CODEC = simpleCodec(ThermalCalciteBlock::new);
     private static final int MAX_WATER = 5;
+    private static final int STEAM_RADIUS = 2;
+    private static final int STEAM_PER_TICK = 6;
 
     public ThermalCalciteBlock(Properties properties) {
         super(properties, GeyserState.IDLE);
@@ -93,10 +97,15 @@ public class ThermalCalciteBlock extends GeyserBlock {
         }
         BlockPos surface = pos.above(water + 1);
         if (!level.getBlockState(surface).isAir()) return;
-        if (random.nextInt(3) != 0) {
-            double x = surface.getX() + 0.15 + random.nextDouble() * 0.7;
-            double z = surface.getZ() + 0.15 + random.nextDouble() * 0.7;
-            level.addParticle(ModParticleTypes.WHITE_VENT_SMOKE.get(), x, surface.getY() + 0.02, z, (random.nextDouble() - 0.5) * 0.004, 0.0, (random.nextDouble() - 0.5) * 0.004);
+        BlockPos.MutableBlockPos spot = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < STEAM_PER_TICK; i++) {
+            int dx = random.nextInt(STEAM_RADIUS * 2 + 1) - STEAM_RADIUS;
+            int dz = random.nextInt(STEAM_RADIUS * 2 + 1) - STEAM_RADIUS;
+            spot.set(surface.getX() + dx, surface.getY(), surface.getZ() + dz);
+            if (!level.getBlockState(spot).isAir() || !level.getFluidState(spot.move(Direction.DOWN)).is(FluidTags.WATER)) continue;
+            double x = spot.getX() + random.nextDouble();
+            double z = spot.getZ() + random.nextDouble();
+            level.addParticle(ModParticleTypes.THERMAL_STEAM.get(), x, surface.getY() + 0.05, z, 0.0, 0.0, 0.0);
         }
         if (random.nextInt(40) == 0) {
             level.playLocalSound(pos.getX() + 0.5, surface.getY(), pos.getZ() + 0.5, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.AMBIENT, 0.3F, 1.2F, false);

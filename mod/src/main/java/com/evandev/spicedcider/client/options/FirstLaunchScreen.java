@@ -16,8 +16,8 @@ import java.nio.file.Path;
 
 public class FirstLaunchScreen extends Screen {
     private static final int TEXT_WIDTH = 320;
-    private static final int BUTTON_WIDTH = 150;
-    private static final int GAP = 10;
+    private static final int BUTTON_WIDTH = 76;
+    private static final int GAP = 6;
 
     private final Screen parent;
     private MultiLineLabel intro = MultiLineLabel.EMPTY;
@@ -74,19 +74,19 @@ public class FirstLaunchScreen extends Screen {
         introTop = top + 20;
         buttonsTop = introTop + intro.getLineCount() * lineHeight + 16 + lineHeight + 6;
 
-        int left = width / 2 - BUTTON_WIDTH - GAP / 2;
-        addRenderableWidget(Button.builder(Component.translatable("spicedcider.first_launch.quality"), button -> choose(false))
-                .bounds(left, buttonsTop, BUTTON_WIDTH, 20)
-                .tooltip(Tooltip.create(Component.translatable("spicedcider.first_launch.quality.tooltip")))
-                .build());
-        addRenderableWidget(Button.builder(Component.translatable("spicedcider.first_launch.fast"), button -> choose(true))
-                .bounds(left + BUTTON_WIDTH + GAP, buttonsTop, BUTTON_WIDTH, 20)
-                .tooltip(Tooltip.create(Component.translatable("spicedcider.first_launch.fast.tooltip")))
-                .build());
+        GraphicsPresets.Preset[] presets = GraphicsPresets.Preset.values();
+        int left = width / 2 - (presets.length * BUTTON_WIDTH + (presets.length - 1) * GAP) / 2;
+        for (int i = 0; i < presets.length; i++) {
+            GraphicsPresets.Preset preset = presets[i];
+            addRenderableWidget(Button.builder(Component.translatable("spicedcider.options.preset." + preset.key()), button -> choose(preset))
+                    .bounds(left + i * (BUTTON_WIDTH + GAP), buttonsTop, BUTTON_WIDTH, 20)
+                    .tooltip(Tooltip.create(Component.translatable("spicedcider.options.preset." + preset.key() + ".tooltip")))
+                    .build());
+        }
     }
 
-    private void choose(boolean fast) {
-        if (fast) GraphicsPresets.applyFast();
+    private void choose(GraphicsPresets.Preset preset) {
+        if (GraphicsPresets.current() != preset) GraphicsPresets.apply(preset);
         markDone();
         Minecraft.getInstance().setScreen(parent);
     }

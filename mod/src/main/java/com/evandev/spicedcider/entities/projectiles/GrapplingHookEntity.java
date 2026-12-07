@@ -8,6 +8,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.item.Items;
+import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -388,10 +390,10 @@ public class GrapplingHookEntity extends Projectile {
         RandomSource random = level().getRandom();
 
         if (this.isSticky()) {
-            this.playSound(SoundEvents.SLIME_SQUISH, 0.5F, 1.0F);
+            this.playSound(SoundEvents.HONEY_BLOCK_HIT, 0.5F, 1.0F);
             for (int particles = 4; particles > 0; particles--) {
                 Vec3 reversedMovement = deltaMovement.reverse().add(random.nextDouble() - 0.5, random.nextDouble() - 0.5, random.nextDouble() - 0.5).normalize().scale(0.05);
-                level().addParticle(ParticleTypes.ITEM_SLIME, hitPos.x, hitPos.y, hitPos.z, reversedMovement.x, reversedMovement.y, reversedMovement.z);
+                level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.HONEY_BLOCK)), hitPos.x, hitPos.y, hitPos.z, reversedMovement.x, reversedMovement.y, reversedMovement.z);
             }
         } else {
             this.playSound(SoundEvents.CHAIN_HIT, 0.5F, 0.75F);

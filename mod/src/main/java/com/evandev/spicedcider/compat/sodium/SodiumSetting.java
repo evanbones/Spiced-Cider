@@ -58,6 +58,20 @@ public final class SodiumSetting<V> implements Setting {
         return true;
     }
 
+    @Nullable
+    public static Object get(String id) {
+        if (ConfigManager.CONFIG == null) return null;
+        if (!(ConfigManager.CONFIG.getOption(ResourceLocation.parse(id)) instanceof StatefulOption<?> option)) return null;
+        return option.getValidatedValue();
+    }
+
+    @Nullable
+    public static Object defaultOf(String id) {
+        if (ConfigManager.CONFIG == null) return null;
+        if (!(ConfigManager.CONFIG.getOption(ResourceLocation.parse(id)) instanceof StatefulOption<?> option)) return null;
+        return option.getDefaultValue().get(ConfigManager.CONFIG);
+    }
+
     public static void reload() {
         if (ConfigManager.CONFIG == null) return;
         ConfigManager.CONFIG.resetAllOptionsFromBindings();

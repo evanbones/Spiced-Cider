@@ -27,6 +27,7 @@ public class SmolderingBasaltBlock extends GeyserBlock {
     private static final int SMOKE_HEIGHT = 10;
     private static final float BURN_SECONDS = 4.0F;
     private static final int BLIND_TICKS = 60;
+    private static final double LAVA_GRAVITY = 0.036;
 
     public SmolderingBasaltBlock(Properties properties) {
         super(properties, GeyserState.IDLE);
@@ -110,28 +111,40 @@ public class SmolderingBasaltBlock extends GeyserBlock {
         double bx = pos.getX() + 0.5;
         double by = pos.getY() + 1.05;
         double bz = pos.getZ() + 0.5;
-        double lift = 0.2 + plume.height() * 0.05;
+        int height = Math.max(plume.height(), 1);
+        double launch = 0.1 * height;
         if (plume.medium() == Medium.SMOKE) {
-            level.addParticle(ModParticleTypes.BLACK_VENT_SMOKE.get(), bx + (random.nextDouble() - 0.5) * 0.3, by, bz + (random.nextDouble() - 0.5) * 0.3, 0.0, lift * 0.6, 0.0);
-            level.addParticle(ParticleTypes.LARGE_SMOKE, bx + (random.nextDouble() - 0.5) * 0.4, by, bz + (random.nextDouble() - 0.5) * 0.4, 0.0, lift, 0.0);
             for (int i = 0; i < 2; i++) {
-                level.addParticle(ParticleTypes.BUBBLE_COLUMN_UP, bx + (random.nextDouble() - 0.5) * 0.6, by + random.nextDouble() * plume.height(), bz + (random.nextDouble() - 0.5) * 0.6, 0.0, 0.2, 0.0);
+                level.addParticle(ModParticleTypes.ERUPTION_SMOKE.get(), bx + (random.nextDouble() - 0.5) * 0.3, by, bz + (random.nextDouble() - 0.5) * 0.3,
+                        (random.nextDouble() - 0.5) * 0.04, launch * (0.8 + random.nextDouble() * 0.35), (random.nextDouble() - 0.5) * 0.04);
+            }
+            for (int i = 0; i < 2; i++) {
+                level.addParticle(ParticleTypes.BUBBLE_COLUMN_UP, bx + (random.nextDouble() - 0.5) * 0.6, by + random.nextDouble() * height, bz + (random.nextDouble() - 0.5) * 0.6, 0.0, 0.2, 0.0);
             }
             if (phase % 40L == 0L) {
                 level.playLocalSound(bx, by, bz, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 1.0F, 0.6F, false);
             }
             return;
         }
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 3; i++) {
+            double rise = Math.sqrt(2.0 * LAVA_GRAVITY * height * (0.45 + random.nextDouble() * 0.55));
+            double angle = random.nextDouble() * Math.PI * 2.0;
+            double spread = 0.02 + random.nextDouble() * 0.06;
+            level.addParticle(ModParticleTypes.LAVA_SPRAY.get(), bx + (random.nextDouble() - 0.5) * 0.3, by, bz + (random.nextDouble() - 0.5) * 0.3,
+                    Math.cos(angle) * spread, rise, Math.sin(angle) * spread);
+        }
+        for (int i = 0; i < 2; i++) {
             level.addParticle(ParticleTypes.FLAME, bx + (random.nextDouble() - 0.5) * 0.5, by, bz + (random.nextDouble() - 0.5) * 0.5,
-                    (random.nextDouble() - 0.5) * 0.03, lift + random.nextDouble() * 0.2, (random.nextDouble() - 0.5) * 0.03);
+                    (random.nextDouble() - 0.5) * 0.03, 0.1 + random.nextDouble() * 0.15, (random.nextDouble() - 0.5) * 0.03);
         }
-        level.addParticle(ParticleTypes.LARGE_SMOKE, bx + (random.nextDouble() - 0.5) * 0.4, by + 0.5, bz + (random.nextDouble() - 0.5) * 0.4, 0.0, lift * 0.8, 0.0);
-        if (random.nextInt(3) == 0) {
-            level.addParticle(ParticleTypes.LAVA, bx, by, bz, 0.0, 0.0, 0.0);
-        }
+        level.addParticle(random.nextBoolean() ? ModParticleTypes.ERUPTION_SOOT.get() : ModParticleTypes.ERUPTION_ASH.get(),
+                bx + (random.nextDouble() - 0.5) * 0.4, by + 0.3, bz + (random.nextDouble() - 0.5) * 0.4,
+                (random.nextDouble() - 0.5) * 0.05, launch * 1.2 * (0.8 + random.nextDouble() * 0.4), (random.nextDouble() - 0.5) * 0.05);
         if (phase % 20L == 0L) {
             level.playLocalSound(bx, by, bz, SoundEvents.BLAZE_BURN, SoundSource.BLOCKS, 0.8F, 0.6F + random.nextFloat() * 0.2F, false);
+        }
+        if (random.nextInt(8) == 0) {
+            level.playLocalSound(bx, by, bz, SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.6F, 0.8F + random.nextFloat() * 0.3F, false);
         }
     }
 }

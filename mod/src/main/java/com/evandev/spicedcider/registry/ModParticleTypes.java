@@ -16,6 +16,16 @@ public class ModParticleTypes {
             () -> new SimpleParticleType(true));
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> BLACK_VENT_SMOKE = PARTICLE_TYPES.register("black_vent_smoke",
             () -> new SimpleParticleType(true));
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> THERMAL_STEAM = PARTICLE_TYPES.register("thermal_steam",
+            () -> new SimpleParticleType(true));
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ERUPTION_SMOKE = PARTICLE_TYPES.register("eruption_smoke",
+            () -> new SimpleParticleType(true));
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ERUPTION_SOOT = PARTICLE_TYPES.register("eruption_soot",
+            () -> new SimpleParticleType(true));
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ERUPTION_ASH = PARTICLE_TYPES.register("eruption_ash",
+            () -> new SimpleParticleType(true));
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> LAVA_SPRAY = PARTICLE_TYPES.register("lava_spray",
+            () -> new SimpleParticleType(true));
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SULFUR_FIRE_FLAME = PARTICLE_TYPES.register("sulfur_fire_flame",
             () -> new SimpleParticleType(false));
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SMALL_SULFUR_FIRE_FLAME = PARTICLE_TYPES.register("small_sulfur_fire_flame",

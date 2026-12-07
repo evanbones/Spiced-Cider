@@ -171,6 +171,11 @@ public class ClientModEvents {
         event.registerSpriteSet(ModParticleTypes.CLEAVER_SWEEP.get(), CleaverSweepParticle.Factory::new);
         event.registerSpriteSet(ModParticleTypes.WHITE_VENT_SMOKE.get(), sprites -> new VentSmokeParticle.Provider(sprites, 0.92F));
         event.registerSpriteSet(ModParticleTypes.BLACK_VENT_SMOKE.get(), sprites -> new VentSmokeParticle.Provider(sprites, 0.1F));
+        event.registerSpriteSet(ModParticleTypes.THERMAL_STEAM.get(), sprites -> new com.evandev.spicedcider.client.particle.ThermalSteamParticle.Provider(sprites, 0.84F, 0.92F, 1.0F));
+        event.registerSpriteSet(ModParticleTypes.ERUPTION_SMOKE.get(), sprites -> new com.evandev.spicedcider.client.particle.EruptionPlumeParticle.Provider(sprites, 0.14F, 50));
+        event.registerSpriteSet(ModParticleTypes.ERUPTION_SOOT.get(), sprites -> new com.evandev.spicedcider.client.particle.EruptionPlumeParticle.Provider(sprites, 0.08F, 110));
+        event.registerSpriteSet(ModParticleTypes.ERUPTION_ASH.get(), sprites -> new com.evandev.spicedcider.client.particle.EruptionPlumeParticle.Provider(sprites, 0.42F, 110));
+        event.registerSpriteSet(ModParticleTypes.LAVA_SPRAY.get(), com.evandev.spicedcider.client.particle.LavaSprayParticle.Provider::new);
         event.registerSpriteSet(ModParticleTypes.GOLDEN_DANDELION.get(), GoldenDandelionParticle.Provider::new);
         event.registerSpriteSet(ModParticleTypes.SULFUR_FIRE_FLAME.get(), FlameParticle.Provider::new);
         event.registerSpriteSet(ModParticleTypes.SMALL_SULFUR_FIRE_FLAME.get(), FlameParticle.SmallFlameProvider::new);
@@ -314,6 +319,9 @@ public class ClientModEvents {
         }
         if (ModList.get().isLoaded("vanillabackport")) {
             GraveWaypointProvider.register();
+        }
+        if (ModList.get().isLoaded("particular")) {
+            com.evandev.spicedcider.compat.particular.SubmergedCascades.register();
         }
         event.enqueueWork(() -> {
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.TEMPORARY_COBWEB.get(), RenderType.cutout());
