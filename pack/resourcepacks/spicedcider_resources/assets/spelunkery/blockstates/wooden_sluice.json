@@ -1,0 +1,413 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_channel_side_low"
+      },
+      "when": {
+        "north": "false",
+        "grate_north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_channel_side_low",
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "grate_east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_channel_side_low",
+        "y": 180
+      },
+      "when": {
+        "south": "false",
+        "grate_south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_channel_side_low",
+        "y": 270
+      },
+      "when": {
+        "west": "false",
+        "grate_west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_channel_side"
+      },
+      "when": {
+        "north": "true",
+        "grate_north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_channel_side",
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "grate_east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_channel_side",
+        "y": 180
+      },
+      "when": {
+        "south": "true",
+        "grate_south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_channel_side",
+        "y": 270
+      },
+      "when": {
+        "west": "true",
+        "grate_west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_sluice_side"
+      },
+      "when": {
+        "north": "false",
+        "grate_north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_sluice_side",
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "grate_east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_sluice_side",
+        "y": 180
+      },
+      "when": {
+        "south": "false",
+        "grate_south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_sluice_side",
+        "y": 270
+      },
+      "when": {
+        "west": "false",
+        "grate_west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_channel_legs"
+      },
+      "when": {
+        "supported": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_channel_base"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_channel_post"
+      },
+      "when": {
+        "OR": [
+          {
+            "north": "true"
+          },
+          {
+            "west": "true"
+          },
+          {
+            "grate_north": "true"
+          },
+          {
+            "grate_west": "true"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_channel_post",
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "north": "true"
+          },
+          {
+            "east": "true"
+          },
+          {
+            "grate_north": "true"
+          },
+          {
+            "grate_east": "true"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_channel_post",
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "south": "true"
+          },
+          {
+            "east": "true"
+          },
+          {
+            "grate_south": "true"
+          },
+          {
+            "grate_east": "true"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/wooden_channel_post",
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "south": "true"
+          },
+          {
+            "west": "true"
+          },
+          {
+            "grate_south": "true"
+          },
+          {
+            "grate_west": "true"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/water_1"
+      },
+      "when": {
+        "fluid": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/water_2"
+      },
+      "when": {
+        "fluid": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/water_3"
+      },
+      "when": {
+        "fluid": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/water_4"
+      },
+      "when": {
+        "fluid": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/water_5"
+      },
+      "when": {
+        "fluid": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/water_6"
+      },
+      "when": {
+        "fluid": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/water_7"
+      },
+      "when": {
+        "fluid": "7"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/water_8"
+      },
+      "when": {
+        "fluid": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/lava_1"
+      },
+      "when": {
+        "fluid": "9"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/lava_2"
+      },
+      "when": {
+        "fluid": "10"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/lava_3"
+      },
+      "when": {
+        "fluid": "11"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/lava_4"
+      },
+      "when": {
+        "fluid": "12"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/lava_5"
+      },
+      "when": {
+        "fluid": "13"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/lava_6"
+      },
+      "when": {
+        "fluid": "14"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/lava_7"
+      },
+      "when": {
+        "fluid": "15"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/lava_8"
+      },
+      "when": {
+        "fluid": "16"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/spring_water_1"
+      },
+      "when": {
+        "fluid": "17"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/spring_water_2"
+      },
+      "when": {
+        "fluid": "18"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/spring_water_3"
+      },
+      "when": {
+        "fluid": "19"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/spring_water_4"
+      },
+      "when": {
+        "fluid": "20"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/spring_water_5"
+      },
+      "when": {
+        "fluid": "21"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/spring_water_6"
+      },
+      "when": {
+        "fluid": "22"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/spring_water_7"
+      },
+      "when": {
+        "fluid": "23"
+      }
+    },
+    {
+      "apply": {
+        "model": "spelunkery:block/channel_fluid/spring_water_8"
+      },
+      "when": {
+        "fluid": "24"
+      }
+    }
+  ]
+}

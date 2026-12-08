@@ -450,5 +450,111 @@
     "sounds": [
       "spicedcider:ui/hud/hud_bubble"
     ]
+  },
+  "entity.meteor.incoming": {
+    "subtitle": "subtitles.spicedcider.entity.meteor.incoming",
+    "sounds": [
+      {
+        "name": "ambient/weather/thunder1",
+        "volume": 0.5,
+        "pitch": 1.5,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "ambient/weather/thunder2",
+        "volume": 0.5,
+        "pitch": 1.5,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "entity.meteor.impact": {
+    "subtitle": "subtitles.spicedcider.entity.meteor.impact",
+    "sounds": [
+      {
+        "name": "random/explode1",
+        "pitch": 0.6,
+        "attenuation_distance": 96
+      },
+      {
+        "name": "random/explode2",
+        "pitch": 0.6,
+        "attenuation_distance": 96
+      },
+      {
+        "name": "random/explode3",
+        "pitch": 0.6,
+        "attenuation_distance": 96
+      },
+      {
+        "name": "random/explode4",
+        "pitch": 0.6,
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "item.musket.load0": {
+    "sounds": [
+      "spicedcider:musket/musket_load0"
+    ],
+    "subtitle": "subtitles.spicedcider.item.musket.load"
+  },
+  "item.musket.load1": {
+    "sounds": [
+      "spicedcider:musket/musket_load1"
+    ],
+    "subtitle": "subtitles.spicedcider.item.musket.load"
+  },
+  "item.musket.load2": {
+    "sounds": [
+      "spicedcider:musket/musket_load2"
+    ],
+    "subtitle": "subtitles.spicedcider.item.musket.load"
+  },
+  "item.musket.ready": {
+    "sounds": [
+      "spicedcider:musket/musket_ready"
+    ],
+    "subtitle": "subtitles.spicedcider.item.musket.ready"
+  },
+  "item.musket.fire": {
+    "sounds": [
+      {
+        "name": "spicedcider:musket/musket_fire",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.spicedcider.item.musket.fire"
+  },
+  "entity.musket_ball.fly_by": {
+    "sounds": [
+      "spicedcider:musket/bullet_fly_by1",
+      "spicedcider:musket/bullet_fly_by2",
+      "spicedcider:musket/bullet_fly_by3"
+    ],
+    "subtitle": "subtitles.spicedcider.entity.musket_ball.fly_by"
+  },
+  "entity.musket_ball.water_hit": {
+    "sounds": [
+      "spicedcider:musket/bullet_water_hit1",
+      "spicedcider:musket/bullet_water_hit2"
+    ]
+  },
+  "entity.musket_ball.rubber_hit": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/slime/small1",
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:mob/slime/small2",
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:mob/slime/small3",
+        "pitch": 1.4
+      }
+    ],
+    "subtitle": "subtitles.spicedcider.entity.musket_ball.rubber_hit"
   }
 }

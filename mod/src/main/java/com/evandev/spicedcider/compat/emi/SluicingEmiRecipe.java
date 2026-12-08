@@ -59,8 +59,10 @@ public class SluicingEmiRecipe extends LootEmiRecipe {
         if (item != null && !item.getEmiStacks().isEmpty()) {
             List<EmiStack> stacks = item.getEmiStacks();
             ItemStack stack = stacks.get((int) (time / 2000 % stacks.size())).getItemStack();
-            float bob = Mth.sin(time / 400f) * 0.06f;
-            EmiScenes.item(graphics, stack, 0.5f, 1.3f + bob, 0.5f, 0.5f, time / 20f % 360, 0);
+            float progress = time % 2000 / 2000f;
+            float sway = Mth.sin(time / 300f) * 0.04f;
+            float fade = Mth.clamp(Math.min(progress, 1.0f - progress) * 6.0f, 0.0f, 1.0f);
+            EmiScenes.itemFlat(graphics, stack, 0.5f + sway, 1.3f - (1.0f - fade) * 0.15f, 0.15f + progress * 0.7f, 0.75f * fade, Mth.sin(time / 500f) * 12f);
         }
         EmiScenes.endIso(graphics);
     }

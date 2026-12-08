@@ -1,0 +1,44 @@
+{
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "minecraft:block/water_still",
+    "fluid": "minecraft:block/water_still"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        17.438,
+        0
+      ],
+      "to": [
+        16,
+        17.438,
+        16
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fluid",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fluid",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

@@ -94,6 +94,10 @@ public class SpicedCiderPonderPlugin implements PonderPlugin {
         components(helper, "minecraft:note_block")
                 .addStoryBoard("redstone/note_block", RedstoneScenes::noteBlock);
 
+        if (has("spelunkery:sluice_grate")) {
+            components(helper, "spelunkery:sluice_grate")
+                    .addStoryBoard("misc/sluice_grate", PackScenes::sluiceGrate);
+        }
         if (has("nomansland:tap")) {
             components(helper, "nomansland:tap")
                     .addStoryBoard("misc/tapping", PackScenes::tapping);
