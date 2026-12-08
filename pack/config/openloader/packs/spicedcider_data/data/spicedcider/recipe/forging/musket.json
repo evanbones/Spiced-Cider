@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "modestmining"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloyed"
+    }
+  ],
+  "type": "modestmining:forging_shaped",
+  "category": "equipment",
+  "cooktime": 144,
+  "key": {
+    "I": {
+      "tag": "c:ingots/steel"
+    },
+    "i": {
+      "tag": "c:nuggets/steel"
+    },
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "I  ",
+    " IF",
+    " iP"
+  ],
+  "result": {
+    "id": "spicedcider:musket",
+    "count": 1
+  }
+}
