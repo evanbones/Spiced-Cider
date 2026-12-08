@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/upgrade_aquatic/bundled_stripped_driftwood_posts"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/upgrade_aquatic/stripped_driftwood_post"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "posts_from_bundled",
+  "ingredients": [
+    {
+      "item": "everycomp:vs/upgrade_aquatic/bundled_stripped_driftwood_posts"
+    }
+  ],
+  "result": {
+    "id": "everycomp:vs/upgrade_aquatic/stripped_driftwood_post",
+    "count": 4
+  }
+}

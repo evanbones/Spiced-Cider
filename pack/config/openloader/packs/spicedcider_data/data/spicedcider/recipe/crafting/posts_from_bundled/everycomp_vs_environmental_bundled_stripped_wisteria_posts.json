@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/environmental/bundled_stripped_wisteria_posts"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/environmental/stripped_wisteria_post"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "posts_from_bundled",
+  "ingredients": [
+    {
+      "item": "everycomp:vs/environmental/bundled_stripped_wisteria_posts"
+    }
+  ],
+  "result": {
+    "id": "everycomp:vs/environmental/stripped_wisteria_post",
+    "count": 4
+  }
+}

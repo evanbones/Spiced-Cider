@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/culturaldelights/bundled_stripped_beanstalk_posts"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/culturaldelights/stripped_beanstalk_post"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "posts_from_bundled",
+  "ingredients": [
+    {
+      "item": "everycomp:vs/culturaldelights/bundled_stripped_beanstalk_posts"
+    }
+  ],
+  "result": {
+    "id": "everycomp:vs/culturaldelights/stripped_beanstalk_post",
+    "count": 4
+  }
+}

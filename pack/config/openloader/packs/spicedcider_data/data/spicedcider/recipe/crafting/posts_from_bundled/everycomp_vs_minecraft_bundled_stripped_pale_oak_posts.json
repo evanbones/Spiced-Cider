@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/minecraft/bundled_stripped_pale_oak_posts"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/minecraft/stripped_pale_oak_post"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "posts_from_bundled",
+  "ingredients": [
+    {
+      "item": "everycomp:vs/minecraft/bundled_stripped_pale_oak_posts"
+    }
+  ],
+  "result": {
+    "id": "everycomp:vs/minecraft/stripped_pale_oak_post",
+    "count": 4
+  }
+}

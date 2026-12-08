@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "valhelsia_structures:bundled_stripped_jungle_posts"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "valhelsia_structures:stripped_jungle_post"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "posts_from_bundled",
+  "ingredients": [
+    {
+      "item": "valhelsia_structures:bundled_stripped_jungle_posts"
+    }
+  ],
+  "result": {
+    "id": "valhelsia_structures:stripped_jungle_post",
+    "count": 4
+  }
+}

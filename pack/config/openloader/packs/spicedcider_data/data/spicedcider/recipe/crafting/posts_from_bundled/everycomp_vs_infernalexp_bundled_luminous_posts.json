@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/infernalexp/bundled_luminous_posts"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/infernalexp/luminous_post"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "posts_from_bundled",
+  "ingredients": [
+    {
+      "item": "everycomp:vs/infernalexp/bundled_luminous_posts"
+    }
+  ],
+  "result": {
+    "id": "everycomp:vs/infernalexp/luminous_post",
+    "count": 4
+  }
+}

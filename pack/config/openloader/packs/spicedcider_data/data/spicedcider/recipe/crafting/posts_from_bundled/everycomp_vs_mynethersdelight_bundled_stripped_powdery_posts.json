@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/mynethersdelight/bundled_stripped_powdery_posts"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/mynethersdelight/stripped_powdery_post"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "posts_from_bundled",
+  "ingredients": [
+    {
+      "item": "everycomp:vs/mynethersdelight/bundled_stripped_powdery_posts"
+    }
+  ],
+  "result": {
+    "id": "everycomp:vs/mynethersdelight/stripped_powdery_post",
+    "count": 4
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/architects_palette/bundled_twisted_posts"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/architects_palette/twisted_post"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "posts_from_bundled",
+  "ingredients": [
+    {
+      "item": "everycomp:vs/architects_palette/bundled_twisted_posts"
+    }
+  ],
+  "result": {
+    "id": "everycomp:vs/architects_palette/twisted_post",
+    "count": 4
+  }
+}

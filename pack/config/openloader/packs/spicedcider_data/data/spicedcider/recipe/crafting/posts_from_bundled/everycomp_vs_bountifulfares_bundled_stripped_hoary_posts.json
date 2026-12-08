@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/bountifulfares/bundled_stripped_hoary_posts"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/bountifulfares/stripped_hoary_post"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "posts_from_bundled",
+  "ingredients": [
+    {
+      "item": "everycomp:vs/bountifulfares/bundled_stripped_hoary_posts"
+    }
+  ],
+  "result": {
+    "id": "everycomp:vs/bountifulfares/stripped_hoary_post",
+    "count": 4
+  }
+}

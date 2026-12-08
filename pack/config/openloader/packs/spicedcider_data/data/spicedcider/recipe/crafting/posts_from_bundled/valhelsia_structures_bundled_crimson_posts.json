@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "valhelsia_structures:bundled_crimson_posts"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "valhelsia_structures:crimson_post"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "posts_from_bundled",
+  "ingredients": [
+    {
+      "item": "valhelsia_structures:bundled_crimson_posts"
+    }
+  ],
+  "result": {
+    "id": "valhelsia_structures:crimson_post",
+    "count": 4
+  }
+}

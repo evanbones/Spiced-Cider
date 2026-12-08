@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "valhelsia_structures:bundled_warped_posts"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "valhelsia_structures:warped_post"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "posts_from_bundled",
+  "ingredients": [
+    {
+      "item": "valhelsia_structures:bundled_warped_posts"
+    }
+  ],
+  "result": {
+    "id": "valhelsia_structures:warped_post",
+    "count": 4
+  }
+}

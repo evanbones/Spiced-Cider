@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/bountifulfares/bundled_walnut_posts"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/bountifulfares/walnut_post"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "posts_from_bundled",
+  "ingredients": [
+    {
+      "item": "everycomp:vs/bountifulfares/bundled_walnut_posts"
+    }
+  ],
+  "result": {
+    "id": "everycomp:vs/bountifulfares/walnut_post",
+    "count": 4
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/nomansland/bundled_maple_posts"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:vs/nomansland/maple_post"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "posts_from_bundled",
+  "ingredients": [
+    {
+      "item": "everycomp:vs/nomansland/bundled_maple_posts"
+    }
+  ],
+  "result": {
+    "id": "everycomp:vs/nomansland/maple_post",
+    "count": 4
+  }
+}
