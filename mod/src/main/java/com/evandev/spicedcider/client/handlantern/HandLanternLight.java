@@ -5,131 +5,122 @@ import dev.lambdaurora.lambdynlights.api.behavior.DynamicLightBehavior;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class HandLanternLight implements DynamicLightBehavior {
-    private static final double RADIUS = 10.0;
-    private static final double DEPTH = 50.0;
-    private static final double THROW = 16.0;
-    private static final double HALF_DEPTH = DEPTH * 0.5;
-    private static final double APEX_OFFSET = 3.0;
-    private static final double AXIS_OFFSET = HALF_DEPTH - APEX_OFFSET;
-    private static final double REACH = DEPTH - APEX_OFFSET;
-    private static final double MIN_RADIUS = 6.0;
-    private static final double MIN_EDGE = 5.0;
-    private static final double EDGE_SHARE = 0.85;
-    private static final double WIDEN = 4.0;
-    private static final double NEAR_FADE = 2.5;
-    private static final double TAIL = 3.0;
-    private static final double MOVE_THRESHOLD = 0.1;
-    private static final float TURN_THRESHOLD = 0.1F;
-    private static final double SPOT_MIN_RADIUS = 2.5;
-    private static final double SPOT_SHARE = 0.6;
-    private static final double SPOT_PAST_HIT = 0.75;
+    private static final double REACH = 32.0;
+    private static final double SIDE_SPREAD = 0.12;
+    private static final double AURA_LEVEL = 7.0;
+    private static final double AURA_DROP = 0.5;
+    private static final double SPOT_PULLBACK = 1.0;
+    private static final double SPOT_NEAR = 4.0;
+    private static final double SPOT_FALLOFF = 0.2;
+    private static final int PATH_COUNT = 4;
+    private static final double PATH_SPACING = 7.0;
+    private static final double PATH_LEVEL = 7.0;
+    private static final double PATH_FADE = 3.0;
+    private static final double CLOSER_RATE = 0.7;
+    private static final double FARTHER_RATE = 0.4;
+    private static final double LEVEL_RATE = 0.35;
+    private static final double MOVE_THRESHOLD = 0.15;
+    private static final double LEVEL_THRESHOLD = 0.1;
+    private static final double TINT_MARGIN = 0.5;
+    private static final int SPHERES = PATH_COUNT + 2;
 
     private final LivingEntity entity;
-    private double lastX;
-    private double lastY;
-    private double lastZ;
-    private float lastPitch;
-    private float lastYaw;
-    private Vec3 forward = Vec3.ZERO;
-    private Vec3 side = Vec3.ZERO;
-    private Vec3 up = Vec3.ZERO;
-    private double reach = REACH;
-    private Vec3 spot;
-    private double spotRadius;
+    private final Object[] tintKeys = new Object[SPHERES];
+    private final double[] current = new double[SPHERES * 4];
+    private volatile double[] published = new double[SPHERES * 4];
+    private volatile boolean dirty;
+    private boolean tinted;
+    private double distance = -1.0;
     private double spotLevel;
-    private final Object[] tintKeys = {new Object(), new Object(), new Object()};
 
     public HandLanternLight(LivingEntity entity) {
         this.entity = entity;
-        this.orient();
+        for (int i = 0; i < SPHERES; i++) this.tintKeys[i] = new Object();
     }
 
     public LivingEntity entity() {
         return this.entity;
     }
 
-    private void orient() {
-        this.forward = Vec3.directionFromRotation(this.entity.getXRot(), this.entity.getYRot());
-        this.side = Vec3.directionFromRotation(0.0F, this.entity.getYRot() + 90.0F);
-        this.up = this.forward.cross(this.side);
-    }
-
-    private boolean aim() {
+    void update() {
         Vec3 eye = this.entity.getEyePosition();
-        BlockHitResult hit = this.entity.level().clip(new ClipContext(eye, eye.add(this.forward.scale(REACH)),
-                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this.entity));
-        Vec3 spot = null;
-        double reach = REACH;
-        if (hit.getType() != HitResult.Type.MISS) {
-            double distance = hit.getLocation().distanceTo(eye);
-            reach = distance + SPOT_PAST_HIT;
-            spot = hit.getLocation().add(Vec3.atLowerCornerOf(hit.getDirection().getNormal()).scale(0.5));
-            this.spotRadius = Math.max(SPOT_MIN_RADIUS, coneRadius(distance) * SPOT_SHARE);
-            this.spotLevel = intensity(Math.max(distance, NEAR_FADE)) * (1.0 - smooth((distance - REACH + TAIL) / TAIL));
+        Vec3 forward = Vec3.directionFromRotation(this.entity.getXRot(), this.entity.getYRot());
+        Vec3 side = Vec3.directionFromRotation(0.0F, this.entity.getYRot() + 90.0F);
+        Vec3 up = forward.cross(side);
+
+        double centre = this.cast(eye, forward);
+        double sum = centre * 2.0;
+        double hits = centre < REACH ? 2.0 : 0.0;
+        Vec3[] offsets = {side, side.reverse(), up, up.reverse()};
+        for (Vec3 offset : offsets) {
+            double d = this.cast(eye, forward.add(offset.scale(SIDE_SPREAD)).normalize());
+            sum += d;
+            if (d < REACH) hits += 1.0;
         }
-        boolean changed = reach != this.reach || (spot == null ? this.spot != null : !spot.equals(this.spot));
-        this.reach = reach;
-        this.spot = spot;
-        return changed;
-    }
+        double target = sum / 6.0;
+        if (this.distance < 0.0) {
+            this.distance = target;
+        } else {
+            this.distance += (target - this.distance) * (target < this.distance ? CLOSER_RATE : FARTHER_RATE);
+        }
+        double levelTarget = spotIntensity(this.distance) * hits / 6.0;
+        this.spotLevel += (levelTarget - this.spotLevel) * LEVEL_RATE;
 
-    private static double coneRadius(double along) {
-        return Math.max(MIN_RADIUS * Math.min(1.0, along / WIDEN), RADIUS * (along + APEX_OFFSET) / DEPTH);
-    }
+        this.put(0, eye.x, eye.y - AURA_DROP, eye.z, AURA_LEVEL);
+        for (int i = 1; i <= PATH_COUNT; i++) {
+            double along = i * PATH_SPACING;
+            double fade = smooth((this.distance - SPOT_PULLBACK - along) / PATH_FADE);
+            Vec3 pos = eye.add(forward.scale(along));
+            this.put(i, pos.x, pos.y, pos.z, PATH_LEVEL * fade);
+        }
+        Vec3 spot = eye.add(forward.scale(Math.max(0.0, this.distance - SPOT_PULLBACK)));
+        this.put(SPHERES - 1, spot.x, spot.y, spot.z, this.spotLevel);
 
-    private static double intensity(double along) {
-        return Math.min(15.0, Math.pow(THROW / along, 1.5) * 15.0);
-    }
-
-    public void tint() {
-        Vec3 eye = this.entity.getEyePosition();
-        Vec3 spot = this.spot;
-        double end = spot != null ? this.reach - SPOT_PAST_HIT : REACH;
-        for (int i = 0; i < this.tintKeys.length; i++) {
-            double along = end * (i + 1) / this.tintKeys.length;
-            boolean last = i == this.tintKeys.length - 1;
-            Vec3 pos = last && spot != null ? spot : eye.add(this.forward.scale(along));
-            double radius = last && spot != null ? Math.max(coneRadius(along), this.spotRadius) : coneRadius(along);
-            HandLanternTint.set(this.tintKeys[i], pos, (float) radius + 2.0F);
+        if (this.movedFrom(this.published)) {
+            this.published = this.current.clone();
+            this.dirty = true;
+            this.tinted = false;
         }
     }
 
-    public void untint() {
-        for (Object key : this.tintKeys) HandLanternTint.remove(key);
+    private void put(int index, double x, double y, double z, double level) {
+        int i = index * 4;
+        this.current[i] = x;
+        this.current[i + 1] = y;
+        this.current[i + 2] = z;
+        this.current[i + 3] = level > 0.05 ? level : 0.0;
     }
 
-    @Override
-    public double lightAtPos(BlockPos pos, double falloffRatio) {
-        double dx = pos.getX() + 0.5 - this.entity.getX();
-        double dy = pos.getY() + 0.5 - this.entity.getEyeY();
-        double dz = pos.getZ() + 0.5 - this.entity.getZ();
-        return Math.max(this.beam(dx, dy, dz), this.spot(pos));
+    private boolean movedFrom(double[] previous) {
+        for (int i = 0; i < this.current.length; i += 4) {
+            if (Math.abs(this.current[i + 3] - previous[i + 3]) > LEVEL_THRESHOLD) return true;
+            if (this.current[i + 3] <= 0.0) continue;
+            if (Math.abs(this.current[i] - previous[i]) > MOVE_THRESHOLD
+                    || Math.abs(this.current[i + 1] - previous[i + 1]) > MOVE_THRESHOLD
+                    || Math.abs(this.current[i + 2] - previous[i + 2]) > MOVE_THRESHOLD) return true;
+        }
+        return false;
     }
 
-    private double beam(double dx, double dy, double dz) {
-        double along = dx * this.forward.x + dy * this.forward.y + dz * this.forward.z;
-        if (along <= 0.0 || along >= this.reach) return 0.0;
-        double radial = Math.sqrt(Math.max(0.0, dx * dx + dy * dy + dz * dz - along * along));
-        double coneRadius = coneRadius(along);
-        double edge = Math.max(MIN_EDGE, coneRadius * EDGE_SHARE);
-        double rim = 1.0 - smooth((radial - coneRadius + edge) / edge);
-        double tail = 1.0 - smooth((along - REACH + TAIL) / TAIL);
-        double weight = rim * tail * smooth(along / NEAR_FADE);
-        if (weight <= 0.0) return 0.0;
-        return weight * intensity(along);
+    private double cast(Vec3 from, Vec3 direction) {
+        Vec3 to = from.add(direction.scale(REACH));
+        Level level = this.entity.level();
+        return BlockGetter.traverseBlocks(from, to, level, (getter, pos) -> {
+            BlockState state = getter.getBlockState(pos);
+            if (!state.isSolidRender(getter, pos)) return null;
+            return new AABB(pos).clip(from, to).map(hit -> hit.distanceTo(from)).orElse(0.0);
+        }, getter -> REACH);
     }
 
-    private double spot(BlockPos pos) {
-        Vec3 spot = this.spot;
-        if (spot == null) return 0.0;
-        double distance = Math.sqrt(spot.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5));
-        return this.spotLevel * (1.0 - smooth(distance / this.spotRadius));
+    private static double spotIntensity(double distance) {
+        return Math.min(15.0, 15.0 - Math.max(0.0, distance - SPOT_NEAR) * SPOT_FALLOFF);
     }
 
     private static double smooth(double t) {
@@ -137,37 +128,72 @@ public class HandLanternLight implements DynamicLightBehavior {
         return t * t * (3.0 - 2.0 * t);
     }
 
+    public void tint() {
+        if (this.tinted) return;
+        this.tinted = true;
+        double[] spheres = this.published;
+        for (int i = 0; i < SPHERES; i++) {
+            int j = i * 4;
+            if (spheres[j + 3] <= 0.0) {
+                HandLanternTint.remove(this.tintKeys[i]);
+            } else {
+                HandLanternTint.set(this.tintKeys[i], new Vec3(spheres[j], spheres[j + 1], spheres[j + 2]),
+                        (float) (spheres[j + 3] + TINT_MARGIN));
+            }
+        }
+    }
+
+    public void untint() {
+        for (Object key : this.tintKeys) HandLanternTint.remove(key);
+        this.tinted = false;
+    }
+
+    @Override
+    public double lightAtPos(BlockPos pos, double falloffRatio) {
+        double[] spheres = this.published;
+        double px = pos.getX() + 0.5;
+        double py = pos.getY() + 0.5;
+        double pz = pos.getZ() + 0.5;
+        double best = 0.0;
+        for (int i = 0; i < spheres.length; i += 4) {
+            double level = Math.min(15.0, spheres[i + 3]);
+            if (level <= best) continue;
+            double dx = px - spheres[i];
+            double dy = py - spheres[i + 1];
+            double dz = pz - spheres[i + 2];
+            double light = level - Math.sqrt(dx * dx + dy * dy + dz * dz);
+            if (light > best) best = light;
+        }
+        return best;
+    }
+
     @Override
     public BoundingBox getBoundingBox() {
-        this.orient();
-        double centreAlong = AXIS_OFFSET;
-        double cx = this.entity.getX() + this.forward.x * centreAlong;
-        double cy = this.entity.getEyeY() + this.forward.y * centreAlong;
-        double cz = this.entity.getZ() + this.forward.z * centreAlong;
-        double hx = HALF_DEPTH * Math.abs(this.forward.x) + RADIUS * (Math.abs(this.side.x) + Math.abs(this.up.x));
-        double hy = HALF_DEPTH * Math.abs(this.forward.y) + RADIUS * (Math.abs(this.side.y) + Math.abs(this.up.y));
-        double hz = HALF_DEPTH * Math.abs(this.forward.z) + RADIUS * (Math.abs(this.side.z) + Math.abs(this.up.z));
-        return new BoundingBox(
-                Mth.floor(cx - hx), Mth.floor(cy - hy), Mth.floor(cz - hz),
-                Mth.ceil(cx + hx), Mth.ceil(cy + hy), Mth.ceil(cz + hz));
+        double[] spheres = this.published;
+        double minX = Double.MAX_VALUE, minY = Double.MAX_VALUE, minZ = Double.MAX_VALUE;
+        double maxX = -Double.MAX_VALUE, maxY = -Double.MAX_VALUE, maxZ = -Double.MAX_VALUE;
+        for (int i = 0; i < spheres.length; i += 4) {
+            double r = Math.min(15.0, spheres[i + 3]);
+            if (r <= 0.0) continue;
+            minX = Math.min(minX, spheres[i] - r);
+            minY = Math.min(minY, spheres[i + 1] - r);
+            minZ = Math.min(minZ, spheres[i + 2] - r);
+            maxX = Math.max(maxX, spheres[i] + r);
+            maxY = Math.max(maxY, spheres[i + 1] + r);
+            maxZ = Math.max(maxZ, spheres[i + 2] + r);
+        }
+        if (minX > maxX) {
+            BlockPos pos = this.entity.blockPosition();
+            return new BoundingBox(pos.getX(), pos.getY(), pos.getZ(), pos.getX(), pos.getY(), pos.getZ());
+        }
+        return new BoundingBox(Mth.floor(minX), Mth.floor(minY), Mth.floor(minZ),
+                Mth.ceil(maxX), Mth.ceil(maxY), Mth.ceil(maxZ));
     }
 
     @Override
     public boolean hasChanged() {
-        this.orient();
-        boolean aimChanged = this.aim();
-        if (!aimChanged && Math.abs(this.entity.getX() - this.lastX) < MOVE_THRESHOLD
-                && Math.abs(this.entity.getY() - this.lastY) < MOVE_THRESHOLD
-                && Math.abs(this.entity.getZ() - this.lastZ) < MOVE_THRESHOLD
-                && Math.abs(this.entity.getXRot() - this.lastPitch) < TURN_THRESHOLD
-                && Math.abs(this.entity.getYRot() - this.lastYaw) < TURN_THRESHOLD) {
-            return false;
-        }
-        this.lastX = this.entity.getX();
-        this.lastY = this.entity.getY();
-        this.lastZ = this.entity.getZ();
-        this.lastPitch = this.entity.getXRot();
-        this.lastYaw = this.entity.getYRot();
+        if (!this.dirty) return false;
+        this.dirty = false;
         return true;
     }
 

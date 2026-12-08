@@ -22,7 +22,7 @@
 
 ### Changed
 
-- Hand Lanterns reach almost 50 blocks and are tinted lantern-coloured with Polytone.
+- Hand Lanterns cast a smooth lantern-coloured pool of light up to 32 blocks away plus a small glow around the holder.
 - Creaking Heart fog works outside Pale Gardens too.
 - Backpack contents follow Reliable Requiem keep rules on death.
 - Water depth fog and caustics apply to Spring Water.
@@ -39,6 +39,7 @@
 - With the Dots locator bar style, holding the player list key shows player heads.
 - Soul Campfire Haunting in EMI option now keeps the encased fan in the haunting category and still shows fan smoking.
 - Sluicing recipes in EMI show the item drifting along the channel.
+- Players hooked by a grappling hook can sneak to break free.
 
 ### Fixed
 
@@ -70,6 +71,7 @@
 - Piglin Proliferation clothing rendering adult-sized on baby zombified piglins.
 - Medium and High graphics presets turning off foliage wind.
 - Water spilling into spots it wouldn't normally flow to after breaking a block next to it.
+- Iceberg and Big Water crashing with Sodium 0.8.14.
 
 ### Removed
 

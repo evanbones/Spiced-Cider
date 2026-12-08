@@ -166,7 +166,9 @@ public class GrapplingHookEntity extends Projectile {
             BlockState blockstate = this.level().getBlockState(blockpos);
 
             if (this.hookedIn != null) {
-                if (!this.hookedIn.isRemoved() && this.hookedIn.level().dimension() == this.level().dimension()) {
+                if (!this.level().isClientSide() && this.hookedIn instanceof Player hookedPlayer && hookedPlayer.isShiftKeyDown()) {
+                    this.breakRope(player);
+                } else if (!this.hookedIn.isRemoved() && this.hookedIn.level().dimension() == this.level().dimension()) {
                     this.setPos(this.hookedIn.getX(), this.hookedIn.getY(0.8), this.hookedIn.getZ());
                     if (!this.level().isClientSide()) {
                         this.pullEntity(this.hookedIn);

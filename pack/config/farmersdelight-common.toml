@@ -32,7 +32,7 @@
 
 	[overrides.stack_size]
 		#If enabled, any BowlFoodItem in the following list will become stackable to 16, much like Farmer's Delight's meals.
-		enableStackableSoupItems = true
+		enableStackableSoupItems = false
 		#List of targeted food items. They must extend the BowlFoodItem class in code to be affected. Defaults to vanilla soups and stews.
 		soupItemList = ["minecraft:mushroom_stew", "minecraft:beetroot_soup", "minecraft:rabbit_stew"]
 

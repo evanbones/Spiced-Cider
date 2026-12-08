@@ -1,0 +1,16 @@
+{
+  "id": "spicedcider:chains",
+  "type": "remi:group",
+  "name": "Chains",
+  "contents": [
+    "minecraft:chain",
+    "caverns_and_chasms:golden_chain",
+    "caverns_and_chasms:silver_chain",
+    "caverns_and_chasms:tin_chain",
+    "spicedcider:lead_chain"
+  ],
+  "regexes": [
+    "minecraft:(waxed_)?((exposed|weathered|oxidized)_)?copper_chain"
+  ],
+  "enabled": true
+}

@@ -34,6 +34,7 @@ final class HandLanternLights {
         for (Entity entity : level.entitiesForRendering()) {
             if (entity instanceof LivingEntity living && !LIGHTS.containsKey(living) && HandLanternItem.holdsLit(living)) {
                 HandLanternLight light = new HandLanternLight(living);
+                light.update();
                 LIGHTS.put(living, light);
                 manager.add(light);
             }
@@ -46,8 +47,9 @@ final class HandLanternLights {
                 manager.remove(light);
                 if (POLYTONE) light.untint();
                 lights.remove();
-            } else if (POLYTONE) {
-                light.tint();
+            } else {
+                light.update();
+                if (POLYTONE) light.tint();
             }
         }
     }

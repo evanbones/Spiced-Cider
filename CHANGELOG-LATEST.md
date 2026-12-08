@@ -25,7 +25,7 @@
 
 - Spring Water matches regular water better, is more see-through, and shows caustics.
 - Glass Wind Bell has a new item sprite and is louder.
-- Hand Lanterns reach further and give off warmer light.
+- Hand Lanterns cast a smoother, warmer pool of light that is no longer cut off by small blocks, and lightly glow around you.
 - Gold armour gives 5% speed per piece, Valkyrium armour 10%.
 - Creaking Heart fog works outside Pale Gardens too.
 - Field Guides stack to 16, so they fit in bundles.
@@ -68,6 +68,10 @@
 - Structures no longer generate in the Abyss, apart from shipwrecks and ocean ruins.
 - Spelunkery channels connect smoothly to neighbouring channels.
 - Bundled Posts can be crafted back into 4 Posts.
+- A Block of Rose Gold stonecuts into 9 Rose Gold Tiles, and bronze and steel blocks stonecut 1:1 like copper.
+- All soups, stews and bowl meals stack to 32.
+- All chains are grouped in the recipe viewer.
+- Sneak to break free when another player hooks you with a grappling hook.
 
 ### Fixed
 
@@ -124,6 +128,9 @@
 - Explorer maps to disabled structures appearing in loot.
 - Baby zombified Piglin Travelers and Alchemists wearing adult-sized clothing.
 - Atlas description mentioning slime.
+- Oak Beehive, Oak Bookshelf, Chiseled Oak Bookshelf and Oak Item Rack not grouped with Oak wood.
+- Citrine Step and Vertical Citrine Slab still being called Glowstone.
+- Waxed Exposed Bronze stonecutting into Waxed Cut Weathered Bronze.
 
 ### Removed
 
