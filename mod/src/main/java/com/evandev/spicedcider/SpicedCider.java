@@ -282,6 +282,7 @@ public class SpicedCider {
                 event.insertAfter(new ItemStack(ModItems.GRAPPLING_HOOK.get()), new ItemStack(ModItems.STICKY_GRAPPLING_HOOK.get()), vis);
             }
             event.insertAfter(new ItemStack(Items.FLINT_AND_STEEL), new ItemStack(ModItems.FIRE_STRIKER.get()), vis);
+            event.insertAfter(new ItemStack(ModItems.FIRE_STRIKER.get()), new ItemStack(ModItems.METEOR_WAND.get()), vis);
             event.insertAfter(new ItemStack(Items.LEAD), new ItemStack(ModItems.RUBBER_CABLE.get()), vis);
             ItemStack previous = new ItemStack(ModItems.RUBBER_CABLE.get());
             for (DyeColor color : BALLOON_ORDER) {
@@ -469,6 +470,10 @@ public class SpicedCider {
         }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.insertBefore(new ItemStack(Items.BOW), new ItemStack(ModItems.CRUDE_BOW.get()), vis);
+            event.insertAfter(new ItemStack(Items.CROSSBOW), new ItemStack(ModItems.MUSKET.get()), vis);
+            event.insertAfter(new ItemStack(ModItems.MUSKET.get()), new ItemStack(ModItems.LEAD_BALL.get()), vis);
+            event.insertAfter(new ItemStack(ModItems.LEAD_BALL.get()), new ItemStack(ModItems.SILVER_BALL.get()), vis);
+            event.insertAfter(new ItemStack(ModItems.SILVER_BALL.get()), new ItemStack(ModItems.RUBBER_BALL.get()), vis);
             if (ModItems.UNFINISHED_BOW != null) event.insertBefore(new ItemStack(Items.BOW), new ItemStack(ModItems.UNFINISHED_BOW.get()), vis);
             event.insertAfter(new ItemStack(Items.NETHERITE_AXE), new ItemStack(ModItems.INFERNITE_CLEAVER.get()), vis);
             event.insertAfter(new ItemStack(Items.GOLDEN_SWORD), new ItemStack(ModItems.PIGLIN_BROADSWORD.get()), vis);

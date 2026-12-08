@@ -26,6 +26,16 @@ public class ModDataComponents {
             builder -> builder.persistent(SimpleFluidContent.CODEC).networkSynchronized(SimpleFluidContent.STREAM_CODEC)
     );
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.world.item.Item>> MUSKET_AMMO = DATA_COMPONENTS.registerComponentType(
+            "musket_ammo",
+            builder -> builder.persistent(net.minecraft.core.registries.BuiltInRegistries.ITEM.byNameCodec()).networkSynchronized(ByteBufCodecs.registry(Registries.ITEM))
+    );
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Byte>> MUSKET_LOADING_STAGE = DATA_COMPONENTS.registerComponentType(
+            "musket_loading_stage",
+            builder -> builder.persistent(Codec.BYTE).networkSynchronized(ByteBufCodecs.BYTE)
+    );
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> FORK_NOTE = DATA_COMPONENTS.registerComponentType(
             "fork_note",
             builder -> builder.persistent(Codec.intRange(0, 24)).networkSynchronized(ByteBufCodecs.VAR_INT)
@@ -44,6 +54,11 @@ public class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.evandev.spicedcider.content.drawer.DrawerContents>> DRAWER_CONTENTS = DATA_COMPONENTS.registerComponentType(
             "drawer_contents",
             builder -> builder.persistent(com.evandev.spicedcider.content.drawer.DrawerContents.CODEC).networkSynchronized(com.evandev.spicedcider.content.drawer.DrawerContents.STREAM_CODEC).cacheEncoding()
+    );
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> SHARPENED = DATA_COMPONENTS.registerComponentType(
+            "sharpened",
+            builder -> builder.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE))
     );
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> FORK_CONDUCTING = DATA_COMPONENTS.registerComponentType(

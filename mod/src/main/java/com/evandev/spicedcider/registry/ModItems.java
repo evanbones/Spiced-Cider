@@ -46,6 +46,17 @@ public class ModItems {
     public static final DeferredItem<Item> FIRE_STRIKER = ITEMS.register("fire_striker",
             () -> new FireStrikerItem(new Item.Properties()));
 
+    public static final DeferredItem<Item> MUSKET = ITEMS.register("musket",
+            () -> new com.evandev.spicedcider.content.item.musket.MusketItem(new Item.Properties().durability(250)));
+    public static final DeferredItem<Item> LEAD_BALL = ITEMS.register("lead_ball",
+            () -> new com.evandev.spicedcider.content.item.musket.MusketAmmoItem(new Item.Properties(), com.evandev.spicedcider.content.item.musket.MusketAmmoItem.Type.LEAD));
+    public static final DeferredItem<Item> RUBBER_BALL = ITEMS.register("rubber_ball",
+            () -> new com.evandev.spicedcider.content.item.musket.MusketAmmoItem(new Item.Properties(), com.evandev.spicedcider.content.item.musket.MusketAmmoItem.Type.RUBBER));
+    public static final DeferredItem<Item> SILVER_BALL = ITEMS.register("silver_ball",
+            () -> new com.evandev.spicedcider.content.item.musket.MusketAmmoItem(new Item.Properties(), com.evandev.spicedcider.content.item.musket.MusketAmmoItem.Type.SILVER));
+    public static final DeferredItem<Item> METEOR_WAND = ITEMS.register("meteor_wand",
+            () -> new com.evandev.spicedcider.content.item.MeteorWandItem(new Item.Properties().stacksTo(16).fireResistant().rarity(net.minecraft.world.item.Rarity.RARE)));
+
     public static final DeferredItem<Item> CRUDE_BOW = ITEMS.register("crude_bow",
             () -> new CrudeBowItem(new Item.Properties().durability(96)));
 

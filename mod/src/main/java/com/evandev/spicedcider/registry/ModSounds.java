@@ -15,6 +15,36 @@ public class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> HAND_LANTERN_TOGGLE = SOUNDS.register("item.hand_lantern.toggle",
             () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "item.hand_lantern.toggle")));
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> METEOR_INCOMING = SOUNDS.register("entity.meteor.incoming",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "entity.meteor.incoming")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> METEOR_IMPACT = SOUNDS.register("entity.meteor.impact",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "entity.meteor.impact")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSKET_LOAD_0 = SOUNDS.register("item.musket.load0",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "item.musket.load0")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSKET_LOAD_1 = SOUNDS.register("item.musket.load1",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "item.musket.load1")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSKET_LOAD_2 = SOUNDS.register("item.musket.load2",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "item.musket.load2")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSKET_READY = SOUNDS.register("item.musket.ready",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "item.musket.ready")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSKET_FIRE = SOUNDS.register("item.musket.fire",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "item.musket.fire")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> BULLET_FLY_BY = SOUNDS.register("entity.musket_ball.fly_by",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "entity.musket_ball.fly_by")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> BULLET_WATER_HIT = SOUNDS.register("entity.musket_ball.water_hit",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "entity.musket_ball.water_hit")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> RUBBER_BALL_HIT = SOUNDS.register("entity.musket_ball.rubber_hit",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "entity.musket_ball.rubber_hit")));
+
     public static final DeferredHolder<SoundEvent, SoundEvent> HUD_BUBBLE_POP = SOUNDS.register("ui.hud.bubble_pop",
             () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "ui.hud.bubble_pop")));
 

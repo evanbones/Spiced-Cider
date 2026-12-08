@@ -24,6 +24,33 @@ from Pneumono's Gravestones.
 Tools and elytra become **Broken** instead of being destroyed when they run out of durability. Broken items can't be
 used and mine at hand speed until repaired.
 
+**Grindstone Sharpening** *(off by default)*
+
+Using a sword, axe, pickaxe, shovel or hoe on a grindstone sharpens it once for 20% more max durability. A separate
+option stops the grindstone combining damaged tools *(off by default)*, and holding Shift over gear lists its repair
+materials *(off by default)*.
+
+**Tidal Prismarite** *(off by default)*
+
+Modest Mining's Prismarite tools mine at full speed while underwater, and deal 2 extra damage when the
+wielder or target is wet. Its armor gives extra air instead of magic resistance, and the helmet lets you see clearly
+underwater.
+
+**Placeable Sluice Grates** *(off by default)*
+
+Spelunkery's Sluice Grate can be placed as a block with its own inventory. Flowing water, spring water or lava running
+over it slowly sifts out finds, and it catches and sifts loose blocks floating past, like a channel sluice.
+
+**Meteor Wand**
+
+A one-use wand that calls down a meteor where you point it. Holding it shows where it will land. The impact leaves a
+crater with Meteorite (from Modest Mining, if installed) at its center.
+
+**Musket**
+
+A flintlock gun that you load by holding use, then fire with another use. Lead Balls hit hard, Silver Balls do 50% more
+damage to undead, and Rubber Balls do no damage but knock the target back. It takes Power, Punch, Flame and Infinity, and can't be loaded or fired underwater.
+
 **Less Deadly Bed & Respawn Anchors** *(off by default)*
 
 Both show a message instead of exploding outside the dimensions they work in.
@@ -532,6 +559,10 @@ under its MIT license.
 
 Spiced Cider contains code from [Better Log4j Config](https://modrinth.com/mod/better-log4j-config), used under
 its [Apache License 2.0](https://github.com/BigWingBeat/better_log4j_config/blob/fabric/LICENSE).
+
+The Musket is based on [Musket Mod](https://github.com/ewewukek/mc-musketmod) by ewewukek, used under its MIT license
+(included at `META-INF/licenses/musketmod-LICENSE.txt`). Its sounds and models are from that mod; the textures were
+recoloured, and the ammo, recipes and rubber balls are new.
 
 Randomized world names are from [Naming Unconvention](https://github.com/QinomeD/Naming-Unconvention/), used under
 its [LGPLv3 license](https://github.com/QinomeD/Naming-Unconvention/blob/master/LICENSE).

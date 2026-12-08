@@ -13,6 +13,13 @@
 - Graphics presets (Potato, Low, Medium, High) on the first launch screen and in Video settings.
 - The Art of the Deal advancement for trading with a Pathfinder.
 - Snails can be brushed for Snail Shell Pieces.
+- Pebbles craft into Flint.
+- Sawmill recipes for trapdoors from planks.
+- Hold Shift over gear to see what repairs it and whether it can still be sharpened.
+- Encased Fans are back, for smoking items over fire and haunting them over soul fire.
+- Sluice Grates can be placed on their own and sift while under flowing liquids.
+- Meteor Wand: a one-use wand, infused at the altar, that calls down a meteor where you point it.
+- Musket: a steel-tier gun that fires Lead Balls, Silver Balls that do more damage to the undead, or Rubber Balls that only cause knockback.
 
 ### Changed
 
@@ -47,9 +54,28 @@
 - Smoldering Basalt eruptions are bigger, and fire eruptions spray lava.
 - Ladders are grouped with their wood types in the recipe viewer.
 - Lootr no longer converts suspicious sand, suspicious gravel, and decorated pots.
+- Using a sword, axe, pickaxe, shovel or hoe on a grindstone now sharpens it once for 20% more durability instead of repairing it.
+- Grindstones no longer combine two damaged tools.
+- Unbreaking has a single level that makes gear unbreakable, costs more, and no longer appears in loot.
+- Everlasting Enchantment Tablet recipe now also takes a Netherite Ingot and a Diamond.
+- Polyscrap no longer repairs everything and shows up less often in loot.
+- Sawmill trapdoors now give 4 per log.
+- With the Dots locator bar style, holding the player list key shows player heads.
+- Steel Knife recipe matches the other knives.
+- Flintstones advancement now says to break Pebbles.
+- Prismarite gear is now Netherite-tier and works best while wet: full mining speed and 2 extra damage in water or rain, armor gives extra air and underwater sight instead of magic resistance.
+- Magma Cubes have a 10% chance to drop a Blackstone Geode.
+- Structures no longer generate in the Abyss, apart from shipwrecks and ocean ruins.
+- Spelunkery channels connect smoothly to neighbouring channels.
+- Bundled Posts can be crafted back into 4 Posts.
 
 ### Fixed
 
+- Water spilling into spots it wouldn't normally flow to after breaking a block next to it.
+- Spelunkery channels and sluices waterlogging when used with a bucket instead of filling with water.
+- Flickering where Spelunkery channel walls meet.
+- Duplicate Post recipes in the recipe viewer.
+- Chunk heightmap warnings spamming the log.
 - Canvas Way Signs showing up in the recipe viewer.
 - Clear Residue claiming to be edible and missing as a Clear Potion ingredient.
 - Blindsight Whip dropping on death.
@@ -93,10 +119,15 @@
 - Builder's Wrench working as a weapon.
 - Waterfall particles on fully underwater flowing water.
 - Brushing mobs never working on servers.
+- Feeding Slabfish music discs not giving Slabrave.
+- Drying Rack sometimes refusing more of the same item until a relog.
+- Explorer maps to disabled structures appearing in loot.
+- Baby zombified Piglin Travelers and Alchemists wearing adult-sized clothing.
+- Atlas description mentioning slime.
 
 ### Removed
 
 - Removed the Lootr and Another Furniture creative tabs.
 - Vista's FFmpeg download prompt on startup.
 - Lootr items from the recipe viewer.
-- Combat shrines, whose trial spawners never spawned anything.
+- Combat shrines.

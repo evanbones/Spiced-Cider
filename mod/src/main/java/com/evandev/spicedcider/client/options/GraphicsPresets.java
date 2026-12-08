@@ -89,7 +89,7 @@ public final class GraphicsPresets {
             sodiumOnly(knobs, "voxy:render_distance", ANY, ANY, 16, DEFAULT);
         }
         config(knobs, SpicedCiderConfig.CLIENT.renderScale, 75, DEFAULT, DEFAULT, DEFAULT);
-        config(knobs, WindFx.config().foliageWind, false, false, DEFAULT, DEFAULT);
+        config(knobs, WindFx.config().foliageWind, false, false, true, true);
         config(knobs, SpicedCiderConfig.CLIENT.netherHeatHaze, false, false, DEFAULT, DEFAULT);
         if (ModList.get().isLoaded("sodium")) config(knobs, SpicedCiderConfig.CLIENT.waterCaustics, false, DEFAULT, DEFAULT, DEFAULT);
         if (ModList.get().isLoaded("better_cloud_shadows")) {

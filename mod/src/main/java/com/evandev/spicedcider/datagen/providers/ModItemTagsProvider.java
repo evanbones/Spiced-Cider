@@ -109,9 +109,11 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         this.tag(Tags.Items.TOOLS_BOW)
                 .add(ModItems.CRUDE_BOW.get());
         this.tag(ItemTags.BOW_ENCHANTABLE)
-                .add(ModItems.CRUDE_BOW.get());
+                .add(ModItems.CRUDE_BOW.get(), ModItems.MUSKET.get());
         this.tag(ItemTags.DURABILITY_ENCHANTABLE)
-                .add(ModItems.CRUDE_BOW.get());
+                .add(ModItems.CRUDE_BOW.get(), ModItems.MUSKET.get());
+        this.tag(com.evandev.spicedcider.registry.ModTags.Items.MUSKET_AMMO)
+                .add(ModItems.LEAD_BALL.get(), ModItems.SILVER_BALL.get(), ModItems.RUBBER_BALL.get());
 
         this.tag(ItemTags.SWORDS)
                 .add(ModItems.PIGLIN_BROADSWORD.get());

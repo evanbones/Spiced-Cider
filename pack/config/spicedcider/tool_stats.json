@@ -115,8 +115,9 @@
       ]
     },
     "prismarite": {
-      "durability": 4000,
+      "durability": 6000,
       "speed": 12.0,
+      "incorrect": "minecraft:incorrect_for_netherite_tool",
       "items": [
         "modestmining:prismarite_(sword|shovel|pickaxe|axe|hoe|knife|javelin|hammer)",
         "?spicedcider:prismarite_hammer"
@@ -190,7 +191,7 @@
       "items": ["caverns_and_chasms:necromium_.+"]
     },
     "prismarite": {
-      "durability": 1425,
+      "durability": 1750,
       "items": ["modestmining:prismarite_.+"]
     },
     "infernite": {

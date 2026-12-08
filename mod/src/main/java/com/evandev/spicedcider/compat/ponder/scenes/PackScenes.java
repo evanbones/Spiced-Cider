@@ -1,5 +1,9 @@
 package com.evandev.spicedcider.compat.ponder.scenes;
 
+import net.createmod.ponder.api.scene.Selection;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
 import com.evandev.spicedcider.SpicedCider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -226,5 +230,66 @@ public class PackScenes {
             return state.setValue(facing, direction);
         }
         return state;
+    }
+
+    public static void sluiceGrate(SceneBuilder scene, SceneBuildingUtil util) {
+        scene.title("sluice_grate", "Sifting with a Sluice Grate");
+        scene.configureBasePlate(0, 0, 5);
+        scene.showBasePlate();
+        scene.idle(10);
+
+        BlockPos hopper = util.grid().at(2, 1, 2);
+        BlockPos chest = util.grid().at(2, 1, 1);
+        BlockPos grate = util.grid().at(2, 2, 2);
+        Selection channel = util.select().fromTo(0, 1, 2, 1, 2, 2).add(util.select().fromTo(3, 1, 2, 4, 2, 2));
+        Selection water = util.select().fromTo(0, 3, 2, 4, 3, 2);
+
+        scene.world().showSection(util.select().position(grate), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(70)
+                .attachKeyFrame()
+                .text("Sluice Grates can be placed as blocks of their own")
+                .pointAt(util.vector().topOf(grate))
+                .placeNearTarget();
+        scene.idle(80);
+
+        scene.world().showSection(channel, Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(water, Direction.DOWN);
+        scene.idle(15);
+        scene.overlay().showText(80)
+                .attachKeyFrame()
+                .colored(PonderPalette.BLUE)
+                .text("Flowing water running over the grate slowly sifts out finds; still water does nothing")
+                .pointAt(util.vector().centerOf(2, 3, 2))
+                .placeNearTarget();
+        scene.idle(90);
+
+        scene.world().createItemEntity(util.vector().centerOf(0, 3, 2), util.vector().of(0.08, 0, 0), new ItemStack(Items.SAND));
+        scene.idle(10);
+        scene.overlay().showText(80)
+                .attachKeyFrame()
+                .text("Drop Sand, Gravel or other loose blocks upstream; the grate catches them and sifts them for better finds")
+                .pointAt(util.vector().centerOf(2, 3, 2))
+                .placeNearTarget();
+        scene.idle(90);
+
+        scene.world().showSection(util.select().position(hopper).add(util.select().position(chest)), Direction.NORTH);
+        scene.idle(10);
+        scene.overlay().showControls(util.vector().topOf(chest), Pointing.DOWN, 50).withItem(new ItemStack(Items.PRISMARINE_SHARD));
+        scene.overlay().showText(80)
+                .attachKeyFrame()
+                .text("Finds collect inside the grate, and a Hopper underneath can pull them out")
+                .pointAt(util.vector().centerOf(hopper))
+                .placeNearTarget();
+        scene.idle(90);
+
+        scene.overlay().showText(80)
+                .colored(PonderPalette.RED)
+                .text("Spring water and lava turn up their own finds")
+                .pointAt(util.vector().centerOf(0, 3, 2))
+                .placeNearTarget();
+        scene.idle(90);
+        scene.markAsFinished();
     }
 }

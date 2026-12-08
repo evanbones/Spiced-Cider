@@ -42,6 +42,9 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FishTrapBlockEntity>> FISH_TRAP = BLOCK_ENTITIES.register("fish_trap",
             () -> BlockEntityType.Builder.of(FishTrapBlockEntity::new, ModBlocks.FISH_TRAP.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.evandev.spicedcider.content.block.sluice.SluiceGrateBlockEntity>> SLUICE_GRATE = BLOCK_ENTITIES.register("sluice_grate",
+            () -> BlockEntityType.Builder.of(com.evandev.spicedcider.content.block.sluice.SluiceGrateBlockEntity::new, ModBlocks.SLUICE_GRATE.get()).build(null));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TanningRackBlockEntity>> TANNING_RACK = BLOCK_ENTITIES.register("tanning_rack",
             () -> BlockEntityType.Builder.of(TanningRackBlockEntity::new, ModBlocks.TANNING_RACK.get()).build(null));
 

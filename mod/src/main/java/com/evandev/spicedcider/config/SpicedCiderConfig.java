@@ -253,7 +253,11 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue bedExplosionPrevention;
         public final ModConfigSpec.BooleanValue grindstoneSharpening;
         public final ModConfigSpec.BooleanValue noDiamondGrindstones;
+        public final ModConfigSpec.BooleanValue grindstoneNoMerging;
         public final ModConfigSpec.BooleanValue sprintStrikes;
+        public final ModConfigSpec.BooleanValue tidalPrismarite;
+        public final ModConfigSpec.BooleanValue placeableSluiceGrates;
+        public final ModConfigSpec.BooleanValue channelsHoldWater;
         public final ModConfigSpec.BooleanValue respawnAnchorExplosionPrevention;
         public final ModConfigSpec.BooleanValue endCrystalPlaceAnywhere;
         public final ModConfigSpec.BooleanValue endCrystalHealing;
@@ -587,10 +591,30 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.noDiamondGrindstones")
                     .define("noDiamondGrindstones", false);
 
+            grindstoneNoMerging = builder
+                    .comment(tooltip("grindstoneNoMerging"))
+                    .translation("option.spicedcider.grindstoneNoMerging")
+                    .define("grindstoneNoMerging", false);
+
             sprintStrikes = builder
                     .comment(tooltip("sprintStrikes"))
                     .translation("option.spicedcider.sprintStrikes")
                     .define("sprintStrikes", false);
+
+            tidalPrismarite = builder
+                    .comment(tooltip("tidalPrismarite"))
+                    .translation("option.spicedcider.tidalPrismarite")
+                    .define("tidalPrismarite", false);
+
+            placeableSluiceGrates = builder
+                    .comment(tooltip("placeableSluiceGrates"))
+                    .translation("option.spicedcider.placeableSluiceGrates")
+                    .define("placeableSluiceGrates", false);
+
+            channelsHoldWater = builder
+                    .comment(tooltip("channelsHoldWater"))
+                    .translation("option.spicedcider.channelsHoldWater")
+                    .define("channelsHoldWater", false);
 
             bedExplosionPrevention = builder
                     .comment(tooltip("bedExplosionPrevention"))
@@ -1121,6 +1145,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue honeySuperGlue;
         public final ModConfigSpec.BooleanValue minimapMovesOverlays;
         public final ModConfigSpec.BooleanValue hideArmorBar;
+        public final ModConfigSpec.BooleanValue repairMaterialTooltip;
         public final ModConfigSpec.BooleanValue matchHeldLightColors;
         public final ModConfigSpec.BooleanValue matchChainLightColors;
         public final ModConfigSpec.BooleanValue chainDecorationSway;
@@ -1425,6 +1450,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("hideArmorBar"))
                     .translation("option.spicedcider.hideArmorBar")
                     .define("hideArmorBar", false);
+
+            repairMaterialTooltip = builder
+                    .comment(tooltip("repairMaterialTooltip"))
+                    .translation("option.spicedcider.repairMaterialTooltip")
+                    .define("repairMaterialTooltip", false);
 
             matchHeldLightColors = builder
                     .comment(tooltip("matchHeldLightColors"))

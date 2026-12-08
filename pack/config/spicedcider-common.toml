@@ -269,10 +269,16 @@
 		mineshaftEntrances = true
 		#Cave biomes stay underground. Ground open to the sky takes the biome of the land around it. New terrain only.
 		noOpenSkyCaveBiomes = true
-		#Using a damaged tool on a grindstone sharpens it back up to 70% durability. Broken tools have to be repaired at an anvil instead.
+		#Using a sword, axe, pickaxe, shovel or hoe on a grindstone sharpens it once, giving it 20% more max durability.
 		grindstoneSharpening = true
 		#Valkyrium tools and weapons deal 2 extra damage when you hit while sprinting.
 		sprintStrikes = true
+		#Prismarite tools mine at full speed while you're wet, even underwater or swimming, and deal 2 extra damage when you or your target is wet. Prismarite armor gives extra air instead of magic resistance, and the helmet lets you see clearly underwater. Requires Modest Mining.
+		tidalPrismarite = true
+		#Sluice Grates can be placed as blocks of their own, with an inventory like a channel sluice. Flowing water, lava or spring water over one slowly sifts out finds, and it catches and sifts loose blocks floating past. Requires Spelunkery.
+		placeableSluiceGrates = true
+		#Channels fill with water, lava or spring water from a bucket or from fluid touching them, and it flows along connected channels at its usual pace. Loose items float along at a steady pace and stop at grates, and sluices sift whenever fluid flows through them. Wooden channels can't hold lava.
+		channelsHoldWater = true
 		#Slimes only spawn naturally where hostile mobs could, so lit areas stay slime-free.
 		slimesSpawnInDark = true
 		#Skeletons spawn holding a Crude Bow instead of a Bow. Their arrows still fly as far as before.
@@ -283,6 +289,8 @@
 		paleGardenMonsterAvoidance = true
 		#Gem shards can't turn a grindstone into a diamond grindstone.
 		noDiamondGrindstones = true
+		#The grindstone no longer combines two damaged tools into one; repair them at an anvil instead.
+		grindstoneNoMerging = true
 
 	[features.voidWater]
 		#Fluids at the bottom of the world spill into the void as fading trails you can swim in. Takes effect when a world is next loaded.

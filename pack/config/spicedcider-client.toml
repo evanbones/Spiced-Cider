@@ -27,6 +27,8 @@
 	inventoryModelRotation = true
 	#Removes the armor bar from the HUD.
 	hideArmorBar = true
+	#Holding Shift over an item with durability shows what repairs it, and whether it can still be sharpened on a grindstone.
+	repairMaterialTooltip = true
 	#Blindness fog reaches farther and the Darkness pulse is weaker, so both stay playable at night and underground.
 	softerBlindnessAndDarkness = true
 	#Removes the "Applies to" and "Ingredients" lines from smithing template tooltips.
@@ -99,7 +101,7 @@
 	roughGemsOnGrindstone = true
 	#Removes the smithing table category from EMI. Requires EMI.
 	emiHideSmithingCategory = true
-	#EMI shows haunting under a soul campfire instead of an encased fan, and hides the fan washing, smoking and blasting categories. Requires EMI and Create.
+	#EMI lists the soul campfire as a haunting station next to the encased fan, and hides the fan washing and blasting categories. Requires EMI and Create.
 	emiCreateFanRework = true
 	#Fluids in a Create Basin look full at one bucket instead of two, matching how high molten metal and glass sit while casting. Requires Create.
 	fullerBasinFluids = true
@@ -117,7 +119,7 @@
 	emiUrnLootCategory = true
 	#Your graves show on the locator bar as tombstone icons, even in singleplayer. Requires Vanilla Backport.
 	graveLocatorBar = true
-	#How other players show in the locator bar.
+	#How other players show in the locator bar. With Dots, holding the player list key shows their heads.
 	#Allowed Values: HEAD, DOT
 	locatorBarStyle = "DOT"
 	#Run up full blocks without jumping.

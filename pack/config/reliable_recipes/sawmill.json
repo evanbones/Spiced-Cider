@@ -5,5 +5,37 @@
       "/everycomp:abnww\\/(caverns_and_chasms\\/azalea|environmental\\/wisteria|upgrade_aquatic\\/driftwood|quark\\/azalea)_.*_sawing/",
       "culturaldelights:cutting/avocado_log"
     ]
+  },
+  {
+    "action": "remove_recipe",
+    "id": [
+      "caverns_and_chasms:azalea_trapdoor_from_azalea_logs_sawing",
+      "environmental:wisteria_trapdoor_from_wisteria_logs_sawing",
+      "everycomp:abnww/abundant_atmosphere/ashroot_trapdoor_from_ashroot_logs_sawing",
+      "everycomp:abnww/abundant_atmosphere/gourdrot_trapdoor_from_gourdrot_logs_sawing",
+      "everycomp:abnww/abundant_atmosphere/red_bamboo_trapdoor_from_red_bamboo_blocks_sawing",
+      "everycomp:abnww/architects_palette/twisted_trapdoor_from_twisted_logs_sawing",
+      "everycomp:abnww/bountifulfares/hoary_trapdoor_from_hoary_logs_sawing",
+      "everycomp:abnww/culturaldelights/beanstalk_trapdoor_from_beanstalk_logs_sawing",
+      "everycomp:abnww/infernalexp/luminous_trapdoor_from_luminous_logs_sawing",
+      "everycomp:abnww/minecraft/pale_oak_trapdoor_from_pale_oak_logs_sawing",
+      "everycomp:abnww/mynethersdelight/powdery_trapdoor_from_powdery_blocks_sawing",
+      "everycomp:abnww/nomansland/maple_trapdoor_from_maple_logs_sawing",
+      "everycomp:abnww/nomansland/pine_trapdoor_from_pine_logs_sawing",
+      "everycomp:abnww/nomansland/walnut_trapdoor_from_walnut_logs_sawing",
+      "everycomp:abnww/nomansland/willow_trapdoor_from_willow_logs_sawing",
+      "upgrade_aquatic:driftwood_trapdoor_from_driftwood_logs_sawing",
+      "woodworks:acacia_trapdoor_from_acacia_logs_sawing",
+      "woodworks:bamboo_trapdoor_from_bamboo_blocks_sawing",
+      "woodworks:birch_trapdoor_from_birch_logs_sawing",
+      "woodworks:cherry_trapdoor_from_cherry_logs_sawing",
+      "woodworks:crimson_trapdoor_from_crimson_stems_sawing",
+      "woodworks:dark_oak_trapdoor_from_dark_oak_logs_sawing",
+      "woodworks:jungle_trapdoor_from_jungle_logs_sawing",
+      "woodworks:mangrove_trapdoor_from_mangrove_logs_sawing",
+      "woodworks:oak_trapdoor_from_oak_logs_sawing",
+      "woodworks:spruce_trapdoor_from_spruce_logs_sawing",
+      "woodworks:warped_trapdoor_from_warped_stems_sawing"
+    ]
   }
 ]

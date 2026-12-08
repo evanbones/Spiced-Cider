@@ -391,6 +391,11 @@ public class ModBlocks {
             BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).mapColor(MapColor.COLOR_PURPLE).dropsLike(TWISTED_HANGING_SIGN.get())))
             : null;
 
+    public static final DeferredBlock<Block> SLUICE_GRATE = BLOCKS.register("sluice_grate",
+            () -> new com.evandev.spicedcider.content.block.sluice.SluiceGrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+                    .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion().ignitedByLava()
+                    .isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos) -> false)));
+
     private static BlockBehaviour.Properties frondProperties() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().noOcclusion().sound(SoundType.AZALEA_LEAVES)
                 .ignitedByLava().pushReaction(PushReaction.DESTROY);

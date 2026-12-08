@@ -44,6 +44,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.RICH_GRAVEL.get());
         this.tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.WORM_CRATE.get())
+                .add(ModBlocks.SLUICE_GRATE.get())
                 .add(ModBlocks.GOLDEN_WORM_CRATE.get())
                 .add(ModBlocks.TANNING_RACK.get())
                 .add(ModBlocks.FISH_TRAP.get())

@@ -127,6 +127,8 @@ public class ClientModEvents {
         event.registerEntityRenderer(ModEntityTypes.COBWEB_PROJECTILE.get(), CobwebProjectileRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.BALLOON.get(), BalloonRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.LEAD_WEIGHT.get(), net.minecraft.client.renderer.entity.FallingBlockRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.METEOR.get(), com.evandev.spicedcider.client.meteor.MeteorRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.MUSKET_BALL.get(), com.evandev.spicedcider.client.musket.MusketBallRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.SPUTTER.get(), SputterRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.SPORAL.get(), SporalRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.STRAW_GOLEM.get(), StrawGolemRenderer::new);
@@ -187,6 +189,7 @@ public class ClientModEvents {
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         event.registerBlock(new com.evandev.spicedcider.client.block.DryingRackClientExtensions(), ModBlocks.TANNING_RACK.get());
+        event.registerItem(com.evandev.spicedcider.client.musket.MusketClient.EXTENSIONS, ModItems.MUSKET.get());
         IClientItemExtensions mischiefArmorExtensions = new IClientItemExtensions() {
             @Override
             public net.minecraft.client.model.HumanoidModel<?> getHumanoidArmorModel(
@@ -215,6 +218,11 @@ public class ClientModEvents {
                 ModBlocks.CACAO_LOG.get(), ModBlocks.CACAO_WOOD.get(), ModBlocks.STRIPPED_CACAO_LOG.get(), ModBlocks.STRIPPED_CACAO_WOOD.get(),
                 ModBlocks.PEAR_LOG.get(), ModBlocks.PEAR_WOOD.get(), ModBlocks.STRIPPED_PEAR_LOG.get(), ModBlocks.STRIPPED_PEAR_WOOD.get());
         if (com.evandev.spicedcider.compat.firevariants.FireVariantCompat.firePits) com.evandev.spicedcider.client.FirePitColors.register(event);
+        for (String id : new String[]{"wooden_channel", "stone_channel", "wooden_sluice", "stone_sluice"}) {
+            net.minecraft.world.level.block.Block channel = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("spelunkery", id));
+            if (channel == net.minecraft.world.level.block.Blocks.AIR) continue;
+            event.register((state, level, pos, tintIndex) -> tintIndex != 0 ? -1 : level != null && pos != null ? BiomeColors.getAverageWaterColor(level, pos) : 0x3F76E4, channel);
+        }
     }
 
     private static int tubewormColor(DyeColor color) {
@@ -295,6 +303,7 @@ public class ClientModEvents {
     @SubscribeEvent
     public static void registerTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {
         event.register(PocketJukeboxTooltip.class, PocketJukeboxTooltipRenderer::new);
+        event.register(com.evandev.spicedcider.client.tooltip.RepairTooltip.class, com.evandev.spicedcider.client.tooltip.RepairTooltipRenderer::new);
     }
 
     @SubscribeEvent
@@ -348,6 +357,7 @@ public class ClientModEvents {
             ModItems.POCKET_JUKEBOXES.values().forEach(item -> ItemProperties.register(item.get(), PLAYING, PocketJukeboxClient::playingProperty));
             ItemProperties.register(Items.FILLED_MAP, MAP_ICON, MapIconProperty::get);
             CrudeBowClient.registerItemProperties();
+            com.evandev.spicedcider.client.musket.MusketClient.registerItemProperties();
             ItemProperties.register(ModItems.HAND_LANTERN.get(), ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "lit"),
                     (stack, level, entity, seed) -> HandLanternItem.isLit(stack) ? 1.0F : 0.0F);
             ModTierItems.JAVELINS.forEach(item -> ItemProperties.register(item.get(), ResourceLocation.fromNamespaceAndPath("modestmining", "throwing"),

@@ -157,7 +157,7 @@ public class TanningRackBlock extends HorizontalDirectionalBlock implements Enti
         DryingRecipe recipe = rack.recipe();
         if (recipe == null || rack.stage() != TanningRackBlockEntity.Stage.HUNG) return keepContents(rack, stack);
         if (!rack.isFull()) {
-            if (!ItemStack.isSameItemSameComponents(stack, rack.hung())) return keepContents(rack, stack);
+            if (!stack.is(rack.hung().getItem()) || !recipe.ingredient().test(stack)) return keepContents(rack, stack);
             if (!level.isClientSide()) {
                 rack.addOne();
                 hangEffects(level, pos, player);

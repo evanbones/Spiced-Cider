@@ -2,11 +2,20 @@
 # default: true
 iceDropsIceBalls = true
 # Whether to rename Ice Balls to Ice Cubes
-# default: true
+# default: false
 iceCubes = true
 # Whether Snow should obey gravity.
 # default: true
 snowGravity = false
+# Whether glass blocks should frost during cold snowy nights.
+# default: true
+frostedBlocks = true
+# Whether to allow eating icicles.
+# default: true
+edibleIcicles = true
+# Igloos now generate with Snow Bricks.
+# default: true
+betterIgloos = true
 # Whether the Frostbite Spawn Egg uses the old two-tone style instead of its 26.4 texture
 # default: true
 legacySpawnEgg = true

@@ -65,6 +65,18 @@ public class EmiScenes {
         pose.popPose();
     }
 
+    public static void itemFlat(GuiGraphics graphics, ItemStack stack, float x, float y, float z, float scale, float yaw) {
+        PoseStack pose = graphics.pose();
+        pose.pushPose();
+        pose.translate(x, y, z);
+        pose.mulPose(Axis.YP.rotationDegrees(yaw));
+        pose.mulPose(Axis.XP.rotationDegrees(90));
+        pose.scale(scale, scale, scale);
+        Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, LightTexture.FULL_BRIGHT,
+                OverlayTexture.NO_OVERLAY, pose, graphics.bufferSource(), Minecraft.getInstance().level, 0);
+        pose.popPose();
+    }
+
     public static void fluid(GuiGraphics graphics, Fluid fluid, float y0, float y1) {
         IClientFluidTypeExtensions extensions = IClientFluidTypeExtensions.of(fluid);
         TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(extensions.getStillTexture());

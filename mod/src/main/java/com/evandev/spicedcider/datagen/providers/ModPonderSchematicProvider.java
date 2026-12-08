@@ -136,6 +136,20 @@ public class ModPonderSchematicProvider implements DataProvider {
                 .set(4, 3, 2, "minecraft:sea_lantern");
     }
 
+    private static Schematic sluiceGrate() {
+        return new Schematic(5)
+                .set(2, 1, 2, "minecraft:hopper", "facing", "north", "enabled", "true")
+                .set(2, 1, 1, "minecraft:chest", "facing", "north", "type", "single", "waterlogged", "false")
+                .set(2, 2, 2, "spicedcider:sluice_grate")
+                .fill(0, 1, 2, 1, 2, 2, "minecraft:stone_bricks")
+                .fill(3, 1, 2, 4, 2, 2, "minecraft:stone_bricks")
+                .set(0, 3, 2, "minecraft:water", "level", "0")
+                .set(1, 3, 2, "minecraft:water", "level", "1")
+                .set(2, 3, 2, "minecraft:water", "level", "2")
+                .set(3, 3, 2, "minecraft:water", "level", "3")
+                .set(4, 3, 2, "minecraft:water", "level", "4");
+    }
+
     private static Schematic comparatorModes() {
         return new Schematic(5)
                 .set(4, 1, 2, "minecraft:redstone_block")
@@ -331,6 +345,7 @@ public class ModPonderSchematicProvider implements DataProvider {
         schematics.put("multiblocks/nether_portal", netherPortal());
         schematics.put("multiblocks/beacon", beacon());
         schematics.put("multiblocks/conduit", conduit());
+        schematics.put("misc/sluice_grate", sluiceGrate());
         schematics.put("redstone/comparator_modes", comparatorModes());
         schematics.put("redstone/comparator_containers", comparatorContainers());
         schematics.put("redstone/repeater", repeater());

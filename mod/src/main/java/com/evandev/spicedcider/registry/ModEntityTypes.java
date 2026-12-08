@@ -75,6 +75,24 @@ public class ModEntityTypes {
             0xC9A93A, 0xA4512B
     );
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.evandev.spicedcider.content.item.musket.MusketBallEntity>> MUSKET_BALL = registerEntityWithoutEgg("musket_ball", () ->
+            EntityType.Builder.<com.evandev.spicedcider.content.item.musket.MusketBallEntity>of(com.evandev.spicedcider.content.item.musket.MusketBallEntity::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F)
+                    .clientTrackingRange(64)
+                    .updateInterval(20)
+                    .setShouldReceiveVelocityUpdates(false)
+                    .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "musket_ball").toString())
+    );
+
+    public static final DeferredHolder<EntityType<?>, EntityType<com.evandev.spicedcider.content.entity.MeteorEntity>> METEOR = registerEntityWithoutEgg("meteor", () ->
+            EntityType.Builder.<com.evandev.spicedcider.content.entity.MeteorEntity>of(com.evandev.spicedcider.content.entity.MeteorEntity::new, MobCategory.MISC)
+                    .sized(2.0F, 2.0F)
+                    .fireImmune()
+                    .clientTrackingRange(16)
+                    .updateInterval(1)
+                    .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "meteor").toString())
+    );
+
     public static final DeferredHolder<EntityType<?>, EntityType<LeadWeightEntity>> LEAD_WEIGHT = registerEntityWithoutEgg("lead_weight", () ->
             EntityType.Builder.<LeadWeightEntity>of(LeadWeightEntity::new, MobCategory.MISC)
                     .sized(0.98F, 0.98F)

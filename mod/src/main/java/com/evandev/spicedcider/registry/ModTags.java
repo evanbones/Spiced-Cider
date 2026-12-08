@@ -19,6 +19,10 @@ public class ModTags {
         public static final TagKey<Item> GRINDSTONE_SHARPENABLE = tag("grindstone_sharpenable");
         public static final TagKey<Item> GRINDSTONE_UNSHARPENABLE = tag("grindstone_unsharpenable");
         public static final TagKey<Item> UNIVERSAL_REPAIR_MATERIALS = tag("universal_repair_materials");
+        public static final TagKey<Item> SLABFISH_RAVE_DISCS = tag("slabfish_rave_discs");
+        public static final TagKey<Item> MUSKET_AMMO = tag("musket_ammo");
+        public static final TagKey<Item> TIDAL_TOOLS = tag("tidal_tools");
+        public static final TagKey<Item> TIDAL_ARMOR = tag("tidal_armor");
         public static final TagKey<Item> HAMMER_TOOLS = tag("c", "tools/hammer");
         public static final TagKey<Item> TIDE_HOOKS = tag("tide", "hooks");
         public static final TagKey<Item> TOOL_HOOK_FLIPPED = tag("tool_hook/flipped");
@@ -95,12 +99,14 @@ public class ModTags {
 
     public static class Structures {
         public static final TagKey<Structure> DISABLED = TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "disabled"));
+        public static final TagKey<Structure> IGNORES_NO_STRUCTURE_BIOMES = TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "ignores_no_structure_biomes"));
         public static final TagKey<Structure> AVOIDS_OCEAN = TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "avoids_ocean"));
         public static final TagKey<Structure> PATHFINDER_STANDALONE = TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "pathfinder_standalone"));
     }
 
     public static class Biomes {
         public static final TagKey<Biome> RESTRICTED_SPAWNS = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "restricted_spawns"));
+        public static final TagKey<Biome> NO_STRUCTURES = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "no_structures"));
         public static final TagKey<Biome> HAS_GLOWING_FOG = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "has_glowing_fog"));
         public static final TagKey<Biome> HAS_THICK_FOG = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "has_thick_fog"));
         public static final TagKey<Biome> PINK_SPORAL_SPAWNS = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "pink_sporal_spawns"));

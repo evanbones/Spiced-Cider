@@ -366,14 +366,14 @@ dependencies {
     compileOnly "maven.modrinth:pYFUU6cq:me3CPlcs"
 
     // Sodium
-    compileOnly "net.caffeinemc:sodium-neoforge-mod:0.8.13+mc1.21.1"
+    compileOnly "net.caffeinemc:sodium-neoforge-mod:0.8.14+mc1.21.1"
 
     // LambDynamicLights
-    compileOnly("dev.lambdaurora.lambdynamiclights:lambdynamiclights-runtime:4.8.11+1.21.1") {
+    compileOnly("dev.lambdaurora.lambdynamiclights:lambdynamiclights-runtime:4.8.12+1.21.1") {
         transitive = false
         attributes { attribute(mappingsAttribute, "mojmap") }
     }
-    compileOnly("dev.lambdaurora.lambdynamiclights:lambdynamiclights-api:4.8.11+1.21.1") {
+    compileOnly("dev.lambdaurora.lambdynamiclights:lambdynamiclights-api:4.8.12+1.21.1") {
         transitive = false
         attributes { attribute(mappingsAttribute, "mojmap") }
     }
@@ -460,7 +460,7 @@ dependencies {
     compileOnly "maven.modrinth:obe:6Tkl8nyo"
 
     // Jade
-    compileOnly "maven.modrinth:jade:15.10.6+neoforge"
+    compileOnly "maven.modrinth:jade:15.11.0+neoforge"
 
     // Dynamic Crosshair
     dynamicCrosshairMod("maven.modrinth:dynamiccrosshair:9.11+1.21.1-neoforge") { transitive = false }
