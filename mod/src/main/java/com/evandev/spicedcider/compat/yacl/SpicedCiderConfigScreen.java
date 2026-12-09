@@ -51,6 +51,7 @@ public class SpicedCiderConfigScreen {
                         .option(toggle("tidalPrismarite", common.tidalPrismarite))
                         .option(toggle("placeableSluiceGrates", common.placeableSluiceGrates))
                         .option(toggle("channelsHoldWater", common.channelsHoldWater))
+                        .option(toggle("gentleWaterCurrents", common.gentleWaterCurrents))
                         .option(toggle("respawnAnchorExplosionPrevention", common.respawnAnchorExplosionPrevention))
                         .option(toggle("endCrystalPlaceAnywhere", common.endCrystalPlaceAnywhere))
                         .option(toggle("endCrystalHealing", common.endCrystalHealing))

@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.client.handlantern;
 
+import com.evandev.spicedcider.compat.polytone.HandLanternCones;
 import com.evandev.spicedcider.content.item.HandLanternItem;
 import dev.lambdaurora.lambdynlights.api.DynamicLightsContext;
 import dev.lambdaurora.lambdynlights.api.behavior.DynamicLightBehaviorManager;
@@ -31,6 +32,7 @@ final class HandLanternLights {
 
     static void tick(ClientLevel level) {
         DynamicLightBehaviorManager manager = manager();
+        if (POLYTONE) HandLanternCone.pixelCone = HandLanternCones.refreshColor() && HandLanternCone.terrainPatched;
         for (Entity entity : level.entitiesForRendering()) {
             if (entity instanceof LivingEntity living && !LIGHTS.containsKey(living) && HandLanternItem.holdsLit(living)) {
                 HandLanternLight light = new HandLanternLight(living);
@@ -49,9 +51,13 @@ final class HandLanternLights {
                 lights.remove();
             } else {
                 light.update();
-                if (POLYTONE) light.tint();
             }
         }
+    }
+
+    static void frame(float partialTick) {
+        if (!POLYTONE) return;
+        for (HandLanternLight light : LIGHTS.values()) light.tint(partialTick);
     }
 
     static void clear() {

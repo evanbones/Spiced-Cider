@@ -258,6 +258,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue tidalPrismarite;
         public final ModConfigSpec.BooleanValue placeableSluiceGrates;
         public final ModConfigSpec.BooleanValue channelsHoldWater;
+        public final ModConfigSpec.BooleanValue gentleWaterCurrents;
         public final ModConfigSpec.BooleanValue respawnAnchorExplosionPrevention;
         public final ModConfigSpec.BooleanValue endCrystalPlaceAnywhere;
         public final ModConfigSpec.BooleanValue endCrystalHealing;
@@ -615,6 +616,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("channelsHoldWater"))
                     .translation("option.spicedcider.channelsHoldWater")
                     .define("channelsHoldWater", false);
+
+            gentleWaterCurrents = builder
+                    .comment(tooltip("gentleWaterCurrents"))
+                    .translation("option.spicedcider.gentleWaterCurrents")
+                    .define("gentleWaterCurrents", false);
 
             bedExplosionPrevention = builder
                     .comment(tooltip("bedExplosionPrevention"))

@@ -291,6 +291,8 @@
 		noDiamondGrindstones = true
 		#The grindstone no longer combines two damaged tools into one; repair them at an anvil instead.
 		grindstoneNoMerging = true
+		#Loose items in flowing water drift along at a steady walking pace down the middle of the stream, instead of being flung along quickly.
+		gentleWaterCurrents = true
 
 	[features.voidWater]
 		#Fluids at the bottom of the world spill into the void as fading trails you can swim in. Takes effect when a world is next loaded.

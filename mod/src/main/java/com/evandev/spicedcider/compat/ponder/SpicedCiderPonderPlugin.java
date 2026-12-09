@@ -1,8 +1,10 @@
 package com.evandev.spicedcider.compat.ponder;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.compat.ponder.scenes.BasinScenes;
 import com.evandev.spicedcider.compat.ponder.scenes.CastingScenes;
+import com.evandev.spicedcider.compat.ponder.scenes.ChannelScenes;
 import com.evandev.spicedcider.compat.ponder.scenes.GolemScenes;
 import com.evandev.spicedcider.compat.ponder.scenes.MultiblockScenes;
 import com.evandev.spicedcider.compat.ponder.scenes.PackScenes;
@@ -94,7 +96,13 @@ public class SpicedCiderPonderPlugin implements PonderPlugin {
         components(helper, "minecraft:note_block")
                 .addStoryBoard("redstone/note_block", RedstoneScenes::noteBlock);
 
-        if (has("spelunkery:sluice_grate")) {
+        if (has("spelunkery:wooden_channel") && SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.channelsHoldWater, false)) {
+            components(helper, "spelunkery:wooden_channel", "spelunkery:stone_channel")
+                    .addStoryBoard("misc/channels", ChannelScenes::channels);
+            components(helper, "spelunkery:sluice_grate", "spelunkery:wooden_channel", "spelunkery:stone_channel")
+                    .addStoryBoard("misc/sluice", ChannelScenes::sluice);
+        }
+        if (has("spelunkery:sluice_grate") && SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.placeableSluiceGrates, false)) {
             components(helper, "spelunkery:sluice_grate")
                     .addStoryBoard("misc/sluice_grate", PackScenes::sluiceGrate);
         }

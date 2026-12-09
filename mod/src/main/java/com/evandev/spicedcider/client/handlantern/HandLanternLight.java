@@ -1,9 +1,11 @@
 package com.evandev.spicedcider.client.handlantern;
 
-import com.evandev.spicedcider.compat.polytone.HandLanternTint;
+import com.evandev.spicedcider.compat.polytone.HandLanternCones;
+import com.evandev.spicedcider.content.item.HandLanternItem;
 import dev.lambdaurora.lambdynlights.api.behavior.DynamicLightBehavior;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -12,37 +14,28 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class HandLanternLight implements DynamicLightBehavior {
-    private static final double REACH = 32.0;
-    private static final double SIDE_SPREAD = 0.12;
-    private static final double AURA_LEVEL = 7.0;
-    private static final double AURA_DROP = 0.5;
-    private static final double SPOT_PULLBACK = 1.0;
-    private static final double SPOT_NEAR = 4.0;
-    private static final double SPOT_FALLOFF = 0.2;
-    private static final int PATH_COUNT = 4;
-    private static final double PATH_SPACING = 7.0;
-    private static final double PATH_LEVEL = 7.0;
-    private static final double PATH_FADE = 3.0;
+    private static final double HAND_SIDE = 0.3;
+    private static final double HAND_DROP = 0.25;
+    private static final int RING_RAYS = 6;
+    private static final double INNER_RING = 0.5;
+    private static final double OUTER_RING = 0.9;
+    private static final double OVERSHOOT = 0.5;
     private static final double CLOSER_RATE = 0.7;
     private static final double FARTHER_RATE = 0.4;
-    private static final double LEVEL_RATE = 0.35;
-    private static final double MOVE_THRESHOLD = 0.15;
-    private static final double LEVEL_THRESHOLD = 0.1;
-    private static final double TINT_MARGIN = 0.5;
-    private static final int SPHERES = PATH_COUNT + 2;
+    private static final double MOVE_THRESHOLD = 0.2;
+    private static final double TURN_THRESHOLD = 0.015;
+    private static final double LENGTH_THRESHOLD = 0.3;
 
     private final LivingEntity entity;
-    private final Object[] tintKeys = new Object[SPHERES];
-    private final double[] current = new double[SPHERES * 4];
-    private volatile double[] published = new double[SPHERES * 4];
+    private final double[] current = new double[7];
+    private final double[] frame = new double[7];
+    private volatile double[] published = new double[7];
     private volatile boolean dirty;
-    private boolean tinted;
-    private double distance = -1.0;
-    private double spotLevel;
+    private volatile boolean pixelDrawn;
+    private double length = -1.0;
 
     public HandLanternLight(LivingEntity entity) {
         this.entity = entity;
-        for (int i = 0; i < SPHERES; i++) this.tintKeys[i] = new Object();
     }
 
     public LivingEntity entity() {
@@ -50,144 +43,116 @@ public class HandLanternLight implements DynamicLightBehavior {
     }
 
     void update() {
+        float pitch = this.entity.getXRot();
+        float yaw = this.entity.getYRot();
         Vec3 eye = this.entity.getEyePosition();
-        Vec3 forward = Vec3.directionFromRotation(this.entity.getXRot(), this.entity.getYRot());
-        Vec3 side = Vec3.directionFromRotation(0.0F, this.entity.getYRot() + 90.0F);
-        Vec3 up = forward.cross(side);
+        Vec3 forward = Vec3.directionFromRotation(pitch, yaw);
+        Vec3 side = Vec3.directionFromRotation(0.0F, yaw + 90.0F);
+        Vec3 up = side.cross(forward);
 
-        double centre = this.cast(eye, forward);
-        double sum = centre * 2.0;
-        double hits = centre < REACH ? 2.0 : 0.0;
-        Vec3[] offsets = {side, side.reverse(), up, up.reverse()};
-        for (Vec3 offset : offsets) {
-            double d = this.cast(eye, forward.add(offset.scale(SIDE_SPREAD)).normalize());
-            sum += d;
-            if (d < REACH) hits += 1.0;
+        double target = this.cast(eye, forward);
+        for (int i = 0; i < RING_RAYS && target < HandLanternCone.RANGE; i++) {
+            double angle = Math.PI * 2.0 * i / RING_RAYS;
+            target = Math.max(target, this.cast(eye, ringRay(forward, side, up, angle, INNER_RING)));
+            target = Math.max(target, this.cast(eye, ringRay(forward, side, up, angle + Math.PI / RING_RAYS, OUTER_RING)));
         }
-        double target = sum / 6.0;
-        if (this.distance < 0.0) {
-            this.distance = target;
+        target = Math.min(HandLanternCone.RANGE, target + OVERSHOOT);
+        if (this.length < 0.0) {
+            this.length = target;
         } else {
-            this.distance += (target - this.distance) * (target < this.distance ? CLOSER_RATE : FARTHER_RATE);
+            this.length += (target - this.length) * (target < this.length ? CLOSER_RATE : FARTHER_RATE);
         }
-        double levelTarget = spotIntensity(this.distance) * hits / 6.0;
-        this.spotLevel += (levelTarget - this.spotLevel) * LEVEL_RATE;
 
-        this.put(0, eye.x, eye.y - AURA_DROP, eye.z, AURA_LEVEL);
-        for (int i = 1; i <= PATH_COUNT; i++) {
-            double along = i * PATH_SPACING;
-            double fade = smooth((this.distance - SPOT_PULLBACK - along) / PATH_FADE);
-            Vec3 pos = eye.add(forward.scale(along));
-            this.put(i, pos.x, pos.y, pos.z, PATH_LEVEL * fade);
-        }
-        Vec3 spot = eye.add(forward.scale(Math.max(0.0, this.distance - SPOT_PULLBACK)));
-        this.put(SPHERES - 1, spot.x, spot.y, spot.z, this.spotLevel);
-
-        if (this.movedFrom(this.published)) {
+        this.fill(this.current, eye, pitch, yaw);
+        boolean pixel = HandLanternCone.pixelCone;
+        if (pixel != this.pixelDrawn) {
+            this.pixelDrawn = pixel;
             this.published = this.current.clone();
             this.dirty = true;
-            this.tinted = false;
+        } else if (!pixel && this.movedFrom(this.published)) {
+            this.published = this.current.clone();
+            this.dirty = true;
         }
     }
 
-    private void put(int index, double x, double y, double z, double level) {
-        int i = index * 4;
-        this.current[i] = x;
-        this.current[i + 1] = y;
-        this.current[i + 2] = z;
-        this.current[i + 3] = level > 0.05 ? level : 0.0;
+    private static Vec3 ringRay(Vec3 forward, Vec3 side, Vec3 up, double angle, double ring) {
+        double spread = HandLanternCone.SPREAD * ring;
+        return forward.add(side.scale(Math.cos(angle) * spread)).add(up.scale(Math.sin(angle) * spread)).normalize();
+    }
+
+    private void fill(double[] out, Vec3 eye, float pitch, float yaw) {
+        Vec3 forward = Vec3.directionFromRotation(pitch, yaw);
+        Vec3 side = Vec3.directionFromRotation(0.0F, yaw + 90.0F);
+        double hand = HAND_SIDE * this.handSign();
+        out[0] = eye.x + side.x * hand;
+        out[1] = eye.y - HAND_DROP;
+        out[2] = eye.z + side.z * hand;
+        out[3] = forward.x;
+        out[4] = forward.y;
+        out[5] = forward.z;
+        out[6] = this.length;
+    }
+
+    private double handSign() {
+        boolean mainHand = HandLanternItem.isLit(this.entity.getMainHandItem());
+        boolean rightArm = this.entity.getMainArm() == HumanoidArm.RIGHT;
+        return mainHand == rightArm ? 1.0 : -1.0;
     }
 
     private boolean movedFrom(double[] previous) {
-        for (int i = 0; i < this.current.length; i += 4) {
-            if (Math.abs(this.current[i + 3] - previous[i + 3]) > LEVEL_THRESHOLD) return true;
-            if (this.current[i + 3] <= 0.0) continue;
-            if (Math.abs(this.current[i] - previous[i]) > MOVE_THRESHOLD
-                    || Math.abs(this.current[i + 1] - previous[i + 1]) > MOVE_THRESHOLD
-                    || Math.abs(this.current[i + 2] - previous[i + 2]) > MOVE_THRESHOLD) return true;
+        for (int i = 0; i < 3; i++) {
+            if (Math.abs(this.current[i] - previous[i]) > MOVE_THRESHOLD) return true;
+            if (Math.abs(this.current[i + 3] - previous[i + 3]) > TURN_THRESHOLD) return true;
         }
-        return false;
+        return Math.abs(this.current[6] - previous[6]) > LENGTH_THRESHOLD;
     }
 
     private double cast(Vec3 from, Vec3 direction) {
-        Vec3 to = from.add(direction.scale(REACH));
+        Vec3 to = from.add(direction.scale(HandLanternCone.RANGE));
         Level level = this.entity.level();
         return BlockGetter.traverseBlocks(from, to, level, (getter, pos) -> {
             BlockState state = getter.getBlockState(pos);
             if (!state.isSolidRender(getter, pos)) return null;
             return new AABB(pos).clip(from, to).map(hit -> hit.distanceTo(from)).orElse(0.0);
-        }, getter -> REACH);
+        }, getter -> HandLanternCone.RANGE);
     }
 
-    private static double spotIntensity(double distance) {
-        return Math.min(15.0, 15.0 - Math.max(0.0, distance - SPOT_NEAR) * SPOT_FALLOFF);
-    }
-
-    private static double smooth(double t) {
-        t = Mth.clamp(t, 0.0, 1.0);
-        return t * t * (3.0 - 2.0 * t);
-    }
-
-    public void tint() {
-        if (this.tinted) return;
-        this.tinted = true;
-        double[] spheres = this.published;
-        for (int i = 0; i < SPHERES; i++) {
-            int j = i * 4;
-            if (spheres[j + 3] <= 0.0) {
-                HandLanternTint.remove(this.tintKeys[i]);
-            } else {
-                HandLanternTint.set(this.tintKeys[i], new Vec3(spheres[j], spheres[j + 1], spheres[j + 2]),
-                        (float) (spheres[j + 3] + TINT_MARGIN));
-            }
+    public void tint(float partialTick) {
+        if (this.length < 0.0) return;
+        if (!HandLanternItem.holdsLit(this.entity)) {
+            this.untint();
+            return;
         }
+        this.fill(this.frame, this.entity.getEyePosition(partialTick),
+                this.entity.getViewXRot(partialTick), this.entity.getViewYRot(partialTick));
+        HandLanternCones.set(this, this.frame);
     }
 
     public void untint() {
-        for (Object key : this.tintKeys) HandLanternTint.remove(key);
-        this.tinted = false;
+        HandLanternCones.remove(this);
     }
 
     @Override
     public double lightAtPos(BlockPos pos, double falloffRatio) {
-        double[] spheres = this.published;
-        double px = pos.getX() + 0.5;
-        double py = pos.getY() + 0.5;
-        double pz = pos.getZ() + 0.5;
-        double best = 0.0;
-        for (int i = 0; i < spheres.length; i += 4) {
-            double level = Math.min(15.0, spheres[i + 3]);
-            if (level <= best) continue;
-            double dx = px - spheres[i];
-            double dy = py - spheres[i + 1];
-            double dz = pz - spheres[i + 2];
-            double light = level - Math.sqrt(dx * dx + dy * dy + dz * dz);
-            if (light > best) best = light;
-        }
-        return best;
+        if (this.pixelDrawn) return 0.0;
+        return HandLanternCone.light(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, this.published);
     }
 
     @Override
     public BoundingBox getBoundingBox() {
-        double[] spheres = this.published;
-        double minX = Double.MAX_VALUE, minY = Double.MAX_VALUE, minZ = Double.MAX_VALUE;
-        double maxX = -Double.MAX_VALUE, maxY = -Double.MAX_VALUE, maxZ = -Double.MAX_VALUE;
-        for (int i = 0; i < spheres.length; i += 4) {
-            double r = Math.min(15.0, spheres[i + 3]);
-            if (r <= 0.0) continue;
-            minX = Math.min(minX, spheres[i] - r);
-            minY = Math.min(minY, spheres[i + 1] - r);
-            minZ = Math.min(minZ, spheres[i + 2] - r);
-            maxX = Math.max(maxX, spheres[i] + r);
-            maxY = Math.max(maxY, spheres[i + 1] + r);
-            maxZ = Math.max(maxZ, spheres[i + 2] + r);
+        double[] cone = this.published;
+        double reach = cone[6] + HandLanternCone.END_FADE;
+        double endRadius = HandLanternCone.BASE_RADIUS + reach * HandLanternCone.SPREAD;
+        int[] bounds = new int[6];
+        for (int axis = 0; axis < 3; axis++) {
+            double apex = cone[axis];
+            double direction = cone[axis + 3];
+            double end = apex + direction * reach;
+            double endExtent = endRadius * Math.sqrt(Math.max(0.0, 1.0 - direction * direction));
+            bounds[axis] = Mth.floor(Math.min(apex - HandLanternCone.BASE_RADIUS, end - endExtent));
+            bounds[axis + 3] = Mth.ceil(Math.max(apex + HandLanternCone.BASE_RADIUS, end + endExtent));
         }
-        if (minX > maxX) {
-            BlockPos pos = this.entity.blockPosition();
-            return new BoundingBox(pos.getX(), pos.getY(), pos.getZ(), pos.getX(), pos.getY(), pos.getZ());
-        }
-        return new BoundingBox(Mth.floor(minX), Mth.floor(minY), Mth.floor(minZ),
-                Mth.ceil(maxX), Mth.ceil(maxY), Mth.ceil(maxZ));
+        return new BoundingBox(bounds[0], bounds[1], bounds[2], bounds[3], bounds[4], bounds[5]);
     }
 
     @Override

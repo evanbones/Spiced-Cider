@@ -1,4 +1,5 @@
 {
+  "ambientocclusion": false,
   "render_type": "minecraft:translucent",
   "textures": {
     "particle": "spelunkery:block/spring_water",
@@ -16,7 +17,7 @@
         17.438,
         16
       ],
-      "shade": false,
+      "shade": true,
       "faces": {
         "up": {
           "uv": [

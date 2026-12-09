@@ -20,12 +20,13 @@
 - Sluice Grates can be placed on their own and sift while under flowing liquids.
 - Meteor Wand: a one-use wand, infused at the altar, that calls down a meteor where you point it.
 - Musket: a steel-tier gun that fires Lead Balls, Silver Balls that do more damage to the undead, or Rubber Balls that only cause knockback.
+- Ponder scenes for channels and sluices.
 
 ### Changed
 
 - Spring Water matches regular water better, is more see-through, and shows caustics.
 - Glass Wind Bell has a new item sprite and is louder.
-- Hand Lanterns cast a smoother, warmer pool of light that is no longer cut off by small blocks, and lightly glow around you.
+- Hand Lanterns cast a smooth, warm cone of light that is no longer cut off by small blocks.
 - Gold armour gives 5% speed per piece, Valkyrium armour 10%.
 - Creaking Heart fog works outside Pale Gardens too.
 - Field Guides stack to 16, so they fit in bundles.
@@ -72,6 +73,7 @@
 - All soups, stews and bowl meals stack to 32.
 - All chains are grouped in the recipe viewer.
 - Sneak to break free when another player hooks you with a grappling hook.
+- Items in flowing water drift along slowly down the middle of the stream instead of being flung along.
 
 ### Fixed
 
@@ -131,6 +133,17 @@
 - Oak Beehive, Oak Bookshelf, Chiseled Oak Bookshelf and Oak Item Rack not grouped with Oak wood.
 - Citrine Step and Vertical Citrine Slab still being called Glowstone.
 - Waxed Exposed Bronze stonecutting into Waxed Cut Weathered Bronze.
+- Shibas not counting towards The Wolf of Haul Street.
+- Jade showing wooden tools instead of flint as the lowest harvest tier.
+- Crash when respawning at a tent far from where you died.
+- Baby squids not matching the adult squid texture.
+- Fully grown rice showing a mismatched texture on its bottom half.
+- Steel Fishing Rod not showing its cast texture.
+- Knives not cutting Venison on a Cutting Board.
+- Stone descriptions missing or wrong about which biomes they generate in.
+- Raw meat and fish giving Hunger instead of Drained.
+- Clock music disc description mentioning redstone.
+- Grinding geodes in a mortar or millstone not giving Crystal Shards like crushing does.
 
 ### Removed
 

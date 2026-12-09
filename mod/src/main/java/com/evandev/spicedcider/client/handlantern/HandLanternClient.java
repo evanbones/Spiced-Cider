@@ -7,6 +7,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
 
 @EventBusSubscriber(modid = SpicedCider.MOD_ID, value = Dist.CLIENT)
 public class HandLanternClient {
@@ -27,5 +28,13 @@ public class HandLanternClient {
             dynamicLights = false;
             SpicedCider.LOGGER.error("Hand lantern lights disabled", e);
         }
+    }
+
+    @SubscribeEvent
+    public static void onRenderFrame(RenderFrameEvent.Pre event) {
+        if (dynamicLights == null || !dynamicLights) return;
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.level == null || minecraft.isPaused()) return;
+        HandLanternLights.frame(event.getPartialTick().getGameTimeDeltaPartialTick(false));
     }
 }

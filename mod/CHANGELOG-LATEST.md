@@ -19,10 +19,12 @@
 - Musket with Lead Ball, Silver Ball and Rubber Ball ammo (based on Musket Mod by ewewukek, MIT).
 - `spicedcider:no_structures` biome tag that stops structures generating, with a `spicedcider:ignores_no_structure_biomes` structure tag for exceptions.
 - Channels Hold Water option: Spelunkery channels and sluices properly hold water, lava, or spring water.
+- Ponder scenes for Spelunkery channels and channel sluices.
+- Gentle Water Currents option: loose items drift slowly down the middle of flowing water (off by default).
 
 ### Changed
 
-- Hand Lanterns cast a smooth lantern-coloured pool of light up to 32 blocks away plus a small glow around the holder.
+- Hand Lanterns cast a smooth lantern-coloured cone of light up to 30 blocks long.
 - Creaking Heart fog works outside Pale Gardens too.
 - Backpack contents follow Reliable Requiem keep rules on death.
 - Water depth fog and caustics apply to Spring Water.
@@ -40,6 +42,7 @@
 - Soul Campfire Haunting in EMI option now keeps the encased fan in the haunting category and still shows fan smoking.
 - Sluicing recipes in EMI show the item drifting along the channel.
 - Players hooked by a grappling hook can sneak to break free.
+- Create milling recipes can have up to 5 outputs (instead of 4).
 
 ### Fixed
 
@@ -68,10 +71,12 @@
 - Sage Brush mob brushing cooldowns never running out on dedicated servers.
 - Drying Rack refusing more of the same item when item components differ only by their defaults.
 - Exploration maps generating for structures that are disabled by Structurify.
-- Piglin Proliferation clothing rendering adult-sized on baby zombified piglins.
 - Medium and High graphics presets turning off foliage wind.
 - Water spilling into spots it wouldn't normally flow to after breaking a block next to it.
 - Iceberg and Big Water crashing with Sodium 0.8.14.
+- The Wolf of Haul Street not granting when the chest is added to the sled after the puller is leashed.
+- Jade harvest tool icons showing removed vanilla tools instead of flint, copper and steel ones.
+- Client crash from block entities in old chunks still ticking after a long-distance respawn or teleport.
 
 ### Removed
 

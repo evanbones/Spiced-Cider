@@ -281,7 +281,7 @@
       "traits": [
         {
           "type": "modest_meals:effect_grant",
-          "effect": "minecraft:hunger",
+          "effect": "modest_meals:stamina_depletion",
           "duration": 600,
           "probability": 0.3
         }
@@ -292,7 +292,7 @@
       "traits": [
         {
           "type": "modest_meals:effect_grant",
-          "effect": "minecraft:hunger",
+          "effect": "modest_meals:stamina_depletion",
           "duration": 600,
           "probability": 0.3
         }

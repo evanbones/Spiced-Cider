@@ -1,6 +1,9 @@
 package com.evandev.spicedcider.compat.ponder.scenes;
 
 import net.createmod.ponder.api.scene.Selection;
+import net.createmod.ponder.api.element.ElementLink;
+import net.createmod.ponder.api.element.EntityElement;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
@@ -265,17 +268,18 @@ public class PackScenes {
                 .placeNearTarget();
         scene.idle(90);
 
-        scene.world().createItemEntity(util.vector().centerOf(0, 3, 2), util.vector().of(0.08, 0, 0), new ItemStack(Items.SAND));
-        scene.idle(10);
-        scene.overlay().showText(80)
+        Vec3 caught = util.vector().of(2.5, 3.55, 2.5);
+        scene.overlay().showText(110)
                 .attachKeyFrame()
                 .text("Drop Sand, Gravel or other loose blocks upstream; the grate catches them and sifts them for better finds")
                 .pointAt(util.vector().centerOf(2, 3, 2))
                 .placeNearTarget();
-        scene.idle(90);
+        ElementLink<EntityElement> sand = SceneHelper.floatItem(scene, new ItemStack(Items.SAND), util.vector().of(0.3, 3.55, 2.5), caught, 44);
+        SceneHelper.hold(scene, sand, caught, 76);
 
         scene.world().showSection(util.select().position(hopper).add(util.select().position(chest)), Direction.NORTH);
-        scene.idle(10);
+        SceneHelper.hold(scene, sand, caught, 10);
+        scene.world().modifyEntity(sand, Entity::discard);
         scene.overlay().showControls(util.vector().topOf(chest), Pointing.DOWN, 50).withItem(new ItemStack(Items.PRISMARINE_SHARD));
         scene.overlay().showText(80)
                 .attachKeyFrame()

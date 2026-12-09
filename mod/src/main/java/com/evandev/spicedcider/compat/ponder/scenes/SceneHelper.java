@@ -9,8 +9,10 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.function.Consumer;
@@ -52,6 +54,53 @@ final class SceneHelper {
                 if (entity instanceof LivingEntity living) {
                     living.walkAnimation.update(0.6F, 0.4F);
                 }
+            });
+            scene.idle(1);
+        }
+    }
+
+    static BlockState with(BlockState state, String... properties) {
+        for (int i = 0; i + 1 < properties.length; i += 2) {
+            Property<?> property = state.getBlock().getStateDefinition().getProperty(properties[i]);
+            if (property != null) state = withValue(state, property, properties[i + 1]);
+        }
+        return state;
+    }
+
+    private static <T extends Comparable<T>> BlockState withValue(BlockState state, Property<T> property, String value) {
+        return property.getValue(value).map(parsed -> state.setValue(property, parsed)).orElse(state);
+    }
+
+    static ElementLink<EntityElement> floatItem(SceneBuilder scene, ItemStack stack, Vec3 from, Vec3 to, int ticks) {
+        ElementLink<EntityElement> link = scene.world().createEntity(level -> {
+            ItemEntity item = new ItemEntity(level, from.x, from.y, from.z, stack.copy(), 0, 0, 0);
+            item.setNoGravity(true);
+            item.setNeverPickUp();
+            item.xo = from.x;
+            item.yo = from.y;
+            item.zo = from.z;
+            return item;
+        });
+        floatItem(scene, link, from, to, ticks);
+        return link;
+    }
+
+    static void floatItem(SceneBuilder scene, ElementLink<EntityElement> link, Vec3 from, Vec3 to, int ticks) {
+        for (int i = 1; i <= ticks; i++) {
+            Vec3 pos = from.lerp(to, i / (double) ticks);
+            scene.world().modifyEntity(link, entity -> {
+                entity.setPos(pos);
+                entity.setDeltaMovement(Vec3.ZERO);
+            });
+            scene.idle(1);
+        }
+    }
+
+    static void hold(SceneBuilder scene, ElementLink<EntityElement> link, Vec3 pos, int ticks) {
+        for (int i = 0; i < ticks; i++) {
+            scene.world().modifyEntity(link, entity -> {
+                entity.setPos(pos);
+                entity.setDeltaMovement(Vec3.ZERO);
             });
             scene.idle(1);
         }

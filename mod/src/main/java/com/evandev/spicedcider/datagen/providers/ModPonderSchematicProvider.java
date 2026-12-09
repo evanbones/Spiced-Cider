@@ -136,6 +136,24 @@ public class ModPonderSchematicProvider implements DataProvider {
                 .set(4, 3, 2, "minecraft:sea_lantern");
     }
 
+    private static Schematic channels() {
+        Schematic schematic = new Schematic(5);
+        for (int x = 0; x <= 4; x++) {
+            schematic.set(x, 1, 2, "spelunkery:wooden_channel", "north", "true", "south", "true",
+                    "east", String.valueOf(x == 4), "west", String.valueOf(x == 0), "supported", "true", "fluid", "0");
+        }
+        return schematic;
+    }
+
+    private static Schematic sluice() {
+        Schematic schematic = new Schematic(5);
+        for (int x = 1; x <= 4; x++) {
+            schematic.set(x, 1, 2, "spelunkery:wooden_channel", "north", "true", "south", "true",
+                    "east", String.valueOf(x == 4), "west", String.valueOf(x == 1), "supported", "true", "fluid", String.valueOf(x + 4));
+        }
+        return schematic;
+    }
+
     private static Schematic sluiceGrate() {
         return new Schematic(5)
                 .set(2, 1, 2, "minecraft:hopper", "facing", "north", "enabled", "true")
@@ -346,6 +364,8 @@ public class ModPonderSchematicProvider implements DataProvider {
         schematics.put("multiblocks/beacon", beacon());
         schematics.put("multiblocks/conduit", conduit());
         schematics.put("misc/sluice_grate", sluiceGrate());
+        schematics.put("misc/sluice", sluice());
+        schematics.put("misc/channels", channels());
         schematics.put("redstone/comparator_modes", comparatorModes());
         schematics.put("redstone/comparator_containers", comparatorContainers());
         schematics.put("redstone/repeater", repeater());
