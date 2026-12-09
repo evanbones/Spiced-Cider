@@ -298,6 +298,7 @@ public class ClientModEvents {
         event.registerReloadListener((ResourceManagerReloadListener) resourceManager -> CopperPatina.clearCache());
         CloudCoverClient.registerReloadListener(event);
         NetherHeatHaze.registerReloadListener(event);
+        PaleGardenPost.registerReloadListener(event);
     }
 
     @SubscribeEvent
