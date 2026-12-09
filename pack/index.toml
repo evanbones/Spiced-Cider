@@ -430,7 +430,7 @@ hash = "e3aa3a11e5d15c0d489070b1eb8222443da03e4a70f1c0ed057b01f5b5078aba"
 
 [[files]]
 file = "config/drippyloadingscreen/early_loading_startup_profile.properties"
-hash = "36bab416e21ee1ea9f5a56bd3a7e7e1dcdf54f6292efccb2e64c7f44bdb90e15"
+hash = "4ee131da50953760a27c212b71d8bd8fbcc3df284cd674c99ad43e9389656d4e"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -5501,6 +5501,10 @@ file = "config/openloader/packs/spicedcider_data/data/lootr/tags/block/convert/s
 hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/manual_labour/data_maps/entity_type/millstone_turners.json"
+hash = "21981bbb409683cf2a94039eb79d744327b1e9d4966086363d0711404ca29070"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/manual_labour/recipe/golden_hammer.json"
 hash = "16c5e79a99cbb39f2cd5a1d9485935b8dc02e5e9dda63dcef6f7b13161dd585d"
 
@@ -7966,7 +7970,7 @@ hash = "c09f7cca3ead44065b56104cfd769df7531e55099632462ab4a0886971cf64f9"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/bunker_altar.json"
-hash = "d6071ffbe1def0dc9fd02a296a1068acf263fc395175bf216be03482f498709c"
+hash = "973a55d307da1b29ce71f3d1b009d242cde3b83bc42d6615b29c0d9cbaf46491"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/conduit_ruin/conduit_ruin_big.json"
@@ -8102,7 +8106,7 @@ hash = "9235529e90f8c34968c00fac6e83ad68929d50e5c40f72837b9a92c0364978c4"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/pots/pot_bunker.json"
-hash = "e658f0be7010225206671d67bb8d8f80a2fd0703c502ce98c8161b2fa399d94c"
+hash = "c4bb5b06f7e081289ec6d4a71a90afb59f7699947dc0a5b4f8268cca0f1891f8"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/pots/pot_conduit_ruin.json"
@@ -8127,6 +8131,102 @@ hash = "0a51a9a65592e38dcad39dffac242d6bc3e8bf5b5c7a897acd51ad7d204d42d4"
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/pots/pot_undead_crypt.json"
 hash = "38d3862f2b092012ede8d842f223281ca8d937970c99a67323c63e7771052ec3"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_hallway_10.nbt"
+hash = "ef2c742b98bfec27cd86277c2ca1281fc72a98cce64a64dfc6f3cacfc4952d56"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_hallway_12.nbt"
+hash = "83a967d4388003486207c9c2e7924796c38783617d6a58be2fc484134ab4380a"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_hallway_13.nbt"
+hash = "9247d536538235ee46f35c013bc3c3f98febb4094564a7275df68f207f175637"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_hallway_15.nbt"
+hash = "d6674ecb9fe021d48f9e7c706a86abe80cc06c4d29b59039208fd67f4bac9713"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_library.nbt"
+hash = "9bf6a147a661b7cda578b9343470d9f8e7f4ad897b9d3f08d16954516c5110b2"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_library_big.nbt"
+hash = "86ebed905fc01b7ef2616ede83501dec069d213bbab1b2bdf1eec1a296e0c305"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_room_5x5_2.nbt"
+hash = "63bf438fba898e88a265752f1754709310a2c63fffb725da56996be6bef3c489"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_room_big_1.nbt"
+hash = "f6b6b6b31075c7b2eea67d9538c406d8b4eb73c7992b142ea028f3e1aefafcba"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_room_big_3.nbt"
+hash = "37d6590fc231e8ed0aec12ca48cb49379a818e5ef03f80ecb82f4b23a5631cf2"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_room_big_4.nbt"
+hash = "b50d6fcd850aabd7bd65d9abe3a9dbbd6b0193125edd6f761125b620669f1e97"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_room_cylinder_1.nbt"
+hash = "1a2d15e4d4f4f076f6bd34b209c3a858ca4af9256557cd9c2a38f409601ce64f"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_room_largest_1.nbt"
+hash = "ee1e426c24cad13249758942f1882236f2fb4d4b1cac01052a7f6c0f0230b800"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_room_largest_2.nbt"
+hash = "f91c3ee0ea7d5f36c9af1f8e520da0edef0f316a6c99698525ec5e9f5bce55f9"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_room_largest_3.nbt"
+hash = "b212174e284a82b6066142105808ff96bd45475c64ef3336aa58bca39e3a4bda"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_room_medium_1.nbt"
+hash = "b7831096de655c1d662498833c3fa9e320c71c380b18014ee2cd6be472623788"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_room_medium_2.nbt"
+hash = "edb066ad009f4e35c7822098934bdf64f8445f2b3e61ba50c805e019a3bef483"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_room_medium_4.nbt"
+hash = "5b72587d9c9eb5a9b7c126008e5ce74dc60decd571ffbe37b31277bc3fab76b7"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_room_small_1.nbt"
+hash = "60d78e4f3e20fde784df90cf69666977b918211ea615598036795f42206f6748"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_room_small_2.nbt"
+hash = "1115300a1ec9d48166deddbfcdbef9f2f79d8bbc3913f34655ed235e98cfe7de"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_room_small_4.nbt"
+hash = "6b25451cf309ee4d467ffcff1b633cc8ef3bacfb1e9d1ad8c2b57117d56d8f40"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_room_tripple_1.nbt"
+hash = "651512928ffc1a36a112bfaf102c9c83d5c66dc290778ebba38278d995595e5c"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_room_tripple_2.nbt"
+hash = "ba27c7ebd2065fa0ed2867f94400158ef09fb5c31576c85ed03b21064a7ac6f9"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_room_tripple_3.nbt"
+hash = "5aee9e98189883c8d80c66553722240ea305b4dc1b2e0cc9f8da90e6a3e03030"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_stairs_4.nbt"
+hash = "e5cc13c9334ef2264788b6e55e1a214bbd34e7887d3f11a6dcba976cda5243f4"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/worldgen/structure_set/creeping_crypt.json"
@@ -9333,6 +9433,22 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_table/blo
 hash = "9e9e3aec01da6a7b78dfcee8325cfa9b02f9895e518e3f604777194b98cea70d"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_table/chests/bunker/forge.json"
+hash = "e1ff006df27a150beb0559ff3edfb2c26bc46b9c50fe4e9a81c9cf10406e2613"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_table/chests/bunker/grave.json"
+hash = "7286e8f37569fc068453a5921bd996f118212899ef4bd638900dcb087e96f7db"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_table/chests/bunker/library.json"
+hash = "7fdaa2987dae41d584632fc37966c098123c88e4c71efaeaa21ff8645344ff43"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_table/chests/bunker/storage.json"
+hash = "3b1b0c009caf23b67befdf9ea26e5a688af7b7e72ae6b75b80ce98a875d607ca"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_table/chests/gingerbread_house.json"
 hash = "b3a1a66df8a46e27262dd8ea08c69264a9dcdb0dbf7f6e4781482e82f1dde774"
 
@@ -9359,6 +9475,14 @@ hash = "7e620dd4009148f5fefc8f7b5c3b0a578cb3c2008980a9cf6efbe2bb4c61ddd4"
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_table/gameplay/fishing/perfect_catch.json"
 hash = "caefd9a3579ff1ea7ce06fef6e1a484d37935a93ddf780d0688fbf3eadf30707"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_table/gameplay/fishing/perfect_catch_dimensional_tears.json"
+hash = "a30dae73a66dcc7e9d411cdd222a74a403787fda8b561a8f790bcac7fba28165"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_table/gameplay/fishing/perfect_catch_lava.json"
+hash = "ee882d623fdc46545b78adf065083f84f6577279096747eaa9f4951f53dc2d99"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/loot_table/gameplay/fishing/sherds_and_trims.json"
@@ -22401,6 +22525,10 @@ file = "config/reliable_advancements_edits/data/spicedcider/advancement/husbandr
 hash = "c48549e03347bcba5412846c060aacc87f3117b738de963a198dc8c0ca626245"
 
 [[files]]
+file = "config/reliable_advancements_edits/data/spicedcider/advancement/husbandry/horse_rotorvator.json"
+hash = "150c9dd3bfae7a7f264a72a362ea42d8bb8ea9c719a19da40cb3ec73f9ce1abf"
+
+[[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/husbandry/intoxication.json"
 hash = "bc6a68194244171dd88a09c07c272acb887ea114deb0aedbba0bd323df8c3568"
 
@@ -23254,7 +23382,7 @@ hash = "400f5879985ffb784f88fdf883faa9178142e85c28c1dddf9a0fc1ec37deb3e2"
 
 [[files]]
 file = "config/reliable_advancements_edits/tabs.json"
-hash = "1a1c8c4c43c78e916ca7678a7a6bb6273c45f3d3fe81f8c29946c82c759c259f"
+hash = "97f35cc7d69f9a341b91535d55609ddc862ff54081f410694c197a1c0d1baac4"
 
 [[files]]
 file = "config/reliable_advancements_layout.json"
@@ -26524,7 +26652,7 @@ metafile = true
 
 [[files]]
 file = "mods/spicedcider-5.2.0-dev.jar"
-hash = "01ed491442603c1dfd52ca125d2247155ef83b0f150dc71f2b465b8d19f31440"
+hash = "4102f0aa22a1597f5846fa3e84fc0ec573d98270e4d5918516a416cae067a88b"
 
 [[files]]
 file = "mods/spyglass-improvements.pw.toml"
@@ -40933,6 +41061,10 @@ file = "resourcepacks/spicedcider_resources/assets/spicedcider/polytone/colored_
 hash = "c0e5e9db61fde55353e4a9931ece26294d3ff2fe337d37dc2d051f81b7d54aca"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/polytone/colored_lights/spelunkery/lava_channels.json"
+hash = "9133def35afd286b0ab14666fac2b9ff9396976f93a92f278305a412860a136a"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/polytone/colored_lights/spelunkery/rough_cinnabar.json"
 hash = "fb4d4dfec2be099727a5fb2d10a9e18924f31384e5d5715a996efcbc0ed6e517"
 
@@ -41077,28 +41209,8 @@ file = "resourcepacks/spicedcider_resources/assets/spicedcider/polytone/colored_
 hash = "44492b9d538dec33cbba370aa266c5769a9c63e061f72eff0fa5884385483f3d"
 
 [[files]]
-file = "resourcepacks/spicedcider_resources/assets/spicedcider/polytone/global_expressions/pale_garden_fade.json"
-hash = "d954ee539e497eded58ee544378d1fed0f53f9e6f7e23141f675102241fdd151"
-
-[[files]]
-file = "resourcepacks/spicedcider_resources/assets/spicedcider/polytone/post_shaders/pale_garden.json"
-hash = "be3530b23c26c6138323a53086adca9092ac044942e6ac604863bacd66b1601a"
-
-[[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/polytone/sound_events.csv"
 hash = "90fd893cb616ddee6692da38ddf7e8dc45f9b55af364bbc24af71e2400a65362"
-
-[[files]]
-file = "resourcepacks/spicedcider_resources/assets/spicedcider/post_effect/pale_garden.json"
-hash = "6979a89e329d225cb8748ebfc0dcf0e01ac2db8b84327e33e9c8d9e7a07c5a53"
-
-[[files]]
-file = "resourcepacks/spicedcider_resources/assets/spicedcider/shaders/program/pale_garden.fsh"
-hash = "3592a500d1210341563c9a117baa8c404fb497194e17e0e748099645c2e971aa"
-
-[[files]]
-file = "resourcepacks/spicedcider_resources/assets/spicedcider/shaders/program/pale_garden.json"
-hash = "a2a9385052d8c7884fb0a17051986660ba83729a8240936a981bdfbd7f5ae694"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/sounds.json"

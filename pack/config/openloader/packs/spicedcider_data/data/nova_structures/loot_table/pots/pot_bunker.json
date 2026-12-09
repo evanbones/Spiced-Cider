@@ -50,11 +50,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 15,
-          "name": "minecraft:raw_gold"
-        },
-        {
-          "type": "minecraft:item",
           "weight": 12,
           "name": "tide:cooked_fish",
           "functions": [
@@ -147,16 +142,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 8,
-          "name": "minecraft:raw_iron"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 8,
-          "name": "minecraft:raw_gold"
         },
         {
           "type": "minecraft:item",
@@ -322,6 +307,36 @@
           "type": "minecraft:item",
           "weight": 3,
           "name": "minecraft:ender_pearl"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_nugget",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_nugget",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
         }
       ]
     }

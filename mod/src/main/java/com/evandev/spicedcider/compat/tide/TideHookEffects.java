@@ -2,8 +2,10 @@ package com.evandev.spicedcider.compat.tide;
 
 import com.evandev.spicedcider.registry.ModItems;
 import com.evandev.spicedcider.registry.ModMobEffects;
+import com.li64.tide.data.fishing.CrateData;
 import com.li64.tide.data.fishing.FishData;
 import com.li64.tide.data.fishing.mediums.FishingMedium;
+import com.li64.tide.data.fishing.selector.CrateSelector;
 import com.li64.tide.data.rods.CustomRodManager;
 import com.li64.tide.registries.entities.misc.fishing.TideFishingHook;
 import net.minecraft.core.registries.Registries;
@@ -106,7 +108,7 @@ public final class TideHookEffects {
                 .withParameter(LootContextParams.THIS_ENTITY, hook)
                 .withLuck(player.getLuck())
                 .create(LootContextParamSets.FISHING);
-        for (ItemStack stack : level.getServer().reloadableRegistries().getLootTable(PERFECT_CATCH_TREASURE).getRandomItems(params)) {
+        for (ItemStack stack : perfectCatchTable(level, hook).getRandomItems(params)) {
             if (stack.is(CRATES) && stack.getItem() instanceof BlockItem block) {
                 for (int i = 0; i < stack.getCount(); i++) throwCrate(level, hook, player, block.getBlock().defaultBlockState());
                 continue;
@@ -117,6 +119,16 @@ public final class TideHookEffects {
         }
     }
 
+    private static LootTable perfectCatchTable(ServerLevel level, TideFishingHook hook) {
+        FishingMedium medium = hook.getCurrentMedium();
+        if (medium != null && medium != FishingMedium.WATER) {
+            LootTable table = level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
+                    PERFECT_CATCH_TREASURE.location().withSuffix("_" + medium.id().getPath())));
+            if (table != LootTable.EMPTY) return table;
+        }
+        return level.getServer().reloadableRegistries().getLootTable(PERFECT_CATCH_TREASURE);
+    }
+
     private static void throwCrate(ServerLevel level, TideFishingHook hook, Player player, BlockState state) {
         BlockPos pos = hook.blockPosition();
         double dx = player.getX() - pos.getX();
@@ -125,6 +137,10 @@ public final class TideHookEffects {
         double lift = Math.sqrt(Math.sqrt(dx * dx + dy * dy + dz * dz)) * 0.082 + 0.27;
         ResourceKey<LootTable> table = ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("tide",
                 hook.getBiome().is(BiomeTags.IS_OCEAN) ? "chests/crates/surface_saltwater" : "chests/crates/surface_freshwater"));
+        if (new CrateSelector().getResult(hook.getContext()).entry().orElse(null) instanceof CrateData crate && crate.lootTable().isPresent()) {
+            state = crate.blockProvider().getState(level.random, pos);
+            table = crate.lootTable().get();
+        }
         LootParams params = new LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, hook.position())
                 .withParameter(LootContextParams.TOOL, hook.getRod())

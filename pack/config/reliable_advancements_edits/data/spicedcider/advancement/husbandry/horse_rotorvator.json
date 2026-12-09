@@ -1,0 +1,26 @@
+{
+  "parent": "spicedcider:husbandry/copper_horn",
+  "display": {
+    "icon": {
+      "id": "manual_labour:millstone"
+    },
+    "title": {
+      "text": "Horse Rotorvator"
+    },
+    "description": {
+      "text": "Hitch an animal to a Millstone and let it do the grinding"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "hitch_millstone": {
+      "conditions": {},
+      "trigger": "manual_labour:hitch_millstone"
+    }
+  },
+  "requirements": [
+    [
+      "hitch_millstone"
+    ]
+  ]
+}

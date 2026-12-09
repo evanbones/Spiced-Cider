@@ -1,0 +1,28 @@
+{
+  "require_mods": [
+    "spelunkery"
+  ],
+  "targets": [
+    {
+      "id": "spelunkery:wooden_channel",
+      "required": false
+    },
+    {
+      "id": "spelunkery:stone_channel",
+      "required": false
+    },
+    {
+      "id": "spelunkery:wooden_sluice",
+      "required": false
+    },
+    {
+      "id": "spelunkery:stone_sluice",
+      "required": false
+    }
+  ],
+  "colored_light": {
+    "color": "#FF6A1A",
+    "radius": 15,
+    "brightness": "(object.blockStateValue('fluid') > 8 && object.blockStateValue('fluid') < 17) ? 1 : 0"
+  }
+}
