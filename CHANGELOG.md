@@ -5,6 +5,227 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.2.0] - 2026-12-09
+
+### Added
+
+- Wicker Fences and Glass Wind Bells (this one's for you, Bagels).
+- Fighting Fit advancement for maxing out your health and stamina.
+- Nether portals send you back to the portal you came through.
+- Wooden Panels, Tiles, Pillars and Carved/Chiseled Planks can be sawn (is that a word?) back into planks.
+- Boats and minecarts with chests show which chest they were made with, and can have Ender Chests and banners.
+- Packing Containers can place the blocks they hold.
+- Cloud Height setting in Video settings to raise or lower the clouds.
+- Shift-clicking items from a worn backpack into furnaces, anvils, and other workstations.
+- Loading tips for where iron, gold, coal, flux and copper ore are more common.
+- Walnut and Pine Nut Sacks.
+- Graphics presets (Potato, Low, Medium, High) on the first launch screen and in Video settings.
+- The Art of the Deal advancement for trading with a Pathfinder.
+- Snails can be brushed for Snail Shell Pieces.
+- Pebbles craft into Flint.
+- Sawmill recipes for trapdoors from planks.
+- Hold Shift over gear to see what repairs it and whether it can still be sharpened.
+- Encased Fans are back, for smoking items over fire and haunting them over soul fire.
+- Sluice Grates can be placed on their own and sift while under flowing liquids.
+- Meteor Wand: a one-use wand, infused at the altar, that calls down a meteor where you point it.
+- Musket: a steel-tier gun that fires Lead Balls, Silver Balls that do more damage to the undead, or Rubber Balls that only cause knockback.
+- Ponder scenes for channels and sluices.
+- Leashed horses, donkeys, mules, zebras, cows, wolves and other animals can be hitched to a Millstone to turn it slowly. 
+  - Donkeys and mules are faster than horses.
+- Advancement for hitching an animal to a Millstone.
+- Diamond Plating, made by setting a Diamond on a Steel Sheet and hammering it on a Workstone (or deploying and pressing with Create). It replaces Diamond Sheets.
+- A Name Tag or Item Label can be crafted by itself to clear it.
+- Jars work with fluid pipes and pumps.
+- Glow halos on Cupric, Glowlight, Sulfur and Jelly Torches and on Sconces.
+- Slices for Melon, Orange, Lemon, Plum and Hoary Pies: cut one from a placed pie with a Knife, or cut the whole pie on a Cutting Board.
+- Trellises and Shelves can be chopped into a plank with an axe on a Cutting Board.
+- Encased Fans blowing into furnaces, stoves, ovens, forges and campfires speed them up.
+- Mining Charge: a steel-cased explosive that blasts a wide cone away from the face it is placed on, dropping everything it breaks.
+- Geese lay Goose Eggs, which can be thrown to hatch goslings or cooked like other eggs.
+- Bundled Logs for every fruit tree, made from 4 fruit logs. An axe strips them and they craft back into 4 logs.
+- Mechanical Drills.
+
+### Changed
+
+- Spring Water matches regular water better, is more see-through, and shows caustics.
+- Glass Wind Bell has a new item sprite and is louder.
+- Hand Lanterns cast a smooth, warm cone of light that is no longer cut off by small blocks.
+- Gold armour gives 5% speed per piece, Valkyrium armour 10%.
+- Creaking Heart fog works outside Pale Gardens too.
+- Field Guides stack to 16, so they fit in bundles.
+- Pointed Dripstone yields (crushing/milling, etc).
+- Sweet Berry Cheesecake needs cheese.
+- Backpack contents follow the same keep rules as your inventory on death.
+- Pathfinder's Quills and tables are grouped in the recipe viewer.
+- Render Scale below 100% looks pixelated instead of blurry.
+- Rose Gold tools can mine diamond ore.
+- Milling raw ores has a 50% chance of an extra crushed ore.
+- Ledge climbing grabs a ledge at any point in the jump, and only costs stamina once you make it up.
+- Swords can harvest bamboo, red bamboo, beanstalks and powdery cane as well as axes.
+- Copper Ore description mentions it's more common in dripstone caves.
+- Sulfur, Glowlight and Cupric Fire Pits are made of Calcite, Dim Citrine and Dripstone.
+- Super Glue outlines are honey-coloured.
+- Structures no longer overlap each other.
+- Ghast Tears are now Soul Tears, and Wraiths can drop them.
+- Renamed Dimstone, Dullstone, and Dullrocks to Dim Citrine, Dull Citrine and Citrine Rubble.
+- Retextured Wax Brush.
+- Turtles can be brushed for scutes once a day.
+- Cutting Ignis Rods gives as much powder as other methods.
+- Where the Magic Happens comes after bronze tools.
+- Advancement tabs are more spread out and show arrows again.
+- Thermal Calcite steams gently across the water instead of smoking.
+- Calcite geysers are pale blue-white and Sulfur geysers pale yellow.
+- Smoldering Basalt eruptions are bigger, and fire eruptions spray lava.
+- Ladders are grouped with their wood types in the recipe viewer.
+- Lootr no longer converts suspicious sand, suspicious gravel, and decorated pots.
+- Using a sword, axe, pickaxe, shovel or hoe on a grindstone now sharpens it once for 20% more durability instead of repairing it.
+- Grindstones no longer combine two damaged tools.
+- Unbreaking has a single level that makes gear unbreakable, costs more, and no longer appears in loot.
+- Everlasting Enchantment Tablet recipe now also takes a Netherite Ingot and a Diamond.
+- Polyscrap no longer repairs everything and shows up less often in loot.
+- Sawmill trapdoors now give 4 per log.
+- With the Dots locator bar style, holding the player list key shows player heads.
+- Steel Knife recipe matches the other knives.
+- Flintstones advancement now says to break Pebbles.
+- Prismarite gear is now Netherite-tier and works best while wet: full mining speed and 2 extra damage in water or rain, armor gives extra air and underwater sight instead of magic resistance.
+- Magma Cubes have a 10% chance to drop a Blackstone Geode.
+- Structures no longer generate in the Abyss, apart from shipwrecks and ocean ruins.
+- Spelunkery channels connect smoothly to neighbouring channels.
+- Bundled Posts can be crafted back into 4 Posts.
+- A Block of Rose Gold stonecuts into 9 Rose Gold Tiles, and bronze and steel blocks stonecut 1:1 like copper.
+- All soups, stews and bowl meals stack to 32.
+- All chains are grouped in the recipe viewer.
+- Sneak to break free when another player hooks you with a grappling hook.
+- Items in flowing water drift along slowly down the middle of the stream instead of being flung along.
+- Bunkers have less loot: no more diamonds, and less raw ore, gold and Enchanted Tablets.
+- Perfect catch rewards depend on what you are fishing in: lava and Dimensional Tears have their own rewards.
+- Tarts can no longer be placed.
+- Sweet Tart merged into Sweet Berry Tart.
+- Burlap Carpets face the direction you place them.
+- Tarts are baked in the oven only.
+- Orange, Lemon, Plum and Hoary Pie sprites match the other pies.
+- New Cherry Clafoutis sprite.
+- Diamond, Steel, Gold, Rose Gold, Silver and Necromium Javelin sprites match the other tools of their material.
+- New Smoldering Basalt textures by @bagels. 
+- New tart textures by @alice.
+- New trims made with Slime Balls, Echo Shards, Prismarine Shards, Stardust and Prismarine Crystals.
+- Polishing with Sandpaper uses both arms in third person.
+- Renamed Sand Paper to Sandpaper.
+- Bellows also speed up Stoves, Nether Stoves, Ovens, Forges, Crucibles and the Smeltery.
+- Rubber Ducks are made with a Duck Egg.
+- Pale Moss Carpet can be layered like Moss Carpet, on itself and over stairs and slabs.
+- The Steam Engine, Boiler Gauge, and Steam Whistle base are lead and made with lead, like the other fluid parts.
+- Sleeping Bags are made with a Leather instead of Cloth Scraps.
+- Breaking a loot chest drops the loot you had in it.
+- Rebalanced foods.
+- Food tooltips no longer show how fast they regenerate health.
+
+### Fixed
+
+- Water spilling into spots it wouldn't normally flow to after breaking a block next to it.
+- Spelunkery channels and sluices waterlogging when used with a bucket instead of filling with water.
+- Flickering where Spelunkery channel walls meet.
+- Duplicate Post recipes in the recipe viewer.
+- Chunk heightmap warnings spamming the log.
+- Canvas Way Signs showing up in the recipe viewer.
+- Clear Residue claiming to be edible and missing as a Clear Potion ingredient.
+- Blindsight Whip dropping on death.
+- Vault search lagging the game.
+- Scrolling over a Lunch Basket in a container spilling its contents.
+- Minimap overlapping status effects and the clock/biome widgets.
+- Jumping into a large Dimensional Tears pool rifting you a second time.
+- Crossbows, bows and other non-edged tools being sharpenable on a grindstone.
+- Atlas pin names not accepting typing, and shift-clicking pins in the list not deleting them.
+- Modded and canvas signs being invisible.
+- Raw ore blocks crafting back into raw ore blocks.
+- Packing Container fill count being wrong.
+- Deepslate Diamond Ore using the old texture.
+- Bronze, Golden and Rose Gold Pickaxe descriptions listing Redstone and Flux separately.
+- First Day of School not triggering.
+- Crop Rotation asking for Cocoa, which can't be planted (now asks for a Cacao Sapling).
+- Tall-mato not triggering.
+- Banana Frond description misspelling chlorophyll and describing old banana trees.
+- Game crashing when turning off foliage sway.
+- Duplicate Rooted Dirt recipe.
+- Quark loot chests showing up in the recipe viewer.
+- Pestles getting stuck in a mortar, and not going in with an item in your offhand.
+- A pestle taken out of a mortar with a full inventory being lost instead of dropped.
+- Millstones spinning players standing next to them, and going silent after reloading a world.
+- Dungeons & Taverns structures placing removed blocks (bells, emerald blocks, quartz ore...).
+- Pestles grinding fast recipes on their own after letting go.
+- Mixing in a mortar not using fluid made by an earlier mixing step.
+- Dispensers placing items with no recipe onto a Workstone.
+- Blackstone Soul Fire Pit being bigger than the other fire pits.
+- Walnut Mulch and Walnut Mulch Blocks not being compostable.
+- Thrown Sticky Grappling Hook looking like slime.
+- Magma Cake having a duplicate crafting recipe.
+- Effects tab in the recipe viewer listing the wrong effects for many foods.
+- Oak Trellis not grouped with the other Oak wood blocks.
+- Hand Lantern not grouped with Lanterns.
+- Flux and Citrine Dust descriptions mentioning potion brewing.
+- Leaving a world keeping it loaded in memory.
+- Crag rocks generating through structures.
+- Rare crash when resizing the game window.
+- Super Glue and the Sticky Grappling Hook making slime particles.
+- Builder's Wrench working as a weapon.
+- Waterfall particles on fully underwater flowing water.
+- Brushing mobs never working on servers.
+- Feeding Slabfish music discs not giving Slabrave.
+- Drying Rack sometimes refusing more of the same item until a relog.
+- Explorer maps to disabled structures appearing in loot.
+- Baby zombified Piglin Travelers and Alchemists wearing adult-sized clothing.
+- Atlas description mentioning slime.
+- Oak Beehive, Oak Bookshelf, Chiseled Oak Bookshelf and Oak Item Rack not grouped with Oak wood.
+- Citrine Step and Vertical Citrine Slab still being called Glowstone.
+- Waxed Exposed Bronze stonecutting into Waxed Cut Weathered Bronze.
+- Shibas not counting towards The Wolf of Haul Street.
+- Jade showing wooden tools instead of flint as the lowest harvest tier.
+- Crash when respawning at a tent far from where you died.
+- Baby squids not matching the adult squid texture.
+- Fully grown rice showing a mismatched texture on its bottom half.
+- Steel Fishing Rod not showing its cast texture.
+- Knives not cutting Venison on a Cutting Board.
+- Stone descriptions missing or wrong about which biomes they generate in.
+- Raw meat and fish giving Hunger instead of Drained.
+- Clock music disc description mentioning redstone.
+- Grinding geodes in a mortar or millstone not giving Crystal Shards like crushing does.
+- Perfect catches in lava giving a wooden crate instead of an obsidian one.
+- Only the vanilla Shield stopping axes from stripping logs. Every shield does now, unless you sneak.
+- Horse armor flickering on the horse's neck.
+- Lava in channels and sluices giving off white light instead of orange.
+- An awake Creaking Heart not turning the world grey outside of a Pale Garden.
+- Lava in stone channels looking stepped, having no sides and not using the large lava texture.
+- Wooden channels and sluices accepting Lava Buckets.
+- Torches placed on posts and other shared-space blocks missing their glow halo.
+- Several Pottery Table trims showing a missing texture.
+- Oasis palm trees growing into each other.
+- Fishing line snapping to a new height when you crouch.
+- Music credits for Dead Mice, Norway and Trapdoor (Gareth Coker).
+- Infernite Cleaver being repaired with Iron Ingots instead of Infernite Ingots.
+- Sulfur Torch and Sulfur Sconce using the darker Soul Torch handle.
+- Smithing Table and Pottery Table slot outlines cycling through removed gems, and showing Zirconia instead of Polyscrap.
+- Oak Trellis being named just "Trellis".
+- The item being polished with Sandpaper also showing in your other hand.
+- The Pestle still showing in your hand in third person while grinding.
+- Placed ingots, bricks, coal and charcoal showing up as duplicate items in the recipe viewer.
+- Lava at a grated sluice end flickering against the grate.
+- Maple hut chests generating empty.
+- Cobbled stones other than Cobblestone not baking back into stone in a Kiln.
+- Banana Crowns placed by hand growing bananas.
+- Items from a worn backpack falling out when collecting a grave instead of going back into the backpack.
+
+### Removed
+
+- Removed the Lootr and Another Furniture creative tabs.
+- Vista's FFmpeg download prompt on startup.
+- Lootr items from the recipe viewer.
+- Combat shrines.
+- Foul Berries, their bushes, and the Foul Taste effect.
+- TMT and Minecart with TMT.
+- Red Bamboo, Powdery Cane and Beanstalk posts.
+- Fruit Wood, replaced by Bundled Logs.
+- Iron Rods.
+
 ## [5.1.0] - 2026-12-03
 
 ### Added
