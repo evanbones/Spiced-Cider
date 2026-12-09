@@ -14,6 +14,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
@@ -57,6 +58,7 @@ public final class CloudCoverClient {
     private static int ticks;
     private static int fastUntil;
     private static float transitionTicks = 800.0F;
+    private static boolean skyLevel;
 
     public static void receive(CloudCover cover, boolean fast) {
         received = cover;
@@ -69,8 +71,22 @@ public final class CloudCoverClient {
     }
 
     public static boolean active() {
+        return skyLevel && composed != null;
+    }
+
+    private static void refreshSkyLevel() {
         ClientLevel level = Minecraft.getInstance().level;
-        return composed != null && level != null && level.dimensionType().hasSkyLight();
+        skyLevel = level != null && level.dimensionType().hasSkyLight();
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onFrameStart(RenderFrameEvent.Pre event) {
+        refreshSkyLevel();
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onTickStart(ClientTickEvent.Pre event) {
+        refreshSkyLevel();
     }
 
     @Nullable
@@ -136,6 +152,7 @@ public final class CloudCoverClient {
 
     @SubscribeEvent
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        skyLevel = false;
         received = CloudCover.PARTLY_CLOUDY;
         loginCover = null;
         snap = true;

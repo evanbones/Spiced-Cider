@@ -166,7 +166,7 @@ public final class ChannelWater {
         return open(state, direction) && open(neighbor, direction.getOpposite());
     }
 
-    private static boolean open(BlockState state, Direction direction) {
+    public static boolean open(BlockState state, Direction direction) {
         BooleanProperty wall = ChannelBlock.PROPERTY_BY_DIRECTION.get(direction);
         return !state.hasProperty(wall) || !state.getValue(wall) || grated(state, direction);
     }

@@ -143,6 +143,9 @@ public class ClientModEvents {
         if (TideCompat.isLoaded()) {
             event.registerEntityRenderer(ModEntityTypes.GRAPPLING_HOOK.get(), GrapplingHookRenderer::new);
         }
+        if (ModEntityTypes.GOOSE_EGG != null) {
+            event.registerEntityRenderer(ModEntityTypes.GOOSE_EGG.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        }
         if (ModList.get().isLoaded("nomansland") && ModList.get().isLoaded("supplementaries")) {
             TapStreamRenderer.register(event);
         }

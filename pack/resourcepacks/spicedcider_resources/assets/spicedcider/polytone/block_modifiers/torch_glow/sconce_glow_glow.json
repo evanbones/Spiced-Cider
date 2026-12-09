@@ -1,0 +1,23 @@
+{
+  "require_mods": "supplementaries",
+  "require_config": "colored_lights:torch_glow",
+  "targets": [
+    {
+      "id": "supplementaries:sconce_glow",
+      "required": false
+    }
+  ],
+  "particle_emitters": [
+    {
+      "particle": "colored_lights:torch_glow",
+      "spawn_location": "lower_corner",
+      "x": "0.5",
+      "y": "0.75",
+      "z": "0.5",
+      "red": "1.0",
+      "green": "0.88",
+      "blue": "0.63",
+      "chance": "object.blockStateValue('lit') ? 1 : 0"
+    }
+  ]
+}

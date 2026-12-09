@@ -1,0 +1,27 @@
+{
+  "require_mods": "supplementaries",
+  "require_config": "colored_lights:torch_glow",
+  "targets": [
+    {
+      "id": "supplementaries:sconce_wall",
+      "required": false
+    },
+    {
+      "id": "supplementaries:sconce_lever",
+      "required": false
+    }
+  ],
+  "particle_emitters": [
+    {
+      "particle": "colored_lights:torch_glow",
+      "spawn_location": "lower_corner",
+      "x": "0.5 - 0.25 * (object.blockStateValue('facing') == 'east' ? 1 : object.blockStateValue('facing') == 'west' ? -1 : 0)",
+      "y": "0.85",
+      "z": "0.5 - 0.25 * (object.blockStateValue('facing') == 'south' ? 1 : object.blockStateValue('facing') == 'north' ? -1 : 0)",
+      "red": "1",
+      "green": "0.7",
+      "blue": "0.3",
+      "chance": "object.blockStateValue('lit') ? 1 : 0"
+    }
+  ]
+}

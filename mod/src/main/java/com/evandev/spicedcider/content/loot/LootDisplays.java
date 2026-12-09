@@ -314,6 +314,9 @@ public class LootDisplays {
     private record Weighted(int weight, int order, Drop drop) {
     }
 
+    private record Rolled(Map<StackKey, ItemStack> stacks, Map<StackKey, int[]> counts) {
+    }
+
     private static class Sampler {
         final ServerLevel level;
         final ReloadableServerRegistries.Holder holder;
@@ -322,6 +325,7 @@ public class LootDisplays {
         final LootParams params;
         final Set<String> disabledStructures;
         final Map<ResourceLocation, List<Weighted>> tableCache = new HashMap<>();
+        final Map<String, Rolled> rollCache = new HashMap<>();
 
         Sampler(ServerLevel level, ReloadableServerRegistries.Holder holder) {
             this.level = level;
@@ -410,6 +414,35 @@ public class LootDisplays {
                 if (kept.isEmpty()) single.remove("functions");
                 else single.add("functions", kept);
             }
+            Rolled rolled = rollCache.computeIfAbsent(single.toString(), key -> roll(single));
+            Map<StackKey, ItemStack> stacks = new LinkedHashMap<>();
+            rolled.stacks().forEach((key, stack) -> stacks.put(key, stack.copy()));
+            Map<StackKey, int[]> counts = new LinkedHashMap<>(rolled.counts());
+            if (stacks.isEmpty() && "item".equals(type(entry, "type")) && string(entry.get("name")) != null) {
+                ResourceLocation id = ResourceLocation.tryParse(string(entry.get("name")));
+                Item item = id == null ? Items.AIR : BuiltInRegistries.ITEM.get(id);
+                if (item != Items.AIR) {
+                    ItemStack stack = new ItemStack(item);
+                    StackKey key = StackKey.of(stack);
+                    stacks.put(key, stack);
+                    counts.put(key, new int[]{1, 1});
+                }
+            }
+
+            int weight = entry.has("weight") ? entry.get("weight").getAsInt() : 1;
+            Set<String> biomes = new LinkedHashSet<>();
+            Set<String> structures = new LinkedHashSet<>();
+            conditions.forEach(condition -> describe(condition, biomes, structures));
+            boolean structureBound = !structures.isEmpty();
+            structures.removeIf(disabledStructures::contains);
+            if (structureBound && structures.isEmpty() && biomes.isEmpty()) return;
+            stacks.forEach((key, stack) -> {
+                int[] range = Objects.requireNonNullElse(counts.get(key), new int[]{1, 1});
+                out.add(new Weighted(weight, out.size(), new Drop(stack, range[0], range[1], List.copyOf(biomes), List.copyOf(structures))));
+            });
+        }
+
+        Rolled roll(JsonObject single) {
             boolean deterministic = !single.has("functions") && "item".equals(type(single, "type"));
             JsonObject pool = new JsonObject();
             pool.addProperty("rolls", 1);
@@ -444,28 +477,7 @@ public class LootDisplays {
                     });
                 }
             }
-            if (stacks.isEmpty() && "item".equals(type(entry, "type")) && string(entry.get("name")) != null) {
-                ResourceLocation id = ResourceLocation.tryParse(string(entry.get("name")));
-                Item item = id == null ? Items.AIR : BuiltInRegistries.ITEM.get(id);
-                if (item != Items.AIR) {
-                    ItemStack stack = new ItemStack(item);
-                    StackKey key = StackKey.of(stack);
-                    stacks.put(key, stack);
-                    counts.put(key, new int[]{1, 1});
-                }
-            }
-
-            int weight = entry.has("weight") ? entry.get("weight").getAsInt() : 1;
-            Set<String> biomes = new LinkedHashSet<>();
-            Set<String> structures = new LinkedHashSet<>();
-            conditions.forEach(condition -> describe(condition, biomes, structures));
-            boolean structureBound = !structures.isEmpty();
-            structures.removeIf(disabledStructures::contains);
-            if (structureBound && structures.isEmpty() && biomes.isEmpty()) return;
-            stacks.forEach((key, stack) -> {
-                int[] range = Objects.requireNonNullElse(counts.get(key), new int[]{1, 1});
-                out.add(new Weighted(weight, out.size(), new Drop(stack, range[0], range[1], List.copyOf(biomes), List.copyOf(structures))));
-            });
+            return new Rolled(stacks, counts);
         }
 
         void describe(JsonElement element, Set<String> biomes, Set<String> structures) {

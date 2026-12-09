@@ -16,6 +16,7 @@ import net.minecraft.world.level.material.Fluid;
 public class ModTags {
     public static class Items {
         public static final TagKey<Item> HAMMERS = tag("hammers");
+        public static final TagKey<Item> UNPLACEABLE = tag("unplaceable");
         public static final TagKey<Item> GRINDSTONE_SHARPENABLE = tag("grindstone_sharpenable");
         public static final TagKey<Item> GRINDSTONE_UNSHARPENABLE = tag("grindstone_unsharpenable");
         public static final TagKey<Item> UNIVERSAL_REPAIR_MATERIALS = tag("universal_repair_materials");

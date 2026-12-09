@@ -56,8 +56,7 @@
   {
     "action": "remove",
     "items": [
-      "autumnity:syrup_bottle",
-      "autumnity:sap_bottle"
+      "autumnity:syrup_bottle"
     ],
     "replace_with": "nomansland:maple_syrup_bottle"
   },
@@ -71,6 +70,21 @@
     "action": "remove",
     "items": [
       "autumnity:pumpkin_bread"
+    ]
+  },
+  {
+    "action": "remove",
+    "items": [
+      "autumnity:foul_berries",
+      "autumnity:foul_berry_pips",
+      "autumnity:foul_soup",
+      "autumnity:foul_berry_basket"
+    ]
+  },
+  {
+    "action": "remove_effect",
+    "effects": [
+      "autumnity:foul_taste"
     ]
   }
 ]

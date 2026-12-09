@@ -76,7 +76,7 @@
 	#lootr item frames will not break if the blocks they are attached to are broken
 	item_frames_self_support = false
 	#lootr chests will drop the contents of the player-specific inventory (generated when not generated) when broken
-	should_drop_player_loot = false
+	should_drop_player_loot = true
 	#breaking a lootr chest (while not sneaking) will drop a player's loot but not destroy the block, simply marking it as opened
 	break_to_drop_loot = false
 

@@ -27,6 +27,13 @@ public class ModAttachments {
                     .build()
     );
 
+    public static final Supplier<AttachmentType<Integer>> GOOSE_EGG_TIME = ATTACHMENT_TYPES.register(
+            "goose_egg_time",
+            () -> AttachmentType.builder(() -> -1)
+                    .serialize(Codec.INT)
+                    .build()
+    );
+
     public static final Supplier<AttachmentType<Boolean>> WEB_SHOOTING = ATTACHMENT_TYPES.register(
             "web_shooting",
             () -> AttachmentType.builder(() -> false)
@@ -45,6 +52,13 @@ public class ModAttachments {
             "worm_hunt",
             () -> AttachmentType.builder(WormHunt::new)
                     .serialize(WormHunt.CODEC, hunt -> !hunt.isIdle())
+                    .build()
+    );
+
+    public static final Supplier<AttachmentType<net.neoforged.neoforge.fluids.FluidStack>> JAR_PARTIAL = ATTACHMENT_TYPES.register(
+            "jar_partial",
+            () -> AttachmentType.builder(() -> net.neoforged.neoforge.fluids.FluidStack.EMPTY)
+                    .serialize(net.neoforged.neoforge.fluids.FluidStack.OPTIONAL_CODEC, stack -> !stack.isEmpty())
                     .build()
     );
 

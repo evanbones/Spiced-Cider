@@ -12,21 +12,24 @@
       "health": 4,
       "seconds_per_health": 2,
       "nourishment_seconds": 0,
-      "bonus_scale": 0.25
+      "bonus_scale": 0.25,
+      "health_by_ingredients": [3, 4, 4, 5, 5]
     },
     "prepared": {
       "tag": "spicedcider:food_tiers/prepared",
       "health": 6,
       "seconds_per_health": 1.5,
       "nourishment_seconds": 30,
-      "bonus_scale": 0.5
+      "bonus_scale": 0.5,
+      "health_by_ingredients": [5, 5, 6, 7, 7]
     },
     "meal": {
       "tag": "spicedcider:food_tiers/meal",
       "health": 8,
       "seconds_per_health": 1,
       "nourishment_seconds": 60,
-      "bonus_scale": 1
+      "bonus_scale": 1,
+      "health_by_ingredients": [7, 8, 8, 9, 10]
     },
     "drink": {
       "tag": "spicedcider:food_tiers/drink",
@@ -114,7 +117,6 @@
     "abnormals_delight:cherry_cookie": 0.8,
     "abnormals_delight:maple_cookie": 0.8,
     "abundant_atmosphere:squashberry_cookie": 0.8,
-    "autumnity:foul_berries": 0.8,
     "bountifulfares:candied_apple": 0.8,
     "bountifulfares:candied_lemon": 0.8,
     "bountifulfares:candied_orange": 0.8,

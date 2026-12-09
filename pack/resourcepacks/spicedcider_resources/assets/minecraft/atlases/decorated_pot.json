@@ -1,0 +1,27 @@
+{
+  "sources": [
+    {
+      "type": "blueprint:paletted_permutations",
+      "palette_key": "clayworks:entity/decorated_pot_trim_palettes/trim_palette",
+      "permutations": {
+        "resin": "spicedcider:entity/decorated_pot_trim_palettes/resin",
+        "spicedcider_bronze": "spicedcider:entity/decorated_pot_trim_palettes/bronze",
+        "spicedcider_cast_iron": "spicedcider:entity/decorated_pot_trim_palettes/cast_iron",
+        "spicedcider_flux": "spicedcider:entity/decorated_pot_trim_palettes/flux",
+        "spicedcider_lead": "spicedcider:entity/decorated_pot_trim_palettes/lead",
+        "spicedcider_pearl": "spicedcider:entity/decorated_pot_trim_palettes/pearl",
+        "spicedcider_prismarite": "spicedcider:entity/decorated_pot_trim_palettes/prismarite",
+        "spicedcider_rose_gold": "spicedcider:entity/decorated_pot_trim_palettes/rose_gold",
+        "spicedcider_steel": "spicedcider:entity/decorated_pot_trim_palettes/steel",
+        "spicedcider_valkyrium": "spicedcider:entity/decorated_pot_trim_palettes/valkyrium"
+      },
+      "sources": [
+        {
+          "type": "minecraft:directory",
+          "prefix": "entity/decorated_pot_trim_patterns/",
+          "source": "entity/decorated_pot_trim_patterns"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bountifulfares"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "logs_from_bundled",
+  "ingredients": [
+    {
+      "item": "spicedcider:bundled_stripped_lemon_logs"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "bountifulfares:stripped_lemon_log"
+  }
+}

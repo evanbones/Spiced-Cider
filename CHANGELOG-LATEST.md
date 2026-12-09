@@ -21,6 +21,20 @@
 - Meteor Wand: a one-use wand, infused at the altar, that calls down a meteor where you point it.
 - Musket: a steel-tier gun that fires Lead Balls, Silver Balls that do more damage to the undead, or Rubber Balls that only cause knockback.
 - Ponder scenes for channels and sluices.
+- Leashed horses, donkeys, mules, zebras, cows, wolves and other animals can be hitched to a Millstone to turn it slowly. 
+  - Donkeys and mules are faster than horses.
+- Advancement for hitching an animal to a Millstone.
+- Diamond Plating, made by setting a Diamond on a Steel Sheet and hammering it on a Workstone (or deploying and pressing with Create). It replaces Diamond Sheets.
+- A Name Tag or Item Label can be crafted by itself to clear it.
+- Jars work with fluid pipes and pumps.
+- Glow halos on Cupric, Glowlight, Sulfur and Jelly Torches and on Sconces.
+- Slices for Melon, Orange, Lemon, Plum and Hoary Pies: cut one from a placed pie with a Knife, or cut the whole pie on a Cutting Board.
+- Trellises and Shelves can be chopped into a plank with an axe on a Cutting Board.
+- Encased Fans blowing into furnaces, stoves, ovens, forges and campfires speed them up.
+- Mining Charge: a steel-cased explosive that blasts a wide cone away from the face it is placed on, dropping everything it breaks.
+- Geese lay Goose Eggs, which can be thrown to hatch goslings or cooked like other eggs.
+- Bundled Logs for every fruit tree, made from 4 fruit logs. An axe strips them and they craft back into 4 logs.
+- Mechanical Drills.
 
 ### Changed
 
@@ -74,6 +88,28 @@
 - All chains are grouped in the recipe viewer.
 - Sneak to break free when another player hooks you with a grappling hook.
 - Items in flowing water drift along slowly down the middle of the stream instead of being flung along.
+- Bunkers have less loot: no more diamonds, and less raw ore, gold and Enchanted Tablets.
+- Perfect catch rewards depend on what you are fishing in: lava and Dimensional Tears have their own rewards.
+- Tarts can no longer be placed.
+- Sweet Tart merged into Sweet Berry Tart.
+- Burlap Carpets face the direction you place them.
+- Tarts are baked in the oven only.
+- Orange, Lemon, Plum and Hoary Pie sprites match the other pies.
+- New Cherry Clafoutis sprite.
+- Diamond, Steel, Gold, Rose Gold, Silver and Necromium Javelin sprites match the other tools of their material.
+- New Smoldering Basalt textures by @bagels. 
+- New tart textures by @alice.
+- New trims made with Slime Balls, Echo Shards, Prismarine Shards, Stardust and Prismarine Crystals.
+- Polishing with Sandpaper uses both arms in third person.
+- Renamed Sand Paper to Sandpaper.
+- Bellows also speed up Stoves, Nether Stoves, Ovens, Forges, Crucibles and the Smeltery.
+- Rubber Ducks are made with a Duck Egg.
+- Pale Moss Carpet can be layered like Moss Carpet, on itself and over stairs and slabs.
+- The Steam Engine, Boiler Gauge, and Steam Whistle base are lead and made with lead, like the other fluid parts.
+- Sleeping Bags are made with a Leather instead of Cloth Scraps.
+- Breaking a loot chest drops the loot you had in it.
+- Rebalanced foods.
+- Food tooltips no longer show how fast they regenerate health.
 
 ### Fixed
 
@@ -144,6 +180,30 @@
 - Raw meat and fish giving Hunger instead of Drained.
 - Clock music disc description mentioning redstone.
 - Grinding geodes in a mortar or millstone not giving Crystal Shards like crushing does.
+- Perfect catches in lava giving a wooden crate instead of an obsidian one.
+- Only the vanilla Shield stopping axes from stripping logs. Every shield does now, unless you sneak.
+- Horse armor flickering on the horse's neck.
+- Lava in channels and sluices giving off white light instead of orange.
+- An awake Creaking Heart not turning the world grey outside of a Pale Garden.
+- Lava in stone channels looking stepped, having no sides and not using the large lava texture.
+- Wooden channels and sluices accepting Lava Buckets.
+- Torches placed on posts and other shared-space blocks missing their glow halo.
+- Several Pottery Table trims showing a missing texture.
+- Oasis palm trees growing into each other.
+- Fishing line snapping to a new height when you crouch.
+- Music credits for Dead Mice, Norway and Trapdoor (Gareth Coker).
+- Infernite Cleaver being repaired with Iron Ingots instead of Infernite Ingots.
+- Sulfur Torch and Sulfur Sconce using the darker Soul Torch handle.
+- Smithing Table and Pottery Table slot outlines cycling through removed gems, and showing Zirconia instead of Polyscrap.
+- Oak Trellis being named just "Trellis".
+- The item being polished with Sandpaper also showing in your other hand.
+- The Pestle still showing in your hand in third person while grinding.
+- Placed ingots, bricks, coal and charcoal showing up as duplicate items in the recipe viewer.
+- Lava at a grated sluice end flickering against the grate.
+- Maple hut chests generating empty.
+- Cobbled stones other than Cobblestone not baking back into stone in a Kiln.
+- Banana Crowns placed by hand growing bananas.
+- Items from a worn backpack falling out when collecting a grave instead of going back into the backpack.
 
 ### Removed
 
@@ -151,3 +211,8 @@
 - Vista's FFmpeg download prompt on startup.
 - Lootr items from the recipe viewer.
 - Combat shrines.
+- Foul Berries, their bushes, and the Foul Taste effect.
+- TMT and Minecart with TMT.
+- Red Bamboo, Powdery Cane and Beanstalk posts.
+- Fruit Wood, replaced by Bundled Logs.
+- Iron Rods.

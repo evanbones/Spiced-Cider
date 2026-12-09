@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "etcetera"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "environmental"
     }
   ],
   "type": "minecraft:crafting_shapeless",
@@ -15,7 +19,7 @@
       "item": "etcetera:rubber"
     },
     {
-      "item": "minecraft:egg"
+      "item": "environmental:duck_egg"
     }
   ],
   "result": {

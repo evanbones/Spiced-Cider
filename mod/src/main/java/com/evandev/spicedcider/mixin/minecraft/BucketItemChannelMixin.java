@@ -49,7 +49,10 @@ public abstract class BucketItemChannelMixin extends Item {
         BlockPos pos = hit.getBlockPos();
         BlockState state = level.getBlockState(pos);
         if (!state.hasProperty(ChannelWater.FLUID)) return;
-        if (carried != null && !ChannelWater.accepts(state, carried)) return;
+        if (carried != null && !ChannelWater.accepts(state, carried)) {
+            cir.setReturnValue(InteractionResultHolder.fail(player.getItemInHand(hand)));
+            return;
+        }
         ItemStack stack = player.getItemInHand(hand);
         ChannelWater.Kind held = ChannelWater.kind(state);
         boolean source = ChannelWater.level(state) == ChannelWater.SOURCE;

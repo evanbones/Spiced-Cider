@@ -29,8 +29,17 @@ import java.util.Optional;
 
 public final class FoodTiers {
 
-    public record Tier(String name, TagKey<Item> tag, float health, int ticksPerHealth, int nourishmentTicks, float bonusScale, boolean keepHealth) {
-        public int digestTicks() {
+    public record Tier(String name, TagKey<Item> tag, float health, int ticksPerHealth, int nourishmentTicks, float bonusScale, boolean keepHealth,
+                       List<Float> healthByIngredients) {
+        public float health(ItemStack stack) {
+            if (healthByIngredients.isEmpty()) return health;
+            float ingredients = FoodIngredientCounts.of(stack);
+            if (ingredients < 0) return health;
+            int index = Math.clamp(Math.round(ingredients), 1, healthByIngredients.size()) - 1;
+            return healthByIngredients.get(index);
+        }
+
+        public int digestTicks(float health) {
             return (int) Math.ceil(health) * Math.max(0, ticksPerHealth - 1);
         }
     }
@@ -149,7 +158,8 @@ public final class FoodTiers {
                         Math.max(1, Math.round(optFloat(t, "seconds_per_health") * 20)),
                         Math.round(optFloat(t, "nourishment_seconds") * 20),
                         optFloat(t, "bonus_scale"),
-                        t.has("keep_health") && t.get("keep_health").getAsBoolean()));
+                        t.has("keep_health") && t.get("keep_health").getAsBoolean(),
+                        floats(t, "health_by_ingredients")));
             }
         }
         JsonObject classes = root.getAsJsonObject("bonus_classes");
@@ -195,6 +205,13 @@ public final class FoodTiers {
                 eatSeconds.put(ResourceLocation.parse(e.getKey()), e.getValue().getAsFloat());
             }
         }
+    }
+
+    private static List<Float> floats(JsonObject o, String key) {
+        if (!o.has(key)) return List.of();
+        List<Float> values = new ArrayList<>();
+        for (JsonElement element : o.getAsJsonArray(key)) values.add(element.getAsFloat());
+        return List.copyOf(values);
     }
 
     private static float optFloat(JsonObject o, String key) {

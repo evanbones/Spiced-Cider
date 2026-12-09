@@ -6,6 +6,7 @@ import com.evandev.spicedcider.client.windfx.foliage.FoliageProfiles;
 import com.evandev.spicedcider.client.windfx.foliage.FoliageVertexData;
 import com.evandev.spicedcider.wind.client.ClientWind;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -80,7 +81,8 @@ public final class WindFxExposure {
     private static final Long2ObjectOpenHashMap<LongOpenHashSet> BY_CHUNK = new Long2ObjectOpenHashMap<>();
     private static final LongOpenHashSet CHANGED = new LongOpenHashSet();
     private static final LongOpenHashSet DIRTY = new LongOpenHashSet();
-    private static Iterator<Map.Entry<Long, Cell>> refresh;
+    private static final LongArrayFIFOQueue EXPIRY_KEYS = new LongArrayFIFOQueue();
+    private static final LongArrayFIFOQueue EXPIRY_TIMES = new LongArrayFIFOQueue();
     private static int keptBucket = -1;
     private static long warmUntil;
     private static long deadline = Long.MAX_VALUE;
@@ -224,7 +226,8 @@ public final class WindFxExposure {
         BY_CHUNK.clear();
         CHANGED.clear();
         DIRTY.clear();
-        refresh = null;
+        EXPIRY_KEYS.clear();
+        EXPIRY_TIMES.clear();
         keptBucket = -1;
         sweepCentre = Long.MIN_VALUE;
     }
@@ -279,36 +282,41 @@ public final class WindFxExposure {
             cell.dirX = result.dirX;
             cell.dirZ = result.dirZ;
             cell.value = result.value;
-            cell.computed = now;
+            stamp(result.key, cell, now);
             cell.meshed = true;
         }
     }
 
     private static int refresh(ClientLevel level, int r, long now, float liveX, float liveZ, int liveBucket, int budget) {
-        Iterator<Map.Entry<Long, Cell>> it = refresh;
-        if (it == null || !it.hasNext()) it = CELLS.entrySet().iterator();
-        refresh = it;
-        for (int seen = 0; budget > 0 && seen < REFRESH_INSPECT && it.hasNext() && System.nanoTime() < deadline; seen++) {
-            Map.Entry<Long, Cell> entry = it.next();
-            long key = entry.getKey();
-            Cell cell = entry.getValue();
+        for (int seen = 0; budget > 0 && seen < REFRESH_INSPECT && !EXPIRY_KEYS.isEmpty() && System.nanoTime() < deadline; seen++) {
+            long stamped = EXPIRY_TIMES.firstLong();
+            if (now - stamped < LIFETIME_MS) break;
+            long key = EXPIRY_KEYS.dequeueLong();
+            EXPIRY_TIMES.dequeueLong();
+            Cell cell = CELLS.get(key);
+            if (cell == null || cell.computed != stamped) continue;
             if (!loaded(level, key)) {
-                it.remove();
+                CELLS.remove(key);
                 unindex(key);
                 continue;
             }
-            if (now - cell.computed < LIFETIME_MS) continue;
             if ((key & 0xF) == liveBucket) {
                 cell.dirX = liveX;
                 cell.dirZ = liveZ;
             }
             float before = cell.value;
             cell.value = evaluate(level, key, r, cell.dirX, cell.dirZ);
-            cell.computed = now;
+            stamp(key, cell, now);
             if (cell.meshed && differs(before, cell.value)) dirty(key);
             budget--;
         }
         return budget;
+    }
+
+    private static void stamp(long key, Cell cell, long now) {
+        cell.computed = now;
+        EXPIRY_KEYS.enqueue(key);
+        EXPIRY_TIMES.enqueue(now);
     }
 
     private static void rebucket(int liveBucket) {
@@ -322,7 +330,6 @@ public final class WindFxExposure {
                 unindex(entry.getKey());
             }
         }
-        refresh = null;
     }
 
     private static void dropUnloaded() {
@@ -348,7 +355,7 @@ public final class WindFxExposure {
         }
         cell.dirX = dirX;
         cell.dirZ = dirZ;
-        cell.computed = Util.getMillis();
+        stamp(key, cell, Util.getMillis());
         if (mesh) cell.meshed = true;
         return cell;
     }
@@ -443,8 +450,8 @@ public final class WindFxExposure {
                     cell.value = evaluate(level, key, r, dx, dz);
                     cell.dirX = dx;
                     cell.dirZ = dz;
-                    cell.computed = now;
                     insert(key, cell);
+                    stamp(key, cell, now);
                     budget--;
                 }
             }

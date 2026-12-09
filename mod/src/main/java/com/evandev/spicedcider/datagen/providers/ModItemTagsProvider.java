@@ -247,6 +247,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.CAST_IRON_SHEET.get());
         this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "plates/cast_iron")))
                 .add(ModItems.CAST_IRON_SHEET.get());
+        this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "plates"))).add(ModItems.DIAMOND_PLATING.get());
+        this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "plates/diamond"))).add(ModItems.DIAMOND_PLATING.get());
         ModItems.SHEET_INGOTS.keySet().forEach(metal -> {
             net.minecraft.resources.ResourceLocation sheet = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, metal + "_sheet");
             this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "plates"))).addOptional(sheet);

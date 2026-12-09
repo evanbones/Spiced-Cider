@@ -27,3 +27,5 @@ server_lag_fallback = true
 idle_yaw_follows_body = true
 #Fixes a tiny hitch on frames that run a tick
 catch_up_frame_time_after_tick = true
+#Slows down turning of mobs slightly, mostly matter from a standstill. In essence you'll see less mobs instantly flipping to the other direction when gaining a new goal. This works by making their max turn 40 instead of 90 and slowing down their speed as they do so
+smooth_walk_turning = true

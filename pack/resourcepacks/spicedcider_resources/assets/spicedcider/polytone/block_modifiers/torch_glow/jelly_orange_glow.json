@@ -1,0 +1,22 @@
+{
+  "require_mods": "upgrade_aquatic",
+  "require_config": "colored_lights:torch_glow",
+  "targets": [
+    {
+      "id": "upgrade_aquatic:orange_jelly_torch",
+      "required": false
+    }
+  ],
+  "particle_emitters": [
+    {
+      "particle": "colored_lights:torch_glow",
+      "spawn_location": "lower_corner",
+      "x": "0.5",
+      "y": "0.625",
+      "z": "0.5",
+      "red": "1.0",
+      "green": "0.6",
+      "blue": "0.23"
+    }
+  ]
+}

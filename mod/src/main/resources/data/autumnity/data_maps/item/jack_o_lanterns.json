@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "autumnity"
+    }
+  ],
+  "values": {
+    "spicedcider:sulfur_torch": {
+      "jack_o_lantern": "spicedcider:sulfur_jack_o_lantern",
+      "large_jack_o_lantern_slice": "spicedcider:large_sulfur_jack_o_lantern_slice"
+    }
+  }
+}

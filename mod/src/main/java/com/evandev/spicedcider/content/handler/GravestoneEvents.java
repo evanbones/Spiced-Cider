@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.content.handler;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.compat.reliablebackpacks.GraveBackpackSlots;
 import com.evandev.spicedcider.compat.reliablerequiem.KeptItems;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.content.block.entity.GraveBlockEntity;
@@ -63,6 +64,7 @@ public class GravestoneEvents {
             ItemStack stack = inventory.getItem(i);
             if (!stack.isEmpty()) slots.add(new GraveBlockEntity.Entry(i, stack.copy()));
         }
+        GraveBackpackSlots.snapshot(player, slots);
         PENDING.put(player, new Pending(slots));
     }
 

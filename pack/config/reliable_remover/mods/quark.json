@@ -1106,5 +1106,11 @@
     "patterns": [
       "quark:(trapped_)?lootr_.*"
     ]
+  },
+  {
+    "action": "remove",
+    "items": [
+      "quark:iron_rod"
+    ]
   }
 ]

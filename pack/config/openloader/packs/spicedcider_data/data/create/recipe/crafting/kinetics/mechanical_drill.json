@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloyed"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "alloyed:steel_casing"
+    },
+    "B": {
+      "tag": "c:ingots/steel"
+    },
+    "C": {
+      "tag": "c:plates/steel"
+    },
+    "D": {
+      "item": "spicedcider:diamond_plating"
+    }
+  },
+  "pattern": [
+    " D ",
+    "CBC",
+    " A "
+  ],
+  "result": {
+    "id": "create:mechanical_drill",
+    "count": 1
+  }
+}

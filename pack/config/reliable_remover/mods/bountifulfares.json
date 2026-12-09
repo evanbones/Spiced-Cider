@@ -359,5 +359,75 @@
     "items": [
       "bountifulfares:maize_bread"
     ]
+  },
+  {
+    "action": "remove",
+    "items": [
+      "bountifulfares:apple_wood"
+    ],
+    "replace_with": "spicedcider:bundled_apple_logs"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "bountifulfares:stripped_apple_wood"
+    ],
+    "replace_with": "spicedcider:bundled_stripped_apple_logs"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "bountifulfares:orange_wood"
+    ],
+    "replace_with": "spicedcider:bundled_orange_logs"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "bountifulfares:stripped_orange_wood"
+    ],
+    "replace_with": "spicedcider:bundled_stripped_orange_logs"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "bountifulfares:lemon_wood"
+    ],
+    "replace_with": "spicedcider:bundled_lemon_logs"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "bountifulfares:stripped_lemon_wood"
+    ],
+    "replace_with": "spicedcider:bundled_stripped_lemon_logs"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "bountifulfares:plum_wood"
+    ],
+    "replace_with": "spicedcider:bundled_plum_logs"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "bountifulfares:stripped_plum_wood"
+    ],
+    "replace_with": "spicedcider:bundled_stripped_plum_logs"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "bountifulfares:palm_wood"
+    ],
+    "replace_with": "spicedcider:bundled_palm_logs"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "bountifulfares:stripped_palm_wood"
+    ],
+    "replace_with": "spicedcider:bundled_stripped_palm_logs"
   }
 ]

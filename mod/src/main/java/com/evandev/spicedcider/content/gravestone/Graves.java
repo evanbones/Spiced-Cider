@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.content.gravestone;
 
+import com.evandev.spicedcider.compat.reliablebackpacks.GraveBackpackSlots;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.content.block.GraveBlock;
 import com.evandev.spicedcider.content.block.GravestoneBlock;
@@ -96,6 +97,7 @@ public class Graves {
                 inventory.setItem(slot, stack);
                 continue;
             }
+            if (GraveBackpackSlots.restore(player, slot, stack)) continue;
             inventory.add(stack);
             if (stack.isEmpty()) continue;
             ItemEntity dropped = player.drop(stack, false);

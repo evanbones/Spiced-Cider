@@ -310,8 +310,9 @@ and brambles.
 
 Margherita, Mushroom, Meat Lover's and Veggie Pizzas you place and eat by the slice; jams and marmalades; Seafood
 Chowder, Truffle Risotto, Cherry Clafoutis, White Strawberry Tart, Cloud Meringue and four sandwiches. With Modest
-Meals, foods can be sorted into data-driven tiers that set how much and how fast they heal (`food_tiers.json`),
-dynamic meals can be turned off, and overeating can be blocked *(off by default)*.
+Meals, foods can be sorted into data-driven tiers that set how much and how fast they heal (`food_tiers.json`,
+optionally scaled by how many food ingredients go into each item), dynamic meals can be turned off, and overeating
+can be blocked *(off by default)*.
 
 **Hand Lanterns**
 
@@ -552,6 +553,9 @@ and stay under the [CC BY 4.0 license](https://creativecommons.org/licenses/by/4
 `META-INF/licenses/medievalglass-ASSETS-LICENSE.txt`).
 
 ## Credits
+
+The Smoldering Basalt textures are by @bagels. The White Strawberry Tart and Cherry Clafoutis sprites are based on
+tart art by @alice.
 
 The Comfort effect icon and the Jug model and textures are
 from [Farmer's Delight](https://github.com/vectorwing/FarmersDelight) by vectorwing, used

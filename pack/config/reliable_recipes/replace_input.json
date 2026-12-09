@@ -54,7 +54,8 @@
     "replacement": [
       "minecraft:egg",
       "environmental:duck_egg",
-      "autumnity:turkey_egg"
+      "autumnity:turkey_egg",
+      "spicedcider:goose_egg"
     ]
   },
   {
@@ -272,5 +273,21 @@
     },
     "target": "minecraft:slime_ball",
     "replacement": "#spicedcider:honey_or_goo"
+  },
+  {
+    "action": "replace_input",
+    "filter": {
+      "id": "create:crafting/kinetics/steam_engine"
+    },
+    "target": "#c:storage_blocks/copper",
+    "replacement": "#c:storage_blocks/lead"
+  },
+  {
+    "action": "replace_input",
+    "filter": {
+      "id": "create:crafting/kinetics/steam_whistle"
+    },
+    "target": "#c:ingots/copper",
+    "replacement": "#c:ingots/lead"
   }
 ]

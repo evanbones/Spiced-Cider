@@ -21,6 +21,17 @@
 - Channels Hold Water option: Spelunkery channels and sluices properly hold water, lava, or spring water.
 - Ponder scenes for Spelunkery channels and channel sluices.
 - Gentle Water Currents option: loose items drift slowly down the middle of flowing water (off by default).
+- Diamond Plating and Incomplete Diamond Plating, made by sequenced assembly from a steel plate and a diamond. 
+  - Diamond Sheet is replaced by Diamond Plating.
+- `spicedcider:unplaceable` item tag: block items in it cannot be placed.
+- Supplementaries Jars work with pipes and pumps.
+- Polytone particles spawned by a block in an Offgrid overlay follow that block instead of the host block.
+- Pie slice items for Bountiful Fares' Melon, Orange, Lemon, Plum and Hoary Pies, cut with a knife from the placed pie or on a cutting board.
+- Create fans speed up blocks in the bellows_tickable tag they blow into.
+- Mining Charge: a shaped explosive that blasts a wide cone in one direction and drops every block it breaks.
+- Goose Egg: laid by No Man's Land geese, thrown to hatch goslings (needs No Man's Land and Upgrade Aquatic).
+- Bundled Logs and Bundled Stripped Logs for Cacao, Pear, Avocado and Banana, plus Bountiful Fares Apple, Golden Apple, Orange, Lemon, Plum and Palm.
+- Food tiers can scale heal amount by the food ingredients per item (`health_by_ingredients`).
 
 ### Changed
 
@@ -43,6 +54,16 @@
 - Sluicing recipes in EMI show the item drifting along the channel.
 - Players hooked by a grappling hook can sneak to break free.
 - Create milling recipes can have up to 5 outputs (instead of 4).
+- Added per-fluid perfect catch rewards.
+- New Smoldering Basalt textures, and new White Strawberry Tart and Cherry Clafoutis sprites.
+- Retextured Rose Gold, Silver, and Necromium Javelin sprites.
+- Changed Sandpaper polishing third-person animation.
+- Bellows speed up Crucibles and the Smeltery.
+- Sulfur Jack o'Lanterns use Autumnity's jack o'lantern data map instead of a mixin (needs Autumnity 6.1+).
+- Loot displays reuse rolls for identical loot entries, halving their build time on join.
+- Wind shelter refresh uses an expiry queue instead of scanning every cell each tick.
+- Cloud cover checks for a sky dimension once per frame instead of per cloud texel.
+- A 2x2 of fruit logs makes Bundled Logs instead of Fruit Wood.
 
 ### Fixed
 
@@ -73,10 +94,20 @@
 - Exploration maps generating for structures that are disabled by Structurify.
 - Medium and High graphics presets turning off foliage wind.
 - Water spilling into spots it wouldn't normally flow to after breaking a block next to it.
-- Iceberg and Big Water crashing with Sodium 0.8.14.
+- Big Water crashing with Sodium 0.8.14.
 - The Wolf of Haul Street not granting when the chest is added to the sled after the puller is leashed.
 - Jade harvest tool icons showing removed vanilla tools instead of flint, copper and steel ones.
 - Client crash from block entities in old chunks still ticking after a long-distance respawn or teleport.
+- Shields from other mods not stopping axes from stripping logs when held in the other hand.
+- Horse armor z-fighting with the horse's neck.
+- Lava-filled Spelunkery channels and sluices not emitting coloured light.
+- The Creaking Heart grey screen effect only showing inside a Pale Garden biome.
+- Fishing line (vanilla, Tide and grappling hook) jumping when the player crouches.
+- Infernite Cleaver repairing with iron ingots instead of infernite.
+- The other hand still drawing its item while polishing with Create Sandpaper.
+- Manual Labour pestles still drawing in the hand in third person while grinding.
+- Player-placed Banana Crowns sprouting bananas.
+- Gravestones putting backpack items spilled on death back into the worn backpack instead of the main inventory.
 
 ### Removed
 
@@ -84,3 +115,4 @@
 - Glass Wind Bell "Customizable" tooltip line.
 - Mineshaft entrances' own structure overlap check (Structurify's overlap prevention covers it).
 - Encased fan hiding in the EMI haunting category.
+- Diamond Sheet and its pressing and workstone recipes.

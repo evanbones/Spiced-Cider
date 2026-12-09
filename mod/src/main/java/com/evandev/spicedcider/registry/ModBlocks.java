@@ -152,6 +152,10 @@ public class ModBlocks {
             () -> new TanningRackBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD)
                     .noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));
 
+    public static final DeferredBlock<Block> MINING_CHARGE = BLOCKS.register("mining_charge",
+            () -> new com.evandev.spicedcider.content.block.MiningChargeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instabreak()
+                    .sound(SoundType.METAL).noOcclusion().ignitedByLava().isRedstoneConductor((s, l, p) -> false)));
+
     public static final DeferredBlock<Block> FISH_TRAP = BLOCKS.register("fish_trap",
             () -> new FishTrapBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD)
                     .noOcclusion().ignitedByLava()));

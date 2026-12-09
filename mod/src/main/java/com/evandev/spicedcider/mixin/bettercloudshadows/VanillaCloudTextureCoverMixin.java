@@ -2,8 +2,6 @@ package com.evandev.spicedcider.mixin.bettercloudshadows;
 
 import com.evandev.spicedcider.weather.client.CloudCoverClient;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.moulberry.mixinconstraints.annotations.IfModLoaded;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -12,9 +10,9 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(targets = "com.evandev.better_cloud_shadows.clouds.VanillaCloudTexture", remap = false)
 public class VanillaCloudTextureCoverMixin {
 
-    @WrapMethod(method = "alphaAt")
-    private static float spicedcider$cloudCoverAlpha(int x, int z, Operation<Float> original) {
-        return CloudCoverClient.active() ? CloudCoverClient.alphaAt(x, z) : original.call(x, z);
+    @ModifyReturnValue(method = "alphaAt", at = @At("RETURN"))
+    private static float spicedcider$cloudCoverAlpha(float original, int x, int z) {
+        return CloudCoverClient.active() ? CloudCoverClient.alphaAt(x, z) : original;
     }
 
     @ModifyReturnValue(method = "signature", at = @At("RETURN"))

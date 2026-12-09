@@ -18,5 +18,61 @@
     "items": [
       "spicedcider:midori_wall"
     ]
+  },
+  {
+    "action": "remove",
+    "items": [
+      "spicedcider:cacao_wood"
+    ],
+    "replace_with": "spicedcider:bundled_cacao_logs"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "spicedcider:stripped_cacao_wood"
+    ],
+    "replace_with": "spicedcider:bundled_stripped_cacao_logs"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "spicedcider:pear_wood"
+    ],
+    "replace_with": "spicedcider:bundled_pear_logs"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "spicedcider:stripped_pear_wood"
+    ],
+    "replace_with": "spicedcider:bundled_stripped_pear_logs"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "spicedcider:avocado_wood"
+    ],
+    "replace_with": "spicedcider:bundled_avocado_logs"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "spicedcider:stripped_avocado_wood"
+    ],
+    "replace_with": "spicedcider:bundled_stripped_avocado_logs"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "spicedcider:banana_wood"
+    ],
+    "replace_with": "spicedcider:bundled_banana_logs"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "spicedcider:stripped_banana_wood"
+    ],
+    "replace_with": "spicedcider:bundled_stripped_banana_logs"
   }
 ]

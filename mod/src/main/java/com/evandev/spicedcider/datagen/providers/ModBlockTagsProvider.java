@@ -76,6 +76,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         leadBlocks();
         burlapCarpets();
+        bundledLogs();
         paleGarden();
         fireVariants();
         this.tag(BlockTags.SAPLINGS).add(ModBlocks.GLOAMWOOD_SAPLING.get());
@@ -295,6 +296,15 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             TagKey<Block> carpets = blockTag("spicedcider", kind + "_carpets");
             for (TagKey<Block> tag : List.of(blockTag("offgrid", "can_overlay"), blockTag("offgrid", "layers"), BlockTags.DAMPENS_VIBRATIONS)) {
                 this.tag(tag).addOptionalTag(carpets.location());
+            }
+        }
+    }
+
+    private void bundledLogs() {
+        for (com.evandev.spicedcider.registry.BundledLogs.Wood wood : com.evandev.spicedcider.registry.BundledLogs.WOODS) {
+            this.tag(BlockTags.MINEABLE_WITH_AXE).addOptional(ResourceLocation.fromNamespaceAndPath("spicedcider", "bundled_" + wood.name() + "_logs"));
+            if (wood.hasStripped()) {
+                this.tag(BlockTags.MINEABLE_WITH_AXE).addOptional(ResourceLocation.fromNamespaceAndPath("spicedcider", "bundled_stripped_" + wood.name() + "_logs"));
             }
         }
     }

@@ -49,7 +49,10 @@ public final class FoodTierTraits {
             }
         }
 
-        if (!tier.keepHealth()) result.add(0, new HealthAdditionTrait(tier.health(), tier.digestTicks()));
+        if (!tier.keepHealth()) {
+            float health = tier.health(stack);
+            result.add(0, new HealthAdditionTrait(health, tier.digestTicks(health)));
+        }
         if (tier.nourishmentTicks() > 0) {
             tiers.nourishmentEffect().ifPresent(effect -> result.add(grant(effect, tier.nourishmentTicks())));
         }

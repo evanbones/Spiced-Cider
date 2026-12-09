@@ -37,7 +37,7 @@ public class ModItemTiers {
 
         @Override
         public @NotNull Ingredient getRepairIngredient() {
-            return Ingredient.of(Items.IRON_INGOT);
+            return Ingredient.of(Items.NETHERITE_INGOT);
         }
     };
 }

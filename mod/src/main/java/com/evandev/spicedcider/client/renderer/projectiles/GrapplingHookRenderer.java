@@ -183,14 +183,14 @@ public class GrapplingHookRenderer extends EntityRenderer<GrapplingHookEntity> {
             rodTipX = Mth.lerp(partialTicks, player.xo, player.getX()) + cameraRodTip.x;
             rodTipY = Mth.lerp(partialTicks, player.yo, player.getY()) + cameraRodTip.y;
             rodTipZ = Mth.lerp(partialTicks, player.zo, player.getZ()) + cameraRodTip.z;
-            eyeHeightOffset = player.getEyeHeight();
+            eyeHeightOffset = (float) (com.evandev.spicedcider.client.fishing.FishingLineSmoothing.firstPerson(player.getEyePosition(partialTicks), player).y - Mth.lerp(partialTicks, player.yo, player.getY()));
         }
         // Rod position in third person
         else {
             rodTipX = Mth.lerp(partialTicks, player.xo, player.getX()) - cosBodyRot * armSideOffset - sinBodyRot * 0.8;
-            rodTipY = player.yo + (double) player.getEyeHeight() + (player.getY() - player.yo) * (double) partialTicks - 0.45;
+            rodTipY = player.yo + (double) com.evandev.spicedcider.client.fishing.FishingLineSmoothing.eyeHeight(player, partialTicks) + (player.getY() - player.yo) * (double) partialTicks - 0.45;
             rodTipZ = Mth.lerp(partialTicks, player.zo, player.getZ()) - sinBodyRot * armSideOffset + cosBodyRot * 0.8;
-            eyeHeightOffset = player.isCrouching() ? -0.1875F : 0.0F;
+            eyeHeightOffset = com.evandev.spicedcider.client.fishing.FishingLineSmoothing.crouchOffset(player, partialTicks);
         }
         double offsetY = 0.05;
         double entityX = Mth.lerp(partialTicks, entity.xo, entity.getX());

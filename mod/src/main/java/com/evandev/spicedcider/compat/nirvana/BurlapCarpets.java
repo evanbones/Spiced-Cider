@@ -48,7 +48,10 @@ public class BurlapCarpets {
     public static void register() {
         if (!isLoaded()) return;
         for (String id : ids()) {
-            DeferredBlock<CarpetBlock> block = ModBlocks.BLOCKS.register(id, () -> new CarpetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_CARPET)));
+            boolean woven = id.contains("woven");
+            DeferredBlock<CarpetBlock> block = ModBlocks.BLOCKS.register(id, () -> woven
+                    ? new WovenBurlapCarpetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_CARPET))
+                    : new BurlapCarpetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_CARPET)));
             BLOCKS.add(block);
             ITEMS.add(ModItems.ITEMS.registerSimpleBlockItem(block));
         }

@@ -40,6 +40,14 @@ public class ModEntityTypes {
                     .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "cobweb_projectile").toString())
     );
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.evandev.spicedcider.entities.projectiles.ThrownGooseEgg>> GOOSE_EGG = com.evandev.spicedcider.compat.nomansland.Geese.EGGS
+            ? registerEntityWithoutEgg("goose_egg", () ->
+            EntityType.Builder.<com.evandev.spicedcider.entities.projectiles.ThrownGooseEgg>of(com.evandev.spicedcider.entities.projectiles.ThrownGooseEgg::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(4)
+                    .updateInterval(10)
+                    .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "goose_egg").toString())) : null;
+
     public static final DeferredHolder<EntityType<?>, EntityType<BalloonEntity>> BALLOON = registerEntityWithoutEgg("balloon", () ->
             EntityType.Builder.<BalloonEntity>of(BalloonEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.625F)

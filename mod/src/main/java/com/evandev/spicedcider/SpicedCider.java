@@ -3,6 +3,8 @@ package com.evandev.spicedcider;
 import com.evandev.spicedcider.content.casting.MouldShape;
 import com.evandev.spicedcider.content.casting.CastingCapabilities;
 import com.evandev.spicedcider.compat.beams.BeamsCompat;
+import com.evandev.spicedcider.compat.bountifulfares.BountifulFaresCompat;
+import com.evandev.spicedcider.compat.bountifulfares.PieSlices;
 import com.evandev.spicedcider.compat.nirvana.BurlapCarpets;
 import com.evandev.spicedcider.compat.beams.BeamsContent;
 import com.evandev.spicedcider.compat.continuity.ContinuityLazyModelWrapping;
@@ -16,6 +18,7 @@ import com.evandev.spicedcider.networking.StuckArrowsPayload;
 import com.evandev.spicedcider.client.ResourcePackDownloader;
 import com.evandev.spicedcider.client.mixing.BasinStirClient;
 import com.evandev.spicedcider.compat.voxy.VoxyFog;
+import com.evandev.spicedcider.compat.modernfix.ChannelFluidLazyModelWrapping;
 import com.evandev.spicedcider.compat.modernfix.CrucibleCampfireLazyModelWrapping;
 import com.evandev.spicedcider.compat.modernfix.HangingFruitLazyModelWrapping;
 import com.evandev.spicedcider.compat.everycompat.BlockBoxEveryCompatAliases;
@@ -134,6 +137,7 @@ public class SpicedCider {
             if (ModList.get().isLoaded("modernfix")) {
                 HangingFruitLazyModelWrapping.register();
                 CrucibleCampfireLazyModelWrapping.register();
+                ChannelFluidLazyModelWrapping.register();
             }
             if (ModList.get().isLoaded("dynamiccrosshair")) {
                 DynamicCrosshairCompat.register(modEventBus);
@@ -151,6 +155,7 @@ public class SpicedCider {
         com.evandev.spicedcider.registry.ModLeadBlocks.register();
         ModDecoBlocks.register();
         BurlapCarpets.register();
+        BundledLogs.register();
         ModDecoBlocks.registerEvents(modEventBus);
         ModFireBlocks.register();
         ModMoltenMetals.register();
@@ -167,6 +172,7 @@ public class SpicedCider {
         ModItems.ITEMS.register(modEventBus);
         ModDrinkware.register(modEventBus);
         ModFoods.register(modEventBus);
+        if (BountifulFaresCompat.isLoaded()) PieSlices.register(modEventBus);
         ModTierItems.register(modEventBus);
         ModRecipeSerializers.RECIPE_SERIALIZERS.register(modEventBus);
         ModRecipeSerializers.RECIPE_TYPES.register(modEventBus);
@@ -192,6 +198,7 @@ public class SpicedCider {
         modEventBus.addListener(EventPriority.HIGHEST, ChestCapabilities::register);
         modEventBus.addListener(EventPriority.LOWEST, BucketCapabilities::register);
         modEventBus.addListener(CastingCapabilities::register);
+        if (ModList.get().isLoaded("supplementaries")) modEventBus.addListener(com.evandev.spicedcider.compat.supplementaries.JarFluidHandler::register);
         modEventBus.addListener(com.evandev.spicedcider.content.drawer.DrawerEvents::registerCapabilities);
         NeoForge.EVENT_BUS.addListener(com.evandev.spicedcider.content.drawer.DrawerEvents::onLeftClickBlock);
         ModFluidTypes.FLUID_TYPES.register(modEventBus);
@@ -232,6 +239,7 @@ public class SpicedCider {
         event.enqueueWork(() -> DispenserBlock.registerBehavior(com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_WEIGHT_ITEM.get(), new com.evandev.spicedcider.content.block.lead.LeadWeightItem.DispenseBehavior()));
         event.enqueueWork(ModDecoBlocks::commonSetup);
         event.enqueueWork(BurlapCarpets::commonSetup);
+        event.enqueueWork(BundledLogs::commonSetup);
         event.enqueueWork(ModMoltenMetals::registerInteractions);
         event.enqueueWork(com.evandev.spicedcider.content.stonegen.StoneGeneration::registerInteractions);
         event.enqueueWork(com.evandev.spicedcider.compat.spelunkery.SpringWaterAsWater::registerInteractions);
@@ -251,6 +259,7 @@ public class SpicedCider {
             event.enqueueWork(() -> BeamsContent.registerCastIron(ModItems.CAST_IRON_BEAM));
         }
         event.enqueueWork(() -> ModItems.BALLOONS.values().forEach(balloon -> DispenserBlock.registerBehavior(balloon.get(), new BalloonItem.DispenseBehavior())));
+        if (ModItems.GOOSE_EGG != null) event.enqueueWork(() -> DispenserBlock.registerProjectileBehavior(ModItems.GOOSE_EGG.get()));
         event.enqueueWork(() -> ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.GLOAMWOOD_SAPLING.getId(), ModBlocks.POTTED_GLOAMWOOD_SAPLING));
         event.enqueueWork(() -> ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.CACAO_SAPLING.getId(), ModBlocks.POTTED_CACAO_SAPLING));
         event.enqueueWork(() -> ModPaleGardenBlocks.POTS.forEach(pot -> ((FlowerPotBlock) Blocks.FLOWER_POT)
@@ -365,6 +374,7 @@ public class SpicedCider {
         if (ModList.get().isLoaded("chimes")) com.evandev.spicedcider.compat.chimes.RedBambooChimes.addToTabs(event, vis);
         ModDecoBlocks.addToTabs(event, vis);
         BurlapCarpets.addToTabs(event, vis);
+        BundledLogs.addToTabs(event, vis);
         if (event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {
             ItemStack previous = new ItemStack(Items.PINK_STAINED_GLASS_PANE);
             for (var glass : ModLeadedGlassBlocks.ITEMS) {
@@ -424,6 +434,7 @@ public class SpicedCider {
         if (event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
             event.accept(com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_BULB_ITEM.get(), vis);
             event.accept(com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_WEIGHT_ITEM.get(), vis);
+            event.accept(ModItems.MINING_CHARGE.get(), vis);
         }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_WEIGHT_ITEM.get(), vis);
@@ -453,6 +464,7 @@ public class SpicedCider {
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.insertAfter(new ItemStack(Items.GOLD_NUGGET), new ItemStack(ModItems.CAST_IRON_NUGGET.get()), vis);
+            if (ModItems.GOOSE_EGG != null) event.insertAfter(new ItemStack(Items.EGG), new ItemStack(ModItems.GOOSE_EGG.get()), vis);
             event.insertAfter(new ItemStack(Items.IRON_INGOT), new ItemStack(ModItems.CAST_IRON_INGOT.get()), vis);
             event.insertAfter(new ItemStack(ModItems.CAST_IRON_INGOT.get()), new ItemStack(ModItems.CAST_IRON_SHEET.get()), vis);
             event.insertAfter(new ItemStack(ModItems.CAST_IRON_SHEET.get()), new ItemStack(ModItems.BLAST_PROOF_PLATING.get()), vis);
@@ -461,6 +473,8 @@ public class SpicedCider {
                 event.accept(ModItems.MOULDS.get(shape).get(), vis);
             }
             ModItems.METAL_SHEETS.values().forEach(sheet -> event.accept(sheet.get(), vis));
+            if (ModItems.INCOMPLETE_DIAMOND_PLATING != null) event.accept(ModItems.INCOMPLETE_DIAMOND_PLATING.get(), vis);
+            event.accept(ModItems.DIAMOND_PLATING.get(), vis);
             event.insertAfter(new ItemStack(Items.HONEYCOMB), new ItemStack(ModItems.TALLOW.get()), vis);
             event.insertAfter(new ItemStack(Items.RABBIT_HIDE), new ItemStack(ModItems.HIDE.get()), vis);
             if (ModItems.MOURNFUL_CLAY_STATUE != null) {

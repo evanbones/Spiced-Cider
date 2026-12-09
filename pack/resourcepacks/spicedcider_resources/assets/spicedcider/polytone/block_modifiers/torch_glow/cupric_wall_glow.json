@@ -1,0 +1,22 @@
+{
+  "require_mods": "caverns_and_chasms",
+  "require_config": "colored_lights:torch_glow",
+  "targets": [
+    {
+      "id": "caverns_and_chasms:cupric_wall_torch",
+      "required": false
+    }
+  ],
+  "particle_emitters": [
+    {
+      "particle": "colored_lights:torch_glow",
+      "spawn_location": "lower_corner",
+      "x": "0.5 - 0.26 * (object.blockStateValue('facing') == 'east' ? 1 : object.blockStateValue('facing') == 'west' ? -1 : 0)",
+      "y": "0.8",
+      "z": "0.5 - 0.26 * (object.blockStateValue('facing') == 'south' ? 1 : object.blockStateValue('facing') == 'north' ? -1 : 0)",
+      "red": "0.37",
+      "green": "0.89",
+      "blue": "0.63"
+    }
+  ]
+}

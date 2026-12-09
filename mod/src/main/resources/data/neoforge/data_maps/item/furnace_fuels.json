@@ -22,6 +22,151 @@
     },
     "spicedcider:tallow_block": {
       "burn_time": 8000
+    },
+    "spicedcider:bundled_cacao_logs": {
+      "burn_time": 1200
+    },
+    "spicedcider:bundled_stripped_cacao_logs": {
+      "burn_time": 1200
+    },
+    "spicedcider:bundled_pear_logs": {
+      "burn_time": 1200
+    },
+    "spicedcider:bundled_stripped_pear_logs": {
+      "burn_time": 1200
+    },
+    "spicedcider:bundled_avocado_logs": {
+      "burn_time": 1200
+    },
+    "spicedcider:bundled_stripped_avocado_logs": {
+      "burn_time": 1200
+    },
+    "spicedcider:bundled_banana_logs": {
+      "burn_time": 1200
+    },
+    "spicedcider:bundled_stripped_banana_logs": {
+      "burn_time": 1200
+    },
+    "spicedcider:bundled_apple_logs": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "bountifulfares"
+        }
+      ],
+      "neoforge:value": {
+        "burn_time": 1200
+      }
+    },
+    "spicedcider:bundled_stripped_apple_logs": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "bountifulfares"
+        }
+      ],
+      "neoforge:value": {
+        "burn_time": 1200
+      }
+    },
+    "spicedcider:bundled_golden_apple_logs": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "bountifulfares"
+        }
+      ],
+      "neoforge:value": {
+        "burn_time": 1200
+      }
+    },
+    "spicedcider:bundled_orange_logs": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "bountifulfares"
+        }
+      ],
+      "neoforge:value": {
+        "burn_time": 1200
+      }
+    },
+    "spicedcider:bundled_stripped_orange_logs": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "bountifulfares"
+        }
+      ],
+      "neoforge:value": {
+        "burn_time": 1200
+      }
+    },
+    "spicedcider:bundled_lemon_logs": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "bountifulfares"
+        }
+      ],
+      "neoforge:value": {
+        "burn_time": 1200
+      }
+    },
+    "spicedcider:bundled_stripped_lemon_logs": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "bountifulfares"
+        }
+      ],
+      "neoforge:value": {
+        "burn_time": 1200
+      }
+    },
+    "spicedcider:bundled_plum_logs": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "bountifulfares"
+        }
+      ],
+      "neoforge:value": {
+        "burn_time": 1200
+      }
+    },
+    "spicedcider:bundled_stripped_plum_logs": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "bountifulfares"
+        }
+      ],
+      "neoforge:value": {
+        "burn_time": 1200
+      }
+    },
+    "spicedcider:bundled_palm_logs": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "bountifulfares"
+        }
+      ],
+      "neoforge:value": {
+        "burn_time": 1200
+      }
+    },
+    "spicedcider:bundled_stripped_palm_logs": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "bountifulfares"
+        }
+      ],
+      "neoforge:value": {
+        "burn_time": 1200
+      }
     }
   }
 }

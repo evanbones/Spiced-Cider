@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=east": {
+      "model": "spicedcider:block/light_blue_burlap_carpet",
+      "y": 90
+    },
+    "facing=north": {
       "model": "spicedcider:block/light_blue_burlap_carpet"
+    },
+    "facing=south": {
+      "model": "spicedcider:block/light_blue_burlap_carpet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "spicedcider:block/light_blue_burlap_carpet",
+      "y": 270
     }
   }
 }

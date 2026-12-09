@@ -84,6 +84,8 @@ DayTheMagpie. Additional textures contributed by [RareSauce](https://modrinth.co
 - zpez: [Glowy Nether Portals](https://modrinth.com/resourcepack/glowy-nether-portals)
 - [CamKablam](https://modrinth.com/user/CamKablam): Additional shutter textures
 - Kevin (@proxillus): Pear textures/model, small lily pad models/texture
+- @alice: Tart textures
+- @bagels: Smoldering Basalt textures
 
 **Special thanks to the following people for their help in the development of this pack!**
 

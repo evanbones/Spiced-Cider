@@ -55,7 +55,7 @@ public class ModItems {
     public static final DeferredItem<Item> SILVER_BALL = ITEMS.register("silver_ball",
             () -> new com.evandev.spicedcider.content.item.musket.MusketAmmoItem(new Item.Properties(), com.evandev.spicedcider.content.item.musket.MusketAmmoItem.Type.SILVER));
     public static final DeferredItem<Item> METEOR_WAND = ITEMS.register("meteor_wand",
-            () -> new com.evandev.spicedcider.content.item.MeteorWandItem(new Item.Properties().stacksTo(16).fireResistant().rarity(net.minecraft.world.item.Rarity.RARE)));
+            () -> new com.evandev.spicedcider.content.item.MeteorWandItem(new Item.Properties().stacksTo(1).fireResistant().rarity(net.minecraft.world.item.Rarity.RARE)));
 
     public static final DeferredItem<Item> CRUDE_BOW = ITEMS.register("crude_bow",
             () -> new CrudeBowItem(new Item.Properties().durability(96)));
@@ -189,6 +189,8 @@ public class ModItems {
             () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> FIREFLY = ITEMS.register("firefly",
             () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> MINING_CHARGE = ITEMS.register("mining_charge",
+            () -> new BlockItem(ModBlocks.MINING_CHARGE.get(), new Item.Properties()));
     public static final DeferredItem<Item> FISH_TRAP = ITEMS.register("fish_trap",
             () -> new BlockItem(ModBlocks.FISH_TRAP.get(), new Item.Properties()));
 
@@ -244,11 +246,23 @@ public class ModItems {
         }
     }
 
+    public static final DeferredItem<Item> DIAMOND_PLATING = ITEMS.registerSimpleItem("diamond_plating");
+    @Nullable
+    public static final DeferredItem<Item> INCOMPLETE_DIAMOND_PLATING = ModList.get().isLoaded("create")
+            ? ITEMS.register("incomplete_diamond_plating", CreateItems::incompleteDiamondPlating)
+            : null;
+
+    static {
+        ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "diamond_sheet"), ResourceLocation.fromNamespaceAndPath("spicedcider", "diamond_plating"));
+    }
+
     @Nullable
     public static final DeferredItem<Item> UNFINISHED_BOW = ModList.get().isLoaded("create")
             ? ITEMS.register("unfinished_bow", CreateItems::unfinishedBow)
             : null;
     @Nullable
+    public static final DeferredItem<Item> GOOSE_EGG = com.evandev.spicedcider.compat.nomansland.Geese.EGGS
+            ? ITEMS.register("goose_egg", () -> new com.evandev.spicedcider.content.item.GooseEggItem(new Item.Properties().stacksTo(16))) : null;
     public static final DeferredItem<BlockItem> FINE_WOOD_WALL = ModBlocks.FINE_WOOD_WALL != null ? ITEMS.registerSimpleBlockItem(ModBlocks.FINE_WOOD_WALL) : null;
     @Nullable
     public static final DeferredItem<BlockItem> ORANGE_CRATE = ModBlocks.ORANGE_CRATE != null ? ITEMS.registerSimpleBlockItem(ModBlocks.ORANGE_CRATE) : null;
@@ -433,7 +447,6 @@ public class ModItems {
         ingots.put("lead", ResourceLocation.fromNamespaceAndPath("modestmining", "lead_ingot"));
         ingots.put("rose_gold", ResourceLocation.fromNamespaceAndPath("oooh_pinky", "rose_gold_ingot"));
         ingots.put("silver", ResourceLocation.fromNamespaceAndPath("caverns_and_chasms", "silver_ingot"));
-        ingots.put("diamond", ResourceLocation.withDefaultNamespace("diamond"));
         ingots.put("netherite", ResourceLocation.withDefaultNamespace("netherite_ingot"));
         ingots.put("necromium", ResourceLocation.fromNamespaceAndPath("caverns_and_chasms", "necromium_ingot"));
         ingots.put("prismarite", ResourceLocation.fromNamespaceAndPath("modestmining", "prismarite_ingot"));
