@@ -445,6 +445,16 @@
       "spicedcider:item/hand_lantern/toggle3"
     ]
   },
+  "block.item_vault.open": {
+    "category": "block",
+    "subtitle": "subtitles.spicedcider.block.item_vault.open",
+    "sounds": [
+      {
+        "name": "minecraft:block.iron_trapdoor.open",
+        "type": "event"
+      }
+    ]
+  },
   "ui.hud.bubble_pop": {
     "subtitle": "subtitles.spicedcider.ui.hud.bubble_pop",
     "sounds": [

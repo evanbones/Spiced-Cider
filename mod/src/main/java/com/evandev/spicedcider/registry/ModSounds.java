@@ -15,6 +15,9 @@ public class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> HAND_LANTERN_TOGGLE = SOUNDS.register("item.hand_lantern.toggle",
             () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "item.hand_lantern.toggle")));
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> ITEM_VAULT_OPEN = SOUNDS.register("block.item_vault.open",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "block.item_vault.open")));
+
     public static final DeferredHolder<SoundEvent, SoundEvent> METEOR_INCOMING = SOUNDS.register("entity.meteor.incoming",
             () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "entity.meteor.incoming")));
 

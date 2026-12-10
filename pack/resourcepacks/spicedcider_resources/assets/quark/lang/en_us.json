@@ -38,7 +38,7 @@
   "lore.quark.pipe": "A block that will move items put in with a Hopper/Dropper or equivalent, or via dropped item form on an edge. Items will prefer to fall down, then forwards, then randomly sideways, and only then upwards. Items going into a full container will turn back. Any pipe can be disabled with a Flux signal, and the amount of items in a Pipe can be read with a Comparator. Pipes with over 16 items will break.",
   "lore.quark.magnet": "A block that can push and pull any blocks made of Copper or Iron when powered, depending on the side. If multiple magnets are moving the same block, the biggest force will win. A magnet's force on a block is the flux signal it's given minus the distance to the block. Hoppers moved with a Magnet will drop one item in front for each block moved. If the item is a seed, it'll try to plant it instead. Stonecutters moved with a Magnet will try to break the block above them.",
   "lore.quark.obsidian_pressure_plate": "A block that emits Flux Power when a player steps on it.",
-  "lore.quark.cooked_crab_leg": "A Crab Leg that has been cooked, so it heals more than it did raw.",
+  "lore.quark.cooked_crab_leg": "A Crab Leg that has been cooked, so it fills more hunger than it did raw.",
   "lore.quark.crate": "A storage block that holds up to 640 items regardless of their stack size. Not great for bulk storage, but fantastic for tools and a variety of odds and ends.",
   "lore.quark.pickarang": "A pickaxe you can throw like a boomerang. It mines whatever it hits and brings the drops back to you.",
   "lore.quark.duskbound_block": "A dark, ominous decorative block.",

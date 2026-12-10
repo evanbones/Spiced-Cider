@@ -65,6 +65,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.FoliageColor;
+import net.minecraft.world.level.GrassColor;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -88,6 +90,7 @@ import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -220,12 +223,19 @@ public class ClientModEvents {
                         : level != null && pos != null ? BiomeColors.getAverageFoliageColor(level, pos) : FoliageColor.getDefaultColor(),
                 ModBlocks.CACAO_LOG.get(), ModBlocks.CACAO_WOOD.get(), ModBlocks.STRIPPED_CACAO_LOG.get(), ModBlocks.STRIPPED_CACAO_WOOD.get(),
                 ModBlocks.PEAR_LOG.get(), ModBlocks.PEAR_WOOD.get(), ModBlocks.STRIPPED_PEAR_LOG.get(), ModBlocks.STRIPPED_PEAR_WOOD.get());
+        Block[] grassThatch = grassThatch().map(DeferredBlock::get).toArray(Block[]::new);
+        event.register((state, level, pos, tintIndex) -> level != null && pos != null ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.getDefaultColor(), grassThatch);
         if (com.evandev.spicedcider.compat.firevariants.FireVariantCompat.firePits) com.evandev.spicedcider.client.FirePitColors.register(event);
         for (String id : new String[]{"wooden_channel", "stone_channel", "wooden_sluice", "stone_sluice"}) {
             net.minecraft.world.level.block.Block channel = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("spelunkery", id));
             if (channel == net.minecraft.world.level.block.Blocks.AIR) continue;
             event.register((state, level, pos, tintIndex) -> tintIndex != 0 ? -1 : level != null && pos != null ? BiomeColors.getAverageWaterColor(level, pos) : 0x3F76E4, channel);
         }
+    }
+
+    private static Stream<DeferredBlock<Block>> grassThatch() {
+        return Stream.of("grass_thatch", "grass_thatch_stairs", "grass_thatch_slab")
+                .map(path -> ModBuildingBlocks.BLOCKS.get(SpicedCider.MOD_ID + ":" + path));
     }
 
     private static int tubewormColor(DyeColor color) {
@@ -260,6 +270,7 @@ public class ClientModEvents {
         if (TideCompat.isLoaded() && SpicedCiderConfig.startupOr(SpicedCiderConfig.STARTUP.tideSpawnEggs, false)) {
             registerTideSpawnEggColors(event);
         }
+        event.register((stack, tintIndex) -> 0xFF000000 | GrassColor.getDefaultColor(), grassThatch().map(DeferredBlock::get).toArray(Block[]::new));
         RuneClientEvents.registerColors(event);
         Item smallLilyPad = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("abundant_atmosphere", "small_lily_pad"));
         if (smallLilyPad != Items.AIR) {

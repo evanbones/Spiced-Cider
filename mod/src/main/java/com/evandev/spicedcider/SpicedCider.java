@@ -243,6 +243,7 @@ public class SpicedCider {
         event.enqueueWork(() -> DispenserBlock.registerBehavior(com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_WEIGHT_ITEM.get(), new com.evandev.spicedcider.content.block.lead.LeadWeightItem.DispenseBehavior()));
         event.enqueueWork(ModDecoBlocks::commonSetup);
         event.enqueueWork(BurlapCarpets::commonSetup);
+        event.enqueueWork(ModBuildingBlocks::commonSetup);
         event.enqueueWork(BundledLogs::commonSetup);
         event.enqueueWork(ModMoltenMetals::registerInteractions);
         event.enqueueWork(com.evandev.spicedcider.content.stonegen.StoneGeneration::registerInteractions);
@@ -526,6 +527,11 @@ public class SpicedCider {
                 com.evandev.spicedcider.networking.ThrasherStrugglePayload.TYPE,
                 com.evandev.spicedcider.networking.ThrasherStrugglePayload.CODEC,
                 (payload, context) -> context.enqueueWork(() -> com.evandev.spicedcider.compat.upgradeaquatic.client.ThrasherStruggleHud.receive(payload))
+        );
+        registrar.playToClient(
+                com.evandev.spicedcider.networking.HungerPayload.TYPE,
+                com.evandev.spicedcider.networking.HungerPayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> com.evandev.spicedcider.client.hunger.HungerHud.receive(payload))
         );
         registrar.playToClient(
                 CloudCoverPayload.TYPE,

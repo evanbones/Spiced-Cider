@@ -71,7 +71,7 @@ public class VaultScenes {
         scene.idle(7);
 
         scene.overlay().showText(70)
-                .text("Sneak, or hold a block, to place blocks against it instead")
+                .text("Sneak to place blocks against it instead")
                 .placeNearTarget()
                 .pointAt(util.vector().blockSurface(frontVault, Direction.WEST));
         scene.idle(80);
