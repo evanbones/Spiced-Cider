@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
@@ -129,6 +130,11 @@ public class ModTags {
         private static TagKey<EntityType<?>> tag(String name) {
             return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, name));
         }
+    }
+
+    public static class DamageTypes {
+        public static final TagKey<DamageType> BRIEF_ADRENALINE = TagKey.create(Registries.DAMAGE_TYPE,
+                ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "brief_adrenaline"));
     }
 
     public static class Fluids {

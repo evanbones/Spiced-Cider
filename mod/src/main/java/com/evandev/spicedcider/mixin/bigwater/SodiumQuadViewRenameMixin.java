@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @IfModLoaded("bigwater")
+@IfModLoaded(value = "sodium", minVersion = "0.8.14")
 @Mixin(value = DefaultFluidRenderer.class, priority = 1500, remap = false)
 public abstract class SodiumQuadViewRenameMixin {
 

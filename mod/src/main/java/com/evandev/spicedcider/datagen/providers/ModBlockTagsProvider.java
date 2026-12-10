@@ -185,6 +185,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 }
                 case "axe" -> this.tag(BlockTags.MINEABLE_WITH_AXE).addOptional(def.location());
                 case "shovel" -> this.tag(BlockTags.MINEABLE_WITH_SHOVEL).addOptional(def.location());
+                case "hoe" -> this.tag(BlockTags.MINEABLE_WITH_HOE).addOptional(def.location());
                 default -> this.tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(def.location());
             }
             if (def.needs() != null) {

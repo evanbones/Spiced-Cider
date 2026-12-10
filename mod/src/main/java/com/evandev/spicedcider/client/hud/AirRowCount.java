@@ -13,12 +13,12 @@ public class AirRowCount {
     private static MethodHandle draw;
     private static boolean resolved;
 
-    public static void draw(GuiGraphics graphics, int x, int y, int bubbles, Minecraft minecraft) {
+    public static void draw(GuiGraphics graphics, int x, int y, int bubbles, boolean left, Minecraft minecraft) {
         if (bubbles <= 10) return;
         MethodHandle handle = handle();
         if (handle == null) return;
         try {
-            handle.invokeExact(graphics, x, y, bubbles, false, 10, minecraft.font);
+            handle.invokeExact(graphics, x, y, bubbles, left, 10, minecraft.font);
         } catch (Throwable e) {
             draw = null;
         }

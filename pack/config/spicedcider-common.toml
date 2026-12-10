@@ -91,6 +91,8 @@
 	foodTiers = true
 	#Healing food can't be eaten while your health plus the healing still being digested would reach your max health. Requires Modest Meals.
 	foodOvereatingCap = true
+	#Food fills a hunger bar instead of healing directly. Hunger turns into health a few seconds after you were last hurt, and a fuller bar refills stamina faster. Better food tiers can fill more of the bar. Tuned in config/spicedcider/food_tiers.json. Requires Modest Meals.
+	hungerBar = true
 
 [features]
 	#Cats that spawn naturally stay in the world like other animals instead of despawning when nobody is near.

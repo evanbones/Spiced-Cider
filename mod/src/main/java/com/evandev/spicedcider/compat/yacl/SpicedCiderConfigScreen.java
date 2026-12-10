@@ -324,6 +324,7 @@ public class SpicedCiderConfigScreen {
                 toggle("noDynamicMeals", common.noDynamicMeals),
                 toggle("foodTiers", common.foodTiers),
                 toggle("foodOvereatingCap", common.foodOvereatingCap),
+                toggle("hungerBar", common.hungerBar),
                 toggle("mealIngredientsKeepHealth", common.mealIngredientsKeepHealth),
                 toggle("tealStaminaOverflow", client.tealStaminaOverflow));
         group(groups, List.of("immersiveoverlays", "map_atlases"),

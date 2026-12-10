@@ -3,6 +3,7 @@ package com.evandev.spicedcider.registry;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.content.camp.CampSpawn;
 import com.evandev.spicedcider.content.casting.BasinCastState;
+import com.evandev.spicedcider.content.food.hunger.HungerData;
 import com.evandev.spicedcider.content.stuckarrows.StuckArrowSlots;
 import com.evandev.spicedcider.content.worm.WormHunt;
 import com.evandev.spicedcider.entities.balloon.BalloonTethers;
@@ -59,6 +60,13 @@ public class ModAttachments {
             "jar_partial",
             () -> AttachmentType.builder(() -> net.neoforged.neoforge.fluids.FluidStack.EMPTY)
                     .serialize(net.neoforged.neoforge.fluids.FluidStack.OPTIONAL_CODEC, stack -> !stack.isEmpty())
+                    .build()
+    );
+
+    public static final Supplier<AttachmentType<HungerData>> HUNGER = ATTACHMENT_TYPES.register(
+            "hunger",
+            () -> AttachmentType.builder(HungerData::new)
+                    .serialize(HungerData.CODEC)
                     .build()
     );
 

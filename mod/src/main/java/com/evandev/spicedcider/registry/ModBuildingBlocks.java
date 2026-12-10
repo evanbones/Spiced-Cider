@@ -1,5 +1,8 @@
 package com.evandev.spicedcider.registry;
 
+import com.evandev.spicedcider.content.block.thatch.ThatchBlock;
+import com.evandev.spicedcider.content.block.thatch.ThatchSlabBlock;
+import com.evandev.spicedcider.content.block.thatch.ThatchStairBlock;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -7,8 +10,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -35,7 +40,7 @@ public final class ModBuildingBlocks {
     public record Def(String id, Kind kind, @Nullable String mod, String properties, @Nullable String parent,
                       String side, String top, String bottom, Craft craft, @Nullable String craftFrom,
                       List<String> cut, List<String> requires, String tool, @Nullable String needs,
-                      @Nullable String gridFrom) {
+                      @Nullable String gridFrom, boolean thatch) {
         public String path() {
             return ResourceLocation.parse(id).getPath();
         }
@@ -76,6 +81,14 @@ public final class ModBuildingBlocks {
         }
     }
 
+    public static void commonSetup() {
+        FireBlock fire = (FireBlock) Blocks.FIRE;
+        for (Def def : DEFS) {
+            DeferredBlock<Block> block = BLOCKS.get(def.id());
+            if (def.thatch() && block != null) fire.setFlammable(block.get(), 60, 20);
+        }
+    }
+
     private static Block lookup(String id) {
         Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id));
         if (block == Blocks.AIR) {
@@ -92,6 +105,14 @@ public final class ModBuildingBlocks {
         BlockBehaviour.Properties properties = BlockBehaviour.Properties.ofFullCopy(source)
                 .lightLevel(state -> light)
                 .mapColor(mapColor);
+        if (def.thatch()) {
+            properties.strength(0.5F).sound(SoundType.GRASS).noOcclusion();
+            return switch (def.kind()) {
+                case STAIRS -> new ThatchStairBlock(lookup(def.parent()).defaultBlockState(), properties);
+                case SLAB -> new ThatchSlabBlock(properties);
+                default -> new ThatchBlock(properties);
+            };
+        }
         return switch (def.kind()) {
             case CUBE -> new Block(properties);
             case PILLAR -> new RotatedPillarBlock(properties);

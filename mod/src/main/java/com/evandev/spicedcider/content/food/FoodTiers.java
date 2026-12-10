@@ -6,6 +6,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -30,7 +31,7 @@ import java.util.Optional;
 public final class FoodTiers {
 
     public record Tier(String name, TagKey<Item> tag, float health, int ticksPerHealth, int nourishmentTicks, float bonusScale, boolean keepHealth,
-                       List<Float> healthByIngredients) {
+                       List<Float> healthByIngredients, int hungerCap, int eatTicks) {
         public float health(ItemStack stack) {
             if (healthByIngredients.isEmpty()) return health;
             float ingredients = FoodIngredientCounts.of(stack);
@@ -47,6 +48,12 @@ public final class FoodTiers {
     public record Bonus(Holder<MobEffect> effect, int ticks) {
     }
 
+    public record Hunger(int max, int start, int adrenalineTicks, int briefAdrenalineTicks, int healInterval, float scratchHealth,
+                         int scratchInterval, float costPerStaminaRefill, int slowBelow, int fastAbove, float slowRegain,
+                         float fastRegain, int defaultCap, int placedCap) {
+        static final Hunger DEFAULT = new Hunger(20, 10, 100, 30, 10, 0.0F, 600, 0.2F, 8, 16, 0.6F, 1.7F, 12, 20);
+    }
+
     private static final Path FILE = FMLPaths.CONFIGDIR.get().resolve("spicedcider/food_tiers.json");
     private static final String NONE = "none";
     private static FoodTiers instance;
@@ -60,6 +67,9 @@ public final class FoodTiers {
     private ResourceLocation nourishment;
     private ResourceLocation defaultBonus;
     private TagKey<Item> defaultBonusTag;
+    private Hunger hunger = Hunger.DEFAULT;
+    private int moveEatTicks;
+    private final Map<ResourceLocation, Float> healthByItem = new HashMap<>();
 
     private FoodTiers() {
     }
@@ -121,8 +131,27 @@ public final class FoodTiers {
         return effect(chosen).map(e -> new Bonus(e, ticks));
     }
 
+    public Hunger hunger() {
+        return hunger;
+    }
+
+    public int hungerCap(ItemStack stack) {
+        int fallback = stack.has(DataComponents.FOOD) ? hunger.defaultCap() : hunger.placedCap();
+        int cap = tierOf(stack).map(Tier::hungerCap).filter(c -> c > 0).orElse(fallback);
+        return Math.min(cap, hunger.max());
+    }
+
     public int cooldown(Item item) {
         return cooldowns.getOrDefault(BuiltInRegistries.ITEM.getKey(item), 0);
+    }
+
+    public Optional<Float> healthOverride(ItemStack stack) {
+        if (healthByItem.isEmpty() || stack.isEmpty()) return Optional.empty();
+        return Optional.ofNullable(healthByItem.get(BuiltInRegistries.ITEM.getKey(stack.getItem())));
+    }
+
+    public int moveEatTicks() {
+        return moveEatTicks;
     }
 
     public Map<ResourceLocation, Float> eatSeconds() {
@@ -159,7 +188,9 @@ public final class FoodTiers {
                         Math.round(optFloat(t, "nourishment_seconds") * 20),
                         optFloat(t, "bonus_scale"),
                         t.has("keep_health") && t.get("keep_health").getAsBoolean(),
-                        floats(t, "health_by_ingredients")));
+                        floats(t, "health_by_ingredients"),
+                        Math.round(optFloat(t, "hunger_cap")),
+                        Math.round(optFloat(t, "eat_seconds") * 20)));
             }
         }
         JsonObject classes = root.getAsJsonObject("bonus_classes");
@@ -193,6 +224,32 @@ public final class FoodTiers {
                 bonusOverrides.put(item, value.equals(NONE) ? ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, NONE) : ResourceLocation.parse(value));
             }
         }
+        JsonObject h = root.getAsJsonObject("hunger");
+        if (h != null) {
+            Hunger d = Hunger.DEFAULT;
+            hunger = new Hunger(
+                    Math.max(2, Math.round(or(h, "max", d.max()))),
+                    Math.round(or(h, "start", d.start())),
+                    Math.round(or(h, "adrenaline_seconds", d.adrenalineTicks() / 20F) * 20),
+                    Math.round(or(h, "brief_adrenaline_seconds", d.briefAdrenalineTicks() / 20F) * 20),
+                    Math.max(1, Math.round(or(h, "heal_interval_ticks", d.healInterval()))),
+                    or(h, "scratch_health", d.scratchHealth()),
+                    Math.round(or(h, "scratch_interval_seconds", d.scratchInterval() / 20F) * 20),
+                    or(h, "cost_per_stamina_refill", d.costPerStaminaRefill()),
+                    Math.round(or(h, "slow_below", d.slowBelow())),
+                    Math.round(or(h, "fast_above", d.fastAbove())),
+                    or(h, "slow_regain", d.slowRegain()),
+                    or(h, "fast_regain", d.fastRegain()),
+                    Math.round(or(h, "default_cap", d.defaultCap())),
+                    Math.round(or(h, "placed_food_cap", d.placedCap())));
+        }
+        moveEatTicks = Math.round(optFloat(root, "eat_on_the_move_seconds") * 20);
+        JsonObject healthJson = root.getAsJsonObject("health_by_item");
+        if (healthJson != null) {
+            for (Map.Entry<String, JsonElement> e : healthJson.entrySet()) {
+                healthByItem.put(ResourceLocation.parse(e.getKey()), e.getValue().getAsFloat());
+            }
+        }
         JsonObject cooldownJson = root.getAsJsonObject("cooldowns");
         if (cooldownJson != null) {
             for (Map.Entry<String, JsonElement> e : cooldownJson.entrySet()) {
@@ -212,6 +269,10 @@ public final class FoodTiers {
         List<Float> values = new ArrayList<>();
         for (JsonElement element : o.getAsJsonArray(key)) values.add(element.getAsFloat());
         return List.copyOf(values);
+    }
+
+    private static float or(JsonObject o, String key, float fallback) {
+        return o.has(key) ? o.get(key).getAsFloat() : fallback;
     }
 
     private static float optFloat(JsonObject o, String key) {

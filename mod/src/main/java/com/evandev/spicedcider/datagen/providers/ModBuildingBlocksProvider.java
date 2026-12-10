@@ -113,8 +113,14 @@ public class ModBuildingBlocksProvider implements DataProvider {
         save(assets("blockstates/" + def.path()), json);
     }
 
+    private JsonObject thatchTextures(Def def) {
+        return textures("thatch", def.side(), "extrudes", def.side() + "_extrudes");
+    }
+
     private void cubeModel(String path, Def def) {
-        if (def.side().equals(def.top()) && def.side().equals(def.bottom())) {
+        if (def.thatch()) {
+            blockModel(path, model("template_thatch"), thatchTextures(def));
+        } else if (def.side().equals(def.top()) && def.side().equals(def.bottom())) {
             blockModel(path, "minecraft:block/cube_all", textures("all", def.side()));
         } else {
             blockModel(path, "minecraft:block/cube_bottom_top", textures("side", def.side(), "top", def.top(), "bottom", def.bottom()));
@@ -139,10 +145,18 @@ public class ModBuildingBlocksProvider implements DataProvider {
     }
 
     private void stairs(Def def) {
-        JsonObject tex = textures("bottom", def.bottom(), "side", def.side(), "top", def.top());
-        blockModel(def.path(), "minecraft:block/stairs", tex);
-        blockModel(def.path() + "_inner", "minecraft:block/inner_stairs", tex);
-        blockModel(def.path() + "_outer", "minecraft:block/outer_stairs", tex);
+        if (def.thatch()) {
+            JsonObject tex = thatchTextures(def);
+            for (String suffix : new String[]{"", "_inner", "_outer"}) {
+                blockModel(def.path() + suffix, model("template_thatch_stairs" + suffix), tex);
+                blockModel(def.path() + suffix + "_top", model("template_thatch_stairs" + suffix + "_top"), tex);
+            }
+        } else {
+            JsonObject tex = textures("bottom", def.bottom(), "side", def.side(), "top", def.top());
+            blockModel(def.path(), "minecraft:block/stairs", tex);
+            blockModel(def.path() + "_inner", "minecraft:block/inner_stairs", tex);
+            blockModel(def.path() + "_outer", "minecraft:block/outer_stairs", tex);
+        }
         Map<String, JsonObject> entries = new LinkedHashMap<>();
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             for (Half half : Half.values()) {
@@ -157,7 +171,11 @@ public class ModBuildingBlocksProvider implements DataProvider {
                         case OUTER_LEFT, OUTER_RIGHT -> "_outer";
                     };
                     String key = "facing=" + facing.getSerializedName() + ",half=" + half.getSerializedName() + ",shape=" + shape.getSerializedName();
-                    entries.put(key, variant(model(def.path() + suffix), half == Half.TOP ? 180 : 0, y, y != 0 || half == Half.TOP));
+                    if (def.thatch() && half == Half.TOP) {
+                        entries.put(key, variant(model(def.path() + suffix + "_top"), 0, y, true));
+                    } else {
+                        entries.put(key, variant(model(def.path() + suffix), half == Half.TOP ? 180 : 0, y, y != 0 || half == Half.TOP));
+                    }
                 }
             }
         }
@@ -166,9 +184,14 @@ public class ModBuildingBlocksProvider implements DataProvider {
     }
 
     private void slab(Def def) {
-        JsonObject tex = textures("bottom", def.bottom(), "side", def.side(), "top", def.top());
-        blockModel(def.path(), "minecraft:block/slab", tex);
-        blockModel(def.path() + "_top", "minecraft:block/slab_top", tex);
+        if (def.thatch()) {
+            blockModel(def.path(), model("template_thatch_slab"), thatchTextures(def));
+            blockModel(def.path() + "_top", model("template_thatch_slab_top"), thatchTextures(def));
+        } else {
+            JsonObject tex = textures("bottom", def.bottom(), "side", def.side(), "top", def.top());
+            blockModel(def.path(), "minecraft:block/slab", tex);
+            blockModel(def.path() + "_top", "minecraft:block/slab_top", tex);
+        }
         String full;
         if (def.parent() != null && def.parent().startsWith(SpicedCider.MOD_ID + ":")) {
             full = model(def.parent().substring(SpicedCider.MOD_ID.length() + 1));

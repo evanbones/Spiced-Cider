@@ -224,6 +224,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue noDynamicMeals;
         public final ModConfigSpec.BooleanValue foodTiers;
         public final ModConfigSpec.BooleanValue foodOvereatingCap;
+        public final ModConfigSpec.BooleanValue hungerBar;
         public final ModConfigSpec.BooleanValue mealIngredientsKeepHealth;
         public final ModConfigSpec.IntValue nourishmentDurationPercent;
         public final ModConfigSpec.BooleanValue quarkStoolSeats;
@@ -473,6 +474,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("foodOvereatingCap"))
                     .translation("option.spicedcider.foodOvereatingCap")
                     .define("foodOvereatingCap", false);
+
+            hungerBar = builder
+                    .comment(tooltip("hungerBar"))
+                    .translation("option.spicedcider.hungerBar")
+                    .define("hungerBar", false);
 
             mealIngredientsKeepHealth = builder
                     .comment(tooltip("mealIngredientsKeepHealth"))

@@ -2,6 +2,7 @@ package com.evandev.spicedcider.mixin.minecraft.client;
 
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.client.hud.AirRowCount;
+import com.evandev.spicedcider.content.food.hunger.Hunger;
 import com.evandev.spicedcider.content.handler.TurtleHelmetAirEvents;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
@@ -36,6 +37,8 @@ public abstract class GuiAirBubblesMixin {
 
     @Shadow
     public int rightHeight;
+    @Shadow
+    public int leftHeight;
     @Shadow
     private int tickCount;
     @Shadow
@@ -73,12 +76,14 @@ public abstract class GuiAirBubblesMixin {
         int emptyOfTen = 10 - spicedcider$bubble(air, maxAir, air != 0 && underWater ? 1 : 0, 10);
         if (!underWater) this.spicedcider$lastPoppedBubble = 0;
 
+        boolean onLeft = Hunger.enabled();
         int right = graphics.guiWidth() / 2 + 91;
-        int y = graphics.guiHeight() - this.rightHeight;
+        int left = graphics.guiWidth() / 2 - 91;
+        int y = graphics.guiHeight() - (onLeft ? this.leftHeight : this.rightHeight);
         RenderSystem.enableBlend();
         for (int slot = 1; slot <= 10; slot++) {
             int bubble = base + slot;
-            int x = right - (slot - 1) * 8 - 9;
+            int x = onLeft ? left + (slot - 1) * 8 : right - (slot - 1) * 8 - 9;
             if (bubble <= full) {
                 graphics.blitSprite(spicedcider$fullSprite(row), x, y, 9, 9);
             } else if (isPopping && bubble == popping && underWater) {
@@ -92,9 +97,13 @@ public abstract class GuiAirBubblesMixin {
                 graphics.blitSprite(SPICEDCIDER$AIR_EMPTY, x, y + wobble, 9, 9);
             }
         }
-        AirRowCount.draw(graphics, right - 2, y, Math.max(popping, full), this.minecraft);
+        AirRowCount.draw(graphics, onLeft ? left + 2 : right - 2, y, Math.max(popping, full), onLeft, this.minecraft);
         RenderSystem.disableBlend();
-        this.rightHeight += 10;
+        if (onLeft) {
+            this.leftHeight += 10;
+        } else {
+            this.rightHeight += 10;
+        }
         this.minecraft.getProfiler().pop();
     }
 
