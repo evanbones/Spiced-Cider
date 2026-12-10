@@ -66,7 +66,6 @@ public final class HungerHud {
         int top = graphics.guiHeight() - minecraft.gui.rightHeight;
         RenderSystem.enableBlend();
         int slots = Mth.ceil(max / 2.0F);
-        int heldCap = preview.map(HungerPreview.Food::cap).orElse(0);
         int[] ys = new int[slots];
         for (int i = 0; i < slots; i++) {
             ys[i] = top;
@@ -78,7 +77,6 @@ public final class HungerHud {
             int x = right - i * 8 - 9;
             int y = ys[i];
 
-            if (first < heldCap) graphics.blitSprite(HungerSprites.CAP, x, y, 9, 9);
             if (pips > first) {
                 graphics.blitSprite(HungerSprites.FULL, x, y, 9, 9);
             } else {

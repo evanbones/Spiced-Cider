@@ -11,7 +11,6 @@ public final class HungerSprites {
     public static final ResourceLocation HALF = id("hud/hunger/half");
     public static final ResourceLocation FULL = id("hud/hunger/full");
     public static final ResourceLocation FLASH = id("hud/hunger/flash");
-    public static final ResourceLocation CAP = id("hud/hunger/cap");
     private static final int FED_TINT = 0xB4FF8C;
     private static final int HUNGRY_TINT = 0xFFA878;
 
