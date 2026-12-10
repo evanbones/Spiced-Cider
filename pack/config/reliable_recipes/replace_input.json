@@ -1,6 +1,14 @@
 [
   {
     "action": "replace_input",
+    "filter": {
+      "output": "farmersdelight:organic_compost"
+    },
+    "target": "minecraft:bone_meal",
+    "replacement": "#spicedcider:organic_compost_meals"
+  },
+  {
+    "action": "replace_input",
     "target": "bountifulfares:walnut",
     "replacement": "nomansland:walnuts"
   },

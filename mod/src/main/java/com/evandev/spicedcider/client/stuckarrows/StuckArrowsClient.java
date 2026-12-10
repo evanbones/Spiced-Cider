@@ -305,7 +305,8 @@ public final class StuckArrowsClient {
             event.setCanceled(true);
             return;
         }
-        if (rotationEnabled() && screen.getMenu().getCarried().isEmpty() && overModel(screen, event.getMouseX(), event.getMouseY())) {
+        if (rotationEnabled() && screen.getMenu().getCarried().isEmpty() && overModel(screen, event.getMouseX(), event.getMouseY())
+                && screen.getChildAt(event.getMouseX(), event.getMouseY()).isEmpty()) {
             dragging = true;
             event.setCanceled(true);
         }

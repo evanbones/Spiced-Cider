@@ -85,7 +85,7 @@ public class BasinDyeing {
             if (water.getAmount() + FluidType.BUCKET_VOLUME > tank.getTankCapacity(dyed)) return true;
             if (!level.isClientSide()) {
                 replace(tank, water, DyedWater.of(DyedWater.color(water), water.getAmount() + FluidType.BUCKET_VOLUME));
-                if (!player.getAbilities().instabuild) player.setItemInHand(hand, new ItemStack(Items.BUCKET));
+                if (!player.getAbilities().instabuild) player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, new ItemStack(Items.BUCKET)));
                 sound(level, basin, SoundEvents.BUCKET_EMPTY, 1.0F);
                 changed(basin);
             }

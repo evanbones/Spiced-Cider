@@ -307,7 +307,8 @@
       "quark:raw_gold_bricks_wall",
       "quark:raw_copper_bricks_slab",
       "quark:raw_copper_bricks_stairs",
-      "quark:raw_copper_bricks_wall"
+      "quark:raw_copper_bricks_wall",
+      "quark:encased_pipe"
     ]
   },
   {
@@ -830,6 +831,13 @@
       "quark:magenta_shard",
       "quark:pink_shard"
     ]
+  },
+  {
+    "action": "remove",
+    "items": [
+      "quark:dirty_shard"
+    ],
+    "replace_with": "quark:clear_shard"
   },
   {
     "action": "remove",

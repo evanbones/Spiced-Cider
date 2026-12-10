@@ -1,0 +1,67 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "spicedcider"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "spicedcider:wax",
+      "amount": 125
+    },
+    {
+      "tag": "c:strings"
+    },
+    [
+      {
+        "item": "minecraft:glowstone"
+      },
+      {
+        "item": "infernalexp:polished_glowstone"
+      },
+      {
+        "item": "infernalexp:waxed_glowstone"
+      },
+      {
+        "item": "infernalexp:dimstone"
+      },
+      {
+        "item": "infernalexp:polished_dimstone"
+      },
+      {
+        "item": "infernalexp:dullstone"
+      },
+      {
+        "item": "infernalexp:polished_dullstone"
+      },
+      {
+        "item": "infernalexp:glimmer_gravel"
+      },
+      {
+        "item": "infernalexp:shimmer_sand"
+      },
+      {
+        "item": "infernalexp:shimmer_stone"
+      },
+      {
+        "item": "infernalexp:shimmer_stone_bricks"
+      },
+      {
+        "item": "infernalexp:chiseled_shimmer_stone_bricks"
+      }
+    ]
+  ],
+  "results": [
+    {
+      "id": "spicedcider:glowlight_candle",
+      "count": 1
+    }
+  ]
+}

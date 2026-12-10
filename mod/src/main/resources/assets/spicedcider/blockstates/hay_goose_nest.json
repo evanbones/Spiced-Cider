@@ -1,0 +1,57 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "incubation:block/hay_nest"
+      }
+    },
+    {
+      "apply": {
+        "model": "spicedcider:block/one_goose_egg"
+      },
+      "when": {
+        "eggs": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "spicedcider:block/two_goose_eggs"
+      },
+      "when": {
+        "eggs": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "spicedcider:block/three_goose_eggs"
+      },
+      "when": {
+        "eggs": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "spicedcider:block/four_goose_eggs"
+      },
+      "when": {
+        "eggs": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "spicedcider:block/five_goose_eggs"
+      },
+      "when": {
+        "eggs": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "spicedcider:block/six_goose_eggs"
+      },
+      "when": {
+        "eggs": "6"
+      }
+    }
+  ]
+}

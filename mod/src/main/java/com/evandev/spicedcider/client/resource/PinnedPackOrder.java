@@ -14,7 +14,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public final class PinnedPackOrder {
     private static final Path RPO_CONFIG = FMLPaths.CONFIGDIR.get().resolve("resourcepackoverrides.json");
@@ -23,9 +25,14 @@ public final class PinnedPackOrder {
         List<String> order = readConfiguredOrder();
         List<Pack> bottom = bottomBlock(selected, order);
 
+        Set<Pack> children = new HashSet<>();
+        for (Pack pack : selected) {
+            children.addAll(pack.getChildren());
+        }
+
         List<Pack> pinned = new ArrayList<>();
         for (Pack pack : selected) {
-            if (isPinned(pack) && !bottom.contains(pack)) {
+            if (isPinned(pack) && !bottom.contains(pack) && !children.contains(pack)) {
                 pinned.add(pack);
             }
         }
@@ -46,8 +53,8 @@ public final class PinnedPackOrder {
         rest.removeAll(block);
 
         List<Pack> result = new ArrayList<>(bottom);
-        result.addAll(rest);
         result.addAll(block);
+        result.addAll(rest);
         return ImmutableList.copyOf(result);
     }
 

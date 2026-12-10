@@ -49,6 +49,10 @@ public final class BeamCollisionIndex {
         return BeamsCompat.isLoaded() && SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.solidBeams, false);
     }
 
+    public static boolean restrictsPlacement() {
+        return BeamsCompat.isLoaded() && SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.beamPlacementRestrictions, false);
+    }
+
     private static synchronized BeamCollisionIndex of(Level level) {
         BeamCollisionIndex index = INDICES.computeIfAbsent(level, k -> new BeamCollisionIndex());
         long generation = BeamSources.generation();
@@ -173,7 +177,7 @@ public final class BeamCollisionIndex {
     }
 
     public static boolean obstructsPlacement(Level level, BlockPos pos, VoxelShape shape) {
-        if (!enabled() || shape.isEmpty()) return false;
+        if (!restrictsPlacement() || shape.isEmpty()) return false;
         BeamCollisionIndex index = of(level);
         if (index.buckets.isEmpty()) return false;
         List<AABB> parts = interiors(shape.move(pos.getX(), pos.getY(), pos.getZ()));
@@ -192,7 +196,7 @@ public final class BeamCollisionIndex {
     }
 
     public static boolean obstructedBetween(Level level, Vec3 start, Vec3 end) {
-        if (!enabled() || start.distanceToSqr(end) < END_TRIM * END_TRIM) return false;
+        if (!restrictsPlacement() || start.distanceToSqr(end) < END_TRIM * END_TRIM) return false;
         if (level.isClientSide) {
             Memo memo = lastClientCheck;
             if (memo != null && memo.level().get() == level && memo.time() == level.getGameTime() && memo.start().equals(start) && memo.end().equals(end)) return memo.result();

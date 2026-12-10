@@ -70,7 +70,12 @@ public abstract class BucketItemChannelMixin extends Item {
         SoundEvent sound = fill ? fluid.getFluidType().getSound(SoundActions.BUCKET_EMPTY) : fluid.getFluidType().getSound(SoundActions.BUCKET_FILL);
         if (sound != null) level.playSound(player, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
         player.awardStat(Stats.ITEM_USED.get(this));
-        ItemStack result = fill ? BucketItem.getEmptySuccessItem(stack, player) : ItemUtils.createFilledResult(stack, player, new ItemStack(fluid.getBucket()));
+        ItemStack result;
+        if (fill) {
+            result = player.hasInfiniteMaterials() ? stack : ItemUtils.createFilledResult(stack, player, BucketItem.getEmptySuccessItem(stack.copyWithCount(1), player));
+        } else {
+            result = ItemUtils.createFilledResult(stack, player, new ItemStack(fluid.getBucket()));
+        }
         cir.setReturnValue(InteractionResultHolder.sidedSuccess(result, level.isClientSide));
     }
 }

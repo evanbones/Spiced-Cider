@@ -55,11 +55,11 @@
       "bountifulfares:lapisberry_tart",
       "bountifulfares:cocoa_cake",
       "bountifulfares:fermentation_vessel",
-      "bountifulfares:apple_compote_jar",
-      "bountifulfares:orange_compote_jar",
-      "bountifulfares:lemon_compote_jar",
-      "bountifulfares:plum_compote_jar",
-      "bountifulfares:hoary_compote_jar",
+      "bountifulfares:apple_compote_cup",
+      "bountifulfares:orange_compote_cup",
+      "bountifulfares:lemon_compote_cup",
+      "bountifulfares:plum_compote_cup",
+      "bountifulfares:hoary_compote_cup",
       "bountifulfares:forest_medley",
       "bountifulfares:arid_medley",
       "bountifulfares:meadow_medley",
@@ -73,13 +73,15 @@
       "bountifulfares:coir_brick_slab",
       "bountifulfares:coir_brick_stairs",
       "bountifulfares:coir_brick_wall",
-      "bountifulfares:foul_flesh"
+      "bountifulfares:foul_flesh",
+      "bountifulfares:boreal_medley",
+      "bountifulfares:mistletoe_tea_cup"
     ]
   },
   {
     "action": "remove",
     "items": [
-      "bountifulfares:apple_cider_jar"
+      "bountifulfares:apple_cider_cup"
     ],
     "replace_with": "culturaldelights:apple_cider"
   },
@@ -93,21 +95,21 @@
   {
     "action": "remove",
     "items": [
-      "bountifulfares:plum_cider_jar"
+      "bountifulfares:plum_cider_cup"
     ],
     "replace_with": "spicedcider:plum_cider"
   },
   {
     "action": "remove",
     "items": [
-      "bountifulfares:hoary_cider_jar"
+      "bountifulfares:hoary_cider_cup"
     ],
     "replace_with": "spicedcider:hoary_cider"
   },
   {
     "action": "remove",
     "items": [
-      "bountifulfares:jar"
+      "bountifulfares:cup"
     ],
     "replace_with": "spicedcider:ceramic_mug"
   },
@@ -351,7 +353,9 @@
   {
     "action": "remove_effect",
     "effects": [
-      "bountifulfares:ebullience"
+      "bountifulfares:sated",
+      "bountifulfares:sustentation",
+      "bountifulfares:appetite"
     ]
   },
   {

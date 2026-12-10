@@ -143,9 +143,15 @@ def main() -> int:
     entries = collect(out)
     download_keys = set(config.get("download", []))
     exclude_keys = set(config.get("exclude", []))
+    modrinth_only = set(config.get("modrinth_only", []))
+    errors = []
+    for key in sorted(modrinth_only - {e.key for e in entries}):
+        errors.append(f"modrinth_only entry {key} matched nothing in the pack")
+    for entry in [e for e in entries if e.key in modrinth_only]:
+        entry.path.unlink()
+        entries.remove(entry)
     forced = [e for e in entries if e.key in download_keys]
     entries = [e for e in entries if e not in forced]
-    errors = []
     used_pins = set()
     renames = {}
 

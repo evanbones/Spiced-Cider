@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.content.vault;
 
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 public class VaultSlot extends SlotItemHandler {
@@ -13,6 +14,13 @@ public class VaultSlot extends SlotItemHandler {
         this.menu = menu;
         this.initialY = y;
         this.row = index / 9;
+    }
+
+    @Override
+    public void setChanged() {
+        if (getItemHandler() instanceof IItemHandlerModifiable modifiable) {
+            modifiable.setStackInSlot(getSlotIndex(), getItem());
+        }
     }
 
     @Override

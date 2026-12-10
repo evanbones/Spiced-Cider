@@ -16,12 +16,11 @@ import net.minecraft.world.phys.Vec3;
 public class HandLanternLight implements DynamicLightBehavior {
     private static final double HAND_SIDE = 0.3;
     private static final double HAND_DROP = 0.25;
-    private static final int RING_RAYS = 6;
-    private static final double INNER_RING = 0.5;
-    private static final double OUTER_RING = 0.9;
+    private static final double[] RINGS = {0.2, 0.4, 0.6, 0.8, 0.95};
+    private static final int[] RING_RAYS = {6, 10, 14, 18, 24};
+    private static final int HOLD_TICKS = 6;
     private static final double OVERSHOOT = 0.5;
     private static final double CLOSER_RATE = 0.7;
-    private static final double FARTHER_RATE = 0.4;
     private static final double MOVE_THRESHOLD = 0.2;
     private static final double TURN_THRESHOLD = 0.015;
     private static final double LENGTH_THRESHOLD = 0.3;
@@ -33,6 +32,8 @@ public class HandLanternLight implements DynamicLightBehavior {
     private volatile boolean dirty;
     private volatile boolean pixelDrawn;
     private double length = -1.0;
+    private final double[] recent = new double[HOLD_TICKS];
+    private int recentIndex;
 
     public HandLanternLight(LivingEntity entity) {
         this.entity = entity;
@@ -51,16 +52,24 @@ public class HandLanternLight implements DynamicLightBehavior {
         Vec3 up = side.cross(forward);
 
         double target = this.cast(eye, forward);
-        for (int i = 0; i < RING_RAYS && target < HandLanternCone.RANGE; i++) {
-            double angle = Math.PI * 2.0 * i / RING_RAYS;
-            target = Math.max(target, this.cast(eye, ringRay(forward, side, up, angle, INNER_RING)));
-            target = Math.max(target, this.cast(eye, ringRay(forward, side, up, angle + Math.PI / RING_RAYS, OUTER_RING)));
+        for (int ring = 0; ring < RINGS.length && target < HandLanternCone.RANGE; ring++) {
+            int rays = RING_RAYS[ring];
+            double offset = ring % 2 == 1 ? Math.PI / rays : 0.0;
+            for (int i = 0; i < rays && target < HandLanternCone.RANGE; i++) {
+                double angle = Math.PI * 2.0 * i / rays + offset;
+                target = Math.max(target, this.cast(eye, ringRay(forward, side, up, angle, RINGS[ring])));
+            }
         }
         target = Math.min(HandLanternCone.RANGE, target + OVERSHOOT);
-        if (this.length < 0.0) {
+        this.recent[this.recentIndex] = target;
+        this.recentIndex = (this.recentIndex + 1) % HOLD_TICKS;
+        for (double held : this.recent) {
+            target = Math.max(target, held);
+        }
+        if (this.length < 0.0 || target > this.length) {
             this.length = target;
         } else {
-            this.length += (target - this.length) * (target < this.length ? CLOSER_RATE : FARTHER_RATE);
+            this.length += (target - this.length) * CLOSER_RATE;
         }
 
         this.fill(this.current, eye, pitch, yaw);

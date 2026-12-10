@@ -1,5 +1,8 @@
 {
   "require_mods": "supplementaries",
-  "targets": "supplementaries:(stone|deepslate)_lamp",
+  "targets": {
+    "id": "supplementaries:stone_lamp",
+    "required": false
+  },
   "colored_light": "#FFE0A0"
 }

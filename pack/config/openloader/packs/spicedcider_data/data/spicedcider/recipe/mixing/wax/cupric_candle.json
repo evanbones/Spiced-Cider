@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "buzzier_bees"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "spicedcider:wax",
+      "amount": 125
+    },
+    {
+      "tag": "c:strings"
+    },
+    {
+      "tag": "caverns_and_chasms:cupric_fire_base_blocks"
+    }
+  ],
+  "results": [
+    {
+      "id": "buzzier_bees:cupric_candle",
+      "count": 1
+    }
+  ]
+}

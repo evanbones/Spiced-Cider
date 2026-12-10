@@ -257,8 +257,10 @@
 		crushingWheelsSkipMilling = true
 		#Right-clicking a Create Item Vault opens its inventory. Sneak or hold a block to place against it as usual.
 		itemVaultInterface = true
-		#Beams have collision like blocks: you can stand on them, mobs path around them, blocks can't be placed where a beam passes through, and beams can't be placed through blocks.
+		#Beams have collision like blocks: you can stand on them and mobs path around them.
 		solidBeams = true
+		#Blocks can't be placed where a beam passes through, and beams can't be placed through blocks.
+		beamPlacementRestrictions = true
 		#Beam ends snap to the corners, edge middles and centre of a block face, and those nine spots are shown while holding a beam.
 		beamGridSnapping = true
 		#Players slowly heal on their own, one half heart every 20 seconds, up to this many half hearts. 0 turns it off.
@@ -269,7 +271,7 @@
 		mineshaftEntrances = true
 		#Cave biomes stay underground. Ground open to the sky takes the biome of the land around it. New terrain only.
 		noOpenSkyCaveBiomes = true
-		#Using a sword, axe, pickaxe, shovel or hoe on a grindstone sharpens it once, giving it 20% more max durability.
+		#Using a bladed tool or weapon on a grindstone sharpens it once, giving it 20% more max durability.
 		grindstoneSharpening = true
 		#Valkyrium tools and weapons deal 2 extra damage when you hit while sprinting.
 		sprintStrikes = true
@@ -293,6 +295,12 @@
 		grindstoneNoMerging = true
 		#Loose items in flowing water drift along at a steady walking pace down the middle of the stream, instead of being flung along quickly.
 		gentleWaterCurrents = true
+		#Shift-right-click your tamed pets with an empty hand to pet them.
+		petTamedAnimals = true
+		#1% of skeletons spawn holding a Musket. They load it, take aim and fire.
+		musketSkeletons = true
+		#Wither skeletons spawn holding a Flint Hatchet instead of a stone sword or axe.
+		witherSkeletonHatchets = true
 
 	[features.voidWater]
 		#Fluids at the bottom of the world spill into the void as fading trails you can swim in. Takes effect when a world is next loaded.

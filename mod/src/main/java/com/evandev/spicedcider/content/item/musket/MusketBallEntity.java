@@ -28,9 +28,11 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractHurtingProjectile;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -222,6 +224,7 @@ public class MusketBallEntity extends AbstractHurtingProjectile {
 
     private void breakBlock(BlockPos pos) {
         Level level = level();
+        if (getOwner() instanceof Mob && !level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return;
         BlockState state = level.getBlockState(pos);
         if (state.is(Blocks.TNT)) {
             TntBlock.explode(level, pos);

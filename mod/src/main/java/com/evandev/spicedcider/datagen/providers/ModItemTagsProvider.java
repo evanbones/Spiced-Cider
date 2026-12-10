@@ -193,9 +193,12 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
         this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "storage_blocks")))
                 .add(ModItems.CAST_IRON_BLOCK.get())
-                .add(ModItems.TALLOW_BLOCK.get());
+                .add(ModItems.TALLOW_BLOCK.get())
+                .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "goose_egg_crate"));
         this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/tallow")))
                 .add(ModItems.TALLOW_BLOCK.get());
+        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/goose_egg")))
+                .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "goose_egg_crate"));
 
         this.tag(ModTags.Items.WAX_OR_TALLOW)
                 .add(Items.HONEYCOMB)

@@ -60,7 +60,7 @@ public class ModMoltenMetals {
     public static void registerInteractions() {
         DispenseItemBehavior bucketBehavior = DispenserBlock.DISPENSER_REGISTRY.get(Items.LAVA_BUCKET);
         if (bucketBehavior != null) {
-            for (Item bucket : List.of(ModItems.LATEX_BUCKET.get(), ModItems.RESIN_BUCKET.get(), ModItems.MAPLE_SYRUP_BUCKET.get(), ModItems.RESIN_OIL_BUCKET.get())) {
+            for (Item bucket : List.of(ModItems.LATEX_BUCKET.get(), ModItems.RESIN_BUCKET.get(), ModItems.MAPLE_SYRUP_BUCKET.get(), ModItems.WAX_BUCKET.get(), ModItems.RESIN_OIL_BUCKET.get())) {
                 DispenserBlock.registerBehavior(bucket, bucketBehavior);
             }
         }

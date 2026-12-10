@@ -11,13 +11,13 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.CarvedPumpkinBlock;
 import net.minecraft.world.level.block.PumpkinBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.common.ItemAbilities;
 import org.jetbrains.annotations.NotNull;
 
 public class PalePumpkinBlock extends PumpkinBlock {
@@ -27,7 +27,7 @@ public class PalePumpkinBlock extends PumpkinBlock {
 
     @Override
     protected @NotNull ItemInteractionResult useItemOn(ItemStack stack, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
-        if (!stack.is(Items.SHEARS)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!stack.canPerformAction(ItemAbilities.SHEARS_CARVE)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide) return ItemInteractionResult.SUCCESS;
         Direction side = hit.getDirection();
         Direction facing = side.getAxis() == Direction.Axis.Y ? player.getDirection().getOpposite() : side;
@@ -35,7 +35,7 @@ public class PalePumpkinBlock extends PumpkinBlock {
         level.setBlock(pos, ModPaleGardenBlocks.CARVED_PALE_PUMPKIN.get().defaultBlockState().setValue(CarvedPumpkinBlock.FACING, facing), 11);
         stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
         level.gameEvent(player, GameEvent.SHEAR, pos);
-        player.awardStat(Stats.ITEM_USED.get(Items.SHEARS));
+        player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
         return ItemInteractionResult.SUCCESS;
     }
 }

@@ -17,6 +17,7 @@ public class ModTags {
     public static class Items {
         public static final TagKey<Item> HAMMERS = tag("hammers");
         public static final TagKey<Item> UNPLACEABLE = tag("unplaceable");
+        public static final TagKey<Item> HEAD_WEARABLE = tag("head_wearable");
         public static final TagKey<Item> GRINDSTONE_SHARPENABLE = tag("grindstone_sharpenable");
         public static final TagKey<Item> GRINDSTONE_UNSHARPENABLE = tag("grindstone_unsharpenable");
         public static final TagKey<Item> UNIVERSAL_REPAIR_MATERIALS = tag("universal_repair_materials");
@@ -123,6 +124,7 @@ public class ModTags {
         public static final TagKey<EntityType<?>> BALLOON_UNATTACHABLE = tag("balloon_unattachable");
         public static final TagKey<EntityType<?>> STATIC_HORSE_STATS = tag("static_horse_stats");
         public static final TagKey<EntityType<?>> RANGED_SKELETONS = tag("ranged_skeletons");
+        public static final TagKey<EntityType<?>> NOT_PETTABLE = tag("not_pettable");
 
         private static TagKey<EntityType<?>> tag(String name) {
             return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, name));

@@ -1,7 +1,7 @@
 {
   "entries": [
     {
-      "target": "bountifulfares:green_tea_bottle",
+      "target": "bountifulfares:green_tea_cup",
       "traits": [
         {
           "type": "modest_meals:effect_grant",
@@ -11,7 +11,7 @@
       ]
     },
     {
-      "target": "bountifulfares:black_tea_bottle",
+      "target": "bountifulfares:black_tea_cup",
       "traits": [
         {
           "type": "modest_meals:effect_grant",
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "target": "bountifulfares:chamomile_tea_bottle",
+      "target": "bountifulfares:chamomile_tea_cup",
       "traits": [
         {
           "type": "modest_meals:effect_grant",
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "target": "bountifulfares:honeysuckle_tea_bottle",
+      "target": "bountifulfares:honeysuckle_tea_cup",
       "traits": [
         {
           "type": "modest_meals:effect_grant",
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "target": "bountifulfares:bellflower_tea_bottle",
+      "target": "bountifulfares:bellflower_tea_cup",
       "traits": [
         {
           "type": "modest_meals:effect_grant",
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "target": "bountifulfares:torchflower_tea_bottle",
+      "target": "bountifulfares:torchflower_tea_cup",
       "traits": [
         {
           "type": "modest_meals:effect_grant",
@@ -148,6 +148,13 @@
           "effect": "spicedcider:invigorated",
           "duration": 1200
         }
+      ]
+    },
+    {
+      "target": "farmersdelight:rotten_tomato",
+      "traits": [],
+      "suppress": [
+        "modest_meals:stamina_depletion"
       ]
     },
     {

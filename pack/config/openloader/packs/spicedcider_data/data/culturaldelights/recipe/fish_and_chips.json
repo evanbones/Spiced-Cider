@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "culturaldelights:fried_potato"
+    },
+    {
+      "tag": "c:foods/cooked_fish"
+    },
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "tag": "c:crops/onion"
+    },
+    {
+      "item": "bountifulfares:citrus_essence"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "culturaldelights:fish_and_chips"
+  }
+}

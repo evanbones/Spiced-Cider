@@ -6,6 +6,12 @@
     "#minecraft:pickaxes",
     "#minecraft:shovels",
     "#minecraft:hoes",
+    "#c:tools/shear",
+    "#c:tools/spear",
+    {
+      "id": "#c:tools/knife",
+      "required": false
+    },
     {
       "id": "#c:tools",
       "required": false

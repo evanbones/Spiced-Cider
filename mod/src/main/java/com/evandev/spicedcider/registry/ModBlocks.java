@@ -104,6 +104,8 @@ public class ModBlocks {
     public static final DeferredBlock<Block> TALLOW_BLOCK = BLOCKS.register("tallow_block",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.HONEYCOMB_BLOCK)));
 
+    public static final DeferredBlock<LiquidBlock> WAX = BLOCKS.register("wax",
+            () -> new LiquidBlock(ModFluids.WAX.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).mapColor(MapColor.COLOR_YELLOW)));
     public static final DeferredBlock<LiquidBlock> LATEX = BLOCKS.register("latex",
             () -> new LiquidBlock(ModFluids.LATEX.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).mapColor(MapColor.COLOR_LIGHT_GRAY)));
 
@@ -189,6 +191,12 @@ public class ModBlocks {
     public static final DeferredBlock<Block> ELDERBERRY_CRATE = fruitCrate("elderberry_crate");
     @Nullable
     public static final DeferredBlock<Block> PASSION_FRUIT_CRATE = fruitCrate("passion_fruit_crate");
+    @Nullable
+    public static final DeferredBlock<Block> TURNIP_CRATE = fruitCrate("turnip_crate");
+    @Nullable
+    public static final DeferredBlock<Block> GOOSE_EGG_CRATE = com.evandev.spicedcider.compat.nomansland.Geese.EGGS
+            ? BLOCKS.register("goose_egg_crate", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(1.5F).sound(SoundType.WOOD).ignitedByLava()))
+            : null;
     @Nullable
     public static final DeferredBlock<Block> WALNUT_SACK = nutSack("walnut_sack");
     @Nullable

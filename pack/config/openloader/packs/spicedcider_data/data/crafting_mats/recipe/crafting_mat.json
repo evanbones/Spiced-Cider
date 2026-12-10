@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "tag": "c:strings"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "tag": "c:player_workstations/crafting_tables"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "crafting_mats:crafting_mat"
+  }
+}

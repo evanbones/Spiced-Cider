@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "booooo": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "booooo"
+    ]
+  ],
+  "parent": "spicedcider:adventure/kill_a_monster",
+  "display": {
+    "hidden": true,
+    "icon": {
+      "id": "farmersdelight:rotten_tomato"
+    },
+    "title": "Booooo!",
+    "description": "Throw a Rotten Tomato at a mob",
+    "frame": "task"
+  }
+}

@@ -53,6 +53,9 @@ public class MiningChargeBlock extends Block {
 
     public static final int FUSE = 80;
     public static final int DEPTH = 14;
+    public static final int MAX_DEPTH = 28;
+    public static final double BUDGET = 90.0;
+    public static final double AIR_COST = 0.3;
     public static final double START_RADIUS = 1.3;
     public static final double END_RADIUS = 4.6;
     public static final float MAX_RESISTANCE = 64.0F;
@@ -237,28 +240,29 @@ public class MiningChargeBlock extends Block {
     }
 
     private static List<BlockPos> coneBlocks(ServerLevel level, Explosion explosion, BlockPos origin, Direction facing) {
-        Map<BlockPos, Boolean> passable = new HashMap<>();
+        Map<BlockPos, Float> resistances = new HashMap<>();
         List<BlockPos> result = new ArrayList<>();
         Vec3 center = Vec3.atCenterOf(origin);
-        Vec3 dir = Vec3.atLowerCornerOf(facing.getNormal());
         int reach = (int) Math.ceil(END_RADIUS);
         RandomSource random = level.random;
 
-        for (int d = 1; d <= DEPTH; d++) {
+        for (int d = 1; d <= MAX_DEPTH; d++) {
             double radius = radiusAt(d);
+            boolean any = false;
             for (int a = -reach; a <= reach; a++) {
                 for (int b = -reach; b <= reach; b++) {
                     double jitter = random.nextDouble() * 0.6 - 0.3;
                     if (a * a + b * b > (radius + jitter) * (radius + jitter)) continue;
                     BlockPos pos = offset(origin, facing, d, a, b);
                     if (!level.isInWorldBounds(pos)) continue;
-                    BlockState state = level.getBlockState(pos);
-                    if (state.isAir() || !breakable(level, explosion, pos, passable)) continue;
-                    if (clearLine(level, explosion, center, Vec3.atCenterOf(pos), origin, pos, passable)) {
-                        result.add(pos);
-                    }
+                    double budget = BUDGET * (0.85 + random.nextDouble() * 0.3);
+                    double cost = lineCost(level, explosion, center, Vec3.atCenterOf(pos), origin, budget, resistances);
+                    if (cost > budget) continue;
+                    any = true;
+                    if (!level.getBlockState(pos).isAir()) result.add(pos);
                 }
             }
+            if (!any) break;
         }
         return result;
     }
@@ -272,25 +276,30 @@ public class MiningChargeBlock extends Block {
         };
     }
 
-    private static boolean breakable(ServerLevel level, Explosion explosion, BlockPos pos, Map<BlockPos, Boolean> cache) {
+    private static float resistance(ServerLevel level, Explosion explosion, BlockPos pos, Map<BlockPos, Float> cache) {
         return cache.computeIfAbsent(pos, p -> {
             BlockState state = level.getBlockState(p);
+            if (state.isAir() && level.getFluidState(p).isEmpty()) return -1.0F;
             float resistance = Math.max(state.getExplosionResistance(level, p, explosion),
                     level.getFluidState(p).getExplosionResistance(level, p, explosion));
-            return resistance < MAX_RESISTANCE && CALCULATOR.shouldBlockExplode(explosion, level, p, state, 1.0F);
+            return resistance < MAX_RESISTANCE && CALCULATOR.shouldBlockExplode(explosion, level, p, state, 1.0F) ? resistance : Float.POSITIVE_INFINITY;
         });
     }
 
-    private static boolean clearLine(ServerLevel level, Explosion explosion, Vec3 from, Vec3 to, BlockPos origin, BlockPos target, Map<BlockPos, Boolean> cache) {
+    private static double lineCost(ServerLevel level, Explosion explosion, Vec3 from, Vec3 to, BlockPos origin, double budget, Map<BlockPos, Float> cache) {
         Vec3 delta = to.subtract(from);
-        int steps = (int) Math.ceil(delta.length() / 0.3);
+        int steps = Math.max(1, (int) Math.ceil(delta.length() / 0.3));
+        double stepLength = delta.length() / steps;
+        double cost = 0.0;
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-        for (int i = 1; i < steps; i++) {
+        for (int i = 1; i <= steps; i++) {
             Vec3 p = from.add(delta.scale((double) i / steps));
             cursor.set(p.x, p.y, p.z);
-            if (cursor.equals(origin) || cursor.equals(target)) continue;
-            if (!breakable(level, explosion, cursor.immutable(), cache)) return false;
+            if (cursor.equals(origin)) continue;
+            float resistance = resistance(level, explosion, cursor.immutable(), cache);
+            cost += (resistance < 0.0F ? AIR_COST : resistance + 0.3) * stepLength;
+            if (cost > budget) return cost;
         }
-        return true;
+        return cost;
     }
 }

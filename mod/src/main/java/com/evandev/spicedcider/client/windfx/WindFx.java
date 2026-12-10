@@ -43,7 +43,7 @@ public final class WindFx {
     }
 
     public static boolean interactivityEnabled() {
-        return active() && config().foliagePush();
+        return foliageEnabled() && config().foliagePush();
     }
 
     public static boolean lanternsEnabled() {

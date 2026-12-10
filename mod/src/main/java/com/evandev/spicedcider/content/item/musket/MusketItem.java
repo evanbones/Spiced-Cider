@@ -89,7 +89,7 @@ public class MusketItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (hand != InteractionHand.MAIN_HAND || !canUse(player)) return InteractionResultHolder.pass(stack);
         if (isLoaded(stack)) {
-            if (!level.isClientSide) fire((ServerLevel) level, player, stack);
+            if (!level.isClientSide) fire((ServerLevel) level, player, stack, Vec3.directionFromRotation(player.getXRot(), player.getYRot()), BULLET_STD_DEV, 1.0F);
             player.playSound(ModSounds.MUSKET_FIRE.get(), 3.5F, 1.0F);
             stack.remove(ModDataComponents.MUSKET_AMMO.get());
             stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
@@ -123,7 +123,12 @@ public class MusketItem extends Item {
             if (stage < LOADING_STAGES) entity.playSound(ModSounds.MUSKET_LOAD_1.get(), 0.8F, 1.0F);
             else if (stage == LOADING_STAGES) entity.playSound(ModSounds.MUSKET_LOAD_2.get(), 0.8F, 1.0F);
         }
-        if (level.isClientSide || stage <= LOADING_STAGES || isLoaded(stack)) return;
+        if (stage <= LOADING_STAGES || isLoaded(stack)) return;
+        if (level.isClientSide) {
+            ItemStack ammo = entity instanceof Player player ? findAmmo(player) : ItemStack.EMPTY;
+            stack.set(ModDataComponents.MUSKET_AMMO.get(), ammo.isEmpty() ? com.evandev.spicedcider.registry.ModItems.LEAD_BALL.get() : ammo.getItem());
+            return;
+        }
         level.playSound(null, entity.getX(), entity.getY(), entity.getZ(), ModSounds.MUSKET_READY.get(), entity.getSoundSource(), 0.8F, 1.0F);
         Item ammo = entity instanceof Player player ? takeAmmo(player, stack) : com.evandev.spicedcider.registry.ModItems.LEAD_BALL.get();
         stack.set(ModDataComponents.MUSKET_AMMO.get(), ammo);
@@ -141,23 +146,22 @@ public class MusketItem extends Item {
         setLoadingStage(stack, previous == 1 && stage == 1 ? 0 : stage);
     }
 
-    private void fire(ServerLevel level, Player player, ItemStack stack) {
-        Vec3 direction = Vec3.directionFromRotation(player.getXRot(), player.getYRot());
-        Vec3 origin = new Vec3(player.getX(), player.getEyeY(), player.getZ());
+    public static void fire(ServerLevel level, LivingEntity shooter, ItemStack stack, Vec3 direction, float stdDev, float damageScale) {
+        Vec3 origin = new Vec3(shooter.getX(), shooter.getEyeY(), shooter.getZ());
         MusketBallEntity ball = new MusketBallEntity(level);
-        ball.setOwner(player);
+        ball.setOwner(shooter);
         ball.setPos(origin);
-        ball.setVelocity(BULLET_SPEED, addSpread(direction, player.getRandom(), BULLET_STD_DEV));
+        ball.setVelocity(BULLET_SPEED, addSpread(direction, shooter.getRandom(), stdDev));
         ball.setAmmo(loadedType(stack));
-        ball.damage = DAMAGE + DAMAGE_PER_POWER_LEVEL * level(level, stack, Enchantments.POWER);
+        ball.damage = (DAMAGE + DAMAGE_PER_POWER_LEVEL * level(level, stack, Enchantments.POWER)) * damageScale;
         ball.punch = level(level, stack, Enchantments.PUNCH);
         if (level(level, stack, Enchantments.FLAME) > 0) {
             ball.igniteForSeconds(100.0F);
             ball.setSharedFlagOnFire(true);
         }
         level.addFreshEntity(ball);
-        Vec3 smoke = origin.add(smokeOffset(player));
-        RandomSource random = player.getRandom();
+        Vec3 smoke = origin.add(smokeOffset(shooter));
+        RandomSource random = shooter.getRandom();
         for (int i = 0; i < 10; i++) {
             double t = Math.pow(random.nextFloat(), 1.5);
             Vec3 p = smoke.add(direction.scale(1.25 + t)).add(new Vec3(random.nextFloat() - 0.5, random.nextFloat() - 0.5, random.nextFloat() - 0.5).scale(0.1));

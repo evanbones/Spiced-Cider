@@ -24,7 +24,7 @@ slime_squish_lerp = true
 #When the server lags, the client stops waiting for it and runs on its own like vanilla, until the server catches up. Off makes the whole game slow down with the server, player included. No more 'client' or 'server' lag, just lag. True singleplayer.
 server_lag_fallback = true
 #Mobs standing still keep their facing in line with their body. Prevent snapping back of previoys body rot when they start walking again
-idle_yaw_follows_body = true
+idle_yaw_follows_body = false
 #Fixes a tiny hitch on frames that run a tick
 catch_up_frame_time_after_tick = true
 #Slows down turning of mobs slightly, mostly matter from a standstill. In essence you'll see less mobs instantly flipping to the other direction when gaining a new goal. This works by making their max turn 40 instead of 90 and slowing down their speed as they do so

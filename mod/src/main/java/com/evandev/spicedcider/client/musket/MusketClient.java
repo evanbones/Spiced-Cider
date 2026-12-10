@@ -64,10 +64,9 @@ public class MusketClient {
         PoseStack poseStack = event.getPoseStack();
         poseStack.pushPose();
         if (hand == InteractionHand.OFF_HAND) {
-            poseStack.translate(sign * 0.5, -0.5 - 0.6 * equip, -0.7);
-            poseStack.mulPose(Axis.XP.rotationDegrees(70.0F));
+            poseStack.translate(sign * 0.56, -0.52 - 0.6 * equip, -0.72);
         } else {
-            poseStack.translate(sign * 0.15, -0.25, -0.35);
+            poseStack.translate(sign * 0.56, -0.52, -0.72);
             if (swing > 0.0F) {
                 float sharp = Mth.sin(Mth.sqrt(swing) * Mth.PI);
                 float normal = Mth.sin(swing * Mth.PI);

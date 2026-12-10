@@ -30,6 +30,8 @@ import com.evandev.spicedcider.compat.yacl.ConfigScreenLoader;
 import com.evandev.spicedcider.config.LogReconfiguration;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.compat.nomansland.NoMansLandCreate;
+import com.evandev.spicedcider.compat.nomansland.GooseTemptation;
+import com.evandev.spicedcider.compat.incubation.GooseNests;
 import com.evandev.spicedcider.compat.create.BasinStirring;
 import com.evandev.spicedcider.compat.sagebrush.SageBrushCooldowns;
 import com.evandev.spicedcider.compat.slimetime.SummonedSlimeColor;
@@ -159,7 +161,9 @@ public class SpicedCider {
         ModDecoBlocks.registerEvents(modEventBus);
         ModFireBlocks.register();
         ModMoltenMetals.register();
+        if (ModList.get().isLoaded("incubation") && ModItems.GOOSE_EGG != null) GooseNests.register(ModBlocks.BLOCKS);
         ModBlocks.BLOCKS.register(modEventBus);
+        if (ModList.get().isLoaded("nomansland")) GooseTemptation.SENSOR_TYPES.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModTreeFeatures.TRUNK_PLACERS.register(modEventBus);
         ModTreeFeatures.TREE_DECORATORS.register(modEventBus);
@@ -345,6 +349,7 @@ public class SpicedCider {
             event.insertAfter(new ItemStack(ModItems.LATEX_BUCKET.get()), new ItemStack(ModItems.RESIN_BUCKET.get()), vis);
             event.insertAfter(new ItemStack(ModItems.RESIN_BUCKET.get()), new ItemStack(ModItems.MAPLE_SYRUP_BUCKET.get()), vis);
             event.insertAfter(new ItemStack(ModItems.MAPLE_SYRUP_BUCKET.get()), new ItemStack(ModItems.RESIN_OIL_BUCKET.get()), vis);
+            event.insertAfter(new ItemStack(ModItems.RESIN_OIL_BUCKET.get()), new ItemStack(ModItems.WAX_BUCKET.get()), vis);
             ItemStack previous = new ItemStack(Items.LAVA_BUCKET);
             for (ModMoltenMetals.Entry entry : ModMoltenMetals.ENTRIES.values()) {
                 ItemStack bucket = new ItemStack(entry.bucket().get());
@@ -363,7 +368,7 @@ public class SpicedCider {
             event.accept(ModItems.BLACKSTONE_DEPOSIT.get(), vis);
             event.accept(ModItems.WORM_CRATE.get(), vis);
             event.accept(ModItems.GOLDEN_WORM_CRATE.get(), vis);
-            Stream.of(ModItems.ORANGE_CRATE, ModItems.PLUM_CRATE, ModItems.HOARY_APPLE_CRATE, ModItems.ELDERBERRY_CRATE, ModItems.PASSION_FRUIT_CRATE, ModItems.PUFFBALL_MUSHROOM_CRATE, ModItems.WALNUT_SACK, ModItems.PINE_NUT_SACK).filter(Objects::nonNull).forEach(item -> event.accept(item.get(), vis));
+            Stream.of(ModItems.ORANGE_CRATE, ModItems.PLUM_CRATE, ModItems.HOARY_APPLE_CRATE, ModItems.ELDERBERRY_CRATE, ModItems.PASSION_FRUIT_CRATE, ModItems.TURNIP_CRATE, ModItems.GOOSE_EGG_CRATE, ModItems.PUFFBALL_MUSHROOM_CRATE, ModItems.WALNUT_SACK, ModItems.PINE_NUT_SACK).filter(Objects::nonNull).forEach(item -> event.accept(item.get(), vis));
             Stream.of(ModItems.CACAO_LOG, ModItems.CACAO_WOOD, ModItems.STRIPPED_CACAO_LOG, ModItems.STRIPPED_CACAO_WOOD).forEach(item -> event.accept(item.get(), vis));
             event.accept(ModItems.CACAO_LEAVES.get(), vis);
             event.accept(ModItems.FLOWERING_CACAO_LEAVES.get(), vis);

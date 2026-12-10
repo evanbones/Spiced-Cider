@@ -25,6 +25,7 @@ public class ClientFluidEvents {
         event.registerFluidType(textured("resin"), ModFluidTypes.RESIN.get());
         event.registerFluidType(textured("maple_syrup"), ModFluidTypes.MAPLE_SYRUP.get());
         event.registerFluidType(textured("latex"), ModFluidTypes.LATEX.get());
+        event.registerFluidType(textured("wax"), ModFluidTypes.WAX.get());
         event.registerFluidType(textured(ResourceLocation.fromNamespaceAndPath("nomansland", "block/fluid/resin_oil"),
                 ResourceLocation.fromNamespaceAndPath("nomansland", "block/fluid/flowing_resin_oil")), ModFluidTypes.RESIN_OIL.get());
         ModMoltenMetals.ENTRIES.values().forEach(entry -> event.registerFluidType(molten(entry), entry.type().get()));

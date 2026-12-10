@@ -1,118 +1,53 @@
 ### Added
 
-- Advancement trigger for attribute base values.
-- Packing Containers can place the blocks they hold.
-- Cloud height offset setting.
-- Block tag for blocks swords can harvest when axes are required.
-- Shift-clicking from worn backpack slots into workstation menus.
-- Walnut and Pine Nut Sacks.
-- Honey Super Glue setting for honey-coloured Super Glue outlines.
-- Structures disabled in Structurify are skipped by explorer maps, Pathfinder Quills, locate and loot displays.
-- Graphics presets (Potato, Low, Medium, High) in Video settings and on the first launch screen.
-- Grindstone sharpening: one-time +20% max durability, shown as "Sharpened" in the tooltip.
-- Shift tooltip listing an item's repair materials and whether it can be sharpened (off by default).
-- Option to stop the grindstone combining damaged tools (off by default).
-- spicedcider:slabfish_rave_discs item tag for discs that make Slabfish drop Slabrave.
-- Tidal Prismarite option: Prismarite tools work best wet, armor gives air and underwater sight (off by default).
-- Placeable Sluice Grates option, with a Ponder scene (off by default).
-- Meteor Wand: one-use item that calls down a meteor.
-- Musket with Lead Ball, Silver Ball and Rubber Ball ammo (based on Musket Mod by ewewukek, MIT).
-- `spicedcider:no_structures` biome tag that stops structures generating, with a `spicedcider:ignores_no_structure_biomes` structure tag for exceptions.
-- Channels Hold Water option: Spelunkery channels and sluices properly hold water, lava, or spring water.
-- Ponder scenes for Spelunkery channels and channel sluices.
-- Gentle Water Currents option: loose items drift slowly down the middle of flowing water (off by default).
-- Diamond Plating and Incomplete Diamond Plating, made by sequenced assembly from a steel plate and a diamond. 
-  - Diamond Sheet is replaced by Diamond Plating.
-- `spicedcider:unplaceable` item tag: block items in it cannot be placed.
-- Supplementaries Jars work with pipes and pumps.
-- Polytone particles spawned by a block in an Offgrid overlay follow that block instead of the host block.
-- Pie slice items for Bountiful Fares' Melon, Orange, Lemon, Plum and Hoary Pies, cut with a knife from the placed pie or on a cutting board.
-- Create fans speed up blocks in the bellows_tickable tag they blow into.
-- Mining Charge: a shaped explosive that blasts a wide cone in one direction and drops every block it breaks.
-- Goose Egg: laid by No Man's Land geese, thrown to hatch goslings (needs No Man's Land and Upgrade Aquatic).
-- Bundled Logs and Bundled Stripped Logs for Cacao, Pear, Avocado and Banana, plus Bountiful Fares Apple, Golden Apple, Orange, Lemon, Plum and Palm.
-- Food tiers can scale heal amount by the food ingredients per item (`health_by_ingredients`).
+- Beam Placement Restrictions option, split out of Solid Beams.
+- Sharpened gear shows its bonus durability in gold on the durability bar.
+- Skeletons visibly pull back the bowstring while drawing.
+- Turnip Crate.
+- Goose Egg Crate.
+- Mince Pie slices.
+- Twig and Hay Goose Nests, for putting Goose Eggs in nests.
+- Pet Tamed Animals option: shift-right-click your tamed pets with an empty hand to pet them.
+- Molten Wax fluid and bucket.
+- Items in the head_wearable tag can be worn on the head.
+- Musket Skeletons option: 1% of skeletons spawn with a Musket and shoot it, and never drop it.
+- Wither Skeleton Hatchets option: wither skeletons hold a Flint Hatchet instead of stone weapons.
+- Rotten Tomatoes blind the mobs they hit.
 
 ### Changed
 
-- Hand Lanterns cast a smooth lantern-coloured cone of light up to 30 blocks long.
-- Creaking Heart fog works outside Pale Gardens too.
-- Backpack contents follow Reliable Requiem keep rules on death.
-- Water depth fog and caustics apply to Spring Water.
-- Render Scale uses nearest-neighbour upscaling below 100%.
-- Ledge climbing grabs a ledge at any point in the jump, and only costs stamina once you make it up.
-- Sulfur, Glowlight and Cupric Fire Rings are made of Calcite, Dimstone and Dripstone (old IDs carry over).
-- Super Glue particles are honey when Super Glue is made with honey.
-- Sticky Grappling Hook hits use honey particles and sounds.
-- Thermal Calcite gives off gentle steam instead of a smoke pillar.
-- Adjusted Calcite and Sulfur geyser particles.
-- Adjusted Smoldering Basalt eruptions.
-- Tool stats with 1 attack damage remove the item's attack damage and speed bonuses.
-- Grindstone sharpening no longer repairs tools to 70%.
-- With the Dots locator bar style, holding the player list key shows player heads.
-- Soul Campfire Haunting in EMI option now keeps the encased fan in the haunting category and still shows fan smoking.
-- Sluicing recipes in EMI show the item drifting along the channel.
-- Players hooked by a grappling hook can sneak to break free.
-- Create milling recipes can have up to 5 outputs (instead of 4).
-- Added per-fluid perfect catch rewards.
-- New Smoldering Basalt textures, and new White Strawberry Tart and Cherry Clafoutis sprites.
-- Retextured Rose Gold, Silver, and Necromium Javelin sprites.
-- Changed Sandpaper polishing third-person animation.
-- Bellows speed up Crucibles and the Smeltery.
-- Sulfur Jack o'Lanterns use Autumnity's jack o'lantern data map instead of a mixin (needs Autumnity 6.1+).
-- Loot displays reuse rolls for identical loot entries, halving their build time on join.
-- Wind shelter refresh uses an expiry queue instead of scanning every cell each tick.
-- Cloud cover checks for a sky dimension once per frame instead of per cloud texel.
-- A 2x2 of fruit logs makes Bundled Logs instead of Fruit Wood.
+- Mining Charge recipe makes 4.
+- Mining Charges blast deeper through weaker blocks, up to 28 blocks through soft rock like netherrack.
+- Slight musket ammo retexture.
+- Muskets have a 3D model in hand.
+- Javelins, spears, and Tridents can be sharpened on a grindstone.
+- Mining Charges flash when lit.
+- Bountiful Fares support now needs Bountiful Fares 3.1.0 or newer.
+- Sulfur Torches burn as fuel.
 
 ### Fixed
 
-- Spelunkery channels and sluices being made waterloggable.
-- Spelunkery channel walls not coming back when a neighbouring channel is removed.
-- Spelunkery channel hitboxes not matching their models.
-- Clear Residue missing as a Clear Potion ingredient in the recipe viewer.
-- Vault search lagging with the recipe viewer search sync.
-- Scrolling over a selectable container in a non-player container spilling its contents.
-- Minimap overlapping overlays when status effects are shown.
-- Instant Dimensional Tears teleports rifting a second time.
-- Bows, crossbows and other non-edged tools being sharpenable on a grindstone.
-- Map Atlases pin names not accepting typing, and shift-click pin deletion not working.
-- Moonlight resources loading under mod resources after changing resource packs, hiding Amendments signs.
-- Packing Container tooltip showing the wrong item count and capacity.
-- Slabfish backpack advancement not triggering when the chest is put in through the Slabfish's inventory.
-- Crash when interactive foliage is disabled.
-- Glass Wind Bells snapping between their ring and wind sway animations.
-- Crash with Modest Meals older than 3.8.0.
-- Thrown Sticky Grappling Hook using the slime texture.
-- Recipe viewer Effects tab listing food effects that differ from what Modest Meals gives.
-- Structurify, Vanity and Beams keeping the last world in memory after leaving it.
-- No Man's Land crag rocks generating through structures.
-- Rare crash when resizing the window with Ixeris and Minecraft Cursor.
-- Particular waterfall particles on fully submerged flowing water.
-- Sage Brush mob brushing cooldowns never running out on dedicated servers.
-- Drying Rack refusing more of the same item when item components differ only by their defaults.
-- Exploration maps generating for structures that are disabled by Structurify.
-- Medium and High graphics presets turning off foliage wind.
-- Water spilling into spots it wouldn't normally flow to after breaking a block next to it.
-- Big Water crashing with Sodium 0.8.14.
-- The Wolf of Haul Street not granting when the chest is added to the sled after the puller is leashed.
-- Jade harvest tool icons showing removed vanilla tools instead of flint, copper and steel ones.
-- Client crash from block entities in old chunks still ticking after a long-distance respawn or teleport.
-- Shields from other mods not stopping axes from stripping logs when held in the other hand.
-- Horse armor z-fighting with the horse's neck.
-- Lava-filled Spelunkery channels and sluices not emitting coloured light.
-- The Creaking Heart grey screen effect only showing inside a Pale Garden biome.
-- Fishing line (vanilla, Tide and grappling hook) jumping when the player crouches.
-- Infernite Cleaver repairing with iron ingots instead of infernite.
-- The other hand still drawing its item while polishing with Create Sandpaper.
-- Manual Labour pestles still drawing in the hand in third person while grinding.
-- Player-placed Banana Crowns sprouting bananas.
-- Gravestones putting backpack items spilled on death back into the worn backpack instead of the main inventory.
-
-### Removed
-
-- Manual Labour mortar goggle, millstone goggle, workstone deployer and dispenser mixins (now in Manual Labour; needs Manual Labour 2.7.0+).
-- Glass Wind Bell "Customizable" tooltip line.
-- Mineshaft entrances' own structure overlap check (Structurify's overlap prevention covers it).
-- Encased fan hiding in the EMI haunting category.
-- Diamond Sheet and its pressing and workstone recipes.
+- Durability bar overflowing on sharpened gear.
+- Player resource packs loading under hidden packs and mod resources.
+- Buttons over the inventory player model (like Curios) not being clickable with inventory model rotation on.
+- Immersive Overlays panels overlapping the clock when it shows weather or the moon.
+- Hand Lantern light pulsing on and off when shining into deep caves.
+- Lunch Baskets and Quivers handing out their first item instead of the selected one.
+- Hand Lantern light lagging behind and lighting different blocks depending on the exact angle.
+- Duplicate shapeless recipes with wrong outputs showing in EMI when Boatload is installed.
+- No Man's Land Icicles generating on any ceiling, in biomes they don't belong in.
+- Emptying a stacked bucket into a channel using up the whole stack.
+- Pouring a stacked water bucket into a dyed basin using up the whole stack.
+- Immersive Overlays panels drifting away from the minimap when you have a status effect.
+- Skeletons holding modded bows not raising them to aim.
+- Immersive Overlays biome panel not lining up with the clock's spot when the clock is hidden.
+- Crash on startup with Bountiful Fares 3.1.0 and mods that load item renderers early.
+- Geese follow players holding Pumpkin Seeds.
+- Modded shears not carving Pale Pumpkins.
+- Skeletons holding a knife raising both arms like zombies.
+- Skeletons holding an axe raising both arms like zombies.
+- Clayworks Kiln showing nothing in the EMI craftables sidebar and not supporting EMI recipe filling.
+- Sulfur and Glowlight Candle Holders not placeable as Offgrid overlays.
+- Plants still being pushed around with Foliage Sway off.
+- Ropes hanging below a bell not ringing it when clicked.
+- Bells snapping back to rest when rung again mid-swing; ringing in time with the swing builds it up.

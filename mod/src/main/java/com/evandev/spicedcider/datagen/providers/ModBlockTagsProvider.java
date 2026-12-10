@@ -50,7 +50,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.FISH_TRAP.get())
                 .add(ModBlocks.DEAD_WOOD_BRANCH.get())
                 .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "puffball_mushroom_crate"))
-                .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "fine_wood_wall"));
+                .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "fine_wood_wall"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "goose_egg_crate"));
         this.tag(BlockTags.WALLS).addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "fine_wood_wall"));
 
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
@@ -68,14 +69,18 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         this.tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks")))
                 .add(ModBlocks.CAST_IRON_BLOCK.get())
-                .add(ModBlocks.TALLOW_BLOCK.get());
+                .add(ModBlocks.TALLOW_BLOCK.get())
+                .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "goose_egg_crate"));
         this.tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/tallow")))
                 .add(ModBlocks.TALLOW_BLOCK.get());
         this.tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/cast_iron")))
                 .add(ModBlocks.CAST_IRON_BLOCK.get());
+        this.tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/goose_egg")))
+                .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "goose_egg_crate"));
 
         leadBlocks();
         burlapCarpets();
+        candleHolderOverlays();
         bundledLogs();
         paleGarden();
         fireVariants();
@@ -288,6 +293,13 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             if (!"modestmining:lead_block".equals(def.properties())) continue;
             resistant.addOptional(def.location());
             dampening.addOptional(def.location());
+        }
+    }
+
+    private void candleHolderOverlays() {
+        var overlay = this.tag(blockTag("offgrid", "can_overlay"));
+        for (String id : List.of("candle_holder_sulfur", "candle_holder_glowlight", "gold_candle_holder_sulfur", "gold_candle_holder_glowlight")) {
+            overlay.addOptional(ResourceLocation.fromNamespaceAndPath("spicedcider", id));
         }
     }
 

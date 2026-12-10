@@ -272,6 +272,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue stepUp;
         public final ModConfigSpec.BooleanValue hammersCannotMine;
         public final ModConfigSpec.BooleanValue solidBeams;
+        public final ModConfigSpec.BooleanValue beamPlacementRestrictions;
         public final ModConfigSpec.BooleanValue beamGridSnapping;
         public final ModConfigSpec.BooleanValue treeBark;
         public final ModConfigSpec.BooleanValue mossNeedsHoe;
@@ -287,6 +288,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue accurateSignHitboxes;
         public final ModConfigSpec.IntValue bundleCapacity;
         public final ModConfigSpec.BooleanValue petsAvoidCreepers;
+        public final ModConfigSpec.BooleanValue petTamedAnimals;
         public final ModConfigSpec.BooleanValue slimesSpawnInDark;
         public final ModConfigSpec.BooleanValue paleGardenMonsterAvoidance;
         public final ModConfigSpec.IntValue fallDamageReduction;
@@ -298,6 +300,8 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue bowFatigue;
         public final ModConfigSpec.BooleanValue skeletonArrowNerf;
         public final ModConfigSpec.BooleanValue skeletonCrudeBows;
+        public final ModConfigSpec.BooleanValue musketSkeletons;
+        public final ModConfigSpec.BooleanValue witherSkeletonHatchets;
         public final ModConfigSpec.BooleanValue skeletonHorsesBurn;
         public final ModConfigSpec.BooleanValue darkForestEvokers;
         public final ModConfigSpec.BooleanValue tentRespawnChoice;
@@ -692,6 +696,11 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.solidBeams")
                     .define("solidBeams", false);
 
+            beamPlacementRestrictions = builder
+                    .comment(tooltip("beamPlacementRestrictions"))
+                    .translation("option.spicedcider.beamPlacementRestrictions")
+                    .define("beamPlacementRestrictions", false);
+
             beamGridSnapping = builder
                     .comment(tooltip("beamGridSnapping"))
                     .translation("option.spicedcider.beamGridSnapping")
@@ -762,6 +771,11 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.petsAvoidCreepers")
                     .define("petsAvoidCreepers", false);
 
+            petTamedAnimals = builder
+                    .comment(tooltip("petTamedAnimals"))
+                    .translation("option.spicedcider.petTamedAnimals")
+                    .define("petTamedAnimals", false);
+
             slimesSpawnInDark = builder
                     .comment(tooltip("slimesSpawnInDark"))
                     .translation("option.spicedcider.slimesSpawnInDark")
@@ -816,6 +830,16 @@ public class SpicedCiderConfig {
                     .comment(tooltip("skeletonCrudeBows"))
                     .translation("option.spicedcider.skeletonCrudeBows")
                     .define("skeletonCrudeBows", false);
+
+            musketSkeletons = builder
+                    .comment(tooltip("musketSkeletons"))
+                    .translation("option.spicedcider.musketSkeletons")
+                    .define("musketSkeletons", false);
+
+            witherSkeletonHatchets = builder
+                    .comment(tooltip("witherSkeletonHatchets"))
+                    .translation("option.spicedcider.witherSkeletonHatchets")
+                    .define("witherSkeletonHatchets", false);
 
             skeletonArrowNerf = builder
                     .comment(tooltip("skeletonArrowNerf"))

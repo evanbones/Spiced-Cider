@@ -29,6 +29,16 @@ public class ModFluidTypes {
                     .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
                     .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
 
+    public static final DeferredHolder<FluidType, FluidType> WAX = FLUID_TYPES.register("wax",
+            () -> new FluidType(FluidType.Properties.create()
+                    .density(900)
+                    .viscosity(4000)
+                    .temperature(340)
+                    .canSwim(false)
+                    .canDrown(true)
+                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
+
     public static final DeferredHolder<FluidType, FluidType> RESIN_OIL = FLUID_TYPES.register("resin_oil",
             () -> new FluidType(FluidType.Properties.create()
                     .density(900)

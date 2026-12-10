@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "autumnity"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "autumnity:turkey"
+    }
+  ],
+  "tool": [
+    {
+      "action": "knife_dig",
+      "type": "farmersdelight:item_ability"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "id": "farmersdelight:chicken_cuts",
+        "count": 4
+      }
+    },
+    {
+      "item": {
+        "id": "autumnity:turkey_piece",
+        "count": 2
+      }
+    },
+    {
+      "item": {
+        "id": "minecraft:bone",
+        "count": 1
+      },
+      "chance": 0.15
+    }
+  ]
+}

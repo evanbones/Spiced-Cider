@@ -36,7 +36,7 @@ on the following ideas:
 ## Art
 
 [Baileybun](https://modrinth.com/user/Baileybun) is the main artist for Spiced Cider. Loading screen and logo created by 
-DayTheMagpie. Additional textures contributed by [RareSauce](https://modrinth.com/user/RareSauce), Crabbarition, and Esther (@thewillingknight_).
+DayTheMagpie.
 
 ## Mod Credits
 
@@ -84,8 +84,12 @@ DayTheMagpie. Additional textures contributed by [RareSauce](https://modrinth.co
 - zpez: [Glowy Nether Portals](https://modrinth.com/resourcepack/glowy-nether-portals)
 - [CamKablam](https://modrinth.com/user/CamKablam): Additional shutter textures
 - Kevin (@proxillus): Pear textures/model, small lily pad models/texture
-- @alice: Tart textures
-- @bagels: Smoldering Basalt textures
+- Esther (@thewillingknight_): Various mod compat textures
+- Crabbarition: Wind Chime item textures
+- [RareSauce](https://modrinth.com/user/RareSauce): Sulfur cube texture, sled item textures, pet bed item textures
+- alice (@batchat.net): Tart textures
+- Bagels (@mythrilbagels): Smoldering Basalt textures
+- Raspmary: Diamond drill textures/model
 
 **Special thanks to the following people for their help in the development of this pack!**
 

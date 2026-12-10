@@ -4,14 +4,14 @@
       "model": "spicedcider:block/mining_charge"
     },
     "facing=north,lit=true": {
-      "model": "spicedcider:block/mining_charge"
+      "model": "spicedcider:block/mining_charge_lit"
     },
     "facing=east,lit=false": {
       "model": "spicedcider:block/mining_charge",
       "y": 90
     },
     "facing=east,lit=true": {
-      "model": "spicedcider:block/mining_charge",
+      "model": "spicedcider:block/mining_charge_lit",
       "y": 90
     },
     "facing=south,lit=false": {
@@ -19,7 +19,7 @@
       "y": 180
     },
     "facing=south,lit=true": {
-      "model": "spicedcider:block/mining_charge",
+      "model": "spicedcider:block/mining_charge_lit",
       "y": 180
     },
     "facing=west,lit=false": {
@@ -27,7 +27,7 @@
       "y": 270
     },
     "facing=west,lit=true": {
-      "model": "spicedcider:block/mining_charge",
+      "model": "spicedcider:block/mining_charge_lit",
       "y": 270
     },
     "facing=up,lit=false": {
@@ -35,7 +35,7 @@
       "x": 270
     },
     "facing=up,lit=true": {
-      "model": "spicedcider:block/mining_charge",
+      "model": "spicedcider:block/mining_charge_lit",
       "x": 270
     },
     "facing=down,lit=false": {
@@ -43,7 +43,7 @@
       "x": 90
     },
     "facing=down,lit=true": {
-      "model": "spicedcider:block/mining_charge",
+      "model": "spicedcider:block/mining_charge_lit",
       "x": 90
     }
   }

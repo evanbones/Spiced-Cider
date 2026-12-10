@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "spicedcider"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "spicedcider:wax",
+      "amount": 125
+    },
+    {
+      "tag": "c:strings"
+    },
+    {
+      "tag": "spicedcider:sulfur_fire_base_blocks"
+    }
+  ],
+  "results": [
+    {
+      "id": "spicedcider:sulfur_candle",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bountifulfares"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "spicedcider:wax",
+      "amount": 125
+    },
+    {
+      "tag": "c:strings"
+    },
+    {
+      "item": "bountifulfares:violet_bellflower"
+    }
+  ],
+  "results": [
+    {
+      "id": "bountifulfares:bellflower_candle",
+      "count": 1
+    }
+  ]
+}

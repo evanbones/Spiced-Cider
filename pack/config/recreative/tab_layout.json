@@ -3228,6 +3228,8 @@
       "minecraft:sniffer_egg",
       "minecraft:dried_ghast",
       "bountifulfares:wild_leeks",
+      "bountifulfares:wild_turnip",
+      "bountifulfares:mistletoe",
       "bountifulfares:wild_passion_fruit_vine",
       "bountifulfares:wild_elderberry_vine",
       "bountifulfares:spongekin_sprout",
@@ -3242,6 +3244,7 @@
       "berry_good:sweet_berry_pips",
       "berry_good:glow_berry_pips",
       "bountifulfares:leek_seeds",
+      "bountifulfares:turnip_seeds",
       "bountifulfares:tea_berries",
       "bountifulfares:spongekin_seeds",
       "minecraft:torchflower_seeds",
@@ -3269,6 +3272,8 @@
       "bountifulfares:walnut_mulch_block",
       "bountifulfares:palm_mulch",
       "bountifulfares:palm_mulch_block",
+      "bountifulfares:plant_meal",
+      "bountifulfares:plant_meal_block",
       "upgrade_aquatic:pickerelweed_block",
       "upgrade_aquatic:boiled_pickerelweed_block",
       "upgrade_aquatic:kelp_block",
@@ -3423,6 +3428,7 @@
       "incubation:chicken_egg_crate",
       "environmental:duck_egg_crate",
       "autumnity:turkey_egg_crate",
+      "spicedcider:goose_egg_crate",
       "incubation:turtle_egg_crate",
       "environmental:cattail_fluff_block",
       "environmental:cherry_crate",
@@ -3513,6 +3519,7 @@
       "spicedcider:hoary_apple_crate",
       "spicedcider:elderberry_crate",
       "spicedcider:passion_fruit_crate",
+      "spicedcider:turnip_crate",
       "spicedcider:cacao_log",
       "spicedcider:stripped_cacao_log",
       "spicedcider:cacao_leaves",
@@ -3920,6 +3927,7 @@
       "minecraft:lantern",
       "spicedcider:tin_lantern",
       "bountifulfares:feldspar_lantern",
+      "bountifulfares:mistletoe_lantern",
       "minecraft:soul_lantern",
       "suppsquared:copper_lantern",
       "suppsquared:crimson_lantern",
@@ -4016,6 +4024,7 @@
       "bountifulfares:torchflower_candle",
       "bountifulfares:walnut_candle",
       "bountifulfares:coconut_candle",
+      "bountifulfares:mistletoe_candle",
       "buzzier_bees:soul_candle",
       "buzzier_bees:cupric_candle",
       "spicedcider:sulfur_candle",
@@ -4153,6 +4162,7 @@
       "abundant_atmosphere:suspicious_red_sand",
       "minecraft:suspicious_gravel",
       "minecraft:flower_pot",
+      "bountifulfares:ceramic_flower_pot",
       "supplementaries:flower_box",
       "supplementaries:planter",
       "supplementaries:urn",
@@ -7277,6 +7287,18 @@
           "minecraft:instrument": "caverns_and_chasms:resist_goat_horn"
         }
       },
+      {
+        "item": "caverns_and_chasms:lost_goat_horn",
+        "components": {
+          "minecraft:instrument": "caverns_and_chasms:warn_lost_goat_horn"
+        }
+      },
+      {
+        "item": "caverns_and_chasms:lost_goat_horn",
+        "components": {
+          "minecraft:instrument": "caverns_and_chasms:bellow_lost_goat_horn"
+        }
+      },
       "caverns_and_chasms:bone_flute",
       "spicedcider:pocket_jukebox",
       "spicedcider:white_pocket_jukebox",
@@ -7315,6 +7337,7 @@
       "minecraft:music_disc_bounce",
       "environmental:music_disc_slabrave",
       "minecraft:music_disc_5",
+      "bountifulfares:music_disc_chateau",
       "nomansland:music_disc_guidance",
       "upgrade_aquatic:music_disc_atlantis",
       "caverns_and_chasms:music_disc_analogue",
@@ -8257,6 +8280,7 @@
       "minecraft:potato",
       "minecraft:beetroot",
       "bountifulfares:leek",
+      "bountifulfares:turnip",
       "onion_onion:onion_slice",
       "farmersdelight:cabbage",
       "farmersdelight:tomato",
@@ -8299,6 +8323,8 @@
       "neapolitan:cooked_mint_chops",
       "minecraft:chicken",
       "minecraft:cooked_chicken",
+      "autumnity:turkey",
+      "autumnity:cooked_turkey",
       "minecraft:rabbit",
       "minecraft:cooked_rabbit",
       "nomansland:frog_leg",
@@ -8311,6 +8337,8 @@
       "farmersdelight:beef_patty",
       "farmersdelight:chicken_cuts",
       "farmersdelight:cooked_chicken_cuts",
+      "autumnity:turkey_piece",
+      "autumnity:cooked_turkey_piece",
       "farmersdelight:bacon",
       "farmersdelight:cooked_bacon",
       "abnormals_delight:maple_glazed_bacon",
@@ -8321,6 +8349,7 @@
       "farmersdelight:pasta_with_mutton_chop",
       "farmersdelight:roasted_mutton_chops",
       "farmersdelight:roast_chicken",
+      "bountifulfares:lemon_chicken_roast",
       "farmersdelight:honey_glazed_ham",
       "culturaldelights:raw_sausage",
       "culturaldelights:cooked_sausage",
@@ -8434,6 +8463,7 @@
       "bountifulfares:lemon_pie",
       "bountifulfares:plum_pie",
       "bountifulfares:hoary_pie",
+      "bountifulfares:mince_pie",
       "nomansland:hardtack",
       "farmersdelight:wheat_dough",
       "farmersdelight:pie_crust",
@@ -8459,6 +8489,7 @@
       "spicedcider:lemon_pie_slice",
       "spicedcider:plum_pie_slice",
       "spicedcider:hoary_pie_slice",
+      "spicedcider:mince_pie_slice",
       "farmersdelight:pumpkin_pie_slice",
       "farmersdelight:sweet_berry_cookie",
       "abnormals_delight:cherry_cookie",
@@ -8551,17 +8582,18 @@
       "mynethersdelight:rock_soup",
       "nomansland:witch_stew",
       "nomansland:honeyed_apple",
-      "bountifulfares:apple_compote_jar",
-      "bountifulfares:orange_compote_jar",
-      "bountifulfares:lemon_compote_jar",
-      "bountifulfares:plum_compote_jar",
-      "bountifulfares:hoary_compote_jar",
+      "bountifulfares:apple_compote_cup",
+      "bountifulfares:orange_compote_cup",
+      "bountifulfares:lemon_compote_cup",
+      "bountifulfares:plum_compote_cup",
+      "bountifulfares:hoary_compote_cup",
       "nomansland:syruped_pear",
       "nomansland:pine_nuts",
       "nomansland:walnuts",
       "nomansland:trail_mix",
       "bountifulfares:pickled_spongekin",
       "minecraft:baked_potato",
+      "bountifulfares:cooked_turnip",
       "bountifulfares:mushroom_stuffed_potato",
       "bountifulfares:berry_stuffed_potato",
       "bountifulfares:maize_stuffed_potato",
@@ -8732,12 +8764,12 @@
       "nomansland:pesto_bottle",
       "bountifulfares:coconut_milk_bottle",
       "bountifulfares:water_cup",
-      "bountifulfares:green_tea_bottle",
-      "bountifulfares:black_tea_bottle",
-      "bountifulfares:chamomile_tea_bottle",
-      "bountifulfares:honeysuckle_tea_bottle",
-      "bountifulfares:bellflower_tea_bottle",
-      "bountifulfares:torchflower_tea_bottle",
+      "bountifulfares:green_tea_cup",
+      "bountifulfares:black_tea_cup",
+      "bountifulfares:chamomile_tea_cup",
+      "bountifulfares:honeysuckle_tea_cup",
+      "bountifulfares:bellflower_tea_cup",
+      "bountifulfares:torchflower_tea_cup",
       "snowyspirit:eggnog",
       "minecraft:honey_bottle",
       "supplementaries:lumisene_bottle",
@@ -9091,7 +9123,150 @@
       "minecraft:purple_dye",
       "minecraft:magenta_dye",
       "minecraft:pink_dye",
-      "quark:dirty_shard",
+      {
+        "item": "amendments:dye_bottle",
+        "components": {
+          "minecraft:dyed_color": {
+            "rgb": -393218,
+            "show_in_tooltip": false
+          }
+        }
+      },
+      {
+        "item": "amendments:dye_bottle",
+        "components": {
+          "minecraft:dyed_color": {
+            "rgb": -6447721,
+            "show_in_tooltip": false
+          }
+        }
+      },
+      {
+        "item": "amendments:dye_bottle",
+        "components": {
+          "minecraft:dyed_color": {
+            "rgb": -12103854,
+            "show_in_tooltip": false
+          }
+        }
+      },
+      {
+        "item": "amendments:dye_bottle",
+        "components": {
+          "minecraft:dyed_color": {
+            "rgb": -14869215,
+            "show_in_tooltip": false
+          }
+        }
+      },
+      {
+        "item": "amendments:dye_bottle",
+        "components": {
+          "minecraft:dyed_color": {
+            "rgb": -8170446,
+            "show_in_tooltip": false
+          }
+        }
+      },
+      {
+        "item": "amendments:dye_bottle",
+        "components": {
+          "minecraft:dyed_color": {
+            "rgb": -5231066,
+            "show_in_tooltip": false
+          }
+        }
+      },
+      {
+        "item": "amendments:dye_bottle",
+        "components": {
+          "minecraft:dyed_color": {
+            "rgb": -425955,
+            "show_in_tooltip": false
+          }
+        }
+      },
+      {
+        "item": "amendments:dye_bottle",
+        "components": {
+          "minecraft:dyed_color": {
+            "rgb": -75715,
+            "show_in_tooltip": false
+          }
+        }
+      },
+      {
+        "item": "amendments:dye_bottle",
+        "components": {
+          "minecraft:dyed_color": {
+            "rgb": -8337633,
+            "show_in_tooltip": false
+          }
+        }
+      },
+      {
+        "item": "amendments:dye_bottle",
+        "components": {
+          "minecraft:dyed_color": {
+            "rgb": -10585066,
+            "show_in_tooltip": false
+          }
+        }
+      },
+      {
+        "item": "amendments:dye_bottle",
+        "components": {
+          "minecraft:dyed_color": {
+            "rgb": -15295332,
+            "show_in_tooltip": false
+          }
+        }
+      },
+      {
+        "item": "amendments:dye_bottle",
+        "components": {
+          "minecraft:dyed_color": {
+            "rgb": -12930086,
+            "show_in_tooltip": false
+          }
+        }
+      },
+      {
+        "item": "amendments:dye_bottle",
+        "components": {
+          "minecraft:dyed_color": {
+            "rgb": -12827478,
+            "show_in_tooltip": false
+          }
+        }
+      },
+      {
+        "item": "amendments:dye_bottle",
+        "components": {
+          "minecraft:dyed_color": {
+            "rgb": -7785800,
+            "show_in_tooltip": false
+          }
+        }
+      },
+      {
+        "item": "amendments:dye_bottle",
+        "components": {
+          "minecraft:dyed_color": {
+            "rgb": -3715395,
+            "show_in_tooltip": false
+          }
+        }
+      },
+      {
+        "item": "amendments:dye_bottle",
+        "components": {
+          "minecraft:dyed_color": {
+            "rgb": -816214,
+            "show_in_tooltip": false
+          }
+        }
+      },
       "quark:clear_shard",
       "minecraft:bowl",
       "bountifulfares:ceramic_dish",

@@ -172,6 +172,8 @@ public class ModItems {
             () -> new BucketItem(ModFluids.LATEX.get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
     public static final DeferredItem<Item> RESIN_BUCKET = ITEMS.register("resin_bucket",
             () -> new BucketItem(ModFluids.RESIN.get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+    public static final DeferredItem<Item> WAX_BUCKET = ITEMS.register("wax_bucket",
+            () -> new BucketItem(ModFluids.WAX.get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
     public static final DeferredItem<Item> MAPLE_SYRUP_BUCKET = ITEMS.register("maple_syrup_bucket",
             () -> new BucketItem(ModFluids.MAPLE_SYRUP.get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
     public static final DeferredItem<Item> RESIN_OIL_BUCKET = ITEMS.register("resin_oil_bucket",
@@ -274,6 +276,10 @@ public class ModItems {
     public static final DeferredItem<BlockItem> ELDERBERRY_CRATE = ModBlocks.ELDERBERRY_CRATE != null ? ITEMS.registerSimpleBlockItem(ModBlocks.ELDERBERRY_CRATE) : null;
     @Nullable
     public static final DeferredItem<BlockItem> PASSION_FRUIT_CRATE = ModBlocks.PASSION_FRUIT_CRATE != null ? ITEMS.registerSimpleBlockItem(ModBlocks.PASSION_FRUIT_CRATE) : null;
+    @Nullable
+    public static final DeferredItem<BlockItem> TURNIP_CRATE = ModBlocks.TURNIP_CRATE != null ? ITEMS.registerSimpleBlockItem(ModBlocks.TURNIP_CRATE) : null;
+    @Nullable
+    public static final DeferredItem<BlockItem> GOOSE_EGG_CRATE = ModBlocks.GOOSE_EGG_CRATE != null ? ITEMS.registerSimpleBlockItem(ModBlocks.GOOSE_EGG_CRATE) : null;
     @Nullable
     public static final DeferredItem<BlockItem> WALNUT_SACK = ModBlocks.WALNUT_SACK != null ? ITEMS.registerSimpleBlockItem(ModBlocks.WALNUT_SACK) : null;
     @Nullable
