@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.compat.emi;
 
+import com.evandev.spicedcider.compat.create.BasinStirring;
 import com.evandev.spicedcider.compat.reliableremover.ReliableRemoverCompat;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import dev.emi.emi.api.EmiEntrypoint;
@@ -20,6 +21,8 @@ import java.util.Set;
 public class SpicedCiderEmiPlugin implements EmiPlugin {
     private static final Set<String> DUPLICATE_INFO_NAMESPACES = Set.of("mynethersdelight", "exposure");
     private static final ResourceLocation WOODWORKS_SAWING = ResourceLocation.fromNamespaceAndPath("woodworks", "sawing");
+    private static final ResourceLocation CREATE_MIXING = ResourceLocation.fromNamespaceAndPath("create", "mixing");
+    private static final ResourceLocation MORTAR = ResourceLocation.fromNamespaceAndPath("manual_labour", "mortar");
 
     @Override
     public void register(EmiRegistry registry) {
@@ -39,7 +42,7 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
             KilnBakingEmi.register(registry);
         }
         if (ModList.get().isLoaded("create")) {
-            LadleMixingEmiRecipe.register(registry);
+            addMixingWorkstations(registry);
             BasinWashingEmiRecipes.register(registry);
             if (ModList.get().isLoaded("moonlight") && SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.basinDyeing, false)) {
                 BasinDyeingEmiRecipe.register(registry);
@@ -92,6 +95,18 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
         if (ModList.get().isLoaded("supplementaries") && ModList.get().isLoaded("quark")) {
             PathfinderQuillEmi.register(registry);
         }
+    }
+
+    private static void addMixingWorkstations(EmiRegistry registry) {
+        EmiStack basin = EmiStack.of(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", "basin")));
+        EmiIngredient spoons = EmiIngredient.of(BasinStirring.SPOONS);
+        registry.addDeferredRecipes(consumer -> EmiRecipes.categories.stream()
+                .filter(category -> CREATE_MIXING.equals(category.getId()))
+                .forEach(category -> {
+                    registry.addWorkstation(category, basin);
+                    registry.addWorkstation(category, spoons);
+                    BuiltInRegistries.ITEM.getOptional(MORTAR).ifPresent(mortar -> registry.addWorkstation(category, EmiStack.of(mortar)));
+                }));
     }
 
     private static boolean isRemovedIngredient(EmiIngredient ingredient) {

@@ -8935,5 +8935,219 @@
   ],
   "tool": "pickaxe",
   "needs": "stone"
+ },
+ {
+  "id": "spicedcider:hemp_thatch",
+  "kind": "CUBE",
+  "mod": "nirvana",
+  "properties": "minecraft:hay_block",
+  "parent": null,
+  "side": "spicedcider:block/hemp_thatch",
+  "top": "spicedcider:block/hemp_thatch",
+  "bottom": "spicedcider:block/hemp_thatch",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "nirvana"
+  ],
+  "tool": "hoe",
+  "gridFrom": "nirvana:hemp",
+  "thatch": true
+ },
+ {
+  "id": "spicedcider:hemp_thatch_stairs",
+  "kind": "STAIRS",
+  "mod": "nirvana",
+  "properties": "minecraft:hay_block",
+  "parent": "spicedcider:hemp_thatch",
+  "side": "spicedcider:block/hemp_thatch",
+  "top": "spicedcider:block/hemp_thatch",
+  "bottom": "spicedcider:block/hemp_thatch",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:hemp_thatch",
+  "cut": [],
+  "requires": [
+   "nirvana"
+  ],
+  "tool": "hoe",
+  "thatch": true
+ },
+ {
+  "id": "spicedcider:hemp_thatch_slab",
+  "kind": "SLAB",
+  "mod": "nirvana",
+  "properties": "minecraft:hay_block",
+  "parent": "spicedcider:hemp_thatch",
+  "side": "spicedcider:block/hemp_thatch",
+  "top": "spicedcider:block/hemp_thatch",
+  "bottom": "spicedcider:block/hemp_thatch",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:hemp_thatch",
+  "cut": [],
+  "requires": [
+   "nirvana"
+  ],
+  "tool": "hoe",
+  "thatch": true
+ },
+ {
+  "id": "spicedcider:straw_thatch",
+  "kind": "CUBE",
+  "mod": "farmersdelight",
+  "properties": "minecraft:hay_block",
+  "parent": null,
+  "side": "spicedcider:block/straw_thatch",
+  "top": "spicedcider:block/straw_thatch",
+  "bottom": "spicedcider:block/straw_thatch",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "farmersdelight"
+  ],
+  "tool": "hoe",
+  "gridFrom": "farmersdelight:straw",
+  "thatch": true
+ },
+ {
+  "id": "spicedcider:straw_thatch_stairs",
+  "kind": "STAIRS",
+  "mod": "farmersdelight",
+  "properties": "minecraft:hay_block",
+  "parent": "spicedcider:straw_thatch",
+  "side": "spicedcider:block/straw_thatch",
+  "top": "spicedcider:block/straw_thatch",
+  "bottom": "spicedcider:block/straw_thatch",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:straw_thatch",
+  "cut": [],
+  "requires": [
+   "farmersdelight"
+  ],
+  "tool": "hoe",
+  "thatch": true
+ },
+ {
+  "id": "spicedcider:straw_thatch_slab",
+  "kind": "SLAB",
+  "mod": "farmersdelight",
+  "properties": "minecraft:hay_block",
+  "parent": "spicedcider:straw_thatch",
+  "side": "spicedcider:block/straw_thatch",
+  "top": "spicedcider:block/straw_thatch",
+  "bottom": "spicedcider:block/straw_thatch",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:straw_thatch",
+  "cut": [],
+  "requires": [
+   "farmersdelight"
+  ],
+  "tool": "hoe",
+  "thatch": true
+ },
+ {
+  "id": "spicedcider:grass_thatch",
+  "kind": "CUBE",
+  "mod": null,
+  "properties": "minecraft:moss_block",
+  "parent": null,
+  "side": "spicedcider:block/grass_thatch",
+  "top": "spicedcider:block/grass_thatch",
+  "bottom": "spicedcider:block/grass_thatch",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [],
+  "tool": "hoe",
+  "gridFrom": "minecraft:short_grass",
+  "thatch": true
+ },
+ {
+  "id": "spicedcider:grass_thatch_stairs",
+  "kind": "STAIRS",
+  "mod": null,
+  "properties": "minecraft:moss_block",
+  "parent": "spicedcider:grass_thatch",
+  "side": "spicedcider:block/grass_thatch",
+  "top": "spicedcider:block/grass_thatch",
+  "bottom": "spicedcider:block/grass_thatch",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:grass_thatch",
+  "cut": [],
+  "requires": [],
+  "tool": "hoe",
+  "thatch": true
+ },
+ {
+  "id": "spicedcider:grass_thatch_slab",
+  "kind": "SLAB",
+  "mod": null,
+  "properties": "minecraft:moss_block",
+  "parent": "spicedcider:grass_thatch",
+  "side": "spicedcider:block/grass_thatch",
+  "top": "spicedcider:block/grass_thatch",
+  "bottom": "spicedcider:block/grass_thatch",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:grass_thatch",
+  "cut": [],
+  "requires": [],
+  "tool": "hoe",
+  "thatch": true
+ },
+ {
+  "id": "spicedcider:rice_thatch",
+  "kind": "CUBE",
+  "mod": "farmersdelight",
+  "properties": "minecraft:hay_block",
+  "parent": null,
+  "side": "spicedcider:block/rice_thatch",
+  "top": "spicedcider:block/rice_thatch",
+  "bottom": "spicedcider:block/rice_thatch",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "farmersdelight"
+  ],
+  "tool": "hoe",
+  "gridFrom": "farmersdelight:rice_panicle",
+  "thatch": true
+ },
+ {
+  "id": "spicedcider:rice_thatch_stairs",
+  "kind": "STAIRS",
+  "mod": "farmersdelight",
+  "properties": "minecraft:hay_block",
+  "parent": "spicedcider:rice_thatch",
+  "side": "spicedcider:block/rice_thatch",
+  "top": "spicedcider:block/rice_thatch",
+  "bottom": "spicedcider:block/rice_thatch",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:rice_thatch",
+  "cut": [],
+  "requires": [
+   "farmersdelight"
+  ],
+  "tool": "hoe",
+  "thatch": true
+ },
+ {
+  "id": "spicedcider:rice_thatch_slab",
+  "kind": "SLAB",
+  "mod": "farmersdelight",
+  "properties": "minecraft:hay_block",
+  "parent": "spicedcider:rice_thatch",
+  "side": "spicedcider:block/rice_thatch",
+  "top": "spicedcider:block/rice_thatch",
+  "bottom": "spicedcider:block/rice_thatch",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:rice_thatch",
+  "cut": [],
+  "requires": [
+   "farmersdelight"
+  ],
+  "tool": "hoe",
+  "thatch": true
  }
 ]
