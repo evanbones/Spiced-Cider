@@ -196,9 +196,10 @@ public class SpicedCiderConfig {
                 "snifferGoldenDandelions",
                 "stuckArrows",
                 "bottleCraftingRemainder",
-                "persistentWildCats");
+                "persistentWildCats",
+                "mobsKeepSpawnedGear");
 
-        public static final Set<String> FEATURES_OFF_BY_DEFAULT = Set.of("oreStoneDrops", "sporals", "wraiths", "wildfires", "autoSmelting", "stuckArrows", "bottleCraftingRemainder", "persistentWildCats");
+        public static final Set<String> FEATURES_OFF_BY_DEFAULT = Set.of("oreStoneDrops", "sporals", "wraiths", "wildfires", "autoSmelting", "stuckArrows", "bottleCraftingRemainder", "persistentWildCats", "mobsKeepSpawnedGear");
 
         public final ModConfigSpec.BooleanValue oldWisteriaTrees;
         public final ModConfigSpec.BooleanValue slimeTimeDisableItemMerging;
@@ -1159,6 +1160,25 @@ public class SpicedCiderConfig {
     }
 
     public static class Client {
+        public static final List<String> PONDERS = List.of(
+                "golems/iron_golem", "golems/snow_golem", "golems/pinecone_golem", "golems/gingerbread_golem",
+                "golems/copper_golem", "golems/copper_golem_sorting", "golems/sputter", "golems/straw_golem",
+                "golems/wither", "golems/tuning_fork", "multiblocks/nether_portal", "multiblocks/beacon",
+                "multiblocks/conduit", "redstone/comparator_modes", "redstone/comparator_containers", "redstone/repeater",
+                "redstone/observer", "redstone/daylight_detector", "redstone/hopper", "redstone/crafter",
+                "redstone/note_block", "misc/channels", "misc/sluice", "misc/sluice_grate",
+                "misc/tapping", "misc/cooking_pot", "misc/dripstone_lava_farm", "misc/dripstone_salt_farm",
+                "misc/weeping_obsidian", "misc/basin_brewing", "misc/ladle_mixing", "casting/crucible",
+                "casting/smeltery", "misc/lightroom", "misc/film_developing");
+
+        public static String ponderTitle(String ponder) {
+            return switch (ponder) {
+                case "golems/tuning_fork" -> "tuning_fork_golems";
+                case "misc/cooking_pot" -> "cooking_pot_heat";
+                default -> ponder.substring(ponder.indexOf('/') + 1);
+            };
+        }
+
         public final ModConfigSpec.BooleanValue randomWorldNaming;
 
         public final ModConfigSpec.BooleanValue customDeathSound;
@@ -1231,6 +1251,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue fullerBasinFluids;
         public final ModConfigSpec.BooleanValue createHideItemDescriptions;
         public final ModConfigSpec.BooleanValue quarkHideHints;
+        public final Map<String, ModConfigSpec.BooleanValue> ponders = new LinkedHashMap<>();
         public final ModConfigSpec.BooleanValue graveLocatorBar;
         public final ModConfigSpec.EnumValue<LocatorBarStyle> locatorBarStyle;
         public final ModConfigSpec.BooleanValue goldenDandelionParticles;
@@ -1676,6 +1697,18 @@ public class SpicedCiderConfig {
                     .comment(tooltip("renderScale"))
                     .translation("option.spicedcider.renderScale")
                     .defineInRange("renderScale", 100, 50, 200);
+
+            builder.pop();
+            builder.push("ponders");
+
+            for (String ponder : PONDERS) {
+                String name = ponderTitle(ponder);
+                String key = "spicedcider.ponder." + name + ".header";
+                ponders.put(ponder, builder
+                        .comment(LANG.get(key).getAsString())
+                        .translation(key)
+                        .define(name, true));
+            }
 
             builder.pop();
         }

@@ -466,9 +466,8 @@
           "name": "minecraft:raw_iron"
         },
         {
-          "type": "minecraft:tag",
-          "name": "modestmagic:tablets",
-          "expand": true,
+          "type": "minecraft:loot_table",
+          "value": "spicedcider:sub/tablets/all",
           "weight": 20
         },
         {
@@ -604,9 +603,8 @@
           "name": "minecraft:potion"
         },
         {
-          "type": "minecraft:tag",
-          "name": "modestmagic:tablets",
-          "expand": true,
+          "type": "minecraft:loot_table",
+          "value": "spicedcider:sub/tablets/all",
           "weight": 25
         },
         {
@@ -693,9 +691,8 @@
           "name": "minecraft:silence_armor_trim_smithing_template"
         },
         {
-          "type": "minecraft:tag",
-          "name": "modestmagic:tablets",
-          "expand": true,
+          "type": "minecraft:loot_table",
+          "value": "spicedcider:sub/tablets/all",
           "weight": 4
         }
       ]

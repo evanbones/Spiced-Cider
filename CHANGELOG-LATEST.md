@@ -24,6 +24,10 @@
 - Drinks no longer heal.
 - Retextured the Firefly.
 - Mining Charge recipe is more expensive.
+- Retextured the Musket, sticky Linear Chassis ends and Train Doors.
+- Mobs no longer drop the weapons and armor they spawn with, only items they picked up.
+- Enchanting Tablets are much rarer in loot, and the Everlasting Tablet is ACTUALLY never found in loot now.
+- Nerfed Jungle Temple chests and pot loot.
 
 ### Fixed
 

@@ -7,6 +7,8 @@
 - Food tooltips name the food's tier; hold Shift for how much of the Hunger Bar it can fill.
 - Optional `eat_on_the_move_seconds` in `food_tiers.json`: foods that eat at least that fast do not slow you down.
 - Optional `health_by_item` in `food_tiers.json` sets the value of single foods.
+- Optional `mobsKeepSpawnedGear`: mobs never drop the gear they spawned with, only items they picked up.
+- Every Ponder scene has its own toggle in the config.
 
 ### Changed
 
@@ -14,6 +16,7 @@
   category.
 - Mining Charge recipe takes 4 TNT instead of 1.
 - Retextured the Firefly.
+- Retextured the Musket.
 
 ### Fixed
 

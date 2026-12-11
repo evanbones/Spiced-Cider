@@ -97,6 +97,8 @@
 [features]
 	#Cats that spawn naturally stay in the world like other animals instead of despawning when nobody is near.
 	persistentWildCats = true
+	#Mobs never drop the weapons and armor they spawned with. Items they picked up still drop.
+	mobsKeepSpawnedGear = true
 	#Combine a named name tag with an item in the crafting grid to rename it. Takes effect after /reload.
 	renameRecipe = true
 	#Repeaters, comparators and other diodes can be placed in water.

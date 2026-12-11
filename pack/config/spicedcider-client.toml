@@ -356,3 +356,75 @@
 	# Default: 2.0
 	# Range: 0.0 ~ 5.0
 	windFallbackStorm = 2.0
+
+[ponders]
+	#Building an Iron Golem
+	iron_golem = true
+	#Building a Snow Golem
+	snow_golem = true
+	#Building a Pinecone Golem
+	pinecone_golem = true
+	#Building a Gingerbread Golem
+	gingerbread_golem = true
+	#Building a Copper Golem
+	copper_golem = true
+	#Sorting items with Copper Golems
+	copper_golem_sorting = true
+	#Building a Sputter
+	sputter = true
+	#Building a Straw Golem
+	straw_golem = true
+	#Summoning the Wither
+	wither = true
+	#Conducting Copper Golems
+	tuning_fork_golems = true
+	#Building a Nether Portal
+	nether_portal = true
+	#Building a Beacon Pyramid
+	beacon = true
+	#Activating a Conduit
+	conduit = true
+	#Comparing and subtracting signals
+	comparator_modes = true
+	#Measuring containers with Comparators
+	comparator_containers = true
+	#Delaying and locking signals with Repeaters
+	repeater = true
+	#Detecting changes with Observers
+	observer = true
+	#Sensing the sun with Daylight Detectors
+	daylight_detector = true
+	#Moving items with Hoppers
+	hopper = true
+	#Automatic crafting with the Crafter
+	crafter = true
+	#Playing music with Note Blocks
+	note_block = true
+	#Moving Fluids and Items with Channels
+	channels = true
+	#Sifting with a Sluice
+	sluice = true
+	#Sifting with a Sluice Grate
+	sluice_grate = true
+	#Collecting sap with Taps
+	tapping = true
+	#Heating the Cooking Pot
+	cooking_pot_heat = true
+	#Farming Lava with Pointed Dripstone
+	dripstone_lava_farm = true
+	#Farming Salt with Pointed Dripstone
+	dripstone_salt_farm = true
+	#Collecting Dimensional Tears
+	weeping_obsidian = true
+	#Brewing Potions in a Basin
+	basin_brewing = true
+	#Mixing in a Basin by hand
+	ladle_mixing = true
+	#Melting and pouring metal with a Crucible
+	crucible = true
+	#Melting and alloying metal in a Smeltery
+	smeltery = true
+	#Printing Photographs
+	lightroom = true
+	#Developing Film
+	film_developing = true

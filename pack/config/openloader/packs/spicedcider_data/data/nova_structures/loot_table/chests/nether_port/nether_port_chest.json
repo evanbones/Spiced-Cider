@@ -456,9 +456,8 @@
           "weight": 2
         },
         {
-          "type": "minecraft:tag",
-          "name": "modestmagic:tablets",
-          "expand": true,
+          "type": "minecraft:loot_table",
+          "value": "spicedcider:sub/tablets/all",
           "weight": 2
         },
         {
@@ -521,9 +520,8 @@
           "weight": 40
         },
         {
-          "type": "minecraft:tag",
-          "name": "modestmagic:tablets",
-          "expand": true,
+          "type": "minecraft:loot_table",
+          "value": "spicedcider:sub/tablets/all",
           "weight": 20
         }
       ]

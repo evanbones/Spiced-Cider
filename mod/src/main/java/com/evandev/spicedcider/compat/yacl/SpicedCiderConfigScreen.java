@@ -140,6 +140,7 @@ public class SpicedCiderConfigScreen {
                         .option(doubleSlider("staticMuleJump", common.staticMuleJump, 0.1, 2.0, 0.05))
                         .build())
                 .category(features(common))
+                .categoryIf(ModList.get().isLoaded("ponder"), ponders(client))
                 .categoryIf(compat != null, compat)
                 .category(ConfigCategory.createBuilder()
                         .name(Component.translatable("category.spicedcider.performance"))
@@ -380,6 +381,22 @@ public class SpicedCiderConfigScreen {
                 .tooltip(Component.translatable("category.spicedcider.features.tooltip"));
         common.features.forEach((name, value) -> {
             if (!name.equals("grapplingHooks") || ModList.get().isLoaded("tide")) builder.option(toggle(name, value));
+        });
+        return builder.build();
+    }
+
+    private static ConfigCategory ponders(SpicedCiderConfig.Client client) {
+        ConfigCategory.Builder builder = ConfigCategory.createBuilder()
+                .name(Component.translatable("category.spicedcider.ponders"))
+                .tooltip(Component.translatable("category.spicedcider.ponders.tooltip"));
+        client.ponders.forEach((ponder, value) -> {
+            Consumer<Boolean> setter = value::set;
+            builder.option(Option.<Boolean>createBuilder()
+                    .name(Component.translatable("spicedcider.ponder." + SpicedCiderConfig.Client.ponderTitle(ponder) + ".header"))
+                    .description(OptionDescription.of(Component.translatable("category.spicedcider.ponders.option")))
+                    .binding(true, value, setter)
+                    .controller(TickBoxControllerBuilder::create)
+                    .build());
         });
         return builder.build();
     }
