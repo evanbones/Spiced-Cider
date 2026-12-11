@@ -302,8 +302,8 @@ A shuttered cast iron lantern that casts a beam of light wherever you look. Requ
 
 **Mining Helmets**
 
-A steel helmet with a lantern on the front that casts the same beam as the Hand Lantern while worn. Use it in hand to
-switch the light on or off. The recipe needs a steel ingot.
+A steel helmet with a lantern on the front that casts the same beam as the Hand Lantern while worn. Use it in hand, or press
+the Toggle Helmet Light key (H) while wearing it, to switch the light on or off. The recipe needs a steel ingot.
 
 **Panning**
 
@@ -380,6 +380,7 @@ Ported from Valcon (thanks, Ivqry!).
 - Cocoa pods can only come from cacao trees *(off by default)*
 - Anvil screen without the rename field *(off by default)*
 - Gameplay tips instead of chat while sleeping *(off by default)*
+- Chat shows as "Name: message" with a grey message instead of "<Name> message" *(off by default)*
 - Recipe book button moved beside the crafting grid *(off by default)*
 - Drag the inventory player model to turn it *(off by default)*
 - Arrows stay stuck in players and mobs until pulled out: your own from the inventory player model, a tamed animal's by

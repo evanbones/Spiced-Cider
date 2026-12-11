@@ -75,7 +75,7 @@ public final class KeyLayout {
                 "quark.keybind.autorun", "key.reliable_gliders.deploy");
         group("gameplay", "key.attack", "key.use", "key.pickItem", "key.swapOffhand", "key.drop",
                 "key.clutternomore.change_block_shape", "supplementaries.keybind.quiver",
-                "treeliable.key.toggle_chopping", "create.keyinfo.toolmenu", "create.keyinfo.toolbelt",
+                "treeliable.key.toggle_chopping", "key.spicedcider.toggle_helmet_light", "create.keyinfo.toolmenu", "create.keyinfo.toolbelt",
                 "create.keyinfo.rotate_menu", "key.fieldguide.scan", "key.spyglass-improvements.use");
         group("hotbar", "key.hotbar.1", "key.hotbar.2", "key.hotbar.3", "key.hotbar.4", "key.hotbar.5", "key.hotbar.6",
                 "key.hotbar.7", "key.hotbar.8", "key.hotbar.9", "quark.keybind.change_hotbar");

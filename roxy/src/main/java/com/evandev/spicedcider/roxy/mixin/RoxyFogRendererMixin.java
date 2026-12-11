@@ -26,11 +26,19 @@ public final class RoxyFogRendererMixin {
         boolean statusFog = camera.getEntity() instanceof LivingEntity entity
                 && (entity.hasEffect(MobEffects.BLINDNESS) || entity.hasEffect(MobEffects.DARKNESS));
         var level = net.minecraft.client.Minecraft.getInstance().level;
-        RoxyVoxyFogPatch.apply(fogMode, camera.getFluidInCamera() == FogType.NONE && !thickFog && !statusFog,
+        RoxyVoxyFogPatch.apply(fogMode, camera.getFluidInCamera() == FogType.NONE && !submerged(camera) && !thickFog && !statusFog,
                 viewDistance, start, end, shape.ordinal(), RenderSystem.getShaderFogStart(),
                 RenderSystem.getShaderFogEnd(), RenderSystem.getShaderFogShape().ordinal(), level,
                 level == null ? 0 : level.getGameTime() + (double) tickDelta,
                 level == null ? 0 : level.getRainLevel(tickDelta),
                 level == null ? 0 : level.getThunderLevel(tickDelta), tickDelta);
+    }
+
+    private static boolean submerged(Camera camera) {
+        if (camera.getEntity() == null) return false;
+        var level = camera.getEntity().level();
+        var pos = camera.getBlockPosition();
+        var fluid = level.getFluidState(pos);
+        return !fluid.isEmpty() && camera.getPosition().y < pos.getY() + fluid.getHeight(level, pos);
     }
 }

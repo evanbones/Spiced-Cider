@@ -601,6 +601,11 @@ public class SpicedCider {
                 (payload, context) -> context.enqueueWork(() -> com.evandev.spicedcider.client.camp.CampRespawnClient.receive(payload))
         );
         registrar.playToServer(
+                com.evandev.spicedcider.networking.ToggleHelmetLightPayload.TYPE,
+                com.evandev.spicedcider.networking.ToggleHelmetLightPayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> com.evandev.spicedcider.content.item.MiningHelmetItem.toggleWorn(context.player()))
+        );
+        registrar.playToServer(
                 LedgeClimbPayload.TYPE,
                 LedgeClimbPayload.CODEC,
                 (payload, context) -> context.enqueueWork(() -> {

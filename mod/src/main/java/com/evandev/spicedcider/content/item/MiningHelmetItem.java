@@ -69,8 +69,17 @@ public class MiningHelmetItem extends Item implements Equipable {
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, Player player, @NotNull InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        stack.set(ModDataComponents.LIT.get(), !stack.getOrDefault(ModDataComponents.LIT.get(), false));
-        level.playSound(player, player.getX(), player.getY(), player.getZ(), ModSounds.HAND_LANTERN_TOGGLE.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
+        toggle(level, player, stack, player);
         return InteractionResultHolder.consume(stack);
+    }
+
+    public static void toggleWorn(Player player) {
+        ItemStack stack = player.getItemBySlot(EquipmentSlot.HEAD);
+        if (stack.getItem() instanceof MiningHelmetItem) toggle(player.level(), player, stack, null);
+    }
+
+    private static void toggle(Level level, Player player, ItemStack stack, Player except) {
+        stack.set(ModDataComponents.LIT.get(), !stack.getOrDefault(ModDataComponents.LIT.get(), false));
+        level.playSound(except, player.getX(), player.getY(), player.getZ(), ModSounds.HAND_LANTERN_TOGGLE.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
     }
 }

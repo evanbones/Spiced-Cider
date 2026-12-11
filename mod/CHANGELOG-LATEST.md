@@ -19,6 +19,8 @@
 - Mining Helmet: a steel helmet whose lantern casts the Hand Lantern's beam while worn.
 - Fish breeding (port of Let Fish Love Reborn): bait-fed fish lay roe that hatches, for vanilla, Tide, Upgrade Aquatic, Environmental, No Man's Land and Caverns & Chasms fish, toggled by `fishBreeding`.
 - Tide's End fish breathe, swim and stay submerged in Dimensional Tears.
+- Toggle Helmet Light keybind (H) for a worn Mining Helmet.
+- Optional `plainChatFormat`: chat shows as "Name: message" with a grey message.
 
 ### Changed
 
@@ -49,6 +51,10 @@
 - The structure loot stalling the game just after joining.
 - Tide fishing falling back to junk when the chosen catch rolled nothing.
 - Musket inventory icon rendering darker than other items.
+- Crucibles seated on a fire pit not targetable through their lower half.
+- Fog inside honey, chocolate, molten metals and other modded fluids being overridden by No Man's Land, Cirrus and distant-terrain fog.
+- Using one Cartographer's Quill from a stack turning the whole stack into a single map.
+- Musket, bows, crossbows and the Crude Bow not using ammo from a worn Reliable Backpack.
 
 ### Removed
 

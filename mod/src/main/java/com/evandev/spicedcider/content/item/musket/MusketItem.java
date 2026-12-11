@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.content.item.musket;
 
+import com.evandev.spicedcider.compat.reliablebackpacks.WornBackpackItems;
 import com.evandev.spicedcider.registry.ModDataComponents;
 import com.evandev.spicedcider.registry.ModSounds;
 import com.evandev.spicedcider.registry.ModTags;
@@ -81,7 +82,7 @@ public class MusketItem extends Item {
             ItemStack stack = player.getInventory().getItem(i);
             if (stack.is(ModTags.Items.MUSKET_AMMO)) return stack;
         }
-        return ItemStack.EMPTY;
+        return WornBackpackItems.find(player, ModTags.Items.MUSKET_AMMO);
     }
 
     @Override
@@ -109,8 +110,17 @@ public class MusketItem extends Item {
     private static Item takeAmmo(Player player, ItemStack gun) {
         ItemStack ammo = findAmmo(player);
         Item item = ammo.isEmpty() ? com.evandev.spicedcider.registry.ModItems.LEAD_BALL.get() : ammo.getItem();
-        if (!freeAmmo(player, gun)) ammo.shrink(1);
+        if (freeAmmo(player, gun) || ammo.isEmpty()) return item;
+        if (inInventory(player, ammo)) ammo.shrink(1);
+        else WornBackpackItems.takeOne(player, ModTags.Items.MUSKET_AMMO);
         return item;
+    }
+
+    private static boolean inInventory(Player player, ItemStack ammo) {
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            if (player.getInventory().getItem(i) == ammo) return true;
+        }
+        return false;
     }
 
     @Override
