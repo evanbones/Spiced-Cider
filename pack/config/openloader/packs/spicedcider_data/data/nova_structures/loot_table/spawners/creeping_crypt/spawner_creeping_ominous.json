@@ -1,0 +1,108 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "name": "main",
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "min": 4.0,
+                "max": 6.0,
+                "type": "minecraft:uniform"
+              },
+              "add": false,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:bread",
+          "weight": 4,
+          "type": "minecraft:item"
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "min": 1.0,
+                "max": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "add": false,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:golden_carrot",
+          "weight": 4,
+          "type": "minecraft:item"
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "min": 1.0,
+                "max": 2.0,
+                "type": "minecraft:uniform"
+              },
+              "add": false,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:raw_gold",
+          "weight": 8,
+          "type": "minecraft:item"
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "min": 2.0,
+                "max": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "add": false,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:raw_iron",
+          "weight": 8,
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:diamond",
+          "type": "minecraft:item"
+        },
+        {
+          "functions": [
+            {
+              "id": "minecraft:strong_swiftness",
+              "function": "minecraft:set_potion"
+            }
+          ],
+          "name": "minecraft:potion",
+          "weight": 4,
+          "type": "minecraft:item"
+        },
+        {
+          "functions": [
+            {
+              "id": "minecraft:strong_healing",
+              "function": "minecraft:set_potion"
+            }
+          ],
+          "name": "minecraft:potion",
+          "weight": 4,
+          "type": "minecraft:item"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "nova_structures:loot_modifier",
+      "function": "minecraft:reference"
+    }
+  ]
+}

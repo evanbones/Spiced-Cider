@@ -10,7 +10,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
+          "name": "minecraft:raw_iron",
           "weight": 5,
           "functions": [
             {
@@ -25,7 +25,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
+          "name": "minecraft:raw_gold",
           "weight": 3,
           "functions": [
             {
@@ -159,9 +159,8 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:tag",
-          "name": "modestmagic:tablets",
-          "expand": true,
+          "type": "minecraft:loot_table",
+          "value": "spicedcider:sub/tablets/all",
           "weight": 1
         }
       ]

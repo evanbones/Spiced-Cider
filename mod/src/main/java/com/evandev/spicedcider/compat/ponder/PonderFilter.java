@@ -8,6 +8,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.Collection;
 import java.util.List;
@@ -38,8 +39,14 @@ public final class PonderFilter {
         return item != Items.AIR && ReliableRemoverCompat.isRemoved(item);
     }
 
+    private static boolean isHiddenByConfig(StoryBoardEntry entry) {
+        if (!SpicedCider.MOD_ID.equals(entry.getSchematicLocation().getNamespace())) return false;
+        ModConfigSpec.BooleanValue shown = SpicedCiderConfig.CLIENT.ponders.get(entry.getSchematicLocation().getPath());
+        return shown != null && !SpicedCiderConfig.clientOr(shown, true);
+    }
+
     public static boolean isShown(StoryBoardEntry entry) {
-        return !HIDDEN_SCHEMATICS.contains(entry.getSchematicLocation()) && !isReplacedVaultScene(entry) && !isRemoved(entry.getComponent());
+        return !HIDDEN_SCHEMATICS.contains(entry.getSchematicLocation()) && !isHiddenByConfig(entry) && !isReplacedVaultScene(entry) && !isRemoved(entry.getComponent());
     }
 
     public static List<StoryBoardEntry> shown(Collection<StoryBoardEntry> entries) {
