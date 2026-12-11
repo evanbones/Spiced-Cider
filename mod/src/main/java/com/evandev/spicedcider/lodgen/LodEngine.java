@@ -6,6 +6,7 @@ import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 
@@ -33,17 +34,24 @@ final class LodEngine implements LodDimension.Scheduler {
     private static final long MAX_TICK_NANOS = 45_000_000L;
     private static final long STATS_INTERVAL_MS = 5_000L;
     private static final long CURSOR_LIFETIME_MS = 30_000L;
+    private static final int PREVIEW_FINE_CHUNKS = 16;
+    private static final int PREVIEW_MEDIUM_CHUNKS = 40;
 
     final LodDelivery delivery = new LodDelivery();
     private final MinecraftServer server;
     private final int threads;
     private final int maxBacklog;
     private final ExecutorService pool;
+    private final ExecutorService previewPool;
+    private final int previewThreads;
     private final Thread coordinator;
     private final BlockingQueue<Runnable> events = new LinkedBlockingQueue<>();
     private final Map<ResourceKey<Level>, LodDimension> dimensions = new HashMap<>();
     private final Map<ResourceKey<Level>, LongSet> abandoned = new HashMap<>();
     private final Map<UUID, Cursor> cursors = new HashMap<>();
+    private final Map<UUID, Cursor> previewCursors = new HashMap<>();
+    private final Map<ResourceKey<Level>, LongSet> previewing = new HashMap<>();
+    private final Map<ResourceKey<Level>, LongSet> previewFailed = new HashMap<>();
     private final Queue<UUID> resets = new ConcurrentLinkedQueue<>();
     private final Map<UUID, Integer> remaining = new ConcurrentHashMap<>();
     private final AtomicLong completed = new AtomicLong();
@@ -51,6 +59,9 @@ final class LodEngine implements LodDimension.Scheduler {
     private volatile boolean running = true;
     private volatile double rate;
     private int busy;
+    private int previewBusy;
+    private int previewRotation;
+    private int previewWarnings;
     private long statsTime;
     private long statsCompleted;
     private int rotation;
@@ -60,6 +71,8 @@ final class LodEngine implements LodDimension.Scheduler {
         this.threads = threads;
         this.maxBacklog = threads / 2 + 2;
         this.pool = Executors.newFixedThreadPool(threads, LodThreads.factory("Spiced Cider LoD worker"));
+        this.previewThreads = Mth.clamp(Runtime.getRuntime().availableProcessors() / 4, threads, 8);
+        this.previewPool = Executors.newFixedThreadPool(previewThreads, LodThreads.factory("Spiced Cider LoD preview"));
         this.coordinator = LodThreads.create(this::loop, "Spiced Cider LoD coordinator");
         this.coordinator.start();
     }
@@ -88,9 +101,11 @@ final class LodEngine implements LodDimension.Scheduler {
         running = false;
         coordinator.interrupt();
         pool.shutdownNow();
+        previewPool.shutdownNow();
         try {
             coordinator.join(10_000L);
             pool.awaitTermination(5, TimeUnit.SECONDS);
+            previewPool.awaitTermination(5, TimeUnit.SECONDS);
         } catch (InterruptedException exception) {
             Thread.currentThread().interrupt();
         }
@@ -133,7 +148,10 @@ final class LodEngine implements LodDimension.Scheduler {
         while (running) {
             try {
                 UUID reset;
-                while ((reset = resets.poll()) != null) cursors.remove(reset);
+                while ((reset = resets.poll()) != null) {
+                    cursors.remove(reset);
+                    previewCursors.remove(reset);
+                }
                 Runnable event;
                 while ((event = events.poll()) != null) event.run();
 
@@ -141,10 +159,11 @@ final class LodEngine implements LodDimension.Scheduler {
                 dropIdleDimensions(snapshot);
                 updateStats(snapshot);
                 boolean planning = !snapshot.isEmpty() && LodGen.enabled() && server.getAverageTickTimeNanos() <= MAX_TICK_NANOS;
+                if (planning && LodGen.previewEnabled()) planPreviews(snapshot);
                 if (planning) planTiles(snapshot);
                 for (LodDimension dimension : dimensions.values()) dimension.dispatch();
 
-                event = events.poll(busy > 0 ? 100L : 250L, TimeUnit.MILLISECONDS);
+                event = events.poll(busy > 0 || previewBusy > 0 ? 100L : 250L, TimeUnit.MILLISECONDS);
                 if (event != null) event.run();
             } catch (InterruptedException exception) {
                 break;
@@ -174,6 +193,68 @@ final class LodEngine implements LodDimension.Scheduler {
             }
             planTile(target.level(), Math.floorDiv(ChunkPos.getX(seed), TILE), Math.floorDiv(ChunkPos.getZ(seed), TILE), snapshot);
         }
+    }
+
+    private void planPreviews(List<LodTarget> snapshot) {
+        int attempts = snapshot.size();
+        while (previewBusy < previewThreads && attempts > 0) {
+            LodTarget target = snapshot.get(Math.floorMod(previewRotation++, snapshot.size()));
+            if (!LodPreview.supports(target.level()) || !delivery.accepting(target)) {
+                attempts--;
+                continue;
+            }
+            ServerLevel level = target.level();
+            LodDimension dimension = dimension(level);
+            LongSet running = previewing.computeIfAbsent(level.dimension(), key -> new LongOpenHashSet());
+            LongSet failed = previewFailed.computeIfAbsent(level.dimension(), key -> new LongOpenHashSet());
+            long pos = scan(previewCursors, target, (x, z) -> {
+                long candidate = ChunkPos.asLong(x, z);
+                return target.missing(x, z) && !running.contains(candidate) && !failed.contains(candidate);
+            });
+            if (pos == NONE) {
+                attempts--;
+                continue;
+            }
+            int x = ChunkPos.getX(pos);
+            int z = ChunkPos.getZ(pos);
+            int distance = Math.max(Math.abs(x - target.chunkX()), Math.abs(z - target.chunkZ()));
+            int size = distance < PREVIEW_FINE_CHUNKS ? LodPreview.FINE : distance < PREVIEW_MEDIUM_CHUNKS ? LodPreview.MEDIUM : LodPreview.COARSE;
+            running.add(pos);
+            previewBusy++;
+            try {
+                previewPool.execute(() -> {
+                    LodColumn column = null;
+                    try {
+                        column = LodPreview.build(level, dimension.biomes(), x, z, size);
+                    } catch (Throwable throwable) {
+                        if (previewWarnings++ < 10) SpicedCider.LOGGER.warn("LoD preview failed for chunk {}, {}", x, z, throwable);
+                    } finally {
+                        LodColumn built = column;
+                        events.add(() -> {
+                            previewBusy--;
+                            running.remove(pos);
+                            if (built == null) {
+                                failed.add(pos);
+                            } else {
+                                deliverPreview(level, built);
+                            }
+                        });
+                    }
+                });
+            } catch (RejectedExecutionException exception) {
+                previewBusy--;
+                running.remove(pos);
+                return;
+            }
+        }
+    }
+
+    private void deliverPreview(ServerLevel level, LodColumn column) {
+        List<LodTarget> recipients = new ArrayList<>();
+        for (LodTarget target : targets) {
+            if (target.level() == level && target.missing(column.x(), column.z())) recipients.add(target);
+        }
+        if (!recipients.isEmpty()) delivery.deliver(level, column, recipients, true);
     }
 
     private int backlog() {
@@ -213,32 +294,44 @@ final class LodEngine implements LodDimension.Scheduler {
             if (target.level() == level && target.wants(column.x(), column.z())) recipients.add(target);
         }
         if (recipients.isEmpty()) return;
-        delivery.deliver(level, column, recipients);
+        delivery.deliver(level, column, recipients, false);
         completed.incrementAndGet();
     }
 
     private long nextSeed(LodTarget target) {
+        LongSet skip = abandoned.getOrDefault(target.level().dimension(), LongSet.of());
+        LodDimension dimension = dimensions.get(target.level().dimension());
+        return scan(cursors, target, (x, z) -> check(target, skip, dimension, x, z) != NONE);
+    }
+
+    private static long scan(Map<UUID, Cursor> cursors, LodTarget target, Candidate candidate) {
         Cursor cursor = cursors.get(target.player());
         if (cursor == null || cursor.level != target.level().dimension() || cursor.x != target.chunkX() || cursor.z != target.chunkZ()
                 || cursor.radius != target.radius() || System.currentTimeMillis() - cursor.created > CURSOR_LIFETIME_MS) {
             cursor = new Cursor(target.level().dimension(), target.chunkX(), target.chunkZ(), target.radius());
             cursors.put(target.player(), cursor);
         }
-        LongSet skip = abandoned.getOrDefault(target.level().dimension(), LongSet.of());
-        LodDimension dimension = dimensions.get(target.level().dimension());
         for (; cursor.ring <= target.radius(); cursor.ring++) {
             int ring = cursor.ring;
             for (int i = -ring; i <= ring; i++) {
-                long found = check(target, skip, dimension, target.chunkX() + i, target.chunkZ() - ring);
-                if (found == NONE) found = check(target, skip, dimension, target.chunkX() + i, target.chunkZ() + ring);
-                if (found == NONE && i != -ring && i != ring) {
-                    found = check(target, skip, dimension, target.chunkX() - ring, target.chunkZ() + i);
-                    if (found == NONE) found = check(target, skip, dimension, target.chunkX() + ring, target.chunkZ() + i);
-                }
-                if (found != NONE) return found;
+                int x = target.chunkX() + i;
+                int z = target.chunkZ() - ring;
+                if (candidate.test(x, z)) return ChunkPos.asLong(x, z);
+                z = target.chunkZ() + ring;
+                if (candidate.test(x, z)) return ChunkPos.asLong(x, z);
+                if (i == -ring || i == ring) continue;
+                x = target.chunkX() - ring;
+                z = target.chunkZ() + i;
+                if (candidate.test(x, z)) return ChunkPos.asLong(x, z);
+                x = target.chunkX() + ring;
+                if (candidate.test(x, z)) return ChunkPos.asLong(x, z);
             }
         }
         return NONE;
+    }
+
+    private interface Candidate {
+        boolean test(int x, int z);
     }
 
     private static long check(LodTarget target, LongSet skip, LodDimension dimension, int x, int z) {

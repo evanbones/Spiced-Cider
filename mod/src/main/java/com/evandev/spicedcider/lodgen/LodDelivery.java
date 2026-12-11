@@ -39,19 +39,20 @@ final class LodDelivery {
         return queue == null ? 0 : queue.size.get();
     }
 
-    void deliver(ServerLevel level, LodColumn column, List<LodTarget> recipients) {
+    void deliver(ServerLevel level, LodColumn column, List<LodTarget> recipients, boolean preview) {
         long pos = ChunkPos.asLong(column.x(), column.z());
         LodChunkPayload payload = null;
         for (LodTarget target : recipients) {
             if (target.host()) continue;
             if (payload == null) payload = new LodChunkPayload(level.dimension(), column.x(), column.z(), column.encode());
             Outgoing queue = outgoing.computeIfAbsent(target.player(), uuid -> new Outgoing());
-            queue.payloads.add(new Pending(payload, target.done()));
+            LongSet marks = preview ? target.previewed() : target.done();
+            queue.payloads.add(new Pending(payload, marks, preview));
             queue.size.incrementAndGet();
-            target.done().add(pos);
+            marks.add(pos);
         }
         for (LodTarget target : recipients) {
-            if (target.host() && VoxyIngest.ingest(level, column)) target.done().add(pos);
+            if (target.host() && VoxyIngest.ingest(level, column)) (preview ? target.previewed() : target.done()).add(pos);
         }
     }
 
@@ -76,8 +77,9 @@ final class LodDelivery {
                     pending.unmark();
                     continue;
                 }
-                PacketDistributor.sendToPlayer(player, pending.payload());
                 if (paced) queue.pacer.sent();
+                PacketDistributor.sendToPlayer(player, pending.payload());
+                LodStats.sent(pending.preview(), pending.payload().data());
                 queue.budget -= 1.0;
             }
         }
@@ -108,7 +110,7 @@ final class LodDelivery {
         outgoing.clear();
     }
 
-    private record Pending(LodChunkPayload payload, LongSet done) {
+    private record Pending(LodChunkPayload payload, LongSet done, boolean preview) {
         void unmark() {
             done.remove(ChunkPos.asLong(payload.x(), payload.z()));
         }

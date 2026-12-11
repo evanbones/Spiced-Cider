@@ -243,6 +243,110 @@
       }
     ]
   },
+  "entity.lumberjack_golem.ambient": {
+    "category": "neutral",
+    "subtitle": "subtitles.spicedcider.entity.lumberjack_golem.ambient",
+    "sounds": [
+      {
+        "name": "spicedcider:entity/straw_golem/ambient1",
+        "pitch": 0.7
+      },
+      {
+        "name": "spicedcider:entity/straw_golem/ambient2",
+        "pitch": 0.7
+      },
+      {
+        "name": "spicedcider:entity/straw_golem/ambient3",
+        "pitch": 0.7
+      },
+      {
+        "name": "spicedcider:entity/straw_golem/ambient4",
+        "pitch": 0.7
+      },
+      {
+        "name": "spicedcider:entity/straw_golem/ambient5",
+        "pitch": 0.7
+      },
+      {
+        "name": "spicedcider:entity/straw_golem/ambient6",
+        "pitch": 0.7
+      },
+      {
+        "name": "spicedcider:entity/straw_golem/ambient7",
+        "pitch": 0.7
+      },
+      {
+        "name": "spicedcider:entity/straw_golem/ambient8",
+        "pitch": 0.7
+      },
+      {
+        "name": "spicedcider:entity/straw_golem/ambient9",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.lumberjack_golem.hurt": {
+    "category": "neutral",
+    "subtitle": "subtitles.spicedcider.entity.lumberjack_golem.hurt",
+    "sounds": [
+      {
+        "name": "spicedcider:entity/straw_golem/hurt1",
+        "pitch": 0.7
+      },
+      {
+        "name": "spicedcider:entity/straw_golem/hurt2",
+        "pitch": 0.7
+      },
+      {
+        "name": "spicedcider:entity/straw_golem/hurt3",
+        "pitch": 0.7
+      },
+      {
+        "name": "spicedcider:entity/straw_golem/hurt4",
+        "pitch": 0.7
+      },
+      {
+        "name": "spicedcider:entity/straw_golem/hurt5",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.lumberjack_golem.death": {
+    "category": "neutral",
+    "subtitle": "subtitles.spicedcider.entity.lumberjack_golem.death",
+    "sounds": [
+      {
+        "name": "spicedcider:entity/straw_golem/death1",
+        "pitch": 0.7
+      },
+      {
+        "name": "spicedcider:entity/straw_golem/death2",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.lumberjack_golem.happy": {
+    "category": "neutral",
+    "subtitle": "subtitles.spicedcider.entity.lumberjack_golem.happy",
+    "sounds": [
+      {
+        "name": "spicedcider:entity/straw_golem/happy1",
+        "pitch": 0.7
+      },
+      {
+        "name": "spicedcider:entity/straw_golem/happy2",
+        "pitch": 0.7
+      },
+      {
+        "name": "spicedcider:entity/straw_golem/happy3",
+        "pitch": 0.7
+      },
+      {
+        "name": "spicedcider:entity/straw_golem/happy4",
+        "pitch": 0.7
+      }
+    ]
+  },
   "entity.straw_golem.ambient": {
     "category": "neutral",
     "subtitle": "subtitles.spicedcider.entity.straw_golem.ambient",

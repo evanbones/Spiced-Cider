@@ -49,14 +49,14 @@ public class ToolStatsEvents {
             if (found.isEmpty()) continue;
 
             int maxDamage = item.components().getOrDefault(DataComponents.MAX_DAMAGE, 0);
-            if (maxDamage <= 0 || maxDamage >= Integer.MAX_VALUE) continue;
-            if (item.components().has(DataComponents.UNBREAKABLE)) continue;
+            if (maxDamage <= 0) continue;
+            boolean unbreakable = maxDamage >= Integer.MAX_VALUE || item.components().has(DataComponents.UNBREAKABLE);
 
             ToolStats.Stats stats = found.get();
             Tool tool = retunedTool(item, stats);
             ItemAttributeModifiers armor = retunedArmor(item, stats);
             event.modify(item, builder -> {
-                builder.set(DataComponents.MAX_DAMAGE, stats.durability());
+                if (!unbreakable) builder.set(DataComponents.MAX_DAMAGE, stats.durability());
                 if (tool != null) builder.set(DataComponents.TOOL, tool);
                 if (armor != null) builder.set(DataComponents.ATTRIBUTE_MODIFIERS, armor);
             });

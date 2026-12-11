@@ -80,8 +80,9 @@ public class LodGenEvents {
             int remaining = LodGen.remaining(player.getUUID());
             int queued = LodGen.queued(player.getUUID());
             String pacing = LodGen.pacing(player.getUUID());
-            source.sendSuccess(() -> Component.literal(String.format(Locale.ROOT, "  %s: %s left, %d queued, %s",
-                    player.getGameProfile().getName(), remaining < 0 ? "?" : Integer.toString(remaining), queued, pacing)), false);
+            int previewed = LodGen.previewed(player);
+            source.sendSuccess(() -> Component.literal(String.format(Locale.ROOT, "  %s: %s left, %d previewed, %d queued, %s",
+                    player.getGameProfile().getName(), remaining < 0 ? "?" : Integer.toString(remaining), previewed, queued, pacing)), false);
         }
         return count;
     }

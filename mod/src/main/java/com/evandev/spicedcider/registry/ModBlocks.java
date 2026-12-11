@@ -40,7 +40,6 @@ import com.evandev.spicedcider.content.casting.MouldShape;
 import com.evandev.spicedcider.content.casting.smeltery.SmelteryBlock;
 import com.evandev.spicedcider.content.fishtrap.FishTrapBlock;
 import net.minecraft.resources.ResourceLocation;
-import com.evandev.spicedcider.content.block.RichGravelBlock;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -119,9 +118,6 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> WORMY_DIRT = BLOCKS.register("wormy_dirt",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT)));
-
-    public static final DeferredBlock<Block> RICH_GRAVEL = BLOCKS.register("rich_gravel",
-            () -> new RichGravelBlock(new ColorRGBA(-8356741), BlockBehaviour.Properties.ofFullCopy(Blocks.GRAVEL)));
 
     public static final DeferredBlock<Block> DEPOSIT = BLOCKS.register("deposit",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(3.0F).requiresCorrectToolForDrops()));
@@ -207,6 +203,7 @@ public class ModBlocks {
             : null;
 
     static {
+        BLOCKS.addAlias(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "rich_gravel"), ResourceLocation.withDefaultNamespace("gravel"));
         if (PUFFBALL_MUSHROOM_CRATE != null) {
             BLOCKS.addAlias(ResourceLocation.fromNamespaceAndPath("abundantdelight", "puffball_mushroom_crate"), PUFFBALL_MUSHROOM_CRATE.getId());
         }

@@ -206,7 +206,6 @@ public class ModItems {
             ? ITEMS.register("mint_seeds", () -> new ItemNameBlockItem(ModBlocks.MINT_CROP.get(), new Item.Properties()))
             : null;
     public static final DeferredItem<BlockItem> WORMY_DIRT = ITEMS.registerSimpleBlockItem(ModBlocks.WORMY_DIRT);
-    public static final DeferredItem<BlockItem> RICH_GRAVEL = ITEMS.registerSimpleBlockItem(ModBlocks.RICH_GRAVEL);
     public static final DeferredItem<BlockItem> DEAD_WOOD_BRANCH = ITEMS.registerSimpleBlockItem(ModBlocks.DEAD_WOOD_BRANCH);
     public static final DeferredItem<BlockItem> GLOAMWOOD_SAPLING = ITEMS.registerSimpleBlockItem(ModBlocks.GLOAMWOOD_SAPLING);
     public static final DeferredItem<BlockItem> WORM_CRATE = ITEMS.registerSimpleBlockItem(ModBlocks.WORM_CRATE);
@@ -256,6 +255,7 @@ public class ModItems {
 
     static {
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "diamond_sheet"), ResourceLocation.fromNamespaceAndPath("spicedcider", "diamond_plating"));
+        ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "rich_gravel"), ResourceLocation.withDefaultNamespace("gravel"));
     }
 
     @Nullable

@@ -81,18 +81,18 @@ final class LodEdge {
             double reach = (ring - 1) * 16.0;
             if (reach >= best[EAST] && reach >= best[WEST] && reach >= best[SOUTH] && reach >= best[NORTH]) break;
             for (int i = -ring; i <= ring; i++) {
-                check(target, target.chunkX() + i, target.chunkZ() - ring, originX, originZ, best);
-                check(target, target.chunkX() + i, target.chunkZ() + ring, originX, originZ, best);
+                check(target, target.chunkX() + i, target.chunkZ() - ring, originX, originZ, limit, best);
+                check(target, target.chunkX() + i, target.chunkZ() + ring, originX, originZ, limit, best);
                 if (i == -ring || i == ring) continue;
-                check(target, target.chunkX() - ring, target.chunkZ() + i, originX, originZ, best);
-                check(target, target.chunkX() + ring, target.chunkZ() + i, originX, originZ, best);
+                check(target, target.chunkX() - ring, target.chunkZ() + i, originX, originZ, limit, best);
+                check(target, target.chunkX() + ring, target.chunkZ() + i, originX, originZ, limit, best);
             }
         }
         return new float[]{(float) best[EAST], (float) best[WEST], (float) best[SOUTH], (float) best[NORTH]};
     }
 
-    private static void check(LodTarget target, int chunkX, int chunkZ, double originX, double originZ, double[] best) {
-        if (!target.wants(chunkX, chunkZ)) return;
+    private static void check(LodTarget target, int chunkX, int chunkZ, double originX, double originZ, double limit, double[] best) {
+        if (!target.missing(chunkX, chunkZ)) return;
         double dx = Math.max(0.0, Math.max(chunkX * 16.0 - originX, originX - (chunkX * 16.0 + 16.0)));
         double dz = Math.max(0.0, Math.max(chunkZ * 16.0 - originZ, originZ - (chunkZ * 16.0 + 16.0)));
         double distance = Math.sqrt(dx * dx + dz * dz);
@@ -102,7 +102,7 @@ final class LodEdge {
         double weightX = centerX * centerX / lengthSquared;
         double weightZ = centerZ * centerZ / lengthSquared;
         double covered = (weightX >= LOBE ? weightX : 0.0) + (weightZ >= LOBE ? weightZ : 0.0);
-        double limited = distance * covered;
+        double limited = limit / (1.0 + Math.max(0.0, limit / Math.max(distance, 1.0) - 1.0) / covered);
         if (weightX >= LOBE) {
             int axis = centerX > 0.0 ? EAST : WEST;
             best[axis] = Math.min(best[axis], limited);

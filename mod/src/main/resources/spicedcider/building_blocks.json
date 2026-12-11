@@ -5891,6 +5891,63 @@
   "tool": "none"
  },
  {
+  "id": "spicedcider:waxed_glowstone_stairs",
+  "kind": "STAIRS",
+  "mod": "infernalexp",
+  "properties": "infernalexp:waxed_glowstone",
+  "parent": "infernalexp:waxed_glowstone",
+  "side": "infernalexp:block/waxed_glowstone",
+  "top": "infernalexp:block/waxed_glowstone",
+  "bottom": "infernalexp:block/waxed_glowstone",
+  "craft": "SHAPE",
+  "craftFrom": "infernalexp:waxed_glowstone",
+  "cut": [
+   "infernalexp:waxed_glowstone"
+  ],
+  "requires": [
+   "infernalexp"
+  ],
+  "tool": "none"
+ },
+ {
+  "id": "spicedcider:waxed_glowstone_slab",
+  "kind": "SLAB",
+  "mod": "infernalexp",
+  "properties": "infernalexp:waxed_glowstone",
+  "parent": "infernalexp:waxed_glowstone",
+  "side": "infernalexp:block/waxed_glowstone",
+  "top": "infernalexp:block/waxed_glowstone",
+  "bottom": "infernalexp:block/waxed_glowstone",
+  "craft": "SHAPE",
+  "craftFrom": "infernalexp:waxed_glowstone",
+  "cut": [
+   "infernalexp:waxed_glowstone"
+  ],
+  "requires": [
+   "infernalexp"
+  ],
+  "tool": "none"
+ },
+ {
+  "id": "spicedcider:waxed_glowstone_wall",
+  "kind": "WALL",
+  "mod": "infernalexp",
+  "properties": "infernalexp:waxed_glowstone",
+  "parent": "infernalexp:waxed_glowstone",
+  "side": "infernalexp:block/waxed_glowstone",
+  "top": "infernalexp:block/waxed_glowstone",
+  "bottom": "infernalexp:block/waxed_glowstone",
+  "craft": "SHAPE",
+  "craftFrom": "infernalexp:waxed_glowstone",
+  "cut": [
+   "infernalexp:waxed_glowstone"
+  ],
+  "requires": [
+   "infernalexp"
+  ],
+  "tool": "none"
+ },
+ {
   "id": "spicedcider:crying_obsidian_stairs",
   "kind": "STAIRS",
   "mod": null,

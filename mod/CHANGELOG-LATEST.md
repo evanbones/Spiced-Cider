@@ -12,6 +12,9 @@
 - Lumberjack Golem: a carved pumpkin on a log; give it an axe and it fells nearby trees, and it looks like its log.
 - Optional `forgottenMuskets`: Quark's Forgotten spawn with a Musket instead of a bow.
 - `forgottenSword` option to pick the sword Quark's Forgotten carry.
+- Waxed Citrine Stairs, Slab and Wall with Infernal Expansion.
+- Map markers for crypts, dungeons, bunkers, shrines, ruins, conduit ruins, underground houses, monuments, menhirs,
+  wells, bell sanctuaries, cabins, igloos and nether towers.
 
 ### Changed
 
@@ -21,14 +24,29 @@
 - Retextured the Firefly.
 - Retextured the Musket.
 - Retextured Banana Logs, Stripped Banana Logs and Banana Saplings.
+- Retextured Netherrack Tiles, Polished Permafrost, Dimstone Bricks, Dullstone Bricks and their mossy versions.
 - Distant terrain generates faster with Biolith and Bountiful Fares.
+- Distant terrain shows a quick preview of the land shape before full generation, toggled by `lodGenerationPreview`.
+- Tool stats apply their mining speed and tier to unbreakable tools, leaving their durability alone.
+- `/lodgen status` shows how many chunks were sent and their size.
 
 ### Fixed
 
 - Crash with Big Water on Sodium older than 0.8.14.
 - Status effect icons overlapping Immersive Overlays widgets when no minimap is shown.
+- Explorer maps from Cartographer's Quills pick their item icon from the target structure.
+- Explorer maps from Cartographer's Quills are named after their target structure.
+- Leads tied to a lead knot on a wall breaking after a few seconds.
+- Grappling hooks wiping out fall damage the moment they hooked.
+- Casting a grappling hook from a Tide fishing rod not showing the rod as cast, and other fishing rods in the inventory
+  showing as cast instead.
+- Feature placement order changing between launches.
+- LoD chunks no longer stop sending to a player when an acknowledgement is missed.
+- The structure loot stalling the game just after joining.
 
 ### Removed
 
 - Copper, Rose Gold, Silver and Necromium Javelins.
 - Sporals and the Sporal Speed and Sporal Strength effects.
+- Rich Gravel and its `richGravel` option.
+- The Soulbound enchantment.

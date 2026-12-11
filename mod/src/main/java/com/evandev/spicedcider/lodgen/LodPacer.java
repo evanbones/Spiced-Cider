@@ -5,6 +5,7 @@ import it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue;
 final class LodPacer {
     private static final long TARGET_DELAY_NANOS = 25_000_000L;
     private static final long BASE_HISTORY_NANOS = 10_000_000_000L;
+    private static final long STALE_NANOS = 10_000_000_000L;
     private static final double MIN_WINDOW = 1.0;
     private static final double MAX_WINDOW = 64.0;
     private static final double START_WINDOW = 2.0;
@@ -19,6 +20,8 @@ final class LodPacer {
     private long lastRtt;
 
     synchronized boolean canSend() {
+        long now = System.nanoTime();
+        while (!inFlight.isEmpty() && now - inFlight.firstLong() > STALE_NANOS) inFlight.dequeueLong();
         return inFlight.size() < (int) window;
     }
 

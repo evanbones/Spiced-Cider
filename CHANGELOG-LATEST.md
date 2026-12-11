@@ -6,6 +6,7 @@
 - Food tooltips say if a food is an Ingredient, Cooked, Prepared or a Meal; hold Shift for details.
 - Lumberjack Golem: put a Carved Pumpkin on a log, hand it an axe and it chops down the trees around its home.
 - Engineer's Goggles show what a Millstone is milling.
+- Waxed Citrine Stairs, Slabs and Walls.
 
 ### Changed
 
@@ -28,17 +29,42 @@
 - Mining Charge recipe is more expensive.
 - Retextured the Musket, sticky Linear Chassis ends and Train Doors.
 - Retextured Banana Logs, Stripped Banana Logs and Banana Saplings.
+- Retextured every stone's Tiles as four square tiles per block.
+- Retextured Dimstone Bricks, Dullstone Bricks, their mossy versions and Polished Permafrost.
 - Mobs no longer drop the weapons and armor they spawn with, only items they picked up.
 - Enchanting Tablets are much rarer in loot, and the Everlasting Tablet is ACTUALLY never found in loot now.
 - Nerfed Jungle Temple chests and pot loot.
 - Forgotten carry Muskets instead of bows, and Bronze Swords.
 - Distant terrain generates faster.
+- Distant terrain shows a rough shape of the land within about a minute, then fills in detail.
+- Days last about 36 minutes instead of 22; nights are unchanged.
+- Gravel breaks into 2-4 Pebbles unless mined with Silk Touch, and mills into 4 Pebbles. Hammers no longer knock Flint out of it.
+- Hand Lanterns stack to 16.
+- Gliders only take one hand: the other hand can use items, attack and mine while gliding.
+- Small surface structures like wells, menhirs, desert ruins, bunkers and crypts are less common.
+- Muskets can be repaired with Steel Ingots.
+- The Ritual Pick is Bronze-tier and can mine Iron.
 
 ### Fixed
 
 - Bronze Pickaxe description not mentioning that it can mine Obsidian.
 - Status effect icons overlapping the biome and clock widgets.
+- Explorer maps to crypts, dungeons, shrines, ruins, monuments and other modded structures have their own item textures instead of a question mark.
+- Explorer maps are named after the structure they lead to instead of just "Map".
+- Explorer maps to modded structures show a matching marker on the map instead of a plain X.
+- Ruined Portal explorer maps showing a dark green icon.
+- Rain and snow particles sometimes switching off multithreaded particle ticking.
+- Copper Knives smelting into a Copper Ingot instead of a Nugget.
+- Leads tied to walls snapping after a few seconds.
+- Grappling hooks preventing all fall damage, even when hooked just before landing.
+- Casting a grappling hook from a modded fishing rod not showing the cast rod, and switching other fishing rods in your inventory to the cast look instead.
+- The Ritual Pick, Ancestral Oath Sword, Musket, Skillet, Carrot/Warped Fungus/Feather on a Stick, Glue Brush, Wax Brush, Sandpaper, and Chalk dropping on death.
+- Raw Iron's description mentioning Iron Dust instead of Crushed Raw Iron.
+- Distant terrain not matching real chunks.
+- Distant terrain sometimes stopping partway through loading on servers.
+- Reduced stutter just after joining a world.
 
 ### Removed
 
 - Every javelin except the Flint Javelin.
+- Rich Gravel.

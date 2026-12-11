@@ -17,6 +17,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Player.class)
 public class PlayerMixin implements IPlayerWithGrapplingHook {
     @Unique
+    private static final float FALL_DAMPING = 0.75F;
+
+    @Unique
     @Nullable
     private GrapplingHookEntity spicedcider$grapplingHook;
 
@@ -95,11 +98,13 @@ public class PlayerMixin implements IPlayerWithGrapplingHook {
                 player.setDeltaMovement(player.getDeltaMovement().add(pullVector));
 
                 player.hasImpulse = true;
+                if (!hasHookedEntity && !player.level().isClientSide) {
+                    player.fallDistance *= FALL_DAMPING;
+                }
             }
 
-            if (!player.level().isClientSide) {
-                player.resetFallDistance();
-                if (!player.onGround()) player.hurtMarked = false;
+            if (!player.level().isClientSide && !player.onGround()) {
+                player.hurtMarked = false;
             }
         }
     }

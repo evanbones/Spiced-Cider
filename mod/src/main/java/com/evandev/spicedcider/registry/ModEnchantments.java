@@ -16,7 +16,6 @@ import java.util.Optional;
 public class ModEnchantments {
     public static final ResourceKey<Enchantment> GUARD_BREAK = key("guard_break");
     public static final ResourceKey<Enchantment> BRACEWALK = key("bracewalk");
-    public static final ResourceKey<Enchantment> SOULBOUND = key("soulbound");
     public static final ResourceKey<Enchantment> SEEKING = key("seeking");
     public static final ResourceKey<Enchantment> QUICK_DRAW = key("quick_draw");
     public static final ResourceKey<Enchantment> STRAIGHT_SHOT = key("straight_shot");

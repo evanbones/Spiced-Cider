@@ -236,10 +236,6 @@ and moss needs a hoe. Separately, leaves drop sticks more commonly and two flint
 Emptying a composter can pop out worms, and wormy dirt generates underground. Deposit ores generate underground and drop
 geodes, which also turn up in dungeon and Nether chests. With Tide, worms work as bait and geodes can be fished up.
 
-**Rich Gravel**
-
-Rich gravel generates in gravel patches and drops several flint.
-
 **Smelting Netherite Tools** *(off by default)*
 
 Netherite pickaxes, shovels, axes, hoes and hammers drop the smelted form of what they mine. Ores, raw metals, logs and

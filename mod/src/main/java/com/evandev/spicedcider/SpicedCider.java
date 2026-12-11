@@ -359,7 +359,6 @@ public class SpicedCider {
         }
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.insertAfter(new ItemStack(Items.ROOTED_DIRT), new ItemStack(ModItems.WORMY_DIRT.get()), vis);
-            event.insertAfter(new ItemStack(Items.GRAVEL), new ItemStack(ModItems.RICH_GRAVEL.get()), vis);
             event.insertAfter(new ItemStack(Items.DEAD_BUSH), new ItemStack(ModItems.DEAD_WOOD_BRANCH.get()), vis);
             event.insertAfter(new ItemStack(Items.FLOWERING_AZALEA), new ItemStack(ModItems.GLOAMWOOD_SAPLING.get()), vis);
             event.insertAfter(new ItemStack(Items.HONEYCOMB_BLOCK), new ItemStack(ModItems.TALLOW_BLOCK.get()), vis);

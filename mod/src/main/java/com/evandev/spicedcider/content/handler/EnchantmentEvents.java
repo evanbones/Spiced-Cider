@@ -1,36 +1,26 @@
 package com.evandev.spicedcider.content.handler;
 
 import com.evandev.spicedcider.SpicedCider;
-import com.evandev.spicedcider.registry.ModAttachments;
 import com.evandev.spicedcider.registry.ModEnchantments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.WebBlock;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
 
 @EventBusSubscriber(modid = SpicedCider.MOD_ID)
 public class EnchantmentEvents {
@@ -95,38 +85,6 @@ public class EnchantmentEvents {
         int remaining = event.getDuration();
         if (remaining > 1 && remaining % Math.max(2, 5 - level) == 0) {
             event.setDuration(remaining - 1);
-        }
-    }
-
-    @SubscribeEvent(priority = EventPriority.HIGH, receiveCanceled = true)
-    public static void onDrops(LivingDropsEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        List<ItemStack> kept = new ArrayList<>();
-        Iterator<ItemEntity> iterator = event.getDrops().iterator();
-        while (iterator.hasNext()) {
-            ItemStack stack = iterator.next().getItem();
-            if (!stack.isEmpty() && ModEnchantments.level(player.level(), ModEnchantments.SOULBOUND, stack) > 0) {
-                kept.add(stack.copy());
-                iterator.remove();
-            }
-        }
-        if (kept.isEmpty()) return;
-        List<ItemStack> stored = new ArrayList<>(player.getData(ModAttachments.SOULBOUND_ITEMS));
-        stored.addAll(kept);
-        player.setData(ModAttachments.SOULBOUND_ITEMS, List.copyOf(stored));
-    }
-
-    @SubscribeEvent
-    public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (event.isEndConquered() || !(event.getEntity() instanceof ServerPlayer player)) return;
-        List<ItemStack> stored = player.getData(ModAttachments.SOULBOUND_ITEMS);
-        if (stored.isEmpty()) return;
-        player.setData(ModAttachments.SOULBOUND_ITEMS, List.of());
-        for (ItemStack stack : stored) {
-            ItemStack copy = stack.copy();
-            if (!player.getInventory().add(copy) && !copy.isEmpty()) {
-                player.drop(copy, false);
-            }
         }
     }
 }
