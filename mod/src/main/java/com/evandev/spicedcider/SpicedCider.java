@@ -68,6 +68,7 @@ import com.evandev.spicedcider.wind.client.ClientWind;
 import com.evandev.spicedcider.compat.firevariants.FirePitBlocks;
 import com.evandev.spicedcider.compat.firevariants.FireVariantCompat;
 import com.evandev.spicedcider.compat.nomansland.ExtinguishedTorches;
+import com.evandev.spicedcider.content.roe.FishRoes;
 import com.evandev.spicedcider.registry.*;
 import com.evandev.spicedcider.util.ItemAbilityItemsCache;
 import com.evandev.spicedcider.voidwater.client.ClientVoidTrails;
@@ -158,6 +159,7 @@ public class SpicedCider {
         ModDecoBlocks.register();
         BurlapCarpets.register();
         BundledLogs.register();
+        FishRoes.register();
         ModDecoBlocks.registerEvents(modEventBus);
         ModFireBlocks.register();
         ModMoltenMetals.register();
@@ -381,6 +383,7 @@ public class SpicedCider {
         ModDecoBlocks.addToTabs(event, vis);
         BurlapCarpets.addToTabs(event, vis);
         BundledLogs.addToTabs(event, vis);
+        FishRoes.addToTabs(event, vis);
         if (event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {
             ItemStack previous = new ItemStack(Items.PINK_STAINED_GLASS_PANE);
             for (var glass : ModLeadedGlassBlocks.ITEMS) {

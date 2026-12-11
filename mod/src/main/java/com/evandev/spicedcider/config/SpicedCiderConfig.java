@@ -184,6 +184,7 @@ public class SpicedCiderConfig {
                 "wormyDirt",
                 "springPools",
                 "panning",
+                "fishBreeding",
                 "smolderingBasalt",
                 "deadTrees",
                 "gravestones",

@@ -4,6 +4,7 @@ import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.content.camp.CampSpawn;
 import com.evandev.spicedcider.content.casting.BasinCastState;
 import com.evandev.spicedcider.content.food.hunger.HungerData;
+import com.evandev.spicedcider.content.roe.FishBreeding;
 import com.evandev.spicedcider.content.stuckarrows.StuckArrowSlots;
 import com.evandev.spicedcider.content.worm.WormHunt;
 import com.evandev.spicedcider.entities.balloon.BalloonTethers;
@@ -45,6 +46,13 @@ public class ModAttachments {
             "basin_cast",
             () -> AttachmentType.builder(() -> BasinCastState.EMPTY)
                     .serialize(BasinCastState.CODEC, state -> !state.isEmpty())
+                    .build()
+    );
+
+    public static final Supplier<AttachmentType<FishBreeding>> FISH_BREEDING = ATTACHMENT_TYPES.register(
+            "fish_breeding",
+            () -> AttachmentType.builder(FishBreeding::new)
+                    .serialize(FishBreeding.CODEC, data -> !data.isDefault())
                     .build()
     );
 
