@@ -34,7 +34,7 @@ final class HandLanternLights {
         DynamicLightBehaviorManager manager = manager();
         if (POLYTONE) HandLanternCone.pixelCone = HandLanternCones.refreshColor() && HandLanternCone.terrainPatched;
         for (Entity entity : level.entitiesForRendering()) {
-            if (entity instanceof LivingEntity living && !LIGHTS.containsKey(living) && HandLanternItem.holdsLit(living)) {
+            if (entity instanceof LivingEntity living && !LIGHTS.containsKey(living) && HandLanternItem.castsLight(living)) {
                 HandLanternLight light = new HandLanternLight(living);
                 light.update();
                 LIGHTS.put(living, light);
@@ -45,7 +45,7 @@ final class HandLanternLights {
         while (lights.hasNext()) {
             HandLanternLight light = lights.next();
             LivingEntity entity = light.entity();
-            if (entity.isRemoved() || entity.level() != level || !HandLanternItem.holdsLit(entity)) {
+            if (entity.isRemoved() || entity.level() != level || !HandLanternItem.castsLight(entity)) {
                 manager.remove(light);
                 if (POLYTONE) light.untint();
                 lights.remove();

@@ -6,6 +6,7 @@ import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.content.loot.LootDisplays;
 import com.evandev.spicedcider.networking.LootDisplayPayload.Drop;
 import com.evandev.spicedcider.networking.LootDisplayPayload.Table;
+import com.evandev.spicedcider.registry.ModItems;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
@@ -45,6 +46,7 @@ public class LootEmiCategories {
             registry.removeRecipes(recipe -> isSpelunkerySluicing(recipe.getId()));
         }
         if (enabled(SpicedCiderConfig.CLIENT.emiBarteringCategory)) registerBartering(registry, tables);
+        registerPanning(registry, tables);
         if (enabled(SpicedCiderConfig.CLIENT.emiSniffingCategory)) registerSniffer(registry, tables);
         if (enabled(SpicedCiderConfig.CLIENT.emiArchaeologyCategory)) registerArchaeology(registry, tables);
         if (enabled(SpicedCiderConfig.CLIENT.emiStructureLootCategory)) registerStructures(registry, tables);
@@ -106,6 +108,19 @@ public class LootEmiCategories {
             List<List<Drop>> pages = LootEmiRecipe.pages(drops, BarteringEmiRecipe.COLUMNS);
             for (int page = 0; page < pages.size(); page++) {
                 registry.addRecipe(new BarteringEmiRecipe(category, LootEmiRecipe.pageId(id("/bartering"), page), pages.get(page)));
+            }
+        }
+    }
+
+    private static void registerPanning(EmiRegistry registry, List<Table> tables) {
+        for (Table table : of(tables, LootDisplays.PANNING)) {
+            List<Drop> drops = LootEmiRecipe.visible(table.drops());
+            if (drops.isEmpty()) continue;
+            EmiStack pan = EmiStack.of(ModItems.COPPER_PAN.get());
+            EmiRecipeCategory category = category(registry, "panning", pan, pan);
+            List<List<Drop>> pages = LootEmiRecipe.pages(drops, PanningEmiRecipe.COLUMNS);
+            for (int page = 0; page < pages.size(); page++) {
+                registry.addRecipe(new PanningEmiRecipe(category, LootEmiRecipe.pageId(id("/panning"), page), pages.get(page)));
             }
         }
     }

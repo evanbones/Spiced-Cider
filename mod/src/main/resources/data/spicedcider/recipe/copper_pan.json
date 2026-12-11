@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spicedcider:feature",
+      "feature": "panning"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "tag": "c:ingots/copper"
+    },
+    "B": {
+      "item": "minecraft:bowl"
+    }
+  },
+  "pattern": [
+    "#B#",
+    " # "
+  ],
+  "result": {
+    "count": 1,
+    "id": "spicedcider:copper_pan"
+  }
+}

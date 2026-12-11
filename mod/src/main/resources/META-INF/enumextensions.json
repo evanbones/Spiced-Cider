@@ -8,6 +8,15 @@
         "class": "com/evandev/spicedcider/registry/ModBoatTypes",
         "field": "TWISTED"
       }
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "SPICEDCIDER_PANNING",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "com/evandev/spicedcider/client/panning/PanningClient",
+        "field": "PANNING_POSE"
+      }
     }
   ]
 }

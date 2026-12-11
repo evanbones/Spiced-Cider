@@ -1,0 +1,35 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "spicedcider:item/mining_helmet_worn_off"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "spicedcider:item/mining_helmet_off"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "spicedcider:item/mining_helmet_off"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "spicedcider:item/mining_helmet_off"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "spicedcider:lit": 1
+      },
+      "model": "spicedcider:item/mining_helmet_lit"
+    }
+  ]
+}

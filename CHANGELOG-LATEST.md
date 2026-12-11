@@ -7,6 +7,8 @@
 - Lumberjack Golem: put a Carved Pumpkin on a log, hand it an axe and it chops down the trees around its home.
 - Engineer's Goggles show what a Millstone is milling.
 - Waxed Citrine Stairs, Slabs and Walls.
+- Panning: sift glimmering spots in shallow water with a Copper Pan for raw nuggets, rough shards and other finds by biome.
+- Mining Helmet: Steel-tier helmet with a lantern that casts the a beam while worn.
 
 ### Changed
 
@@ -47,6 +49,7 @@
 
 ### Fixed
 
+- The Meeting Point sometimes not generating when other structures were nearby.
 - Bronze Pickaxe description not mentioning that it can mine Obsidian.
 - Status effect icons overlapping the biome and clock widgets.
 - Explorer maps to crypts, dungeons, shrines, ruins, monuments and other modded structures have their own item textures instead of a question mark.

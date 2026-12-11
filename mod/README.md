@@ -293,6 +293,16 @@ data-driven tiers that set how much and how fast they heal (`food_tiers.json`).
 
 A shuttered cast iron lantern that casts a beam of light wherever you look. Requires LambDynamicLights.
 
+**Mining Helmets**
+
+A steel helmet with a lantern on the front that casts the same beam as the Hand Lantern while worn. Use it in hand to
+switch the light on or off. The recipe needs a steel ingot.
+
+**Panning**
+
+Glimmering spots appear in shallow water over sand, gravel, clay or dirt. Sifting one with a Copper Pan gives an item
+from the `spicedcider:gameplay/panning` loot table, with extra drops by biome. Toggled by `panning`.
+
 **Building Blocks**
 
 Missing stairs, slabs and walls for vanilla materials (concrete, dripstone, netherrack, quartz bricks and more),
@@ -535,6 +545,10 @@ permission for the textures.
 
 The Puffball Mushroom Crate is ported from [Abundant Delight](https://modrinth.com/mod/abundant-delight) by Magafin,
 used under its MIT license (included at `META-INF/licenses/abundant_delight-LICENSE.txt`).
+
+Panning, the Copper Pan and the Mining Helmet are ported from [Prospect](https://github.com/AlabasterLeking/Prospect) by
+AlabasterLeking, including their textures, models and animations, used under its MIT license (included at
+`META-INF/licenses/prospect-LICENSE.txt`).
 
 Turtle shell air bubbles are ported from [EquipMisc](https://github.com/ThePotatoArchivist/EquipMisc) by
 ThePotatoArchivist, used under its MIT license (included at `META-INF/licenses/equipmisc-LICENSE.txt`).

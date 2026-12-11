@@ -670,5 +670,52 @@
       }
     ],
     "subtitle": "subtitles.spicedcider.entity.musket_ball.rubber_hit"
+  },
+  "item.pan.sift": {
+    "category": "player",
+    "subtitle": "subtitles.spicedcider.item.pan.sift",
+    "sounds": [
+      {
+        "name": "minecraft:item.brush.brushing.gravel",
+        "type": "event",
+        "pitch": 1.2,
+        "volume": 0.6,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:entity.generic.swim",
+        "type": "event",
+        "pitch": 1.4,
+        "volume": 0.25,
+        "weight": 1
+      }
+    ]
+  },
+  "entity.panning_spot.shimmer": {
+    "category": "ambient",
+    "subtitle": "subtitles.spicedcider.entity.panning_spot.shimmer",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 1.5,
+        "volume": 0.5,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 1.8,
+        "volume": 0.4,
+        "weight": 2
+      },
+      {
+        "name": "minecraft:block.amethyst_cluster.hit",
+        "type": "event",
+        "pitch": 1.6,
+        "volume": 0.3,
+        "weight": 1
+      }
+    ]
   }
 }

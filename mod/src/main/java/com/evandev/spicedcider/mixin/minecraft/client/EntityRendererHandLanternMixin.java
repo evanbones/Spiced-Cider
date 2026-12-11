@@ -13,6 +13,6 @@ import org.spongepowered.asm.mixin.injection.At;
 public class EntityRendererHandLanternMixin {
     @WrapOperation(method = "getPackedLightCoords", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/EntityRenderer;getBlockLightLevel(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;)I"))
     private int spicedcider$litHandLantern(EntityRenderer<?> renderer, Entity entity, BlockPos pos, Operation<Integer> original) {
-        return HandLanternItem.holdsLit(entity) ? 15 : original.call(renderer, entity, pos);
+        return HandLanternItem.castsLight(entity) ? 15 : original.call(renderer, entity, pos);
     }
 }

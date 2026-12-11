@@ -139,33 +139,40 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         this.tag(ItemTags.DURABILITY_ENCHANTABLE)
                 .add(ModItems.INFERNITE_CLEAVER.get())
                 .add(ModItems.MISCHIEF_HELMET.get())
+                .add(ModItems.MINING_HELMET.get())
+                .add(ModItems.COPPER_PAN.get())
                 .add(ModItems.MISCHIEF_CHESTPLATE.get())
                 .add(ModItems.MISCHIEF_LEGGINGS.get())
                 .add(ModItems.MISCHIEF_BOOTS.get());
         this.tag(ItemTags.VANISHING_ENCHANTABLE)
                 .add(ModItems.INFERNITE_CLEAVER.get())
                 .add(ModItems.MISCHIEF_HELMET.get())
+                .add(ModItems.MINING_HELMET.get())
                 .add(ModItems.MISCHIEF_CHESTPLATE.get())
                 .add(ModItems.MISCHIEF_LEGGINGS.get())
                 .add(ModItems.MISCHIEF_BOOTS.get());
 
         this.tag(Tags.Items.ARMORS)
                 .add(ModItems.MISCHIEF_HELMET.get())
+                .add(ModItems.MINING_HELMET.get())
                 .add(ModItems.MISCHIEF_CHESTPLATE.get())
                 .add(ModItems.MISCHIEF_LEGGINGS.get())
                 .add(ModItems.MISCHIEF_BOOTS.get());
         this.tag(ItemTags.ARMOR_ENCHANTABLE)
                 .add(ModItems.MISCHIEF_HELMET.get())
+                .add(ModItems.MINING_HELMET.get())
                 .add(ModItems.MISCHIEF_CHESTPLATE.get())
                 .add(ModItems.MISCHIEF_LEGGINGS.get())
                 .add(ModItems.MISCHIEF_BOOTS.get());
         this.tag(ItemTags.EQUIPPABLE_ENCHANTABLE)
                 .add(ModItems.MISCHIEF_HELMET.get())
+                .add(ModItems.MINING_HELMET.get())
                 .add(ModItems.MISCHIEF_CHESTPLATE.get())
                 .add(ModItems.MISCHIEF_LEGGINGS.get())
                 .add(ModItems.MISCHIEF_BOOTS.get());
         this.tag(ItemTags.HEAD_ARMOR)
-                .add(ModItems.MISCHIEF_HELMET.get());
+                .add(ModItems.MISCHIEF_HELMET.get())
+                .add(ModItems.MINING_HELMET.get());
         this.tag(ItemTags.CHEST_ARMOR)
                 .add(ModItems.MISCHIEF_CHESTPLATE.get());
         this.tag(ItemTags.LEG_ARMOR)
@@ -173,7 +180,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         this.tag(ItemTags.FOOT_ARMOR)
                 .add(ModItems.MISCHIEF_BOOTS.get());
         this.tag(ItemTags.HEAD_ARMOR_ENCHANTABLE)
-                .add(ModItems.MISCHIEF_HELMET.get());
+                .add(ModItems.MISCHIEF_HELMET.get())
+                .add(ModItems.MINING_HELMET.get());
         this.tag(ItemTags.CHEST_ARMOR_ENCHANTABLE)
                 .add(ModItems.MISCHIEF_CHESTPLATE.get());
         this.tag(ItemTags.LEG_ARMOR_ENCHANTABLE)

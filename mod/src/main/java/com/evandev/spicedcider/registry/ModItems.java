@@ -7,6 +7,8 @@ import com.evandev.spicedcider.compat.beams.BeamsCompat;
 import com.evandev.spicedcider.compat.beams.BeamsContent;
 import com.evandev.spicedcider.compat.create.CreateItems;
 import com.evandev.spicedcider.content.item.HandLanternItem;
+import com.evandev.spicedcider.content.item.MiningHelmetItem;
+import com.evandev.spicedcider.content.item.PanItem;
 import com.evandev.spicedcider.content.item.CrudeBowItem;
 import com.evandev.spicedcider.content.item.MapInABottleItem;
 import com.evandev.spicedcider.content.item.BalloonItem;
@@ -134,6 +136,10 @@ public class ModItems {
             () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> HAND_LANTERN = ITEMS.register("hand_lantern",
             () -> new HandLanternItem(new Item.Properties().stacksTo(1).component(ModDataComponents.LIT, false)));
+    public static final DeferredItem<Item> MINING_HELMET = ITEMS.register("mining_helmet",
+            () -> new MiningHelmetItem(new Item.Properties().component(ModDataComponents.LIT, false)));
+    public static final DeferredItem<Item> COPPER_PAN = ITEMS.register("copper_pan",
+            () -> new PanItem(new Item.Properties().stacksTo(1).durability(48)));
     @Nullable
     public static final DeferredItem<Item> CAST_IRON_BEAM = BeamsCompat.isLoaded()
             ? ITEMS.register("cast_iron_beam", BeamsContent::castIronBeam)

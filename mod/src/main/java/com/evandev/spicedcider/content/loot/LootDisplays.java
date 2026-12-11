@@ -3,6 +3,7 @@ package com.evandev.spicedcider.content.loot;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.compat.reliableremover.ReliableRemoverCompat;
 import com.evandev.spicedcider.compat.tide.TideCompat;
+import com.evandev.spicedcider.entities.panning.PanningSpot;
 import com.evandev.spicedcider.networking.LootDisplayPayload;
 import com.evandev.spicedcider.networking.LootDisplayPayload.Drop;
 import com.evandev.spicedcider.networking.LootDisplayPayload.Table;
@@ -66,6 +67,7 @@ public class LootDisplays {
     public static final String STRUCTURE_LOOT = "structure";
     public static final String BLOCK_LOOT = "block";
     public static final String FISHING_CRATE = "fishing_crate";
+    public static final String PANNING = "panning";
     public static final ResourceLocation URN = ResourceLocation.fromNamespaceAndPath("supplementaries", "urn");
     public static final List<String> URN_TIERS = List.of("common", "uncommon", "rare", "epic");
     private static final int SAMPLES = 16;
@@ -149,6 +151,8 @@ public class LootDisplays {
                 .forEach(id -> addTable(tables, SLUICING, id, List.of(), sampler, injections, List.of(id)));
         addTable(tables, BARTERING_KIND, BARTERING, List.of(), sampler, injections, List.of(BARTERING));
         addTable(tables, SNIFFER, SNIFFER_DIGGING, List.of(), sampler, injections, List.of(SNIFFER_DIGGING));
+        ResourceLocation panning = PanningSpot.LOOT.location();
+        addTable(tables, PANNING, panning, List.of(), sampler, injections, List.of(panning));
 
         StructureLootIndex.Index index = structureIndex(server, sampler.keys);
         index.archaeology().forEach((structure, sources) -> addStructure(tables, ARCHAEOLOGY, structure, sources, sampler, injections));
