@@ -91,9 +91,9 @@
 
 [weapons]
 	#Allow drowned to spawn holding javelins.
-	drowned_spawn_with_javelins = true
+	drowned_spawn_with_javelins = false
 	#Allow regular zombies, husks, and zombie villagers to naturally spawn holding iron javelins.
-	zombies_spawn_with_javelins = true
+	zombies_spawn_with_javelins = false
 	#Allow all zombie-type mobs (Zombies, Husks, Drowned, Zombie Villagers, Zombified Piglins) to throw javelins when held.
 	zombies_throw_javelins = true
 	#Allow all zombie-type mobs to throw tridents when held.
