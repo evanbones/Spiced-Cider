@@ -32,6 +32,7 @@
 - Enchanting Tablets are much rarer in loot, and the Everlasting Tablet is ACTUALLY never found in loot now.
 - Nerfed Jungle Temple chests and pot loot.
 - Forgotten carry Muskets instead of bows, and Bronze Swords.
+- Distant terrain generates faster.
 
 ### Fixed
 
@@ -41,4 +42,3 @@
 ### Removed
 
 - Every javelin except the Flint Javelin.
-- Sporals.
