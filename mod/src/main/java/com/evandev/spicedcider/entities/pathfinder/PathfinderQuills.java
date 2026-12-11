@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.entities.pathfinder;
 
+import com.evandev.spicedcider.content.item.ExplorerMapNames;
 import com.evandev.spicedcider.content.loot.DisabledStructures;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.registry.ModTags;
@@ -132,8 +133,7 @@ public class PathfinderQuills {
         stack.set(ModComponents.QUILL_SKIP_KNOWN.get(), true);
         stack.set(ModComponents.QUILL_ZOOM.get(), ZOOM);
         stack.set(ModComponents.QUILL_MAP_NAME.get(), key);
-        stack.set(DataComponents.ITEM_NAME, Component.translatable("item.spicedcider.cartographers_quill.target",
-                Component.translatableWithFallback(key, readable(family.id().getPath()))));
+        stack.set(DataComponents.ITEM_NAME, ExplorerMapNames.explorerMap(Component.translatableWithFallback(key, ExplorerMapNames.readable(family.id().getPath()))));
         return stack;
     }
 
@@ -144,16 +144,5 @@ public class PathfinderQuills {
 
     public static ResourceLocation structureTarget(ItemStack stack) {
         return stack.get(ModComponents.QUILL_STRUCTURE.get());
-    }
-
-    private static String readable(String path) {
-        String last = path.substring(path.lastIndexOf('/') + 1);
-        StringBuilder out = new StringBuilder();
-        for (String word : last.split("_")) {
-            if (word.isEmpty()) continue;
-            if (!out.isEmpty()) out.append(' ');
-            out.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
-        }
-        return out.toString();
     }
 }
