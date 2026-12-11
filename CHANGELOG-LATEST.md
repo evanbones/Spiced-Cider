@@ -9,6 +9,8 @@
 - Waxed Citrine Stairs, Slabs and Walls.
 - Panning: sift glimmering spots in shallow water with a Copper Pan for raw nuggets, rough shards and other finds by biome.
 - Mining Helmet: Steel-tier helmet with a lantern that casts the a beam while worn.
+- Fish breeding: feed two fish bait and they lay roe that hatches into more of that fish; every fish has its own roe, and cutting fish can drop it.
+- End fish can live in Dimensional Tears: they breathe and swim there instead of drowning or being whisked away.
 
 ### Changed
 

@@ -11,6 +11,8 @@ import com.evandev.spicedcider.content.casting.smeltery.SmelteryPartBlockEntity;
 import com.evandev.spicedcider.content.drawer.DrawerDistributorBlockEntity;
 import com.evandev.spicedcider.content.drawer.ItemDrawerBlockEntity;
 import com.evandev.spicedcider.content.fishtrap.FishTrapBlockEntity;
+import com.evandev.spicedcider.content.roe.FishRoes;
+import com.evandev.spicedcider.content.roe.RoeBlockEntity;
 import com.evandev.spicedcider.content.block.geyser.GeyserBlockEntity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.core.registries.Registries;
@@ -38,6 +40,9 @@ public class ModBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmelteryPartBlockEntity>> SMELTERY_PART = BLOCK_ENTITIES.register("smeltery_part",
             () -> BlockEntityType.Builder.of(SmelteryPartBlockEntity::new, ModBlocks.SMELTERY.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RoeBlockEntity>> ROE = BLOCK_ENTITIES.register("roe",
+            () -> BlockEntityType.Builder.of(RoeBlockEntity::new, FishRoes.blocks()).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FishTrapBlockEntity>> FISH_TRAP = BLOCK_ENTITIES.register("fish_trap",
             () -> BlockEntityType.Builder.of(FishTrapBlockEntity::new, ModBlocks.FISH_TRAP.get()).build(null));

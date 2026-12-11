@@ -194,6 +194,13 @@ Place it underwater with bait and it slowly catches fish from that biome. More s
 better bait brings in more fish at once. Uses Tide's fish when Tide is installed. Adapted from There's Always A Bigger
 Fish, with the model and textures from Fisherman's Trap.
 
+**Fish Breeding**
+
+Feed two fish of the same kind some bait and they court each other; one then lays roe on the surface, which hatches
+into more of that fish after a few minutes. Every fish has its own roe, which can be picked up and placed again. Lava
+fish lay on lava, and Tide's End fish on Dimensional Tears. Covers vanilla, Tide, Upgrade Aquatic, Environmental,
+No Man's Land and Caverns & Chasms fish. Toggle with `fishBreeding`. Ported from Let Fish Love Reborn.
+
 **Golems**
 
 - Straw Golems: build one with a hay bale and a carved pumpkin, and it harvests nearby crops into a container. Adapted
@@ -549,6 +556,9 @@ used under its MIT license (included at `META-INF/licenses/abundant_delight-LICE
 Panning, the Copper Pan and the Mining Helmet are ported from [Prospect](https://github.com/AlabasterLeking/Prospect) by
 AlabasterLeking, including their textures, models and animations, used under its MIT license (included at
 `META-INF/licenses/prospect-LICENSE.txt`).
+
+Fish breeding and the roe textures are ported from [Let Fish Love Reborn](https://github.com/WitherRedstone/LetFishLoveReborn)
+by Wither_Redstone, used under its MIT license (included at `META-INF/licenses/letfishlovereborn-LICENSE.txt`).
 
 Turtle shell air bubbles are ported from [EquipMisc](https://github.com/ThePotatoArchivist/EquipMisc) by
 ThePotatoArchivist, used under its MIT license (included at `META-INF/licenses/equipmisc-LICENSE.txt`).

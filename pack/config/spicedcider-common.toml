@@ -171,6 +171,8 @@
 	deadTrees = true
 	#Glimmering spots appear in shallow water and can be sifted with a Copper Pan, which can be crafted. Takes effect after /reload.
 	panning = true
+	#Fish fed with bait breed and lay roe on the surface, which hatches into new fish.
+	fishBreeding = true
 
 	[features.gameplay]
 		#Beds don't explode outside the Overworld. They show a message and wake nearby villagers instead.

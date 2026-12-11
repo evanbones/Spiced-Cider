@@ -17,6 +17,8 @@
   wells, bell sanctuaries, cabins, igloos and nether towers.
 - Panning: glimmering spots in shallow water can be sifted with a Copper Pan, toggled by `panning`.
 - Mining Helmet: a steel helmet whose lantern casts the Hand Lantern's beam while worn.
+- Fish breeding (port of Let Fish Love Reborn): bait-fed fish lay roe that hatches, for vanilla, Tide, Upgrade Aquatic, Environmental, No Man's Land and Caverns & Chasms fish, toggled by `fishBreeding`.
+- Tide's End fish breathe, swim and stay submerged in Dimensional Tears.
 
 ### Changed
 
