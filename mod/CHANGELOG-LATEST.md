@@ -21,6 +21,7 @@
 - Retextured the Firefly.
 - Retextured the Musket.
 - Retextured Banana Logs, Stripped Banana Logs and Banana Saplings.
+- Distant terrain generates faster with Biolith and Bountiful Fares.
 
 ### Fixed
 
