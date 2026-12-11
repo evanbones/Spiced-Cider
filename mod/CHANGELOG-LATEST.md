@@ -9,6 +9,9 @@
 - Optional `health_by_item` in `food_tiers.json` sets the value of single foods.
 - Optional `mobsKeepSpawnedGear`: mobs never drop the gear they spawned with, only items they picked up.
 - Every Ponder scene has its own toggle in the config.
+- Lumberjack Golem: a carved pumpkin on a log; give it an axe and it fells nearby trees, and it looks like its log.
+- Optional `forgottenMuskets`: Quark's Forgotten spawn with a Musket instead of a bow.
+- `forgottenSword` option to pick the sword Quark's Forgotten carry.
 
 ### Changed
 
@@ -17,7 +20,14 @@
 - Mining Charge recipe takes 4 TNT instead of 1.
 - Retextured the Firefly.
 - Retextured the Musket.
+- Retextured Banana Logs, Stripped Banana Logs and Banana Saplings.
 
 ### Fixed
 
 - Crash with Big Water on Sodium older than 0.8.14.
+- Status effect icons overlapping Immersive Overlays widgets when no minimap is shown.
+
+### Removed
+
+- Copper, Rose Gold, Silver and Necromium Javelins.
+- Sporals and the Sporal Speed and Sporal Strength effects.

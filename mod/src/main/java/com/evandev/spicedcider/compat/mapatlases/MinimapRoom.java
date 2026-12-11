@@ -21,6 +21,7 @@ public final class MinimapRoom {
     private static final int MAP_EDGE = 5;
     private static final int TALL_CLOCK_GROWTH = 5;
     private static final int HIDDEN_CLOCK_LIFT = 24;
+    private static final int EFFECT_ICON_GAP = 6;
     private static final boolean LOADED = ModList.get().isLoaded("map_atlases");
     private static final Map<String, Field> SIDE_FIELDS = new HashMap<>();
 
@@ -47,7 +48,7 @@ public final class MinimapRoom {
             resolve();
             position += tallClockShift(position, overlay) + hiddenClockShift(position, overlay);
             if (onLeft(overlay)) return position;
-            if (!minimapOnRight()) return position - TOP_GAP;
+            if (!minimapOnRight()) return position - TOP_GAP + effectIconGap();
             double size = ((Number) scale.get()).doubleValue();
             int vertical = ((Number) verticalOffset.get()).intValue();
             int shift = (int) Math.round(MAP_HEIGHT * (size - 1.0)) + vertical;
@@ -85,6 +86,12 @@ public final class MinimapRoom {
         int minimap = (int) Math.round(Math.max(0, target - top) * size);
         int overlays = !movedByEffects() ? 0 : harmful ? 42 : beneficial ? 16 : 0;
         return minimap - overlays;
+    }
+
+    private static int effectIconGap() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.player.getActiveEffects().isEmpty() || !movedByEffects()) return 0;
+        return EFFECT_ICON_GAP;
     }
 
     private static boolean movedByEffects() {

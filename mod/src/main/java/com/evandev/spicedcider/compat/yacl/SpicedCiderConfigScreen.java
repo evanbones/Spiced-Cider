@@ -286,6 +286,8 @@ public class SpicedCiderConfigScreen {
         group(groups, List.of("piglinproliferation"),
                 toggle("fireRingNoPotions", common.fireRingNoPotions));
         group(groups, List.of("quark"),
+                toggle("forgottenMuskets", common.forgottenMuskets),
+                stringField("forgottenSword", common.forgottenSword),
                 toggle("quarkHideHints", client.quarkHideHints),
                 toggle("oceanRuinPrismarineChests", common.oceanRuinPrismarineChests));
         group(groups, List.of("reliable_backpacks"),

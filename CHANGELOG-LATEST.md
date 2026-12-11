@@ -4,6 +4,8 @@
 - Hunger Bar: food fills it instead of healing, and it turns into health 5 seconds after you were last hurt.
 - With an empty Hunger Bar you still heal, but very slowly.
 - Food tooltips say if a food is an Ingredient, Cooked, Prepared or a Meal; hold Shift for details.
+- Lumberjack Golem: put a Carved Pumpkin on a log, hand it an axe and it chops down the trees around its home.
+- Engineer's Goggles show what a Millstone is milling.
 
 ### Changed
 
@@ -25,10 +27,18 @@
 - Retextured the Firefly.
 - Mining Charge recipe is more expensive.
 - Retextured the Musket, sticky Linear Chassis ends and Train Doors.
+- Retextured Banana Logs, Stripped Banana Logs and Banana Saplings.
 - Mobs no longer drop the weapons and armor they spawn with, only items they picked up.
 - Enchanting Tablets are much rarer in loot, and the Everlasting Tablet is ACTUALLY never found in loot now.
 - Nerfed Jungle Temple chests and pot loot.
+- Forgotten carry Muskets instead of bows, and Bronze Swords.
 
 ### Fixed
 
 - Bronze Pickaxe description not mentioning that it can mine Obsidian.
+- Status effect icons overlapping the biome and clock widgets.
+
+### Removed
+
+- Every javelin except the Flint Javelin.
+- Sporals.

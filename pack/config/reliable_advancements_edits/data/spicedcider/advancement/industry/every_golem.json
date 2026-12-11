@@ -28,6 +28,20 @@
         ]
       }
     },
+    "lumberjack_golem": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "predicate": {
+              "type": "spicedcider:lumberjack_golem"
+            },
+            "entity": "this",
+            "condition": "minecraft:entity_properties"
+          }
+        ]
+      }
+    },
     "snow_golem": {
       "trigger": "minecraft:summoned_entity",
       "conditions": {
@@ -120,6 +134,9 @@
     ],
     [
       "sputter"
+    ],
+    [
+      "lumberjack_golem"
     ],
     [
       "pinecone_golem"
