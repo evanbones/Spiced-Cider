@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spicedcider:feature",
+      "feature": "buildingBlocks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "infernalexp"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "infernalexp:waxed_glowstone"
+  },
+  "result": {
+    "count": 2,
+    "id": "spicedcider:waxed_glowstone_slab"
+  }
+}

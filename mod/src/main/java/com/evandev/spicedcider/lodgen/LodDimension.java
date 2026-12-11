@@ -75,6 +75,10 @@ final class LodDimension {
         return inFlight.contains(pos);
     }
 
+    Registry<Biome> biomes() {
+        return biomes;
+    }
+
     int backlog() {
         return plans.size() + (diskQueue.size() + diskRunning) / DISK_PER_PLAN;
     }

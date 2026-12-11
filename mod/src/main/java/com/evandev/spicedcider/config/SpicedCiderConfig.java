@@ -182,7 +182,6 @@ public class SpicedCiderConfig {
                 "fireStriker",
                 "deposits",
                 "wormyDirt",
-                "richGravel",
                 "springPools",
                 "smolderingBasalt",
                 "deadTrees",
@@ -355,6 +354,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue disableRecipeBookTracking;
         public final ModConfigSpec.BooleanValue parallelLocate;
         public final ModConfigSpec.BooleanValue lodGeneration;
+        public final ModConfigSpec.BooleanValue lodGenerationPreview;
         public final ModConfigSpec.IntValue lodGenerationMaxRadius;
         public final ModConfigSpec.IntValue lodGenerationThreads;
         public final ModConfigSpec.IntValue lodGenerationSendRate;
@@ -1151,6 +1151,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("lodGeneration"))
                     .translation("option.spicedcider.lodGeneration")
                     .define("lodGeneration", true);
+
+            lodGenerationPreview = builder
+                    .comment(tooltip("lodGenerationPreview"))
+                    .translation("option.spicedcider.lodGenerationPreview")
+                    .define("lodGenerationPreview", true);
 
             lodGenerationMaxRadius = builder
                     .comment(tooltip("lodGenerationMaxRadius"))

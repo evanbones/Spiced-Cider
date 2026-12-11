@@ -82,7 +82,7 @@ hash = "6c19539e05905c97a444a612dd2b597001244355cc9a59c25b3079cd4665731a"
 
 [[files]]
 file = "config/asyncparticles/asyncparticles.json"
-hash = "d90a8613ecd0aebd7fd8b20166c065767227e0c4e0a605a0b044f89c76cf2e5f"
+hash = "48ff61fc2d8e73423a9fe99dbd68e380c0ca0573b74c65c9be7b298fd2609359"
 
 [[files]]
 file = "config/atmospheric-common.toml"
@@ -142,7 +142,7 @@ hash = "730b13a15e01a03825fc40477758799ed8801c783d9cf829867c43c1b08f7ad9"
 
 [[files]]
 file = "config/betterdays-common.toml"
-hash = "89a463ac0a31e4a1565510dfcb8f3b25696960015767b2ab8188b479f6c26f56"
+hash = "bf40b3e9742df60c2d187f166267876411db3824b408c667bd885a56c25d05ed"
 
 [[files]]
 file = "config/betterdungeons-neoforge-1_21.toml"
@@ -430,7 +430,7 @@ hash = "e3aa3a11e5d15c0d489070b1eb8222443da03e4a70f1c0ed057b01f5b5078aba"
 
 [[files]]
 file = "config/drippyloadingscreen/early_loading_startup_profile.properties"
-hash = "9dba2bcc5a02a848d8484a71626a20df1730b2fb97c02b0c1069ecc1f4df816d"
+hash = "7e452c40927b7e3b75aa9cae7fcf07f11c3dcf24a03243e22af940b326757a9d"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -1026,7 +1026,7 @@ hash = "c088a5e2ac97282375f0c346ced0647f0b76d09e62f0e37342b52dcba17f43c3"
 
 [[files]]
 file = "config/logfilter.json"
-hash = "1ba6e055eec6f4154e91ef921142a3e39972ddaf642479348dd2fccfb51e2289"
+hash = "e4494f8c8ac98fa4c4316eebf81f0d139c156f528d4601750a19436dc896d72b"
 
 [[files]]
 file = "config/lootr-client.toml"
@@ -2169,6 +2169,14 @@ file = "config/openloader/packs/spicedcider_data/data/abnormals_delight/recipe/c
 hash = "a0d6b0ef9b80740837f0e29591d9152f8bfe4952a9bf84ba802b07299f3e2a81"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/abnormals_delight/recipe/copper_ingot_from_blasting_copper_knife.json"
+hash = "ad2f0d6ad3dd5fd18209702c61a9b00640f20326fd68b3ffce80c0c844e03e24"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/abnormals_delight/recipe/copper_ingot_from_smelting_copper_knife.json"
+hash = "ca1576082b8d49308852f5ecdff461609219bb676122c93f85e6ed20c71d14c9"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/abnormals_delight/recipe/copper_knife.json"
 hash = "4c6a642e1e4553fab5e07e47c9771736f42bcf5ef46598c915039e9e5fcb1eaf"
 
@@ -3238,7 +3246,7 @@ hash = "b13ecef51c7b7ad1f6c841633bd972e50ed89118ef497aadd9e623682b0faf85"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/c/tags/item/tools/mining_tool.json"
-hash = "7d66b770a6d628f747f6ef876d96c047f95f7f89d4bd97bc2e166458fc4ff4c5"
+hash = "f9cae84b1164df74e35e5c13b9e59599fd60e87dad8da10668552806711872ba"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/c/tags/item/tools/shield.json"
@@ -4427,6 +4435,10 @@ hash = "d917dc032dd77ccd0ac969fd02c25208c6e879b4df3c44e1de111d90040187d8"
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/create/recipe/milling/glowstone_dust_from_glowstone.json"
 hash = "4f17d552278994d57e6dfc3d1e306530e6eb6c59877b09f85f82488a744fd254"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/create/recipe/milling/gravel.json"
+hash = "cc87183c2ee8ae6b77a7814cb957aaefa172e0bf70a00ca08ec63710fe8ccd9f"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/create/recipe/milling/melon_seeds_from_melon.json"
@@ -5730,7 +5742,7 @@ hash = "0e03b87b47c0bc9c2d6fff599e25b4519ed8483f8101b0ae31dc5808c8a14307"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/blocks/gravel.json"
-hash = "3091ac5327ed515a2897652c09e1effcab12d526f323a91bde7b4eafb508d34a"
+hash = "7df42e49364b9a9524d573b4c8d8b294a982d29c839fea3fab084d68f038c04d"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/blocks/ice.json"
@@ -6705,6 +6717,10 @@ file = "config/openloader/packs/spicedcider_data/data/minecraft/tags/item/parrot
 hash = "6429b9c56bb1360b5dc7c851447f2fade82391215142f579c3e5c22bc0419d20"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/minecraft/tags/item/pickaxes.json"
+hash = "1aa60d7e08585b0f3036b2e7a3a18d12c4037462abd6f4512bac34e266e47ec8"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/tags/item/piglin_loved.json"
 hash = "f841687c978da18af8a7055b710cba5b61480748b004847d54a8b3a54b855e9e"
 
@@ -7481,6 +7497,10 @@ file = "config/openloader/packs/spicedcider_data/data/neapolitan/tags/worldgen/b
 hash = "c976914a0edaafa6e6dd556552d2630246a0e27c901175dbe8a721f7a723dd05"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/neoforge/data_maps/block/waxables.json"
+hash = "25f09112e772f8199824d578c9334b03ce33e962eabfd3c3e6e7b5f7d3df103a"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/neoforge/data_maps/item/compostables.json"
 hash = "c9800e3f340c05f8b216c555a85164cc09cad3beeecfe5c8224a324ae42f29fc"
 
@@ -8006,11 +8026,11 @@ hash = "c8be77b92b5c7fa269f7c2535c899ca5d8bd392fb3cb06ab8bc84632d1860f47"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nomansland/worldgen/structure_set/desert_ruins.json"
-hash = "4d61bb3e7cce42c87554281a49717c0fea485af6df0f8d0c9e2013c34fa0475e"
+hash = "8d1ba26b714e6636900ceebff816348403a5060516503e4a453c090c80831351"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nomansland/worldgen/structure_set/desert_wells.json"
-hash = "11963ff1d58367c43d6b21494f5b26e7af1935ce976f9c071aac1a261852a897"
+hash = "252536bcd6c31db68feaddd73db3273231432161a2aff4d24236982c461bb930"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nomansland/worldgen/structure_set/small_dungeons.json"
@@ -8314,7 +8334,7 @@ hash = "e5cc13c9334ef2264788b6e55e1a214bbd34e7887d3f11a6dcba976cda5243f4"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/worldgen/structure_set/creeping_crypt.json"
-hash = "227e1ec3b90ff042754c90def58a01e57a92d0f1c9aae16d82844fa8001a24b3"
+hash = "136f66048fcecc6c4bff7b7cea40c62ff474106aa958f31680c4a8790510b33b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/worldgen/structure_set/jungle_ruins.json"
@@ -8718,7 +8738,7 @@ hash = "2af4a561a49a4cb276a8e1d3b8af51c18c8aff8bf1e2eed2e0fdf53284a47240"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/reliable_requiem/tags/item/retained_on_death.json"
-hash = "9232c9f5c633910260e160c4c3195ade09e331f9036df9c71ebf3be23f4b0208"
+hash = "34c4c12e7fb7638316f1aed083f0366e798b87deaca240647ac42e6e1393787c"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/sage_brush/data_maps/entity_type/brush_resources.json"
@@ -20781,6 +20801,10 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/item/repa
 hash = "498089c9fa5472d36945d7042a4f1ab03db599ec87c6fbe50c4281e14ceca86d"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/item/repair_materials/spicedcider/musket.json"
+hash = "0f8f59c7fde1350ee998501f4ddade4cc00ac61145a193d5c3fda7091e3ee784"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/item/slabfish_rave_discs.json"
 hash = "e776560c53226307cab3b0a679bd89db404000cd2bd61164a2bcf4171b9e2d96"
 
@@ -22210,7 +22234,7 @@ hash = "2edbf62b60165a7ebbea68d5babc9b1991c73ece3e00c57832d6e99529ed69ef"
 
 [[files]]
 file = "config/recreative/tab_layout.json"
-hash = "8918f40b06d2bb3ccededee54172c7359f5bbf6a490a0b9dd91cc165b3788e09"
+hash = "3111570d71f5f2181539ec13fa5d2a252d18b543245ab10afa4a732f666f4026"
 
 [[files]]
 file = "config/recreative/tab_order.json"
@@ -23734,7 +23758,7 @@ hash = "4ce14b9c3e8ba657a3f253a23d84010cd81a743c7c41f214c6fcdb6143a61e86"
 
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/spiced_cider/flint.json"
-hash = "4443b2b8ba2f226490a25a92c2d8566e83deb5d278a5a80269d21968410d7471"
+hash = "760764dac96d927aef4ab4843f2c2bc8da54a7f84fe122d46df31ae741af6a09"
 
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/spiced_cider/flint_and_steel.json"
@@ -24298,7 +24322,7 @@ hash = "b65adef213d7bf84405b9be5c8fd98086c0936ff4ccfcee975729c340ff88e8f"
 
 [[files]]
 file = "config/reliable_remover/mods/spicedcider.json"
-hash = "4aea7037e4755aba4112e78d9c9832a9b97925efc38fc73457308ae4e04dc253"
+hash = "78a244a7390ad6e141778f78d6dac4600ba7993b12138ccd24d9ebcf0730d896"
 
 [[files]]
 file = "config/reliable_remover/mods/stoneworks.json"
@@ -24522,7 +24546,7 @@ hash = "e6a4246036fc0ca8df40081179e5182983f2d49ef69e30ade03ce885323d4c62"
 
 [[files]]
 file = "config/remi/stack_groups/block_citrine.json"
-hash = "41f28786fe6b1e0eebb849738b951353dd7b580aebbf94d45ad8b1496c127991"
+hash = "78aa53432ac94bf533285e7de04b86ac92e541ab58daf26dae008211590dd272"
 
 [[files]]
 file = "config/remi/stack_groups/block_dirt.json"
@@ -25662,7 +25686,7 @@ hash = "9b7e1b79c56a4fa6176fd4d2178c36a7cef67e73440ce3f1c60c6aaa38918e65"
 
 [[files]]
 file = "config/spicedcider-common.toml"
-hash = "8c1dd845529ab93223118aee64827680661033bacde8d227d777dd5f76f623bd"
+hash = "3d4b904c1dccdb4b2d259ee3fea5f37a7f166174c550995f5899b5e606903078"
 
 [[files]]
 file = "config/spicedcider-startup.toml"
@@ -25678,15 +25702,15 @@ hash = "95e506123c740dfa49cd92d38f194ecb55b627011501ad6ef86e0529c2d297b1"
 
 [[files]]
 file = "config/spicedcider/tips.txt"
-hash = "6d3aa5a36e3f9473314183aa4c5c6ba4a7ba414e030fc648cfe446115fd3ff4f"
+hash = "93f10ab347500f5d1ced07d149c7230aa0ae98e4dd1f4b7fa14741f6e97fe3b6"
 
 [[files]]
 file = "config/spicedcider/tool_stats.json"
-hash = "b1d693ed6f8099f4d2a75062b3784fdd217269a37d7fe397d47e6d1aa9ca5e01"
+hash = "81246fa3dd02f8202937a67226a48a6b64fc68c003637a533a400cb6ada7df33"
 
 [[files]]
 file = "config/stacksizetweaks.json5"
-hash = "59b31a0ce14ce5a8b05e77fa8a45bbfe7f1be01ce0e5892e32ed61f25f9eade7"
+hash = "7c3d6da3f502ddba8d665661dc7302c20e44cba8b58b40f5ed5816188f4fce87"
 
 [[files]]
 file = "config/stoneworks-common.toml"
@@ -25706,7 +25730,7 @@ hash = "5a9058652bc0b88b8810e0b94eba0e1a90cbff2472845c53a7e67442682a1579"
 
 [[files]]
 file = "config/structurify.json"
-hash = "f52b710996cabcb61e0c0856b83e3838d51b0d129168c61d27734916b5b4eb06"
+hash = "c3d3fd80f426b4991f3bdbc0084d8d53f6bd719021dcb0f64fd6aee2bdf228d1"
 
 [[files]]
 file = "config/stylisheffects-client.toml"
@@ -26200,7 +26224,7 @@ metafile = true
 
 [[files]]
 file = "mods/bountiful-fares.pw.toml"
-hash = "288b80938c007c2c488057104c31170c4de5666de1a7b5b375ded320ad7f8c0b"
+hash = "27c8eef1410befa6346d47531884da9c1d2a2c3e8f549141d877619dc06435d6"
 metafile = true
 
 [[files]]
@@ -26868,7 +26892,7 @@ metafile = true
 
 [[files]]
 file = "mods/onion-onion.pw.toml"
-hash = "d3702e5478468ab7395819e06d1118f269457a91dd26a2fffeefe0ff40068b25"
+hash = "faead1b6079381ad6561f82e96e94fd0b7ea80240256a1939392a887a056ec5d"
 metafile = true
 
 [[files]]
@@ -26972,6 +26996,11 @@ hash = "c99c5bac469e8d6ece5aae80f08635e3bbb8367f0c586b6288573c725faefe69"
 metafile = true
 
 [[files]]
+file = "mods/prospect.pw.toml"
+hash = "450e168a3d4bc801362db061761f9eb4972aeb90c557160addb5e18985f50d83"
+metafile = true
+
+[[files]]
 file = "mods/puzzles-lib.pw.toml"
 hash = "d465abcc806c0d4fdeefb6a5e774cca4fff0ffd27d7c75954ab4688f4c9eaf05"
 metafile = true
@@ -27048,7 +27077,7 @@ metafile = true
 
 [[files]]
 file = "mods/reliable-gliders.pw.toml"
-hash = "2ccdb3f8f2423bf75d923dc75c36bbf5e47e93142f0edae6cd46be6e6aa7d19c"
+hash = "3a35b059506a6467c77378a5b6ea2e9dee56af54c21f73087005c00f42d60a78"
 metafile = true
 
 [[files]]
@@ -27193,7 +27222,7 @@ metafile = true
 
 [[files]]
 file = "mods/spicedcider-5.2.1-dev.jar"
-hash = "de1e073b65551fa2fb45cb058cfa36a7966d14598897e1ba04178cff9d9462a4"
+hash = "607e96dff9071c80da75194ca7b1b9be1af0b8a9330ee33df593e8a73e04e530"
 
 [[files]]
 file = "mods/spyglass-improvements.pw.toml"
@@ -27237,7 +27266,7 @@ metafile = true
 
 [[files]]
 file = "mods/supplementaries.pw.toml"
-hash = "0d1fb5a8044680c78b0a316698d6a237a3f60c2b195f4e9eb774c967d8ecef98"
+hash = "5f43daeca7f7fd7c869fd5722d2eb46f8feb31d9fbff108b921042903bdaff4c"
 metafile = true
 
 [[files]]
@@ -32031,7 +32060,7 @@ hash = "057d1e08698d1ecca4690a0c13ec0a3c42547ecf760a297e55fcffa846fabbba"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/culturaldelights/lang/en_us.json"
-hash = "43a10a7f685668eb5c8c0eace8bb304f024b90759f1480baa833be3a4b384533"
+hash = "425eaebe6e62ebd95c8c8f64268f66280bd5a48aa2a448fec6b24faa358306ad"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/culturaldelights/structure/avocado.nbt"
@@ -33619,7 +33648,7 @@ hash = "a7e80061645c9aebcc79a6c4fa655228b36fb5ae21002e95a7b5e7b21d456dd1"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/item_descriptions/lang/en_us.json"
-hash = "201526ba375551cf3e1aa46f467f10354a9ac778236cb2625c7fe09360dc2608"
+hash = "fbbc9c1ad02dce83978c8aa80a5302c91483c70473f2bddf6050a78cf87f368f"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/jade/textures/gui/sprites/progress_base.png"
@@ -34031,7 +34060,7 @@ hash = "1a224f2f544d3e42bdab326526a238829bcd3bcef67764c3f707af2b663c6cdd"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/models/item/filled_map.json"
-hash = "228f7395866e117871f86f0368d3944d92d41f4888e616787debc079e7133cf1"
+hash = "d70e2c4031e79744b592a2c2b6ca61fffb19b61bdd398f229e07c95bccb26e00"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/models/item/light_gray_bed.json"
@@ -34508,6 +34537,10 @@ hash = "4f7ca1329b44d191fd89cdf433ba46a107438dd881213b79a2fe92b6570864a4"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/block/deepslate_redstone_ore_top.png"
 hash = "d07d2cb743fa216e3433d87a5049e0fbc453d70cc55e2704cd13a3e505036d30"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/block/deepslate_tiles.png"
+hash = "3e45ae3836fa79710c70a4b2875876a871100ddc9d306b26f014ecffcaafc505"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/block/detector_rail.png"
@@ -39143,7 +39176,7 @@ hash = "71341002dcc43dd8e4b8ac10e4ad84c6901b3b134037379ded7e18200558064a"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/lang/en_us.json"
-hash = "d0d280fb69e981878594e3eb549cac09ef3bce2d111068de8f0661a8836843f9"
+hash = "a964f159644127060a09ed67cac19c33dc4715b119b774ebc17bab6f582dec8f"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/leaf_tints.json"
@@ -39214,6 +39247,18 @@ file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explo
 hash = "57c3f33ff37bc6c1b8322b54fb25cf60fce252bb532c3e5e87163389430420e4"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/bastion_map.json"
+hash = "b8a4848e93c037da5a2dc89a34f55a41c2d04608ec963ce58368ada8018d6054"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/bell_map.json"
+hash = "be727b9131a38c214b917e0df9113ef19626131fb60ef58887c0b2f4e28c07dc"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/bunker_map.json"
+hash = "86bade8ea59640531f66dad91fb55480f895515aac1e337cbabc5d77e7395ba9"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/buried_ancient_city_map.json"
 hash = "82b3ffdfc2c3a34f20895ad26d65e5f92da011de4b95f37809bd20cbdd23304b"
 
@@ -39230,6 +39275,18 @@ file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explo
 hash = "752c990ee41196cdb6edb3be1ead49d047a8d696998b41253c67f3ddfc8aaa90"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/cabin_map.json"
+hash = "b618b84628a7fa262ba0237c67ef7273b0e740af5aff985989d7fdf417067733"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/conduit_map.json"
+hash = "7017ba532cc195d20c5d11ba9a71797580026c2d44b369cd75072c78961cf56b"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/crypt_map.json"
+hash = "67639f410f8068e94b3943689512d12c7a89dca33ffe84aa086c9d0cbdd5d77a"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/desert_pyramid_map.json"
 hash = "96170c11efb404717168737f39d92a7443ab919bb4b05b6e6aa810be195dc8b0"
 
@@ -39238,8 +39295,32 @@ file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explo
 hash = "0ad2b0dee7374b4e7c97778f41d55062632d615ea3f6310a83c76472a2abec79"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/dungeon_map.json"
+hash = "1d7bdac0ecc19bd1d439eab9180c7d93d4017750be1c6813b63a2dd4e9190f70"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/fortress_map.json"
+hash = "588475428a3aa01ffc309c0ac72b9c1db8c6a794f4a0acf02360b97e6baf88e9"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/igloo_map.json"
+hash = "ca0d5556d4414f86e3ecf6b0ebaf24c4f25c31ab6e15ff2afa6a3082a1c860b4"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/jungle_pyramid_map.json"
 hash = "95d5e613837fd917e5a92a236f165717c960eb50749ba3a2f1ff97a352e1d2c5"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/menhir_map.json"
+hash = "eccaacc3e3f8977c674938a7181a394ecad7d3e31d4a8e9a19c4f0ce0c923c86"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/monument_map.json"
+hash = "bbf98ad1e4794b14952eb084c79cd4ecf2500ea2c90358a8a2b789202f0a0685"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/nether_tower_map.json"
+hash = "f97c532419442c3780c028edcf855966d4081bb3e9ecb56ce8108128a89fa212"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/ocean_monument_map.json"
@@ -39251,11 +39332,23 @@ hash = "0ba15a03fbe92cad3315ed6e49e7a52cebe64700c2e75845f0474bec9ff11099"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/ruined_portal_map.json"
-hash = "10253fc510290b5840867c13adf4a25f2b7c1ca3cd84ac1892e3ee0c23fdf630"
+hash = "fcb7c3f6769e2a7029850fe9137ee2c40304e0d4bd41b556cbbf20e79754db41"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/ruins_map.json"
+hash = "4b7659a804d8eb41a45c1cf407f12ce72b72df9678041c62c5a4649ed5af670c"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/savanna_village_map.json"
 hash = "4ed269a202ec8ebfdb0495dafd776470b0cd557a4a34a4255a3eec30966d40f1"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/shipwreck_map.json"
+hash = "4cf6333d076fa2eed2ebf9636b2dc180344ab990eada3aaca2b70d8392e39b7e"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/shrine_map.json"
+hash = "658929fa1dafe540678fb78c7671f1981b05e91b44fc224eff4a44b2725e48f7"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/snowy_village_map.json"
@@ -39270,12 +39363,20 @@ file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explo
 hash = "795a5a9fd7b26c6fb583a1acefc3698b9e9551085b46bf62cb2231d4e15b3d1f"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/underground_house_map.json"
+hash = "16fd01c549f631e3accf55bc83d6b45ea09564b251711c667b394801df8fad68"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/unknown_map.json"
 hash = "44b675d97b5b6468326f3ba6319468d8a82656263c12145a8ae3d56c6542da88"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/warm_ocean_ruins_map.json"
 hash = "a92f776b1f45298b04153784d289552c2e5cfb6609cb26f10b5b869030b54fed"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/well_map.json"
+hash = "22a028008e2642707c23865539dc40e0f3058238eddf3fcfb43382137b136bf7"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/models/item/explorer_map/woodland_mansion_map.json"
@@ -40651,7 +40752,7 @@ hash = "ef7f6e537eda00c602a07656861817e3bdb0f2bce4e0412610fd945d6ba89232"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/polytone/block_modifiers/gravel.json"
-hash = "6565a66e7bd19c9bcd428f8aa68dc564bbfa8b57f8ce764f89fdc1b30e3a067b"
+hash = "2ab1e36a9c82090b20d2300085df64a192012ede3b221d7923d89a3ce096aa27"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/polytone/block_modifiers/hanging_sign.json"
@@ -44118,12 +44219,80 @@ file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map
 hash = "8e71e2a691bb2e8df2d40b8610efa8dca396d434eeaf6c68a4efc264fc0baadc"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/bastion_map.png"
+hash = "f8742c69ec40a5424021c62d8f99bad41de1b044228f84d1c78e9253d4137711"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/bell_map.png"
+hash = "953138ec4ad1d02d1f0bdf7807b26b064ba6a494b3853bcd834ee657f6b674ee"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/bunker_map.png"
+hash = "c1937e4c46bde6cb4d0bc0d3b52874ecf19cbba170e81959d7ac1f360e0a9faf"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/cabin_map.png"
+hash = "1c47913d5dac969f426752dc4c15a2ba80674e2336b3c4225ed74a92a9bea285"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/conduit_map.png"
+hash = "f4ffd588a13d4194c56b365df812d8b77ffcba5280b08384ad3b680da835a9b2"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/crypt_map.png"
+hash = "c379cbd2cce01b4760f1e876c7f9e8b33a4a94d0984136c95b47e398055beaf6"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/dungeon_map.png"
+hash = "e42be459668daf926f10dd8f9a0d865a52deab61bc22729675bdc9d61c666dba"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/fortress_map.png"
+hash = "596cd701ae85bece621813fa4535b51ef85659cfc64c96be82c4ec3f0d66e885"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/igloo_map.png"
+hash = "48b6859b7cb7bd858efdb2d71fd6fe3ae13ab51c2a5b93020acf81e588995e9c"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/menhir_map.png"
+hash = "c65a89449ba57b3303668bc1b58a53a6176937cbb48ed13d664f4dcb3f42b46e"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/monument_map.png"
+hash = "0b1819fc62342089f10dc35d21d27e18dc1677ec56acbcc62ec0ef25ccd99875"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/nether_tower_map.png"
+hash = "e76d0d75dc1537e76062ba243c88b4b78edb94ae85d2c3aedd571f636cea9f7b"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/ruined_portal_map.png"
-hash = "88eff562f49317384055b91c729d6fb0c0c3b2cfba1d486f9137a37c192c2a75"
+hash = "b581965f696c4245c3118d3821ffae97693fde4561ca95e9534f5ab015a076fe"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/ruins_map.png"
+hash = "78df089dc97126a6a23019c0a58e7438f3cbf541638fe3402fb26bd85420fa74"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/shipwreck_map.png"
+hash = "bca4c17700aa3667d03c681dffa5f96c4299e3947f9a58a64546177449e5d688"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/shrine_map.png"
+hash = "960cefbadefd8831bb78f1ff54b0317b714f2bce34cdf2e58442a86c207ce0ef"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/slice_map.png"
 hash = "3b80fc3ff4affe7a2e3524791ef1c8fc077e561ae804a732bd6acf4744bed15c"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/underground_house_map.png"
+hash = "a5d408c56039f5e51e2b8fd304da6c7aef8b4b1cb296b4f19a4c1635f287a046"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/map/well_map.png"
+hash = "201b15f31188125fc42295b5e507aaf6c6bb401eea3d9e96ee0d4519020dc0da"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/necromium_sheet.png"
@@ -44238,6 +44407,10 @@ file = "resourcepacks/spicedcider_resources/assets/stoneworks/textures/block/and
 hash = "3f6790971f5d28c147f5959f3fd18065c97388ebbf2a68fc25fcf0952f381456"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/stoneworks/textures/block/andesite_tiles.png"
+hash = "160bc32acc175395f4e9725032d86e4118b2b398540afc6f2961bf6c53ab8b2f"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/stoneworks/textures/block/basalt_tiles.png"
 hash = "c6912c87c96bcb9e65ee7d5a31c64b5d2ba33f7e28d73dde77f42e4e5bf5e900"
 
@@ -44302,6 +44475,10 @@ file = "resourcepacks/spicedcider_resources/assets/stoneworks/textures/block/dio
 hash = "17787da3192b0f6873d0e8ad2eb264d63c29fd4ae649174f7845d06a984dffa5"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/stoneworks/textures/block/diorite_tiles.png"
+hash = "82b50e0a2e29e6ab2a34ba8cc8af199247340ab37c2ae4448a18f1e6207f9b0f"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/stoneworks/textures/block/end_stone_pillar_side.png"
 hash = "5a7b1d508c4dd7826832c333bdbf856828915734f97c41cc41eec363abbb8e99"
 
@@ -44310,12 +44487,20 @@ file = "resourcepacks/spicedcider_resources/assets/stoneworks/textures/block/end
 hash = "1db620a8fd7c13e6ded2f7503b7f928063ee4c58861dbd45b272c90740cbb9f0"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/stoneworks/textures/block/end_stone_tiles.png"
+hash = "a29c496a6936919c16b699cced816acf7e6e3a36cd420925936b99975a4ebb67"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/stoneworks/textures/block/granite_pillar_side.png"
 hash = "e5697a1e2bf9ed153e2f7aee469a1fe64687a52569e1555a975d052375956acf"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stoneworks/textures/block/granite_pillar_top.png"
 hash = "1a7776b5118eafe449a723812cf06ffd5f22437785db6cf3c57d6dcc538f5ae6"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/stoneworks/textures/block/granite_tiles.png"
+hash = "0898e44a51e750d981d40d10a96dc0c80f87f9476d0ddcad2a4ddd7c3a1a1244"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stoneworks/textures/block/mossy_andesite_bricks.png"
@@ -44402,12 +44587,20 @@ file = "resourcepacks/spicedcider_resources/assets/stoneworks/textures/block/sto
 hash = "93f3fb9aaab43a3e60c4771ce9054cb70b011a9a3250799af75236575f7803c5"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/stoneworks/textures/block/stone_tiles.png"
+hash = "f3508549cf48ed44fa9da8817343f04059f6e34db83ba5e586b9736d8b65d12b"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/stoneworks/textures/block/tuff_pillar_side.png"
 hash = "f576a88fea205b19db1fa489690d9632c4ba143875c25a7f5479a1fb7496fec7"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stoneworks/textures/block/tuff_pillar_top.png"
 hash = "8ce5ff2aaa18af8adfe63c70b645a2bf470501307288ff2a42c8eca1be85de00"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/stoneworks/textures/block/tuff_tiles.png"
+hash = "2eeb3d476f39858b27888650c94b3ae3f7a131af93dd3483c50da41b000860ec"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stonezone/lang/en_us.json"
@@ -44439,7 +44632,7 @@ hash = "f251d048ecae25fd8df7daae249a7ae772cd4830b556e3b42e397a95058d98ff"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/caverns_and_chasms/sugilite_tiles.png"
-hash = "212e1c097e243740905b6933e83b155dc9bb8d09fc2275bc9637faf71f66f8eb"
+hash = "5a40de807c5518a6dc8719a5d168776d979592cacb3f29a3eb3db6476d4f701d"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/infernalexp/dimstone_pillar_side.png"
@@ -44451,7 +44644,7 @@ hash = "6021907a5613ab451eb5534bbf3a6481ca8caa43b6aaa8b67a14e28077b76d2c"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/infernalexp/dimstone_tiles.png"
-hash = "aa71e12ca35ecb8b961c57f6b71fc50c57d5217b997e817da778bcae721b4bf3"
+hash = "0e976f19f0de824930f1450883df8ed6ef3cf1ec12cd4e250e8ad81b14cc494a"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/infernalexp/dullstone_pillar_side.png"
@@ -44463,7 +44656,11 @@ hash = "f533273d75c34a4fcaa7582bb4787a69e0d0c9023793c4d326aef579bec4a151"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/infernalexp/dullstone_tiles.png"
-hash = "3fd49fdc590446b02558debae21958464a5313c656cbfa9e2b09265d63ccaa66"
+hash = "286c861f1c8cd450ffb534c87583bd518e14d3c68bb2365d3e86728e9da29402"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/infernalexp/glowstone_tiles.png"
+hash = "79ee660757718f4fa6325fdd4f67434c93e5003dd9348c6cd3b8f4c623831f60"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/minecraft/cinnabar_pillar_side.png"
@@ -44491,7 +44688,11 @@ hash = "c3190858656bc9e1c8679762fc5e5da615f30489f3f0a424a7e0217df2579d7b"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/minecraft/sulfur_tiles.png"
-hash = "e6b989a47701d1d68e0f6725fbccb43ddbead0eec06f2e2538b34af590e5b0de"
+hash = "2efd139ef422e627e5d89e897ee552dbc3a8163a6165ce4739167de7a47b202b"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/modestmasonry/cement_tiles.png"
+hash = "1c6f6b78e9465ba5f4e1a92cffa0ec4d446d9c141b8c07ea9afbb0bbd4a86519"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/neapolitan/chocolate_pillar_side.png"
@@ -44511,19 +44712,19 @@ hash = "383a5c68a017e91e9fe0cad910150d23f45e99457451b52b96f72d358457705b"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/nomansland/siltstone_tiles.png"
-hash = "3270b7db1819003753bcba4fd3820077a29d8e2b2faf01726dbe87e3fa3b5bfa"
+hash = "e1abc15453503ed83cbdc74bca6496c20487d3c05f7fd159768f3802c1ecc04e"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/quark/jasper_tiles.png"
-hash = "f942f443da7eef821efb321581fd0171783daf5155361513bae3a05f84f6cd6e"
+hash = "4f384bb9336f91506010143a42978e05021bab6e0032f27cf94e296548894045"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/quark/limestone_tiles.png"
-hash = "c1e0df2cff7459f8c8156828563db8fe552b38d2a7774b3f41d808abd9b86e43"
+hash = "f9e613f6eca97c4a32797f99219dadfe2120d4fef902316d6e2a55b5390d0400"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/quark/myalite_tiles.png"
-hash = "4ec3b44d2b63c85a9614d450db006eb226cd20bd8edd1f4602babd2184a381b7"
+hash = "4c091719c1010933c5a97a3a6cf46e6ec144ed939dfea96d395dd4e788938405"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/quark/permafrost_pillar_side.png"
@@ -44535,11 +44736,11 @@ hash = "7dc71f15ec277411ffe17db0c8de8eb3102d43fcf070dace742eb285f7ca1216"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/quark/permafrost_tiles.png"
-hash = "fd586deaa0b27a66a049ab9acf83445e5a1f46d0a0ddd4c8318fbb41600e56a4"
+hash = "e3a431b22d21bdc291c3afd6bd1a2d5a0ee080691210ea2ee7452d7af22bdab2"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/quark/shale_tiles.png"
-hash = "65e7a558d8f6dd4a80c1815ee611b2b6dc9e96e3918abf38d8e97b0f79c7bb9b"
+hash = "839e63408728524ed58279ff6c868f094291ed47b8e00488783c99c6e7d54307"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/stonezone/textures/block/sw/upgrade_aquatic/tooth_pillar_side.png"

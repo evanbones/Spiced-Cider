@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.entities.lumberjackgolem;
 
+import com.evandev.spicedcider.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -138,6 +139,7 @@ public class LumberjackGolem extends AbstractGolem {
                 ItemStack old = getMainHandItem();
                 setItemSlot(EquipmentSlot.MAINHAND, stack.consumeAndReturn(1, player));
                 giveBack(player, old);
+                playSound(ModSounds.LUMBERJACK_GOLEM_HAPPY.get());
             }
             return InteractionResult.sidedSuccess(client);
         }
@@ -153,6 +155,7 @@ public class LumberjackGolem extends AbstractGolem {
             if (!client) {
                 heal(LOG_HEAL);
                 playSound(getLog().getSoundType().getPlaceSound());
+                playSound(ModSounds.LUMBERJACK_GOLEM_HAPPY.get());
                 stack.consume(1, player);
             }
             return InteractionResult.sidedSuccess(client);
@@ -209,13 +212,18 @@ public class LumberjackGolem extends AbstractGolem {
     }
 
     @Override
+    protected SoundEvent getAmbientSound() {
+        return ModSounds.LUMBERJACK_GOLEM_AMBIENT.get();
+    }
+
+    @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return getLog().getSoundType().getHitSound();
+        return ModSounds.LUMBERJACK_GOLEM_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return getLog().getSoundType().getBreakSound();
+        return ModSounds.LUMBERJACK_GOLEM_DEATH.get();
     }
 
     @Override

@@ -18,7 +18,9 @@
     "failBehavior": "RAISE_CRASH",
     "suppressCME": false,
     "syncAnimationClasses": [],
-    "syncParticleClasses": []
+    "syncParticleClasses": [
+      "pigcart.particlerain.particle.BlockDisplayParticle"
+    ]
   },
   "rendering": {
     "particleCulling": "SPHERE",

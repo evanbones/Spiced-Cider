@@ -183,6 +183,10 @@ public class LumberjackGolemModel extends EntityModel<LumberjackGolem> {
     private record Box(float x, float y, float z, int width, int height, int depth, Skin skin, int offsetU, int offsetV) {
 
         void draw(PoseStack.Pose pose, VertexConsumer buffer, int light, int overlay, int color, LogSprites sprites) {
+            if (skin == Skin.LEAVES) {
+                drawCross(pose, buffer, light, overlay, color, sprites.leaves());
+                return;
+            }
             for (Face face : Face.values()) {
                 Vector3f origin = corner(face.bx, face.by, face.bz);
                 Vector3f across = corner(face.ax, face.ay, face.az).sub(origin);
@@ -194,8 +198,6 @@ public class LumberjackGolemModel extends EntityModel<LumberjackGolem> {
 
                 if (skin == Skin.EYE) {
                     quad.emit(sprites.side(), 0, 1, 0, 1, offsetU + 0.25F, offsetU + 0.75F, offsetV + 0.25F, offsetV + 0.75F, false);
-                } else if (skin == Skin.LEAVES) {
-                    quad.emit(sprites.leaves(), 0, 1, 0, 1, offsetU, offsetU + faceWidth, offsetV, offsetV + faceHeight, false);
                 } else if (skin == Skin.UPRIGHT_LOG && face.cap() || skin == Skin.LYING_LOG && face.end()) {
                     float halfWidth = faceWidth / 2.0F;
                     float halfHeight = faceHeight / 2.0F;
@@ -211,6 +213,22 @@ public class LumberjackGolemModel extends EntityModel<LumberjackGolem> {
                     float u = sideways ? offsetU + faceHeight : offsetU + faceWidth;
                     float v = sideways ? offsetV + faceWidth : offsetV + faceHeight;
                     quad.emit(sprites.side(), 0, 1, 0, 1, offsetU, u, offsetV, v, sideways);
+                }
+            }
+        }
+
+        private void drawCross(PoseStack.Pose pose, VertexConsumer buffer, int light, int overlay, int color, TextureAtlasSprite sprite) {
+            Vector3f down = new Vector3f(0, height, 0);
+            for (int diagonal = 0; diagonal < 2; diagonal++) {
+                Vector3f start = corner(diagonal, 0, 0);
+                Vector3f end = corner(1 - diagonal, 0, 1);
+                for (int side = 0; side < 2; side++) {
+                    Vector3f origin = side == 0 ? start : end;
+                    Vector3f across = new Vector3f(side == 0 ? end : start).sub(origin);
+                    Vector3f normal = pose.transformNormal(new Vector3f(down).cross(across).normalize(), new Vector3f());
+                    float faceWidth = across.length();
+                    new Quad(pose, buffer, light, overlay, color, origin, across, down, normal)
+                            .emit(sprite, 0, 1, 0, 1, offsetU, offsetU + faceWidth, offsetV, offsetV + height, false);
                 }
             }
         }

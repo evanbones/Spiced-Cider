@@ -265,6 +265,22 @@
       "pattern": "^Ignoring heightmap data for chunk .*, size does not match",
       "action": "DENY",
       "level": "WARN"
+    },
+    {
+      "name": "Suppress Boatload duplicate boat subtype interpreter errors",
+      "enabled": true,
+      "type": "MESSAGE_REGEX",
+      "pattern": "^An interpreter is already registered for this: .*_boat$",
+      "action": "DENY",
+      "level": "ERROR"
+    },
+    {
+      "name": "Suppress Boatload crafting extension error under TMRV",
+      "enabled": true,
+      "type": "MESSAGE_REGEX",
+      "pattern": "^\\[boatload:boatload\\] registerVanillaCategoryExtensions threw exception",
+      "action": "DENY",
+      "level": "ERROR"
     }
   ]
 }

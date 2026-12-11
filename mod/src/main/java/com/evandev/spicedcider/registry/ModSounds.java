@@ -78,6 +78,10 @@ public class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> BALLOON_POP = SOUNDS.register("entity.balloon.pop",
             () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "entity.balloon.pop")));
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> LUMBERJACK_GOLEM_AMBIENT = entity("lumberjack_golem.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LUMBERJACK_GOLEM_HURT = entity("lumberjack_golem.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LUMBERJACK_GOLEM_DEATH = entity("lumberjack_golem.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LUMBERJACK_GOLEM_HAPPY = entity("lumberjack_golem.happy");
     public static final DeferredHolder<SoundEvent, SoundEvent> STRAW_GOLEM_AMBIENT = entity("straw_golem.ambient");
     public static final DeferredHolder<SoundEvent, SoundEvent> STRAW_GOLEM_HURT = entity("straw_golem.hurt");
     public static final DeferredHolder<SoundEvent, SoundEvent> STRAW_GOLEM_DEATH = entity("straw_golem.death");

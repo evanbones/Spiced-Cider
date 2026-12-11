@@ -13,7 +13,6 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-import java.util.List;
 import java.util.function.Supplier;
 
 public class ModAttachments {
@@ -107,14 +106,6 @@ public class ModAttachments {
             "sheathed_bow",
             () -> AttachmentType.builder(() -> ItemStack.EMPTY)
                     .serialize(ItemStack.OPTIONAL_CODEC, stack -> !stack.isEmpty())
-                    .build()
-    );
-
-    public static final Supplier<AttachmentType<List<ItemStack>>> SOULBOUND_ITEMS = ATTACHMENT_TYPES.register(
-            "soulbound_items",
-            () -> AttachmentType.<List<ItemStack>>builder(() -> List.of())
-                    .serialize(ItemStack.CODEC.listOf(), list -> !list.isEmpty())
-                    .copyOnDeath()
                     .build()
     );
 }

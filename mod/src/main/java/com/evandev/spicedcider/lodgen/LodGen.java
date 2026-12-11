@@ -119,6 +119,10 @@ public final class LodGen {
         return running == null ? -1 : running.remaining(player);
     }
 
+    public static int previewed(ServerPlayer player) {
+        return LodLedger.get(player.serverLevel()).previewed(ledgerKey(player.getUUID())).size();
+    }
+
     public static void ack(ServerPlayer player) {
         LodEngine running = engine;
         if (running != null) running.delivery.ack(player.getUUID());
@@ -163,6 +167,10 @@ public final class LodGen {
         return Math.clamp(Runtime.getRuntime().availableProcessors() / 8, 1, 4);
     }
 
+    static boolean previewEnabled() {
+        return SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.lodGenerationPreview, true);
+    }
+
     static boolean enabled() {
         return SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.lodGeneration, true);
     }
@@ -181,7 +189,8 @@ public final class LodGen {
             ServerLevel level = player.serverLevel();
             ChunkPos pos = player.chunkPosition();
             int builtDistance = Mth.clamp(player.requestedViewDistance(), 2, server.getPlayerList().getViewDistance()) - BUILT_MARGIN;
-            next.add(new LodTarget(uuid, level, pos.x, pos.z, radius, builtDistance, isHost, LodLedger.get(level).chunks(ledgerKey(uuid))));
+            LodLedger ledger = LodLedger.get(level);
+            next.add(new LodTarget(uuid, level, pos.x, pos.z, radius, builtDistance, isHost, ledger.chunks(ledgerKey(uuid)), ledger.previewed(ledgerKey(uuid))));
         }
         return next;
     }

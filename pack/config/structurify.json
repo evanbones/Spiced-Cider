@@ -479,6 +479,32 @@
       "is_disabled": true
     }
   ],
-  "structure_sets": [],
+  "structure_sets": [
+    {
+      "name": "explorify:desert_shrines",
+      "spacing": 32,
+      "separation": 10
+    },
+    {
+      "name": "nomansland:deep_wells",
+      "spacing": 64,
+      "separation": 24
+    },
+    {
+      "name": "nomansland:menhirs",
+      "spacing": 64,
+      "separation": 24
+    },
+    {
+      "name": "nova_structures:wells",
+      "spacing": 60,
+      "separation": 20
+    },
+    {
+      "name": "nova_structures:bunker",
+      "spacing": 64,
+      "separation": 16
+    }
+  ],
   "structure_template_pools": []
 }

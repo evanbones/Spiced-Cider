@@ -40,8 +40,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .addOptional(ResourceLocation.fromNamespaceAndPath("caverns_and_chasms", "tuff_tile_slab"));
 
         this.tag(BlockTags.MINEABLE_WITH_SHOVEL)
-                .add(ModBlocks.WORMY_DIRT.get())
-                .add(ModBlocks.RICH_GRAVEL.get());
+                .add(ModBlocks.WORMY_DIRT.get());
         this.tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.WORM_CRATE.get())
                 .add(ModBlocks.SLUICE_GRATE.get())

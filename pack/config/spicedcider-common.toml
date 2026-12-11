@@ -155,8 +155,6 @@
 	snifferGoldenDandelions = true
 	#Sneak and use a stick on the ground to lay it down. Sticks also lie scattered on forest floors in newly generated terrain.
 	placedSticks = true
-	#Rich gravel, which drops several flint, generates in gravel patches. Needs a world restart and only affects new chunks.
-	richGravel = true
 	#Gravestones can be crafted. Carry one and your items and experience go into a grave where you die. Takes effect after /reload.
 	gravestones = true
 	#Small, shallow pools of spring water form on mountainsides. Requires Spelunkery. Needs a world restart and only affects new chunks.
@@ -361,6 +359,8 @@
 		# Default: 100
 		# Range: 10 ~ 2000
 		lodGenerationSendRate = 100
+		#Shows a quick rough shape of far-off land first, then replaces it with full detail as it generates.
+		lodGenerationPreview = true
 
 	[features.wind]
 		#Wind that shifts through the day, picks up in storms and moves particles, clouds and hanging blocks. Adds /wind. Requires a restart.

@@ -16,9 +16,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtAccounter;
-import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.nbt.TagTypes;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -37,8 +37,13 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import org.jetbrains.annotations.Nullable;
 
-import java.io.InputStream;
+import java.io.BufferedInputStream;
+import java.io.DataInput;
+import java.io.DataInputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
+import java.util.Arrays;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -48,6 +53,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.zip.GZIPInputStream;
 
 public class StructureLootIndex {
     public static final TagKey<Structure> DISABLED = TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "disabled"));
@@ -55,6 +61,8 @@ public class StructureLootIndex {
     public static final ResourceLocation DESERT_WELL = ResourceLocation.withDefaultNamespace("desert_well");
     private static final String POT_FEATURE = "nomansland:pot_patch";
     private static final ResourceLocation POT_ICON = ResourceLocation.fromNamespaceAndPath("nomansland", "living_urn");
+    private static final byte[] NBT_KEY = "nbt".getBytes(StandardCharsets.US_ASCII);
+    private static final byte[] STATE_KEY = "state".getBytes(StandardCharsets.US_ASCII);
     private static final List<String> IGNORED_PREFIXES = List.of("entities/", "blocks/", "gameplay/", "equipment/", "spawners/", "shearing/", "pots/");
 
     public record Source(ResourceLocation table, @Nullable ResourceLocation block) {
@@ -384,11 +392,61 @@ public class StructureLootIndex {
         ResourceLocation file = id.withPath(path -> "structure/" + path + ".nbt");
         Optional<Resource> resource = server.getResourceManager().getResource(file);
         if (resource.isEmpty()) return null;
-        try (InputStream stream = resource.get().open()) {
-            return NbtIo.readCompressed(stream, NbtAccounter.unlimitedHeap());
+        try (DataInputStream input = new DataInputStream(new BufferedInputStream(new GZIPInputStream(resource.get().open())))) {
+            return readSlim(input);
         } catch (Exception e) {
             return null;
         }
+    }
+
+    private static CompoundTag readSlim(DataInput input) throws IOException {
+        CompoundTag root = new CompoundTag();
+        if (input.readByte() != Tag.TAG_COMPOUND) return root;
+        input.skipBytes(input.readUnsignedShort());
+        NbtAccounter accounter = NbtAccounter.unlimitedHeap();
+        for (byte type = input.readByte(); type != Tag.TAG_END; type = input.readByte()) {
+            String name = input.readUTF();
+            if (type == Tag.TAG_LIST && name.equals("blocks")) root.put(name, readBlocks(input, accounter));
+            else root.put(name, TagTypes.getType(type).load(input, accounter));
+        }
+        return root;
+    }
+
+    private static ListTag readBlocks(DataInput input, NbtAccounter accounter) throws IOException {
+        ListTag kept = new ListTag();
+        byte elementType = input.readByte();
+        int count = input.readInt();
+        if (elementType != Tag.TAG_COMPOUND) {
+            TagTypes.getType(elementType).skip(input, count, accounter);
+            return kept;
+        }
+        byte[] name = new byte[5];
+        for (int i = 0; i < count; i++) {
+            CompoundTag nbt = null;
+            int state = 0;
+            for (byte type = input.readByte(); type != Tag.TAG_END; type = input.readByte()) {
+                int length = input.readUnsignedShort();
+                if (length > name.length) {
+                    input.skipBytes(length);
+                    TagTypes.getType(type).skip(input, accounter);
+                    continue;
+                }
+                input.readFully(name, 0, length);
+                if (type == Tag.TAG_COMPOUND && matches(name, length, NBT_KEY)) nbt = CompoundTag.TYPE.load(input, accounter);
+                else if (type == Tag.TAG_INT && matches(name, length, STATE_KEY)) state = input.readInt();
+                else TagTypes.getType(type).skip(input, accounter);
+            }
+            if (nbt == null) continue;
+            CompoundTag block = new CompoundTag();
+            block.putInt("state", state);
+            block.put("nbt", nbt);
+            kept.add(block);
+        }
+        return kept;
+    }
+
+    private static boolean matches(byte[] name, int length, byte[] key) {
+        return Arrays.equals(name, 0, length, key, 0, key.length);
     }
 
     @Nullable
