@@ -430,7 +430,7 @@ hash = "e3aa3a11e5d15c0d489070b1eb8222443da03e4a70f1c0ed057b01f5b5078aba"
 
 [[files]]
 file = "config/drippyloadingscreen/early_loading_startup_profile.properties"
-hash = "71694c21af231c5f74bf257864ec461b707a46be8337f16c5c9bf7c2608b0f01"
+hash = "3cca9d401f3da7877e126a96b29422788b6f9bc28e9a731f5d88c47b057e8480"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -5865,6 +5865,10 @@ file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/entit
 hash = "06a6b8cbacbcb0ed09a1f4417dbc249769870221c47ccbc69406a4a245f8620e"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/entities/creeper.json"
+hash = "d5f7b83a4414da7451ba014044623256b4b86d8d201ce19d8f524a808863192f"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/entities/donkey.json"
 hash = "c2c8ac92fce29f1dd4ce45ec9f8baa3314144d233ca7b835957c7106fbe1061a"
 
@@ -8738,7 +8742,7 @@ hash = "2af4a561a49a4cb276a8e1d3b8af51c18c8aff8bf1e2eed2e0fdf53284a47240"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/reliable_requiem/tags/item/retained_on_death.json"
-hash = "34c4c12e7fb7638316f1aed083f0366e798b87deaca240647ac42e6e1393787c"
+hash = "61af2d4636b7d612d6ca70dcfd9012ce2cd7c29c642e9ce3db2fa02f4f323ae5"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/sage_brush/data_maps/entity_type/brush_resources.json"
@@ -23837,6 +23841,10 @@ file = "config/reliable_advancements_edits/data/spicedcider/advancement/spiced_c
 hash = "49b49096cd31f0164fa77e5734a2d262ab952620261089026acfc069cc75fd6d"
 
 [[files]]
+file = "config/reliable_advancements_edits/data/spicedcider/advancement/spiced_cider/musket.json"
+hash = "6e88a7d169f387a31c1fe19f8c8360922aead90a5ca32895afff6c2755e869ca"
+
+[[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/spiced_cider/pearl.json"
 hash = "233c27c50d9a15f515ed52d5efa625f43df6cdc3ae3a7b77abcf6de6b37ecefd"
 
@@ -23922,7 +23930,7 @@ hash = "400f5879985ffb784f88fdf883faa9178142e85c28c1dddf9a0fc1ec37deb3e2"
 
 [[files]]
 file = "config/reliable_advancements_edits/tabs.json"
-hash = "9027135654dc368a763bcaf91658743cef98342bc62c6ca59cef0351edfbfb2d"
+hash = "2f46ef445089f4ad7726edac046c25f84ca63ae44627963feceddf5735dc7ca9"
 
 [[files]]
 file = "config/reliable_advancements_layout.json"
@@ -23982,7 +23990,7 @@ hash = "056ce7f55473ecb4b012ee30ecd51a1cb210743d8b83e9a858f3a4bb09c6019e"
 
 [[files]]
 file = "config/reliable_recipes/duplicates.json"
-hash = "37f61b604e97b43d294c913cf1a0dd4a2a75a415eeec7a60aa051cb8e00e76ea"
+hash = "e561e47dcafe94f091000585f692ad0bdc7eef7c73d7890abe10019ce48873d1"
 
 [[files]]
 file = "config/reliable_recipes/dyes.json"
@@ -25061,6 +25069,10 @@ file = "config/remi/stack_groups/moulds.json"
 hash = "0fd8b543b5d5c0ceb400972c2b0118147e8d47fcc1a85a2c7f698f5222d7f270"
 
 [[files]]
+file = "config/remi/stack_groups/musket_ammo.json"
+hash = "fbd2f8a0842b0f029b0eeb3a754a3a42be80a47fbf1e0367b9a02049cf0fe75f"
+
+[[files]]
 file = "config/remi/stack_groups/nirvana_burlap.json"
 hash = "1986140adb0c1abb5af52baa867b969d2cf1d56925e78ca2dd82451624d9366b"
 
@@ -25123,6 +25135,10 @@ hash = "c94ba1bbee376bd408403d783536635723d5997cbd793f432da76a6a1f240324"
 [[files]]
 file = "config/remi/stack_groups/redomesticate_pet_beds.json"
 hash = "241d71850ab3d435ca5d8c39c7eaf2114cf36a207394352aa441ae91ec213f49"
+
+[[files]]
+file = "config/remi/stack_groups/roe.json"
+hash = "89d334ce1a208e1a6a01f53c4ebb12fde260b6592a7a8a82b8634d3675c2add9"
 
 [[files]]
 file = "config/remi/stack_groups/shipping_containers.json"
@@ -25686,7 +25702,7 @@ hash = "20054029e0014a38add4a1f49f3709dab64de66cb5457277a774407952e66d88"
 
 [[files]]
 file = "config/spicedcider-client.toml"
-hash = "9b7e1b79c56a4fa6176fd4d2178c36a7cef67e73440ce3f1c60c6aaa38918e65"
+hash = "393214ee6838e1f5c6c42338fad68410b7db3350d4157feeec1e95db8d7c308f"
 
 [[files]]
 file = "config/spicedcider-common.toml"
@@ -25714,7 +25730,7 @@ hash = "81246fa3dd02f8202937a67226a48a6b64fc68c003637a533a400cb6ada7df33"
 
 [[files]]
 file = "config/stacksizetweaks.json5"
-hash = "7c3d6da3f502ddba8d665661dc7302c20e44cba8b58b40f5ed5816188f4fce87"
+hash = "15441bf71304335bb9c4a1b872a8b9219d8b7f36a12a810d611e16ba3ea6e824"
 
 [[files]]
 file = "config/stoneworks-common.toml"
@@ -27221,7 +27237,7 @@ metafile = true
 
 [[files]]
 file = "mods/spicedcider-5.2.1-dev.jar"
-hash = "ebb1b3fdaad35c855bc1a12c3ed84bfcd58721541dc7363554b6014a7145e7da"
+hash = "3d033649dd86a3fe0fe025d6690e57d101d594e4a718320e70a4377344bd8202"
 
 [[files]]
 file = "mods/spyglass-improvements.pw.toml"
@@ -36763,7 +36779,7 @@ hash = "9e752a61f4230bb97c6b1e0f82a13cba4538f7a000e913cf3c704bc734cedeba"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/nomansland/lang/en_us.json"
-hash = "39ab63f8465854e9299017b670fb558912af93223bfb3940ab1b424974cfbf91"
+hash = "6a0b9d984f32abdf454aaafa33ba6770871c43eab189c90c4ec4676d48cd18bc"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/nomansland/models/block/building/wooden_scaffolding_stable.json"
@@ -39175,7 +39191,7 @@ hash = "71341002dcc43dd8e4b8ac10e4ad84c6901b3b134037379ded7e18200558064a"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/lang/en_us.json"
-hash = "6ed6311e6db5ce32fdd37b3540f8d21c9616a593f754722c816add6cb344dc6a"
+hash = "b195c1db7650841ec10a573a795a45d6c3d3bc5b81c20e459004991c5d2db417"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/leaf_tints.json"
@@ -44851,7 +44867,7 @@ hash = "3100d2ead42b4460bb19c71fe02b688e2bc6b5577dcad13b503b820bc2698edd"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/supplementaries/lang/en_us.json"
-hash = "23f85c08af4d7c2428f3daddd883812d27d7c646d6454eaba017c47955100365"
+hash = "62e671c502bb173e9633bfdb2fd803b7d9f9899e250a2664efb90644901bb5cf"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/supplementaries/models/block/jar.json"

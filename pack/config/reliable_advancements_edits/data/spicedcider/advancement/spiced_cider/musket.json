@@ -1,0 +1,32 @@
+{
+  "parent": "spicedcider:spiced_cider/steel",
+  "display": {
+    "icon": {
+      "id": "spicedcider:musket"
+    },
+    "title": {
+      "text": "Lock, Stock and Barrel"
+    },
+    "description": {
+      "text": "Forge a Musket"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_musket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spicedcider:musket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_musket"
+    ]
+  ]
+}

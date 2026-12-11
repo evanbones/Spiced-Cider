@@ -1211,6 +1211,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue firstLaunchScreen;
         public final ModConfigSpec.BooleanValue anvilHideNameField;
         public final ModConfigSpec.BooleanValue bedScreenTips;
+        public final ModConfigSpec.BooleanValue plainChatFormat;
         public final ModConfigSpec.BooleanValue moveRecipeBookButton;
         public final ModConfigSpec.BooleanValue inventoryModelRotation;
         public final ModConfigSpec.BooleanValue invertInventoryModelRotation;
@@ -1481,6 +1482,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("bedScreenTips"))
                     .translation("option.spicedcider.bedScreenTips")
                     .define("bedScreenTips", false);
+
+            plainChatFormat = builder
+                    .comment(tooltip("plainChatFormat"))
+                    .translation("option.spicedcider.plainChatFormat")
+                    .define("plainChatFormat", false);
 
             moveRecipeBookButton = builder
                     .comment(tooltip("moveRecipeBookButton"))

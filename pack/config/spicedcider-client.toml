@@ -21,6 +21,8 @@
 	anvilHideNameField = true
 	#While sleeping, the chat box is replaced by gameplay tips.
 	bedScreenTips = true
+	#Shows chat messages as "Name: message" with a grey message, instead of "<Name> message".
+	plainChatFormat = true
 	#Moves the recipe book button in the inventory screen to the right, beside the crafting grid.
 	moveRecipeBookButton = true
 	#Click and drag your player model in the inventory to turn it around.

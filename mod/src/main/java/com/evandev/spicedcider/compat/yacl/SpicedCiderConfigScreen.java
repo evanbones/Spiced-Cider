@@ -164,6 +164,7 @@ public class SpicedCiderConfigScreen {
                         .option(toggle("firstLaunchScreen", client.firstLaunchScreen))
                         .option(toggle("anvilHideNameField", client.anvilHideNameField))
                         .option(toggle("bedScreenTips", client.bedScreenTips))
+                        .option(toggle("plainChatFormat", client.plainChatFormat))
                         .option(toggle("moveRecipeBookButton", client.moveRecipeBookButton))
                         .option(toggle("inventoryModelRotation", client.inventoryModelRotation))
                         .option(toggle("invertInventoryModelRotation", client.invertInventoryModelRotation))
