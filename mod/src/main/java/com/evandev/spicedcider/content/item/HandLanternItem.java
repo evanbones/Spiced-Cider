@@ -7,6 +7,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -25,6 +26,14 @@ public class HandLanternItem extends Item {
 
     public static boolean holdsLit(Entity entity) {
         return entity instanceof LivingEntity living && (isLit(living.getMainHandItem()) || isLit(living.getOffhandItem()));
+    }
+
+    public static boolean wearsLit(Entity entity) {
+        return entity instanceof LivingEntity living && MiningHelmetItem.isLit(living.getItemBySlot(EquipmentSlot.HEAD));
+    }
+
+    public static boolean castsLight(Entity entity) {
+        return holdsLit(entity) || wearsLit(entity);
     }
 
     @Override

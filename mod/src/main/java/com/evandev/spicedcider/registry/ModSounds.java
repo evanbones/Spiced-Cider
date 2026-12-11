@@ -15,6 +15,12 @@ public class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> HAND_LANTERN_TOGGLE = SOUNDS.register("item.hand_lantern.toggle",
             () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "item.hand_lantern.toggle")));
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> PAN_SIFT = SOUNDS.register("item.pan.sift",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "item.pan.sift")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> PANNING_SPOT_SHIMMER = SOUNDS.register("entity.panning_spot.shimmer",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "entity.panning_spot.shimmer")));
+
     public static final DeferredHolder<SoundEvent, SoundEvent> ITEM_VAULT_OPEN = SOUNDS.register("block.item_vault.open",
             () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "block.item_vault.open")));
 

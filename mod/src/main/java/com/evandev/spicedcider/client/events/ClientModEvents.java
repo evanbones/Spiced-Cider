@@ -1,6 +1,8 @@
 package com.evandev.spicedcider.client.events;
 
+import com.evandev.spicedcider.client.panning.PanningClient;
 import com.evandev.spicedcider.content.item.HandLanternItem;
+import com.evandev.spicedcider.content.item.MiningHelmetItem;
 import com.evandev.spicedcider.client.crudebow.CrudeBowClient;
 import com.evandev.spicedcider.client.renderer.TanningRackRenderer;
 import com.evandev.spicedcider.client.renderer.CastingRenderers;
@@ -128,6 +130,7 @@ public class ClientModEvents {
         event.registerEntityRenderer(ModEntityTypes.COBWEB_PROJECTILE.get(), CobwebProjectileRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.BALLOON.get(), BalloonRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.LEAD_WEIGHT.get(), net.minecraft.client.renderer.entity.FallingBlockRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.PANNING_SPOT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.METEOR.get(), com.evandev.spicedcider.client.meteor.MeteorRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.MUSKET_BALL.get(), com.evandev.spicedcider.client.musket.MusketBallRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.SPUTTER.get(), SputterRenderer::new);
@@ -191,6 +194,7 @@ public class ClientModEvents {
 
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+        event.registerItem(PanningClient.EXTENSIONS, ModItems.COPPER_PAN.get());
         event.registerBlock(new com.evandev.spicedcider.client.block.DryingRackClientExtensions(), ModBlocks.TANNING_RACK.get());
         event.registerItem(com.evandev.spicedcider.client.musket.MusketClient.EXTENSIONS, ModItems.MUSKET.get());
         IClientItemExtensions mischiefArmorExtensions = new IClientItemExtensions() {
@@ -373,6 +377,10 @@ public class ClientModEvents {
             com.evandev.spicedcider.client.musket.MusketClient.registerItemProperties();
             ItemProperties.register(ModItems.HAND_LANTERN.get(), ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "lit"),
                     (stack, level, entity, seed) -> HandLanternItem.isLit(stack) ? 1.0F : 0.0F);
+            ItemProperties.register(ModItems.MINING_HELMET.get(), ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "lit"),
+                    (stack, level, entity, seed) -> MiningHelmetItem.isLit(stack) ? 1.0F : 0.0F);
+            ItemProperties.register(ModItems.COPPER_PAN.get(), ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "panning"),
+                    (stack, level, entity, seed) -> entity != null && PanningClient.isPanning(entity, stack) ? 1.0F : 0.0F);
             if (ModItems.ADAMANTITE_FISHING_ROD != null) {
                 ItemProperties.register(ModItems.ADAMANTITE_FISHING_ROD.get(), ResourceLocation.withDefaultNamespace("cast"), (stack, level, entity, seed) -> {
                     if (!(entity instanceof Player player) || player.fishing == null) return 0.0F;

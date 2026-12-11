@@ -8,6 +8,7 @@ import com.evandev.spicedcider.entities.dungeonsmobs.Wildfire;
 import com.evandev.spicedcider.entities.dungeonsmobs.Wraith;
 import com.evandev.spicedcider.entities.dungeonsmobs.WraithFireball;
 import com.evandev.spicedcider.entities.leadweight.LeadWeightEntity;
+import com.evandev.spicedcider.entities.panning.PanningSpot;
 import com.evandev.spicedcider.entities.lumberjackgolem.LumberjackGolem;
 import com.evandev.spicedcider.entities.projectiles.GrapplingHookEntity;
 import com.evandev.spicedcider.entities.sputter.SputterEntity;
@@ -163,6 +164,15 @@ public class ModEntityTypes {
 
         return entityType;
     }
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PanningSpot>> PANNING_SPOT = registerEntityWithoutEgg("panning_spot", () ->
+            EntityType.Builder.<PanningSpot>of(PanningSpot::new, MobCategory.MISC)
+                    .sized(1.0F, 0.1F)
+                    .clientTrackingRange(4)
+                    .updateInterval(20)
+                    .fireImmune()
+                    .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "panning_spot").toString())
+    );
 
     private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> registerEntityWithoutEgg(String key, Supplier<EntityType<T>> sup) {
         return ENTITY_TYPES.register(key, sup);

@@ -2,6 +2,7 @@ package com.evandev.spicedcider.content.handler;
 
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.content.item.HandLanternItem;
+import com.evandev.spicedcider.content.item.MiningHelmetItem;
 import com.evandev.spicedcider.registry.ModDataComponents;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -15,7 +16,7 @@ public class HandLanternEvents {
     public static void onItemJoin(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof ItemEntity item)) return;
         ItemStack stack = item.getItem();
-        if (HandLanternItem.isLit(stack)) {
+        if (HandLanternItem.isLit(stack) || MiningHelmetItem.isLit(stack)) {
             ItemStack unlit = stack.copy();
             unlit.set(ModDataComponents.LIT.get(), false);
             item.setItem(unlit);

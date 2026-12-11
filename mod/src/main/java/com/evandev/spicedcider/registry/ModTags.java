@@ -68,6 +68,7 @@ public class ModTags {
         public static final TagKey<Block> OFFGRID_OVERLAYS = tag("offgrid", "can_overlay");
         public static final TagKey<Block> OFFGRID_LAYERS = tag("offgrid", "layers");
         public static final TagKey<Block> TAP_SUPPORTS = tag("tap_supports");
+        public static final TagKey<Block> PANNING_SPOT_FLOOR = tag("panning_spot_floor");
         public static final TagKey<Block> CAUSES_PERIODIC_GEYSERS = tag("causes_periodic_geysers");
         public static final TagKey<Block> CAUSES_CONTINUOUS_GEYSERS = tag("causes_continuous_geysers");
         public static final TagKey<Block> SHAPE_DISTINCT_OVERLAYS = tag("shape_distinct_overlays");

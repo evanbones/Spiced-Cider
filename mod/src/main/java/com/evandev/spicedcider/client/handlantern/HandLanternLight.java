@@ -16,6 +16,8 @@ import net.minecraft.world.phys.Vec3;
 public class HandLanternLight implements DynamicLightBehavior {
     private static final double HAND_SIDE = 0.3;
     private static final double HAND_DROP = 0.25;
+    private static final double LAMP_RISE = 0.25;
+    private static final double LAMP_FORWARD = 0.3;
     private static final double[] RINGS = {0.2, 0.4, 0.6, 0.8, 0.95};
     private static final int[] RING_RAYS = {6, 10, 14, 18, 24};
     private static final int HOLD_TICKS = 6;
@@ -91,11 +93,18 @@ public class HandLanternLight implements DynamicLightBehavior {
 
     private void fill(double[] out, Vec3 eye, float pitch, float yaw) {
         Vec3 forward = Vec3.directionFromRotation(pitch, yaw);
-        Vec3 side = Vec3.directionFromRotation(0.0F, yaw + 90.0F);
-        double hand = HAND_SIDE * this.handSign();
-        out[0] = eye.x + side.x * hand;
-        out[1] = eye.y - HAND_DROP;
-        out[2] = eye.z + side.z * hand;
+        if (HandLanternItem.holdsLit(this.entity)) {
+            Vec3 side = Vec3.directionFromRotation(0.0F, yaw + 90.0F);
+            double hand = HAND_SIDE * this.handSign();
+            out[0] = eye.x + side.x * hand;
+            out[1] = eye.y - HAND_DROP;
+            out[2] = eye.z + side.z * hand;
+        } else {
+            Vec3 ahead = Vec3.directionFromRotation(0.0F, yaw);
+            out[0] = eye.x + ahead.x * LAMP_FORWARD;
+            out[1] = eye.y + LAMP_RISE;
+            out[2] = eye.z + ahead.z * LAMP_FORWARD;
+        }
         out[3] = forward.x;
         out[4] = forward.y;
         out[5] = forward.z;
@@ -128,7 +137,7 @@ public class HandLanternLight implements DynamicLightBehavior {
 
     public void tint(float partialTick) {
         if (this.length < 0.0) return;
-        if (!HandLanternItem.holdsLit(this.entity)) {
+        if (!HandLanternItem.castsLight(this.entity)) {
             this.untint();
             return;
         }

@@ -1,6 +1,9 @@
 package com.evandev.spicedcider.mixin.tide;
 
 import com.evandev.spicedcider.compat.tide.TideHookEffects;
+import com.li64.tide.data.TideFishingManager;
+import com.li64.tide.data.fishing.CatchResult;
+import com.li64.tide.data.fishing.FishingContext;
 import com.li64.tide.data.rods.BaitContents;
 import com.li64.tide.registries.entities.misc.fishing.TideFishingHook;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -65,5 +68,14 @@ public class TideFishingHookMixin {
             key = ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("tide", "gameplay/fishing/junk_lava"));
         }
         return original.call(key, server);
+    }
+
+    @WrapOperation(method = "selectCatch", at = @At(value = "INVOKE", target = "Lcom/li64/tide/data/TideFishingManager;selectCatch(Lcom/li64/tide/data/fishing/FishingContext;)Lcom/li64/tide/data/fishing/CatchResult;"))
+    private CatchResult spicedcider$rerollEmptyCatch(TideFishingManager manager, FishingContext context, Operation<CatchResult> original) {
+        CatchResult result = original.call(manager, context);
+        for (int i = 0; i < 8 && result.isEmpty(); i++) {
+            result = original.call(manager, context);
+        }
+        return result;
     }
 }

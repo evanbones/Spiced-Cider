@@ -15,6 +15,8 @@
 - Waxed Citrine Stairs, Slab and Wall with Infernal Expansion.
 - Map markers for crypts, dungeons, bunkers, shrines, ruins, conduit ruins, underground houses, monuments, menhirs,
   wells, bell sanctuaries, cabins, igloos and nether towers.
+- Panning: glimmering spots in shallow water can be sifted with a Copper Pan, toggled by `panning`.
+- Mining Helmet: a steel helmet whose lantern casts the Hand Lantern's beam while worn.
 
 ### Changed
 
@@ -43,6 +45,8 @@
 - Feature placement order changing between launches.
 - LoD chunks no longer stop sending to a player when an acknowledgement is missed.
 - The structure loot stalling the game just after joining.
+- Tide fishing falling back to junk when the chosen catch rolled nothing.
+- Musket inventory icon rendering darker than other items.
 
 ### Removed
 
