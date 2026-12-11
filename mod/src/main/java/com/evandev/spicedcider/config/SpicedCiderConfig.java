@@ -171,8 +171,8 @@ public class SpicedCiderConfig {
                 "pocketJukebox",
                 "grapplingHooks",
                 "strawGolems",
+                "lumberjackGolems",
                 "sputters",
-                "sporals",
                 "wraiths",
                 "wildfires",
                 "leafSticks",
@@ -199,7 +199,7 @@ public class SpicedCiderConfig {
                 "persistentWildCats",
                 "mobsKeepSpawnedGear");
 
-        public static final Set<String> FEATURES_OFF_BY_DEFAULT = Set.of("oreStoneDrops", "sporals", "wraiths", "wildfires", "autoSmelting", "stuckArrows", "bottleCraftingRemainder", "persistentWildCats", "mobsKeepSpawnedGear");
+        public static final Set<String> FEATURES_OFF_BY_DEFAULT = Set.of("oreStoneDrops", "wraiths", "wildfires", "autoSmelting", "stuckArrows", "bottleCraftingRemainder", "persistentWildCats", "mobsKeepSpawnedGear");
 
         public final ModConfigSpec.BooleanValue oldWisteriaTrees;
         public final ModConfigSpec.BooleanValue slimeTimeDisableItemMerging;
@@ -229,6 +229,8 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue mealIngredientsKeepHealth;
         public final ModConfigSpec.IntValue nourishmentDurationPercent;
         public final ModConfigSpec.BooleanValue quarkStoolSeats;
+        public final ModConfigSpec.BooleanValue forgottenMuskets;
+        public final ModConfigSpec.ConfigValue<String> forgottenSword;
         public final ModConfigSpec.IntValue forgeMinimumCookTime;
         public final ModConfigSpec.BooleanValue blockBoxSeatMobs;
         public final ModConfigSpec.BooleanValue jugShapedJars;
@@ -500,6 +502,16 @@ public class SpicedCiderConfig {
                     .comment(tooltip("quarkStoolSeats"))
                     .translation("option.spicedcider.quarkStoolSeats")
                     .define("quarkStoolSeats", false);
+
+            forgottenMuskets = builder
+                    .comment(tooltip("forgottenMuskets"))
+                    .translation("option.spicedcider.forgottenMuskets")
+                    .define("forgottenMuskets", false);
+
+            forgottenSword = builder
+                    .comment(tooltip("forgottenSword"))
+                    .translation("option.spicedcider.forgottenSword")
+                    .define("forgottenSword", "");
 
             blockBoxSeatMobs = builder
                     .comment(tooltip("blockBoxSeatMobs"))

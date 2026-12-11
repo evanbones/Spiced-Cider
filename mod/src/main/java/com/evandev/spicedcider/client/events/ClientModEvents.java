@@ -22,13 +22,11 @@ import com.evandev.spicedcider.client.resource.BrokenTextureReloadListener;
 import com.evandev.spicedcider.client.music.PocketJukeboxClient;
 import com.evandev.spicedcider.client.renderer.PocketJukeboxTooltipRenderer;
 import com.evandev.spicedcider.client.renderer.balloon.BalloonRenderer;
-import com.evandev.spicedcider.client.models.sporal.SporalModel;
 import com.evandev.spicedcider.compat.picturemode.PictureModeClouds;
 import com.evandev.spicedcider.compat.vanillabackport.GraveWaypointProvider;
 import com.evandev.spicedcider.client.models.sputter.SputterArrowfulModel;
 import com.evandev.spicedcider.client.models.sputter.SputterModel;
 import com.evandev.spicedcider.client.models.strawgolem.StrawGolemModel;
-import com.evandev.spicedcider.client.renderer.sporal.SporalRenderer;
 import com.evandev.spicedcider.client.renderer.sputter.SputterRenderer;
 import com.evandev.spicedcider.client.renderer.strawgolem.StrawGolemRenderer;
 import com.evandev.spicedcider.content.block.FruitLogBlock;
@@ -133,8 +131,8 @@ public class ClientModEvents {
         event.registerEntityRenderer(ModEntityTypes.METEOR.get(), com.evandev.spicedcider.client.meteor.MeteorRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.MUSKET_BALL.get(), com.evandev.spicedcider.client.musket.MusketBallRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.SPUTTER.get(), SputterRenderer::new);
-        event.registerEntityRenderer(ModEntityTypes.SPORAL.get(), SporalRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.STRAW_GOLEM.get(), StrawGolemRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.LUMBERJACK_GOLEM.get(), com.evandev.spicedcider.client.renderer.lumberjackgolem.LumberjackGolemRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.PATHFINDER.get(), com.evandev.spicedcider.client.renderer.pathfinder.PathfinderRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.WRAITH.get(), com.evandev.spicedcider.client.renderer.dungeonsmobs.WraithRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.WRAITH_FIREBALL.get(), com.evandev.spicedcider.client.renderer.dungeonsmobs.WraithFireballRenderers::create);
@@ -166,7 +164,6 @@ public class ClientModEvents {
         event.registerLayerDefinition(ModModelLayers.COBWEB_PROJECTILE, CobwebProjectileModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.BALLOON, BalloonRenderer::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.SPUTTER, SputterModel::createBodyLayer);
-        event.registerLayerDefinition(ModModelLayers.SPORAL, SporalModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.SPUTTER_ARROWFUL, SputterArrowfulModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.STRAW_GOLEM, StrawGolemModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.PATHFINDER, com.evandev.spicedcider.client.models.pathfinder.PathfinderModel::createBodyLayer);
@@ -310,6 +307,7 @@ public class ClientModEvents {
         event.registerReloadListener(SpicedCider.RANDOM_NAME_GENERATOR);
         event.registerReloadListener(new BrokenTextureReloadListener());
         event.registerReloadListener((ResourceManagerReloadListener) resourceManager -> CopperPatina.clearCache());
+        event.registerReloadListener((ResourceManagerReloadListener) resourceManager -> com.evandev.spicedcider.client.renderer.lumberjackgolem.LogSprites.clear());
         CloudCoverClient.registerReloadListener(event);
         NetherHeatHaze.registerReloadListener(event);
         PaleGardenPost.registerReloadListener(event);
@@ -375,8 +373,6 @@ public class ClientModEvents {
             com.evandev.spicedcider.client.musket.MusketClient.registerItemProperties();
             ItemProperties.register(ModItems.HAND_LANTERN.get(), ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "lit"),
                     (stack, level, entity, seed) -> HandLanternItem.isLit(stack) ? 1.0F : 0.0F);
-            ModTierItems.JAVELINS.forEach(item -> ItemProperties.register(item.get(), ResourceLocation.fromNamespaceAndPath("modestmining", "throwing"),
-                    (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F));
             if (ModItems.ADAMANTITE_FISHING_ROD != null) {
                 ItemProperties.register(ModItems.ADAMANTITE_FISHING_ROD.get(), ResourceLocation.withDefaultNamespace("cast"), (stack, level, entity, seed) -> {
                     if (!(entity instanceof Player player) || player.fishing == null) return 0.0F;

@@ -39,6 +39,10 @@
 	sittingStaminaRegen = true
 	#Mobs can sit on Quark stools like Create seats. Walk or lead them onto one. Requires Quark and Create.
 	quarkStoolSeats = true
+	#Quark's Forgotten spawn with a Musket instead of a bow. Their shots blind, like their arrows did. Requires Quark.
+	forgottenMuskets = true
+	#Item id of the sword Quark's Forgotten keep sheathed. Leave empty for an Iron Sword. Requires Quark.
+	forgottenSword = "modestmining:bronze_sword"
 	#Mobs that walk onto a Block Box seat sit in it, and using a seat while holding a mob on a lead sits it down. Using the seat again stands it back up.
 	blockBoxSeatMobs = true
 	#Buckets, bottles and other fluid containers can fill and empty Create Fluid Tanks in Survival, like Basins.
@@ -117,10 +121,10 @@
 	grapplingHooks = true
 	#Straw Golems can be built from a hay bale and a carved pumpkin.
 	strawGolems = true
+	#Lumberjack Golems can be built from a log and a carved pumpkin.
+	lumberjackGolems = true
 	#Sputters can be built from a barrel and a carved pumpkin.
 	sputters = true
-	#Sporals spawn in lush caves, swamps and jungles, where they follow other monsters and give them speed and strength.
-	sporals = true
 	#Wraiths haunt Soul Sand Valleys, teleporting around and hurling soul fireballs.
 	wraiths = true
 	#Wildfires guard Nether fortresses: shielded blaze lords that shoot fireballs, slam the ground and summon blazes.
@@ -167,6 +171,8 @@
 	bananaTrees = true
 	#With Upgrade Aquatic, a few bare dead trees with jutting branches stand in deserts. Needs a world restart and only affects new chunks.
 	deadTrees = true
+	#Sporals spawn in lush caves, swamps and jungles, where they follow other monsters and give them speed and strength.
+	sporals = false
 
 	[features.gameplay]
 		#Beds don't explode outside the Overworld. They show a message and wake nearby villagers instead.

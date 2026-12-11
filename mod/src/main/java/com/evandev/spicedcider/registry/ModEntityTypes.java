@@ -8,8 +8,8 @@ import com.evandev.spicedcider.entities.dungeonsmobs.Wildfire;
 import com.evandev.spicedcider.entities.dungeonsmobs.Wraith;
 import com.evandev.spicedcider.entities.dungeonsmobs.WraithFireball;
 import com.evandev.spicedcider.entities.leadweight.LeadWeightEntity;
+import com.evandev.spicedcider.entities.lumberjackgolem.LumberjackGolem;
 import com.evandev.spicedcider.entities.projectiles.GrapplingHookEntity;
-import com.evandev.spicedcider.entities.sporal.Sporal;
 import com.evandev.spicedcider.entities.sputter.SputterEntity;
 import com.evandev.spicedcider.entities.strawgolem.StrawGolem;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -83,6 +83,15 @@ public class ModEntityTypes {
             0xC9A93A, 0xA4512B
     );
 
+    public static final DeferredHolder<EntityType<?>, EntityType<LumberjackGolem>> LUMBERJACK_GOLEM = registerEntity("lumberjack_golem", () ->
+            EntityType.Builder.<LumberjackGolem>of(LumberjackGolem::new, MobCategory.MISC)
+                    .sized(0.85F, 1.5F)
+                    .eyeHeight(1.2F)
+                    .clientTrackingRange(8)
+                    .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "lumberjack_golem").toString()),
+            0x6B5231, 0xB8945F
+    );
+
     public static final DeferredHolder<EntityType<?>, EntityType<com.evandev.spicedcider.content.item.musket.MusketBallEntity>> MUSKET_BALL = registerEntityWithoutEgg("musket_ball", () ->
             EntityType.Builder.<com.evandev.spicedcider.content.item.musket.MusketBallEntity>of(com.evandev.spicedcider.content.item.musket.MusketBallEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F)
@@ -107,15 +116,6 @@ public class ModEntityTypes {
                     .clientTrackingRange(10)
                     .updateInterval(20)
                     .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "lead_weight").toString())
-    );
-
-    public static final DeferredHolder<EntityType<?>, EntityType<Sporal>> SPORAL = registerEntity("sporal", () ->
-            EntityType.Builder.<Sporal>of(Sporal::new, MobCategory.MONSTER)
-                    .sized(0.6F, 2.6F)
-                    .eyeHeight(2.35F)
-                    .clientTrackingRange(8)
-                    .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "sporal").toString()),
-            0x596235, 0xB95878
     );
 
     public static final DeferredHolder<EntityType<?>, EntityType<Wraith>> WRAITH = registerEntity("wraith", () ->

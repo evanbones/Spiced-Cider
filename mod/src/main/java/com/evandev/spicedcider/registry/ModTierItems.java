@@ -2,7 +2,6 @@ package com.evandev.spicedcider.registry;
 
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.compat.farmersdelight.FarmersDelightCompat;
-import com.evandev.spicedcider.compat.modestmining.ModestMiningCompat;
 import com.evandev.spicedcider.compat.vanillabackport.VanillaBackportCompat;
 import com.evandev.spicedcider.content.item.MetalShieldItem;
 import net.minecraft.core.Holder;
@@ -23,12 +22,9 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
-import java.util.stream.Stream;
 
 public class ModTierItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SpicedCider.MOD_ID);
@@ -73,14 +69,6 @@ public class ModTierItems {
             () -> VanillaBackportCompat.createLance(VALKYRIUM,
                     ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "valkyrium_lance_reach"), new Item.Properties()));
 
-    @Nullable
-    public static final DeferredItem<Item> COPPER_JAVELIN = javelin("copper_javelin", COPPER, -2.9F, "modestmining", new Item.Properties());
-    @Nullable
-    public static final DeferredItem<Item> ROSE_GOLD_JAVELIN = javelin("rose_gold_javelin", ROSE_GOLD, -2.8F, "oooh_pinky", new Item.Properties());
-    @Nullable
-    public static final DeferredItem<Item> SILVER_JAVELIN = javelin("silver_javelin", SILVER, -2.8F, "caverns_and_chasms", new Item.Properties());
-    @Nullable
-    public static final DeferredItem<Item> NECROMIUM_JAVELIN = javelin("necromium_javelin", NECROMIUM, -2.7F, "caverns_and_chasms", new Item.Properties().fireResistant());
 
     public static final DeferredItem<Item> BRONZE_HORSE_ARMOR = petArmor("bronze_horse_armor", BRONZE_PET_ARMOR, 240);
     public static final DeferredItem<Item> ROSE_GOLD_HORSE_ARMOR = petArmor("rose_gold_horse_armor", ROSE_GOLD_PET_ARMOR, 336);
@@ -101,9 +89,6 @@ public class ModTierItems {
     public static final List<DeferredItem<Item>> COMBAT = List.of(STEEL_SHIELD, VALKYRIUM_LANCE, BRONZE_HORSE_ARMOR,
             ROSE_GOLD_HORSE_ARMOR, PRISMARITE_HORSE_ARMOR, VALKYRIUM_HORSE_ARMOR, ADAMANTITE_HORSE_ARMOR);
 
-    public static final List<DeferredItem<Item>> JAVELINS = Stream.of(COPPER_JAVELIN, ROSE_GOLD_JAVELIN, SILVER_JAVELIN,
-            NECROMIUM_JAVELIN).filter(Objects::nonNull).toList();
-
     public static void register(IEventBus modEventBus) {
         ARMOR_MATERIALS.register(modEventBus);
         ITEMS.register(modEventBus);
@@ -121,20 +106,12 @@ public class ModTierItems {
             COMBAT.stream()
                     .filter(item -> !REQUIRED_MODS.containsKey(item) || ModList.get().isLoaded(REQUIRED_MODS.get(item)))
                     .forEach(item -> event.accept(item.get(), vis));
-            JAVELINS.forEach(item -> event.accept(item.get(), vis));
         }
     }
 
     private static DeferredItem<Item> hammer(String name, Tier tier, float damage, float speed) {
         return ITEMS.register(name, () -> new DiggerItem(tier, BlockTags.MINEABLE_WITH_PICKAXE,
                 new Item.Properties().attributes(DiggerItem.createAttributes(tier, damage, speed))));
-    }
-
-    @Nullable
-    private static DeferredItem<Item> javelin(String name, Tier tier, float speed, String metalMod, Item.Properties properties) {
-        return ModList.get().isLoaded("modestmining") && ModList.get().isLoaded(metalMod)
-                ? ITEMS.register(name, () -> ModestMiningCompat.createJavelin(tier, 2.0F, speed, 1.5F, properties))
-                : null;
     }
 
     private static DeferredHolder<ArmorMaterial, ArmorMaterial> petArmorMaterial(String name, int defense, float toughness, float knockbackResistance, Holder<SoundEvent> sound, TagKey<Item> repair) {

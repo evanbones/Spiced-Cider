@@ -43,9 +43,9 @@ import com.evandev.spicedcider.networking.LedgeClimbPayload;
 import com.evandev.spicedcider.compat.everycompat.ChestCapabilities;
 import com.evandev.spicedcider.content.item.BalloonItem;
 import com.evandev.spicedcider.content.handler.SpawnControlEvents;
-import com.evandev.spicedcider.content.handler.SporalEvents;
 import com.evandev.spicedcider.content.handler.DungeonsMobsEvents;
 import com.evandev.spicedcider.content.handler.SputterEvents;
+import com.evandev.spicedcider.content.handler.LumberjackGolemEvents;
 import com.evandev.spicedcider.content.handler.StrawGolemEvents;
 import com.evandev.spicedcider.namingunconvention.RandomNameGenerator;
 import com.evandev.spicedcider.networking.BasinStirPayload;
@@ -212,9 +212,6 @@ public class SpicedCider {
         modEventBus.addListener(SpicedCider::addSignBlocks);
         modEventBus.addListener(SpicedCider::commonSetup);
         modEventBus.addListener(SpawnControlEvents::registerSpawnPlacements);
-        modEventBus.addListener(SporalEvents::registerAttributes);
-        modEventBus.addListener(SporalEvents::registerSpawnPlacements);
-        modEventBus.addListener(SporalEvents::addToCreativeTab);
         modEventBus.addListener(DungeonsMobsEvents::registerAttributes);
         modEventBus.addListener(DungeonsMobsEvents::registerSpawnPlacements);
         modEventBus.addListener(DungeonsMobsEvents::addToCreativeTab);
@@ -222,6 +219,8 @@ public class SpicedCider {
         modEventBus.addListener(SputterEvents::addToCreativeTab);
         modEventBus.addListener(StrawGolemEvents::registerAttributes);
         modEventBus.addListener(StrawGolemEvents::addToCreativeTab);
+        modEventBus.addListener(LumberjackGolemEvents::registerAttributes);
+        modEventBus.addListener(LumberjackGolemEvents::addToCreativeTab);
         NeoForge.EVENT_BUS.addListener(this::onTagsUpdated);
 
         LogReconfiguration.run();
