@@ -3,7 +3,6 @@ package com.evandev.spicedcider.compat.create;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.content.vault.VaultMenu;
 import com.evandev.spicedcider.registry.ModSounds;
-import com.simibubi.create.content.logistics.vault.ItemVaultBlock;
 import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -36,9 +35,8 @@ public class VaultInterface {
         Player player = event.getEntity();
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
-        if (!(level.getBlockState(pos).getBlock() instanceof ItemVaultBlock)) return;
-        if (player.isSecondaryUseActive() || blocksOpening(player.getMainHandItem())) return;
         if (!(level.getBlockEntity(pos) instanceof ItemVaultBlockEntity vault)) return;
+        if (player.isSecondaryUseActive() || blocksOpening(player.getMainHandItem())) return;
         ItemVaultBlockEntity controller = vault.getControllerBE();
         if (controller == null) return;
         event.setCanceled(true);
@@ -49,7 +47,7 @@ public class VaultInterface {
     }
 
     private static boolean blocksOpening(ItemStack stack) {
-        return stack.is(Tags.Items.TOOLS_WRENCH) || WRENCH.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+        return stack.is(Tags.Items.TOOLS_WRENCH) || stack.is(Tags.Items.DYES) || WRENCH.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()));
     }
 
     private static void open(ServerPlayer player, Level level, BlockPos pos, ItemVaultBlockEntity controller) {

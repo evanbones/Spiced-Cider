@@ -29,6 +29,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Supplier;
 
 @EventBusSubscriber(modid = SpicedCider.MOD_ID, value = Dist.CLIENT)
 public class RepairTooltips {
@@ -55,8 +56,8 @@ public class RepairTooltips {
     private static List<List<ItemStack>> find(ItemStack stack) {
         Item item = stack.getItem();
         List<Ingredient> ingredients = new ArrayList<>();
-        if (item instanceof TieredItem tiered) ingredients.add(tiered.getTier().getRepairIngredient());
-        if (item instanceof ArmorItem armor) ingredients.add(armor.getMaterial().value().repairIngredient().get());
+        if (item instanceof TieredItem tiered) addSafely(ingredients, () -> tiered.getTier().getRepairIngredient());
+        if (item instanceof ArmorItem armor) addSafely(ingredients, () -> armor.getMaterial().value().repairIngredient().get());
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
         TagKey<Item> tag = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "repair_materials/" + id.getNamespace() + "/" + id.getPath()));
         ingredients.add(Ingredient.of(tag));
@@ -84,8 +85,22 @@ public class RepairTooltips {
         return groups;
     }
 
+    private static void addSafely(List<Ingredient> ingredients, Supplier<Ingredient> source) {
+        try {
+            Ingredient ingredient = source.get();
+            if (ingredient != null) ingredients.add(ingredient);
+        } catch (RuntimeException e) {
+            SpicedCider.LOGGER.debug("Skipping a broken repair ingredient", e);
+        }
+    }
+
     private static boolean usable(ItemStack stack, ItemStack candidate) {
-        if (candidate.isEmpty() || !stack.getItem().isValidRepairItem(stack, candidate)) return false;
+        if (candidate.isEmpty()) return false;
+        try {
+            if (!stack.getItem().isValidRepairItem(stack, candidate)) return false;
+        } catch (RuntimeException e) {
+            return false;
+        }
         return !ReliableRemoverCompat.isLoaded() || !ReliableRemoverCompat.isHiddenFromViewers(candidate);
     }
 }

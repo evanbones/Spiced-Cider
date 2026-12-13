@@ -37,6 +37,7 @@ import com.evandev.spicedcider.networking.DoubleJumpPayload;
 import com.evandev.spicedcider.networking.HungerPayload;
 import com.evandev.spicedcider.networking.PullStuckArrowPayload;
 import com.evandev.spicedcider.networking.QuarkRestockPayload;
+import com.evandev.spicedcider.compat.valhelsia.CherryPosts;
 import com.evandev.spicedcider.compat.vanillabackport.CreakingHeartStripping;
 import com.evandev.spicedcider.compat.vanillabackport.VanillaBackportCompat;
 import com.evandev.spicedcider.compat.quark.QuarkRestock;
@@ -189,6 +190,7 @@ public class SpicedCider {
         ModDecoBlocks.register();
         BurlapCarpets.register();
         BundledLogs.register();
+        if (ModList.get().isLoaded("valhelsia_structures")) CherryPosts.register();
         FishRoes.register();
         ModDecoBlocks.registerEvents(modEventBus);
         ModFireBlocks.register();
@@ -281,6 +283,7 @@ public class SpicedCider {
         event.enqueueWork(BurlapCarpets::commonSetup);
         event.enqueueWork(ModBuildingBlocks::commonSetup);
         event.enqueueWork(BundledLogs::commonSetup);
+        if (ModList.get().isLoaded("valhelsia_structures")) event.enqueueWork(CherryPosts::commonSetup);
         event.enqueueWork(ModMoltenMetals::registerInteractions);
         event.enqueueWork(StoneGeneration::registerInteractions);
         event.enqueueWork(SpringWaterAsWater::registerInteractions);
@@ -421,6 +424,7 @@ public class SpicedCider {
         ModDecoBlocks.addToTabs(event, vis);
         BurlapCarpets.addToTabs(event, vis);
         BundledLogs.addToTabs(event, vis);
+        if (ModList.get().isLoaded("valhelsia_structures")) CherryPosts.addToTabs(event, vis);
         FishRoes.addToTabs(event, vis);
         if (event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {
             ItemStack previous = new ItemStack(Items.PINK_STAINED_GLASS_PANE);

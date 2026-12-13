@@ -1,6 +1,7 @@
 {
-  "type": "remi:tag",
   "id": "spicedcider:bundled_posts",
-  "tag": "spicedcider:bundled_posts",
+  "type": "remi:group",
+  "name": "Bundled Posts",
+  "regex": "[a-z_]+:([a-z_]+/[a-z_]+/)?bundled_[a-z_]+_posts",
   "enabled": true
 }

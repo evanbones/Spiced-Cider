@@ -183,13 +183,15 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 default -> {
                 }
             }
-            switch (def.tool()) {
-                case "none" -> {
+            for (String tool : def.tool().split(",")) {
+                switch (tool) {
+                    case "none" -> {
+                    }
+                    case "axe" -> this.tag(BlockTags.MINEABLE_WITH_AXE).addOptional(def.location());
+                    case "shovel" -> this.tag(BlockTags.MINEABLE_WITH_SHOVEL).addOptional(def.location());
+                    case "hoe" -> this.tag(BlockTags.MINEABLE_WITH_HOE).addOptional(def.location());
+                    default -> this.tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(def.location());
                 }
-                case "axe" -> this.tag(BlockTags.MINEABLE_WITH_AXE).addOptional(def.location());
-                case "shovel" -> this.tag(BlockTags.MINEABLE_WITH_SHOVEL).addOptional(def.location());
-                case "hoe" -> this.tag(BlockTags.MINEABLE_WITH_HOE).addOptional(def.location());
-                default -> this.tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(def.location());
             }
             if (def.needs() != null) {
                 this.tag(switch (def.needs()) {
@@ -317,6 +319,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
     }
 
     private void bundledLogs() {
+        for (String post : List.of("cherry_post", "stripped_cherry_post", "cut_cherry_post", "cut_stripped_cherry_post",
+                "bundled_cherry_posts", "bundled_stripped_cherry_posts")) {
+            this.tag(BlockTags.MINEABLE_WITH_AXE).addOptional(ResourceLocation.fromNamespaceAndPath("spicedcider", post));
+        }
         for (BundledLogs.Wood wood : BundledLogs.WOODS) {
             this.tag(BlockTags.MINEABLE_WITH_AXE).addOptional(ResourceLocation.fromNamespaceAndPath("spicedcider", "bundled_" + wood.name() + "_logs"));
             if (wood.hasStripped()) {

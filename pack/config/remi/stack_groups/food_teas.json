@@ -4,5 +4,8 @@
   "contents": [
     "#c:drinks/tea"
   ],
-  "enabled": true
+  "enabled": true,
+  "regexes": [
+    "bountifulfares:[a-z_]+_tea_cup"
+  ]
 }

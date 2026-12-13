@@ -29,6 +29,8 @@
 - Stone beams for every stone, crafted from the stone and a stick or on a Stonecutter.
 - Wood beams can be made on the Sawmill.
 - Automatic Restock can be switched off in Settings.
+- Esoterrock and its building blocks.
+- Cherry Posts, with stripped, cut and bundled versions.
 
 ### Changed
 
@@ -80,6 +82,10 @@
 - Joints give Peace for 3 minutes, Bongs 5 minutes, and Weed Brownies 8 minutes.
 - Creaking Hearts give off fog even while deactivated, the greyscale filter only shows while one is active.
 - Automatic Restock ignores Sacks.
+- Items can belong to more than one stack group, so searches like "pressure plate" group them properly.
+- More stack groups: ladders, planks, panels, logs, stripped logs, wooden pillars, tiles, carved and chiseled planks, coral blocks and raw ore blocks; searches like "chest" or "boat" now show one group.
+- End stone blocks and Cherry Posts sit in their proper creative tab spots.
+- Water caustics animate at a lower framerate to suit the pixel art.
 
 ### Fixed
 
@@ -112,8 +118,23 @@
 - Muskets, bows, crossbows and Crude Bows not using ammo from a worn backpack.
 - The Musket briefly pointing up just after loading.
 - The glider disappearing in third person while loading a Musket.
+- Water caustics jittering on servers.
+- Pine Palisades not matching Pine Logs.
+- Tiles stonecutting back into Terracotta for less clay.
+- Copper, Golden and Silver Pet Armor being uncraftable.
+- Empty recipes and a misaligned arrow on the Cooking Pot's EMI page.
+- Glass and glass panes casting cloud shadows.
+- Packed Dirt Stairs, Slabs and Walls not being mineable with a shovel.
+- Powdery Cane only swaying at the bottom.
+- Podzol not spreading under Drying Racks when a large spruce grows.
+- Picking up Large Poultry unlocking the Turkey in the Field Guide.
+- Window panes not connecting to the sides of stairs.
+- Right-clicking grass or wild crops with a hoe harvesting and tilling everything around it.
+- Milkable animals ignoring their milking cooldown on servers.
+- Bullet Peppers on top of Powdery Cane swaying out of step with the cane.
 
 ### Removed
 
 - Every javelin except the Flint Javelin.
 - Rich Gravel.
+- Roe for End fish that are no longer in the game.

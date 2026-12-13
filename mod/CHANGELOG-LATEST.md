@@ -33,6 +33,7 @@
 - Stripped Creaking Heart with Vanilla Backport: axe-stripped hearts never spawn Creaking.
 - Stone beams with Vintage Beams for vanilla and modded stones.
 - `quarkAutoRestock` client setting.
+- Cherry posts with Valhelsia Structures: post, stripped, cut, cut stripped and bundled versions.
 
 ### Changed
 
@@ -50,6 +51,7 @@
 - `/lodgen status` shows how many chunks were sent and their size.
 - `moveRecipeBookButton` centers the recipe book button under the crafting grid instead of beside it.
 - Creaking Heart fog also comes from deactivated hearts (greyscale filter only comes from awake ones).
+- Water caustics animate at 10 fps.
 
 ### Fixed
 
@@ -72,6 +74,16 @@
 - Musket, bows, crossbows and the Crude Bow not using ammo from a worn Reliable Backpack.
 - Musket briefly switching to its unloaded pose for a frame just after loading.
 - Reduced LOD memory usage.
+- Crash in repair tooltips when a tool's repair material is not a valid ingredient.
+- Vault Interface not working on Design n Decor containers.
+- Water caustics jittering on servers.
+- Packed mud stairs, slabs and walls not mineable with a shovel.
+- My Nether's Delight Powdery Cane only swaying at its bottom block.
+- Podzol not spreading under Drying Racks with No Man's Land.
+- Panes and bars not connecting to the sides of stairs.
+- Quark simple harvest with a hoe tilling under every modded grass and wild crop in range.
+- Milky Way milking cooldowns being ignored on dedicated servers.
+- My Nether's Delight Bullet Peppers swaying separately from the Powdery Cane below them.
 
 ### Removed
 

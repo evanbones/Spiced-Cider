@@ -165,7 +165,7 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> TANNING_RACK = BLOCKS.register("tanning_rack",
             () -> new TanningRackBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD)
-                    .noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));
+                    .noOcclusion().forceSolidOff().ignitedByLava().pushReaction(PushReaction.DESTROY)));
 
     public static final DeferredBlock<Block> MINING_CHARGE = BLOCKS.register("mining_charge",
             () -> new MiningChargeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instabreak()

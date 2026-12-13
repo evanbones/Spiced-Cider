@@ -8,6 +8,7 @@ import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
 import it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
@@ -43,7 +44,8 @@ public final class WaterDepthFog {
     public static final float DENSITY = 0.12F;
     public static final float[] DISABLED = new float[4];
     private static final int CAUSTIC_TILE = 64;
-    private static final long CAUSTIC_CYCLE = 64L;
+    private static final long CAUSTIC_FRAME_MS = 100L;
+    private static final long CAUSTIC_FRAMES = 32L;
     private static final float CAUSTIC_STRENGTH = 1.0F;
     private static final float CAUSTIC_NIGHT = 0.25F;
     private static final float CAUSTIC_FALLOFF = 0.16F;
@@ -421,7 +423,8 @@ public final class WaterDepthFog {
         CAUSTICS[0] = (float) Mth.positiveModulo(cameraX, CAUSTIC_TILE);
         CAUSTICS[1] = (float) cameraY;
         CAUSTICS[2] = (float) Mth.positiveModulo(cameraZ, CAUSTIC_TILE);
-        CAUSTICS[3] = (float) ((level.getGameTime() % CAUSTIC_CYCLE) / (double) CAUSTIC_CYCLE * Math.PI * 2.0);
+        long frame = Util.getMillis() / CAUSTIC_FRAME_MS;
+        CAUSTICS[3] = (float) ((frame % CAUSTIC_FRAMES) / (double) CAUSTIC_FRAMES * Math.PI * 2.0);
         causticStrength = strength;
         CAUSTIC_LIGHT[0] = strength;
         CAUSTIC_LIGHT[1] = CAUSTIC_FALLOFF;
