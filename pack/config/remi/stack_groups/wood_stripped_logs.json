@@ -1,0 +1,7 @@
+{
+  "id": "spicedcider:stripped_logs",
+  "type": "remi:group",
+  "name": "Stripped Logs",
+  "regex": "[a-z_]+:stripped_[a-z_]+_(log|stem)",
+  "enabled": true
+}

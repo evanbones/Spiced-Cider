@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "valhelsia_structures"
+    }
+  ],
+  "type": "valhelsia_structures:tool_crafting",
+  "category": "building",
+  "ingredient": {
+    "item": "minecraft:stripped_cherry_log"
+  },
+  "result": {
+    "count": 2,
+    "id": "spicedcider:stripped_cherry_post"
+  },
+  "tool": {
+    "tag": "minecraft:axes"
+  }
+}

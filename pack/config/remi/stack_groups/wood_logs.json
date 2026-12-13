@@ -1,0 +1,13 @@
+{
+  "id": "spicedcider:logs",
+  "type": "remi:group",
+  "name": "Logs",
+  "regex": "[a-z_]+:(?!stripped_)(?!hollow_)[a-z_]+_(log|stem)",
+  "exclusions": [
+    "minecraft:mushroom_stem",
+    "quark:glow_shroom_stem",
+    "architects_palette:salmon_log",
+    "architects_palette:cod_log"
+  ],
+  "enabled": true
+}

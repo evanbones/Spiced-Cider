@@ -1,0 +1,10 @@
+{
+  "id": "spicedcider:wooden_tiles",
+  "type": "remi:group",
+  "name": "Wooden Tiles",
+  "regexes": [
+    "modestmasonry:(?!cement)[a-z_]+_tiles",
+    "everycomp:mm/[a-z_]+/[a-z_]+_tiles"
+  ],
+  "enabled": true
+}

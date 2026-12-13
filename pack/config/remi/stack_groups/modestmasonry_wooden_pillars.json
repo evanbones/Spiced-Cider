@@ -1,0 +1,10 @@
+{
+  "id": "spicedcider:wooden_pillars",
+  "type": "remi:group",
+  "name": "Wooden Pillars",
+  "regexes": [
+    "modestmasonry:(?!cement)[a-z_]+_pillar",
+    "everycomp:mm/[a-z_]+/[a-z_]+_pillar"
+  ],
+  "enabled": true
+}

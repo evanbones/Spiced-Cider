@@ -1,0 +1,10 @@
+{
+  "id": "spicedcider:wooden_panels",
+  "type": "remi:group",
+  "name": "Wooden Panels",
+  "regexes": [
+    "modestmasonry:[a-z_]+_boards",
+    "everycomp:mm/[a-z_]+/[a-z_]+_boards"
+  ],
+  "enabled": true
+}
