@@ -8,8 +8,10 @@ import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongIterator;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
@@ -127,7 +129,7 @@ public final class FrostedLeaves {
         wrapped = true;
         BlockColors colors = Minecraft.getInstance().getBlockColors();
         Map<Block, BlockColor> providers = ((BlockColorsAccessor) colors).spicedcider$blockColors();
-        java.util.List<String> missing = new java.util.ArrayList<>();
+        List<String> missing = new ArrayList<>();
         WHITENING.clear();
         BARE.clear();
         for (Holder<Block> holder : BuiltInRegistries.BLOCK.getTagOrEmpty(WHITENS_IN_SNOWFALL)) {

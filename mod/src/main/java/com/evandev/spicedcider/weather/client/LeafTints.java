@@ -10,6 +10,7 @@ import net.minecraft.client.color.item.ItemColor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 
 import java.io.Reader;
@@ -31,7 +32,7 @@ public final class LeafTints {
                     BlockColor blockColor = (state, level, pos, tintIndex) -> color;
                     ItemColor itemColor = (stack, tintIndex) -> color;
                     minecraft.getBlockColors().register(blockColor, block);
-                    if (block.asItem() != net.minecraft.world.item.Items.AIR) {
+                    if (block.asItem() != Items.AIR) {
                         minecraft.getItemColors().register(itemColor, block);
                     }
                 }

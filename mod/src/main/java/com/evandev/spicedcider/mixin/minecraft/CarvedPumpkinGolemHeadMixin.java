@@ -9,6 +9,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.SnowGolem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.CarvedPumpkinBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.pattern.BlockInWorld;
 import net.minecraft.world.level.block.state.pattern.BlockPattern;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,7 +22,7 @@ import java.util.function.Predicate;
 public abstract class CarvedPumpkinGolemHeadMixin {
     @ModifyArg(method = {"getOrCreateSnowGolemFull", "getOrCreateIronGolemFull"},
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/pattern/BlockInWorld;hasState(Ljava/util/function/Predicate;)Ljava/util/function/Predicate;", ordinal = 0))
-    private Predicate<net.minecraft.world.level.block.state.BlockState> spicedcider$tagHeads(Predicate<net.minecraft.world.level.block.state.BlockState> original) {
+    private Predicate<BlockState> spicedcider$tagHeads(Predicate<BlockState> original) {
         return state -> original.test(state) || state != null && state.is(ModTags.Blocks.GOLEM_HEADS);
     }
 

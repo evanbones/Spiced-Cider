@@ -2,6 +2,7 @@ package com.evandev.spicedcider.entities.lumberjackgolem;
 
 import com.evandev.spicedcider.compat.treeliable.TreeliableFelling;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -80,7 +81,7 @@ public class TreeFelling {
     private static boolean hasNaturalLeaves(ServerLevel level, Set<BlockPos> logs) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (BlockPos log : logs) {
-            for (net.minecraft.core.Direction direction : net.minecraft.core.Direction.values()) {
+            for (Direction direction : Direction.values()) {
                 BlockState state = level.getBlockState(cursor.setWithOffset(log, direction));
                 if (state.getBlock() instanceof LeavesBlock && !state.getValue(LeavesBlock.PERSISTENT)) {
                     return true;

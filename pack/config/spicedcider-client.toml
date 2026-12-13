@@ -21,9 +21,7 @@
 	anvilHideNameField = true
 	#While sleeping, the chat box is replaced by gameplay tips.
 	bedScreenTips = true
-	#Shows chat messages as "Name: message" with a grey message, instead of "<Name> message".
-	plainChatFormat = true
-	#Moves the recipe book button in the inventory screen to the right, beside the crafting grid.
+	#Centers the recipe book button under the crafting grid in the inventory screen and keeps it there when the inventory moves.
 	moveRecipeBookButton = true
 	#Click and drag your player model in the inventory to turn it around.
 	inventoryModelRotation = true
@@ -61,6 +59,10 @@
 	lowDurabilityWarning = true
 	#Super Glue selection outlines are honey-coloured instead of green.
 	honeySuperGlue = true
+	#Shows chat messages as "Name: message" with a grey message, instead of "<Name> message".
+	plainChatFormat = true
+	#Adds tabs above the inventory for advancements, plus the Field Guide and Map Atlas while you carry them.
+	inventoryTabs = true
 
 [vista]
 	#Applies performance fixes to Vista's mirror/TV reflection rendering (better culling, better shared-states, re-render throttling). Requires Vista (obviously).
@@ -134,6 +136,8 @@
 	ledgeClimbing = true
 	#Adds an EMI category for what fished-up crates can hold. Requires EMI and Tide. Reload EMI or rejoin the world to apply.
 	emiFishingCrateCategory = true
+	#When a tool breaks or the last item of a stack is used, a matching one from your inventory takes its place in your hand.
+	quarkAutoRestock = true
 
 [voxy]
 	#Replaces the terrain fog with configurable start and end distances that cover Voxy's LoD terrain, plus weather and cave fog. Disable to use Roxy's own fog.

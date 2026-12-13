@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
@@ -33,9 +34,9 @@ public class TallUnderwaterBrambleBlock extends DoublePlantBlock implements Simp
 
     @Override
     public boolean canSurvive(BlockState state, @NotNull LevelReader level, @NotNull BlockPos pos) {
-        if (state.getValue(HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER) {
+        if (state.getValue(HALF) == DoubleBlockHalf.UPPER) {
             BlockState blockState = level.getBlockState(pos.below());
-            return blockState.is(this) && blockState.getValue(HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER;
+            return blockState.is(this) && blockState.getValue(HALF) == DoubleBlockHalf.LOWER;
         } else {
             FluidState fluidState = level.getFluidState(pos);
             return super.canSurvive(state, level, pos) && fluidState.is(FluidTags.WATER) && fluidState.getAmount() == 8;

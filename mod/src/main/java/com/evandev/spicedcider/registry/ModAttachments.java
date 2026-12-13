@@ -11,6 +11,7 @@ import com.evandev.spicedcider.entities.balloon.BalloonTethers;
 import com.mojang.serialization.Codec;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
@@ -63,10 +64,10 @@ public class ModAttachments {
                     .build()
     );
 
-    public static final Supplier<AttachmentType<net.neoforged.neoforge.fluids.FluidStack>> JAR_PARTIAL = ATTACHMENT_TYPES.register(
+    public static final Supplier<AttachmentType<FluidStack>> JAR_PARTIAL = ATTACHMENT_TYPES.register(
             "jar_partial",
-            () -> AttachmentType.builder(() -> net.neoforged.neoforge.fluids.FluidStack.EMPTY)
-                    .serialize(net.neoforged.neoforge.fluids.FluidStack.OPTIONAL_CODEC, stack -> !stack.isEmpty())
+            () -> AttachmentType.builder(() -> FluidStack.EMPTY)
+                    .serialize(FluidStack.OPTIONAL_CODEC, stack -> !stack.isEmpty())
                     .build()
     );
 

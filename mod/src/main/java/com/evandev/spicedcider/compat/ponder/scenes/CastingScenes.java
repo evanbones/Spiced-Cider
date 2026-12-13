@@ -7,6 +7,7 @@ import com.evandev.spicedcider.content.casting.MouldBlockEntity;
 import com.evandev.spicedcider.content.casting.smeltery.SmelteryBlock;
 import com.evandev.spicedcider.content.casting.smeltery.SmelteryBlockEntity;
 import com.evandev.spicedcider.registry.ModItems;
+import java.util.Arrays;
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.scene.SceneBuilder;
@@ -19,6 +20,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
@@ -59,7 +61,7 @@ public class CastingScenes {
         if (!ModList.get().isLoaded("supplementaries")) {
             return;
         }
-        scene.world().modifyBlockEntity(tap, net.minecraft.world.level.block.entity.BlockEntity.class, be -> TapStreamPonder.show(be, fluid, length));
+        scene.world().modifyBlockEntity(tap, BlockEntity.class, be -> TapStreamPonder.show(be, fluid, length));
     }
 
     public static void crucible(SceneBuilder scene, SceneBuildingUtil util) {
@@ -103,7 +105,7 @@ public class CastingScenes {
             scene.effects().emitParticles(util.vector().topOf(pot), scene.effects().simpleParticleEmitter(ParticleTypes.SMOKE, new Vec3(0, 0.05, 0)), 2, 3);
             scene.idle(10);
             ItemStack[] left = new ItemStack[4 - i];
-            java.util.Arrays.fill(left, new ItemStack(Items.COPPER_INGOT));
+            Arrays.fill(left, new ItemStack(Items.COPPER_INGOT));
             crucible(scene, pot, new FluidStack(copper, i * 250), left);
         }
         scene.idle(40);

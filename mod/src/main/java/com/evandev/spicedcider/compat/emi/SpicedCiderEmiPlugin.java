@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.compat.emi;
 
+import com.evandev.spicedcider.client.inventory.InventoryTabButton;
 import com.evandev.spicedcider.compat.create.BasinStirring;
 import com.evandev.spicedcider.compat.reliableremover.ReliableRemoverCompat;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
@@ -10,6 +11,7 @@ import dev.emi.emi.api.recipe.VanillaEmiRecipeCategories;
 import dev.emi.emi.api.stack.Comparison;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.api.widget.Bounds;
 import dev.emi.emi.registry.EmiRecipes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -26,6 +28,13 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
 
     @Override
     public void register(EmiRegistry registry) {
+        registry.addGenericExclusionArea((screen, consumer) -> {
+            for (var child : screen.children()) {
+                if (child instanceof InventoryTabButton tab && tab.active) {
+                    consumer.accept(new Bounds(tab.getX(), tab.getY(), tab.getWidth(), tab.getHeight()));
+                }
+            }
+        });
         if (ModList.get().isLoaded("slime_time")) {
             SlimeColorCraftingEmiRecipes.register(registry);
         }

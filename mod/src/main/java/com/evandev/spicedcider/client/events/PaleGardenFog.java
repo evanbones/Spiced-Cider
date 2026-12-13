@@ -41,16 +41,20 @@ public class PaleGardenFog {
     private static final int SCAN_CHUNK_RADIUS = 2;
     private static final int FOG_COLOR = 0x817770;
     private static final ResourceLocation CREAKING_HEART = ResourceLocation.withDefaultNamespace("creaking_heart");
+    private static final ResourceLocation STRIPPED_CREAKING_HEART = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "stripped_creaking_heart");
 
     private static float weight;
+    private static float greyWeight;
     private static long lastNanos;
     private static WeakReference<ClientLevel> lastLevel = new WeakReference<>(null);
     private static float fogStart = Float.MAX_VALUE;
     private static float fogEnd = Float.MAX_VALUE;
 
     private static List<BlockPos> hearts = List.of();
+    private static List<BlockPos> awakeHearts = List.of();
     private static WeakReference<ClientLevel> heartLevel = new WeakReference<>(null);
     private static Block heartBlock;
+    private static Block strippedHeartBlock;
     private static Property<?> heartState;
 
     public static float fogStart() {
@@ -65,17 +69,23 @@ public class PaleGardenFog {
         return weight;
     }
 
+    public static float greyWeight() {
+        return greyWeight;
+    }
+
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
         if (level == null) {
             hearts = List.of();
+            awakeHearts = List.of();
             return;
         }
         if (heartLevel.get() != level) {
             heartLevel = new WeakReference<>(level);
             hearts = List.of();
+            awakeHearts = List.of();
         } else if (level.getGameTime() % SCAN_INTERVAL != 0) {
             return;
         }
@@ -86,6 +96,7 @@ public class PaleGardenFog {
         int chunkX = SectionPos.blockToSectionCoord(center.getX());
         int chunkZ = SectionPos.blockToSectionCoord(center.getZ());
         List<BlockPos> found = new ArrayList<>();
+        List<BlockPos> awake = new ArrayList<>();
         for (int dx = -SCAN_CHUNK_RADIUS; dx <= SCAN_CHUNK_RADIUS; dx++) {
             for (int dz = -SCAN_CHUNK_RADIUS; dz <= SCAN_CHUNK_RADIUS; dz++) {
                 LevelChunk chunk = level.getChunkSource().getChunk(chunkX + dx, chunkZ + dz, false);
@@ -94,34 +105,37 @@ public class PaleGardenFog {
                     BlockPos pos = blockEntity.getBlockPos();
                     if (Math.abs(pos.getY() - center.getY()) > HEART_FADE_DISTANCE) continue;
                     BlockState state = blockEntity.getBlockState();
-                    if (state.is(block) && !isUprooted(state)) {
+                    if (state.is(block) || state.is(strippedHeartBlock)) {
                         found.add(pos.immutable());
+                        if (isAwake(state)) awake.add(pos.immutable());
                     }
                 }
             }
         }
         hearts = found;
+        awakeHearts = awake;
     }
 
     private static Block heartBlock() {
         if (heartBlock == null) {
             heartBlock = BuiltInRegistries.BLOCK.getOptional(CREAKING_HEART).orElse(Blocks.AIR);
+            strippedHeartBlock = BuiltInRegistries.BLOCK.getOptional(STRIPPED_CREAKING_HEART).orElse(Blocks.AIR);
             heartState = heartBlock.getStateDefinition().getProperty("creaking_heart_state");
         }
         return heartBlock;
     }
 
-    private static boolean isUprooted(BlockState state) {
-        return heartState != null && "uprooted".equals(name(heartState, state));
+    private static boolean isAwake(BlockState state) {
+        return heartState != null && "awake".equals(name(heartState, state));
     }
 
     private static <T extends Comparable<T>> String name(Property<T> property, BlockState state) {
         return state.hasProperty(property) ? property.getName(state.getValue(property)) : "";
     }
 
-    private static float heartProximity(Vec3 camera) {
+    private static float heartProximity(List<BlockPos> positions, Vec3 camera) {
         double nearest = Double.MAX_VALUE;
-        for (BlockPos pos : hearts) {
+        for (BlockPos pos : positions) {
             nearest = Math.min(nearest, pos.getCenter().distanceToSqr(camera));
         }
         if (nearest == Double.MAX_VALUE) return 0.0F;
@@ -136,14 +150,18 @@ public class PaleGardenFog {
         if (level == null || event.getType() != FogType.NONE) return;
 
         Camera camera = event.getCamera();
-        float target = heartProximity(camera.getPosition());
+        float target = heartProximity(hearts, camera.getPosition());
+        float greyTarget = heartProximity(awakeHearts, camera.getPosition());
         long now = System.nanoTime();
         if (lastLevel.get() != level || lastNanos == 0) {
             lastLevel = new WeakReference<>(level);
             weight = target;
+            greyWeight = greyTarget;
         } else {
             float seconds = Math.min((now - lastNanos) / 1.0E9F, 1.0F);
-            weight += (target - weight) * (1.0F - (float) Math.exp(-seconds / (TRANSITION_SECONDS / 3.0F)));
+            float blend = 1.0F - (float) Math.exp(-seconds / (TRANSITION_SECONDS / 3.0F));
+            weight += (target - weight) * blend;
+            greyWeight += (greyTarget - greyWeight) * blend;
         }
         lastNanos = now;
         if (weight < 0.001F) {

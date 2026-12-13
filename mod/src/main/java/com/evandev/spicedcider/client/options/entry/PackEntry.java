@@ -5,6 +5,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.packs.PackSelectionModel;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
@@ -54,7 +55,7 @@ public class PackEntry extends Entry {
         int textX = x + 36;
         int textWidth = width - 38;
         FormattedText clipped = font.substrByWidth(title, textWidth);
-        graphics.drawString(font, net.minecraft.locale.Language.getInstance().getVisualOrder(clipped), textX, y + 2, compatible ? TEXT : 0xFFFF5555);
+        graphics.drawString(font, Language.getInstance().getVisualOrder(clipped), textX, y + 2, compatible ? TEXT : 0xFFFF5555);
 
         Component description = compatible ? pack.getDescription() : pack.getCompatibility().getDescription();
         List<FormattedCharSequence> lines = font.split(description, textWidth);

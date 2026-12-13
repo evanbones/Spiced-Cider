@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.config;
 
+import com.evandev.spicedcider.client.windfx.WindFxConfig;
 import com.evandev.spicedcider.content.item.CaveMapHeights;
 import com.evandev.spicedcider.content.item.BreakRemainders;
 import com.google.gson.JsonObject;
@@ -93,6 +94,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue noBorderStripBiomes;
         public final ModConfigSpec.BooleanValue brightCageLanterns;
         public final ModConfigSpec.BooleanValue customWindowIcon;
+        public final ModConfigSpec.BooleanValue nirvanaLongBrownieHigh;
         public final ModConfigSpec.ConfigValue<List<? extends String>> unbreakableItems;
 
         public Startup(ModConfigSpec.Builder builder) {
@@ -147,6 +149,11 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.brightCageLanterns")
                     .define("brightCageLanterns", false);
 
+            nirvanaLongBrownieHigh = builder
+                    .comment(tooltip("nirvanaLongBrownieHigh"))
+                    .translation("option.spicedcider.nirvanaLongBrownieHigh")
+                    .define("nirvanaLongBrownieHigh", false);
+
             customWindowIcon = builder
                     .comment(tooltip("customWindowIcon"))
                     .translation("option.spicedcider.customWindowIcon")
@@ -198,9 +205,12 @@ public class SpicedCiderConfig {
                 "stuckArrows",
                 "bottleCraftingRemainder",
                 "persistentWildCats",
-                "mobsKeepSpawnedGear");
+                "mobsKeepSpawnedGear",
+                "charms",
+                "ammoPouch",
+                "bookshelvesDropThemselves");
 
-        public static final Set<String> FEATURES_OFF_BY_DEFAULT = Set.of("oreStoneDrops", "wraiths", "wildfires", "autoSmelting", "stuckArrows", "bottleCraftingRemainder", "persistentWildCats", "mobsKeepSpawnedGear");
+        public static final Set<String> FEATURES_OFF_BY_DEFAULT = Set.of("oreStoneDrops", "wraiths", "wildfires", "autoSmelting", "stuckArrows", "bottleCraftingRemainder", "persistentWildCats", "mobsKeepSpawnedGear", "bookshelvesDropThemselves");
 
         public final ModConfigSpec.BooleanValue oldWisteriaTrees;
         public final ModConfigSpec.BooleanValue slimeTimeDisableItemMerging;
@@ -210,6 +220,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue witchStewBasin;
         public final ModConfigSpec.BooleanValue copperGolemBuildingDisabled;
         public final ModConfigSpec.BooleanValue backpackInventoryRows;
+        public final ModConfigSpec.BooleanValue curiosInventorySlots;
         public final ModConfigSpec.BooleanValue backpackAcceptAnything;
         public final ModConfigSpec.BooleanValue incrementalMiningVanillaSpeed;
         public final ModConfigSpec.BooleanValue dustBunnySpawners;
@@ -249,6 +260,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue chalkSymbolsAboveHotbar;
         public final ModConfigSpec.BooleanValue vanillaBackportLightTweaks;
         public final ModConfigSpec.BooleanValue creakingBuff;
+        public final ModConfigSpec.BooleanValue nirvanaHighCreepers;
         public final ModConfigSpec.BooleanValue goldenDandelionTempting;
         public final ModConfigSpec.BooleanValue oceanRuinPrismarineChests;
         public final ModConfigSpec.BooleanValue wind;
@@ -399,6 +411,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("backpackInventoryRows"))
                     .translation("option.spicedcider.backpackInventoryRows")
                     .define("backpackInventoryRows", false);
+
+            curiosInventorySlots = builder
+                    .comment(tooltip("curiosInventorySlots"))
+                    .translation("option.spicedcider.curiosInventorySlots")
+                    .define("curiosInventorySlots", false);
 
             backpackAcceptAnything = builder
                     .comment(tooltip("backpackAcceptAnything"))
@@ -579,6 +596,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("vanillaBackportLightTweaks"))
                     .translation("option.spicedcider.vanillaBackportLightTweaks")
                     .define("vanillaBackportLightTweaks", false);
+
+            nirvanaHighCreepers = builder
+                    .comment(tooltip("nirvanaHighCreepers"))
+                    .translation("option.spicedcider.nirvanaHighCreepers")
+                    .define("nirvanaHighCreepers", false);
 
             creakingBuff = builder
                     .comment(tooltip("creakingBuff"))
@@ -1212,6 +1234,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue anvilHideNameField;
         public final ModConfigSpec.BooleanValue bedScreenTips;
         public final ModConfigSpec.BooleanValue plainChatFormat;
+        public final ModConfigSpec.BooleanValue inventoryTabs;
         public final ModConfigSpec.BooleanValue moveRecipeBookButton;
         public final ModConfigSpec.BooleanValue inventoryModelRotation;
         public final ModConfigSpec.BooleanValue invertInventoryModelRotation;
@@ -1225,7 +1248,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue matchHeldLightColors;
         public final ModConfigSpec.BooleanValue matchChainLightColors;
         public final ModConfigSpec.BooleanValue chainDecorationSway;
-        public final com.evandev.spicedcider.client.windfx.WindFxConfig windfx;
+        public final WindFxConfig windfx;
         public final ModConfigSpec.BooleanValue windParticles;
         public final ModConfigSpec.IntValue windParticleStrength;
         public final ModConfigSpec.BooleanValue windMotes;
@@ -1273,6 +1296,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue quarkHideHints;
         public final Map<String, ModConfigSpec.BooleanValue> ponders = new LinkedHashMap<>();
         public final ModConfigSpec.BooleanValue graveLocatorBar;
+        public final ModConfigSpec.BooleanValue quarkAutoRestock;
         public final ModConfigSpec.EnumValue<LocatorBarStyle> locatorBarStyle;
         public final ModConfigSpec.BooleanValue goldenDandelionParticles;
         public final ModConfigSpec.BooleanValue carvingWheel;
@@ -1377,6 +1401,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("quarkHideHints"))
                     .translation("option.spicedcider.quarkHideHints")
                     .define("quarkHideHints", false);
+
+            quarkAutoRestock = builder
+                    .comment(tooltip("quarkAutoRestock"))
+                    .translation("option.spicedcider.quarkAutoRestock")
+                    .define("quarkAutoRestock", true);
 
             graveLocatorBar = builder
                     .comment(tooltip("graveLocatorBar"))
@@ -1487,6 +1516,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("plainChatFormat"))
                     .translation("option.spicedcider.plainChatFormat")
                     .define("plainChatFormat", false);
+
+            inventoryTabs = builder
+                    .comment(tooltip("inventoryTabs"))
+                    .translation("option.spicedcider.inventoryTabs")
+                    .define("inventoryTabs", false);
 
             moveRecipeBookButton = builder
                     .comment(tooltip("moveRecipeBookButton"))
@@ -1666,7 +1700,7 @@ public class SpicedCiderConfig {
 
             builder.pop();
             builder.push("windfx");
-            windfx = new com.evandev.spicedcider.client.windfx.WindFxConfig(builder, SpicedCiderConfig::tooltip);
+            windfx = new WindFxConfig(builder, SpicedCiderConfig::tooltip);
             builder.pop();
             builder.push("voxy");
 

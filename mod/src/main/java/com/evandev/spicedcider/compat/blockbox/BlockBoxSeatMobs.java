@@ -1,6 +1,8 @@
 package com.evandev.spicedcider.compat.blockbox;
 
 import com.evandev.spicedcider.config.SpicedCiderConfig;
+import java.util.Map;
+import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -18,7 +20,7 @@ import java.util.Optional;
 public class BlockBoxSeatMobs {
     private static final double LEASH_RANGE = 10.0;
     private static final int RESEAT_COOLDOWN_TICKS = 60;
-    private static final java.util.Map<Entity, Long> STOOD_UP = new java.util.WeakHashMap<>();
+    private static final Map<Entity, Long> STOOD_UP = new WeakHashMap<>();
 
     public static boolean enabled() {
         return SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.blockBoxSeatMobs, false);

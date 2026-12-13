@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.entities.pathfinder;
 
 import com.evandev.spicedcider.SpicedCider;
+import java.util.Random;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -11,6 +12,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
@@ -46,7 +48,7 @@ public class PathfinderTrades {
 
     private static <T> List<T> pick(List<T> candidates, int count, RandomSource random) {
         List<T> shuffled = new ArrayList<>(candidates);
-        Collections.shuffle(shuffled, new java.util.Random(random.nextLong()));
+        Collections.shuffle(shuffled, new Random(random.nextLong()));
         return shuffled.subList(0, Math.min(count, shuffled.size()));
     }
 
@@ -54,7 +56,7 @@ public class PathfinderTrades {
         Item wanted = BuiltInRegistries.ITEM.getTag(WANTS)
                 .flatMap(tag -> tag.getRandomElement(random))
                 .map(Holder::value)
-                .orElse(net.minecraft.world.item.Items.WHEAT_SEEDS);
+                .orElse(Items.WHEAT_SEEDS);
         int max = Math.min(16, new ItemStack(wanted).getMaxStackSize());
         int count = max <= 1 ? 1 : Mth.nextInt(random, Math.max(1, max / 4), max);
         return new MerchantOffer(new ItemCost(wanted, count), Optional.empty(), result, MAX_USES, 5, 0.0F);

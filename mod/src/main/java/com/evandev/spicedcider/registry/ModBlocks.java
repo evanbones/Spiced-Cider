@@ -3,8 +3,12 @@ package com.evandev.spicedcider.registry;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.compat.architectspalette.ArchitectsPaletteCompat;
 import com.evandev.spicedcider.compat.bountifulfares.BountifulFaresCompat;
+import com.evandev.spicedcider.compat.chimes.RedBambooChimes;
 import com.evandev.spicedcider.compat.farmersdelight.FarmersDelightCompat;
 import com.evandev.spicedcider.compat.infernalexp.InfernalExpansionCompat;
+import com.evandev.spicedcider.compat.nomansland.Geese;
+import com.evandev.spicedcider.compat.supplementaries.PrismarineRods;
+import com.evandev.spicedcider.content.block.MiningChargeBlock;
 import com.evandev.spicedcider.content.block.PlacedStickBlock;
 import com.evandev.spicedcider.content.block.BranchBlock;
 import com.evandev.spicedcider.content.block.AlgalBlock;
@@ -18,6 +22,11 @@ import com.evandev.spicedcider.content.block.FrondBlock;
 import com.evandev.spicedcider.content.block.HangingFruitBlock;
 import com.evandev.spicedcider.content.block.SandySaplingBlock;
 import com.evandev.spicedcider.content.block.SideFruitBlock;
+import com.evandev.spicedcider.content.block.sluice.SluiceGrateBlock;
+import com.evandev.spicedcider.content.drawer.DrawerDistributorBlock;
+import com.evandev.spicedcider.content.drawer.ItemDrawerBlock;
+import java.util.EnumMap;
+import java.util.Map;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.core.registries.BuiltInRegistries;
 import com.evandev.spicedcider.content.block.PrismarineClusterBlock;
@@ -60,8 +69,10 @@ import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.fml.ModList;
+import com.evandev.spicedcider.compat.vanillabackport.StrippedCreakingHeartBlock;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jetbrains.annotations.Nullable;
@@ -95,7 +106,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> CRUCIBLE = BLOCKS.register("crucible",
             () -> new CrucibleBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).sound(SoundType.DECORATED_POT).strength(0.6F).noOcclusion().pushReaction(PushReaction.DESTROY)));
 
-    public static final java.util.Map<MouldShape, DeferredBlock<Block>> MOULDS = moulds();
+    public static final Map<MouldShape, DeferredBlock<Block>> MOULDS = moulds();
 
     public static final DeferredBlock<Block> SMELTERY = BLOCKS.register("smeltery",
             () -> new SmelteryBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).sound(SoundType.DEEPSLATE_BRICKS).strength(3.0F, 6.0F).requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK).lightLevel(SmelteryBlock::lightLevel)));
@@ -146,12 +157,18 @@ public class ModBlocks {
                     .mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()))
             : null;
 
+    @Nullable
+    public static final DeferredBlock<Block> STRIPPED_CREAKING_HEART = ModList.get().isLoaded("vanillabackport")
+            ? BLOCKS.register("stripped_creaking_heart", () -> new StrippedCreakingHeartBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).strength(10.0F)))
+            : null;
+
     public static final DeferredBlock<Block> TANNING_RACK = BLOCKS.register("tanning_rack",
             () -> new TanningRackBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD)
                     .noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));
 
     public static final DeferredBlock<Block> MINING_CHARGE = BLOCKS.register("mining_charge",
-            () -> new com.evandev.spicedcider.content.block.MiningChargeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instabreak()
+            () -> new MiningChargeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instabreak()
                     .sound(SoundType.METAL).noOcclusion().ignitedByLava().isRedstoneConductor((s, l, p) -> false)));
 
     public static final DeferredBlock<Block> FISH_TRAP = BLOCKS.register("fish_trap",
@@ -159,11 +176,11 @@ public class ModBlocks {
                     .noOcclusion().ignitedByLava()));
 
     public static final DeferredBlock<Block> ITEM_DRAWER = BLOCKS.register("item_drawer",
-            () -> new com.evandev.spicedcider.content.drawer.ItemDrawerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE)
+            () -> new ItemDrawerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE)
                     .strength(3.0F, 1200.0F).sound(SoundType.NETHERITE_BLOCK)));
 
     public static final DeferredBlock<Block> ITEM_DRAWER_DISTRIBUTOR = BLOCKS.register("item_drawer_distributor",
-            () -> new com.evandev.spicedcider.content.drawer.DrawerDistributorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE)
+            () -> new DrawerDistributorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE)
                     .strength(3.0F, 1200.0F).sound(SoundType.NETHERITE_BLOCK)));
 
     public static final DeferredBlock<Block> GRAVESTONE = BLOCKS.register("gravestone",
@@ -190,7 +207,7 @@ public class ModBlocks {
     @Nullable
     public static final DeferredBlock<Block> TURNIP_CRATE = fruitCrate("turnip_crate");
     @Nullable
-    public static final DeferredBlock<Block> GOOSE_EGG_CRATE = com.evandev.spicedcider.compat.nomansland.Geese.EGGS
+    public static final DeferredBlock<Block> GOOSE_EGG_CRATE = Geese.EGGS
             ? BLOCKS.register("goose_egg_crate", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(1.5F).sound(SoundType.WOOD).ignitedByLava()))
             : null;
     @Nullable
@@ -208,10 +225,10 @@ public class ModBlocks {
             BLOCKS.addAlias(ResourceLocation.fromNamespaceAndPath("abundantdelight", "puffball_mushroom_crate"), PUFFBALL_MUSHROOM_CRATE.getId());
         }
         if (ModList.get().isLoaded("supplementaries") && ModList.get().isLoaded("upgrade_aquatic")) {
-            com.evandev.spicedcider.compat.supplementaries.PrismarineRods.register(BLOCKS);
+            PrismarineRods.register(BLOCKS);
         }
         if (ModList.get().isLoaded("chimes")) {
-            com.evandev.spicedcider.compat.chimes.RedBambooChimes.registerBlocks(BLOCKS);
+            RedBambooChimes.registerBlocks(BLOCKS);
         }
     }
 
@@ -401,7 +418,7 @@ public class ModBlocks {
             : null;
 
     public static final DeferredBlock<Block> SLUICE_GRATE = BLOCKS.register("sluice_grate",
-            () -> new com.evandev.spicedcider.content.block.sluice.SluiceGrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+            () -> new SluiceGrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
                     .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion().ignitedByLava()
                     .isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos) -> false)));
 
@@ -443,8 +460,8 @@ public class ModBlocks {
                 : null;
     }
 
-    private static java.util.Map<MouldShape, DeferredBlock<Block>> moulds() {
-        java.util.Map<MouldShape, DeferredBlock<Block>> map = new java.util.EnumMap<>(MouldShape.class);
+    private static Map<MouldShape, DeferredBlock<Block>> moulds() {
+        Map<MouldShape, DeferredBlock<Block>> map = new EnumMap<>(MouldShape.class);
         for (MouldShape shape : MouldShape.values()) {
             map.put(shape, BLOCKS.register(shape.getSerializedName() + "_mould", () -> new MouldBlock(shape, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.TERRACOTTA_ORANGE).sound(SoundType.DECORATED_POT).strength(0.5F).noOcclusion().pushReaction(PushReaction.DESTROY))));

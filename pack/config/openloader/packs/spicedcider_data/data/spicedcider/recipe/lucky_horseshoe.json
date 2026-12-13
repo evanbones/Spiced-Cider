@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spicedcider:feature",
+      "feature": "charms"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "C": {
+      "item": "buzzier_bees:four_leaf_clover"
+    }
+  },
+  "pattern": [
+    "G G",
+    "GCG",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "id": "spicedcider:lucky_horseshoe"
+  }
+}

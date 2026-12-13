@@ -75,7 +75,12 @@ public class MiningHelmetItem extends Item implements Equipable {
 
     public static void toggleWorn(Player player) {
         ItemStack stack = player.getItemBySlot(EquipmentSlot.HEAD);
-        if (stack.getItem() instanceof MiningHelmetItem) toggle(player.level(), player, stack, null);
+        if (stack.getItem() instanceof MiningHelmetItem) {
+            toggle(player.level(), player, stack, null);
+            return;
+        }
+        ItemStack lantern = HandLanternItem.beltLantern(player);
+        if (!lantern.isEmpty()) HandLanternItem.toggle(player.level(), player, lantern, null);
     }
 
     private static void toggle(Level level, Player player, ItemStack stack, Player except) {

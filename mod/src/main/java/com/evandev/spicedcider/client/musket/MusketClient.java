@@ -37,10 +37,14 @@ public class MusketClient {
         return !entity.isUsingItem() && MusketItem.isLoaded(stack) && entity.getMainHandItem() == stack;
     }
 
+    private static boolean isLoading(LivingEntity entity, ItemStack stack) {
+        return entity.isUsingItem() && (entity.getUseItem() == stack || entity.getItemInHand(entity.getUsedItemHand()) == stack);
+    }
+
     public static void registerItemProperties() {
         ItemProperties.register(ModItems.MUSKET.get(), id("loaded"), (stack, level, entity, seed) -> MusketItem.isLoaded(stack) ? 1.0F : 0.0F);
         ItemProperties.register(ModItems.MUSKET.get(), id("loading"),
-                (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
+                (stack, level, entity, seed) -> entity != null && isLoading(entity, stack) ? 1.0F : 0.0F);
         ItemProperties.register(ModItems.MUSKET.get(), id("aiming"), (stack, level, entity, seed) -> entity != null && isAiming(entity, stack) ? 1.0F : 0.0F);
     }
 

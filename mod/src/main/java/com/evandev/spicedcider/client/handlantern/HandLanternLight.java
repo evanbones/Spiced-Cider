@@ -18,6 +18,8 @@ public class HandLanternLight implements DynamicLightBehavior {
     private static final double HAND_DROP = 0.25;
     private static final double LAMP_RISE = 0.25;
     private static final double LAMP_FORWARD = 0.3;
+    private static final double BELT_DROP = 0.75;
+    private static final double BELT_FORWARD = 0.25;
     private static final double[] RINGS = {0.2, 0.4, 0.6, 0.8, 0.95};
     private static final int[] RING_RAYS = {6, 10, 14, 18, 24};
     private static final int HOLD_TICKS = 6;
@@ -99,11 +101,16 @@ public class HandLanternLight implements DynamicLightBehavior {
             out[0] = eye.x + side.x * hand;
             out[1] = eye.y - HAND_DROP;
             out[2] = eye.z + side.z * hand;
-        } else {
+        } else if (HandLanternItem.wearsLit(this.entity)) {
             Vec3 ahead = Vec3.directionFromRotation(0.0F, yaw);
             out[0] = eye.x + ahead.x * LAMP_FORWARD;
             out[1] = eye.y + LAMP_RISE;
             out[2] = eye.z + ahead.z * LAMP_FORWARD;
+        } else {
+            Vec3 ahead = Vec3.directionFromRotation(0.0F, yaw);
+            out[0] = eye.x + ahead.x * BELT_FORWARD;
+            out[1] = eye.y - BELT_DROP;
+            out[2] = eye.z + ahead.z * BELT_FORWARD;
         }
         out[3] = forward.x;
         out[4] = forward.y;

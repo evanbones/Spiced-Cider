@@ -6,6 +6,7 @@ import com.evandev.spicedcider.client.options.setting.QualityColors;
 import com.evandev.spicedcider.client.options.setting.Setting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 
@@ -97,7 +98,7 @@ public class SettingEntry extends Entry {
         }
         if (widget.isMouseOver(mouseX, mouseY)) {
             if (widget.mouseClicked(mouseX, mouseY, button)) return true;
-            if (button == 1 && widget instanceof net.minecraft.client.gui.components.CycleButton<?> cycle && widget.active) {
+            if (button == 1 && widget instanceof CycleButton<?> cycle && widget.active) {
                 widget.playDownSound(minecraft.getSoundManager());
                 cycle.mouseScrolled(mouseX, mouseY, 0, 1);
                 return true;

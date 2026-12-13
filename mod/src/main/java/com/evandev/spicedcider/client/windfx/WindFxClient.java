@@ -1,8 +1,10 @@
 package com.evandev.spicedcider.client.windfx;
 
 import com.evandev.spicedcider.client.windfx.banner.BannerWind;
+import com.evandev.spicedcider.client.windfx.foliage.FoliageColumns;
 import com.evandev.spicedcider.client.windfx.foliage.FoliageProfiles;
 import com.evandev.spicedcider.client.windfx.lantern.LanternFeature;
+import com.evandev.spicedcider.client.windfx.model.FoliageModelFeature;
 import com.evandev.spicedcider.client.windfx.shader.FoliageShaderEvents;
 import com.evandev.spicedcider.client.windfx.state.WindFxExposure;
 import com.evandev.spicedcider.client.windfx.state.WindProfiles;
@@ -35,7 +37,7 @@ public final class WindFxClient {
         FoliageShaderEvents.register(modBus);
         LanternFeature.register(modBus);
         BannerWind.register();
-        com.evandev.spicedcider.client.windfx.model.FoliageModelFeature.register(modBus);
+        FoliageModelFeature.register(modBus);
     }
 
     private static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
@@ -55,7 +57,7 @@ public final class WindFxClient {
 
     private static void onTagsUpdated(TagsUpdatedEvent event) {
         FoliageProfiles.clearCache();
-        com.evandev.spicedcider.client.windfx.foliage.FoliageColumns.clear();
+        FoliageColumns.clear();
         WindProfiles.clearCache();
         WindFxExposure.clear();
     }

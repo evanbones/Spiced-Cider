@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 public class VoxySectionCacheMixin {
 
     @Unique
-    private static final long SMALL_HEAP = 6L << 30;
+    private static final long SMALL_HEAP = 7L << 30;
 
     @Unique
     private static final int SMALL_HEAP_SECTIONS = 512;

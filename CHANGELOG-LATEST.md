@@ -13,8 +13,22 @@
 - Fish breeding: feed two fish bait and they lay roe that hatches into more of that fish; every fish has its own roe,
   and cutting fish can drop it.
 - End fish can live in Dimensional Tears.
-- Toggle Helmet Light key (H) switches a worn Mining Helmet's light.
+- Toggle Worn Light key (H) switches a worn Mining Helmet's light, or a Hand Lantern on your belt.
 - Advancement for forging a Musket.
+- Charm and belt slots in the inventory, just above the offhand.
+- Charms, found in structure chests or crafted: Skyward Flask (double jump), Lucky Horseshoe (+1 Luck), Swiftfoot Anklet (faster walking), Life Charm (more health), and Thorns Charm (hurts attackers).
+- Item Magnets work from charm slots.
+- Ammo Pouch: holds Musket ammo, picks it up for you and lets you choose which ammo to fire, like the Quiver.
+- Inventory tabs for Advancements, plus the Field Guide and Map Atlas while you carry them.
+- Books can be salvaged from Bookshelves on a Cutting Board with an Axe.
+- The Quiver can be crafted.
+- Compasses, Clocks, Barometers and Depth Gauges can be worn in the belt slot.
+- Hand Lanterns can hang from the belt slot and still light the way.
+- Creepers that get high turn into Reefers.
+- Stripped Creaking Heart: strip a Creaking Heart with an axe so it never spawns Creaking.
+- Stone beams for every stone, crafted from the stone and a stick or on a Stonecutter.
+- Wood beams can be made on the Sawmill.
+- Automatic Restock can be switched off in Settings.
 
 ### Changed
 
@@ -58,6 +72,14 @@
 - Clear Residue stacks to 512.
 - Roe and Musket ammo are grouped together in the item list.
 - Creepers have a 50% chance to drop 1-2 Creeper Spores when killed.
+- Bookshelves and Chiseled Bookshelves drop themselves without Silk Touch.
+- The Advancements button in the inventory is replaced by a tab.
+- Jungle leaves drop saplings as often as other leaves.
+- The Blast Furnace is made with Cast Iron instead of Iron.
+- Reefers no longer spawn on their own.
+- Joints give Peace for 3 minutes, Bongs 5 minutes, and Weed Brownies 8 minutes.
+- Creaking Hearts give off fog even while deactivated, the greyscale filter only shows while one is active.
+- Automatic Restock ignores Sacks.
 
 ### Fixed
 
@@ -88,6 +110,8 @@
 - The Stasis effect having no description.
 - Untranslated item tag name on otherworldy tablets.
 - Muskets, bows, crossbows and Crude Bows not using ammo from a worn backpack.
+- The Musket briefly pointing up just after loading.
+- The glider disappearing in third person while loading a Musket.
 
 ### Removed
 

@@ -3,6 +3,7 @@ package com.evandev.spicedcider.content.handler;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.entities.dungeonsmobs.Wildfire;
 import com.evandev.spicedcider.entities.dungeonsmobs.Wraith;
+import com.evandev.spicedcider.entities.pathfinder.PathfinderEntity;
 import com.evandev.spicedcider.registry.ModEntityTypes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.SpawnPlacementTypes;
@@ -22,7 +23,7 @@ public class DungeonsMobsEvents {
 
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(ModEntityTypes.WRAITH.get(), Wraith.createAttributes().build());
-        event.put(ModEntityTypes.PATHFINDER.get(), com.evandev.spicedcider.entities.pathfinder.PathfinderEntity.createAttributes().build());
+        event.put(ModEntityTypes.PATHFINDER.get(), PathfinderEntity.createAttributes().build());
         event.put(ModEntityTypes.WILDFIRE.get(), Wildfire.createAttributes().build());
     }
 

@@ -2,6 +2,7 @@ package com.evandev.spicedcider.content.item.musket;
 
 import com.evandev.spicedcider.compat.reliablebackpacks.WornBackpackItems;
 import com.evandev.spicedcider.registry.ModDataComponents;
+import com.evandev.spicedcider.registry.ModItems;
 import com.evandev.spicedcider.registry.ModSounds;
 import com.evandev.spicedcider.registry.ModTags;
 import net.minecraft.core.Holder;
@@ -78,6 +79,8 @@ public class MusketItem extends Item {
     public static ItemStack findAmmo(Player player) {
         ItemStack offhand = player.getOffhandItem();
         if (offhand.is(ModTags.Items.MUSKET_AMMO)) return offhand;
+        ItemStack pouched = MusketPouch.selected(player);
+        if (!pouched.isEmpty()) return pouched;
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventory().getItem(i);
             if (stack.is(ModTags.Items.MUSKET_AMMO)) return stack;
@@ -109,8 +112,12 @@ public class MusketItem extends Item {
 
     private static Item takeAmmo(Player player, ItemStack gun) {
         ItemStack ammo = findAmmo(player);
-        Item item = ammo.isEmpty() ? com.evandev.spicedcider.registry.ModItems.LEAD_BALL.get() : ammo.getItem();
+        Item item = ammo.isEmpty() ? ModItems.LEAD_BALL.get() : ammo.getItem();
         if (freeAmmo(player, gun) || ammo.isEmpty()) return item;
+        if (!inInventory(player, ammo)) {
+            Item pouched = MusketPouch.take(player);
+            if (pouched != null) return pouched;
+        }
         if (inInventory(player, ammo)) ammo.shrink(1);
         else WornBackpackItems.takeOne(player, ModTags.Items.MUSKET_AMMO);
         return item;
@@ -136,11 +143,11 @@ public class MusketItem extends Item {
         if (stage <= LOADING_STAGES || isLoaded(stack)) return;
         if (level.isClientSide) {
             ItemStack ammo = entity instanceof Player player ? findAmmo(player) : ItemStack.EMPTY;
-            stack.set(ModDataComponents.MUSKET_AMMO.get(), ammo.isEmpty() ? com.evandev.spicedcider.registry.ModItems.LEAD_BALL.get() : ammo.getItem());
+            stack.set(ModDataComponents.MUSKET_AMMO.get(), ammo.isEmpty() ? ModItems.LEAD_BALL.get() : ammo.getItem());
             return;
         }
         level.playSound(null, entity.getX(), entity.getY(), entity.getZ(), ModSounds.MUSKET_READY.get(), entity.getSoundSource(), 0.8F, 1.0F);
-        Item ammo = entity instanceof Player player ? takeAmmo(player, stack) : com.evandev.spicedcider.registry.ModItems.LEAD_BALL.get();
+        Item ammo = entity instanceof Player player ? takeAmmo(player, stack) : ModItems.LEAD_BALL.get();
         stack.set(ModDataComponents.MUSKET_AMMO.get(), ammo);
     }
 

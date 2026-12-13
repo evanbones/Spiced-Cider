@@ -3,6 +3,7 @@ package com.evandev.spicedcider.client.screen;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.content.casting.smeltery.SmelteryBlockEntity;
 import com.evandev.spicedcider.content.casting.smeltery.SmelteryMenu;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -165,8 +166,8 @@ public class SmelteryScreen extends AbstractContainerScreen<SmelteryMenu> {
                 lines.add(Component.translatable("spicedcider.smeltery.metal", smeltery == null ? 0 : smeltery.metalAmount(), SmelteryBlockEntity.METAL_CAPACITY));
             } else {
                 lines.add(Component.translatable("spicedcider.crucible.fluid", segment.fluid().getAmount(), segment.fluid().getHoverName()));
-                lines.add(Component.translatable(segment.index() == 0 ? "spicedcider.smeltery.draining" : "spicedcider.smeltery.select").withStyle(net.minecraft.ChatFormatting.GRAY));
-                lines.add(Component.translatable("spicedcider.smeltery.dump").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+                lines.add(Component.translatable(segment.index() == 0 ? "spicedcider.smeltery.draining" : "spicedcider.smeltery.select").withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("spicedcider.smeltery.dump").withStyle(ChatFormatting.DARK_GRAY));
             }
             graphics.renderComponentTooltip(this.font, lines, mouseX, mouseY);
         } else if (x >= FUEL_X && x < FUEL_X + FUEL_W && y >= FUEL_Y && y < FUEL_Y + FUEL_H) {

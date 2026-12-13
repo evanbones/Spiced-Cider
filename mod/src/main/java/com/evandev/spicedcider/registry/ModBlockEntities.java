@@ -1,9 +1,11 @@
 package com.evandev.spicedcider.registry;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.compat.vanillabackport.StrippedCreakingHeartBlockEntity;
 import com.evandev.spicedcider.content.block.entity.GraveBlockEntity;
 import com.evandev.spicedcider.content.block.entity.TanningRackBlockEntity;
 import com.evandev.spicedcider.content.block.entity.TubewormBlockEntity;
+import com.evandev.spicedcider.content.block.sluice.SluiceGrateBlockEntity;
 import com.evandev.spicedcider.content.casting.CrucibleBlockEntity;
 import com.evandev.spicedcider.content.casting.MouldBlockEntity;
 import com.evandev.spicedcider.content.casting.smeltery.SmelteryBlockEntity;
@@ -47,8 +49,12 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FishTrapBlockEntity>> FISH_TRAP = BLOCK_ENTITIES.register("fish_trap",
             () -> BlockEntityType.Builder.of(FishTrapBlockEntity::new, ModBlocks.FISH_TRAP.get()).build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.evandev.spicedcider.content.block.sluice.SluiceGrateBlockEntity>> SLUICE_GRATE = BLOCK_ENTITIES.register("sluice_grate",
-            () -> BlockEntityType.Builder.of(com.evandev.spicedcider.content.block.sluice.SluiceGrateBlockEntity::new, ModBlocks.SLUICE_GRATE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SluiceGrateBlockEntity>> SLUICE_GRATE = BLOCK_ENTITIES.register("sluice_grate",
+            () -> BlockEntityType.Builder.of(SluiceGrateBlockEntity::new, ModBlocks.SLUICE_GRATE.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StrippedCreakingHeartBlockEntity>> STRIPPED_CREAKING_HEART = ModBlocks.STRIPPED_CREAKING_HEART != null
+            ? BLOCK_ENTITIES.register("stripped_creaking_heart", () -> BlockEntityType.Builder.of(StrippedCreakingHeartBlockEntity::new, ModBlocks.STRIPPED_CREAKING_HEART.get()).build(null))
+            : null;
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TanningRackBlockEntity>> TANNING_RACK = BLOCK_ENTITIES.register("tanning_rack",
             () -> BlockEntityType.Builder.of(TanningRackBlockEntity::new, ModBlocks.TANNING_RACK.get()).build(null));

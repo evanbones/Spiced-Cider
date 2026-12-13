@@ -19,11 +19,24 @@
 - Mining Helmet: a steel helmet whose lantern casts the Hand Lantern's beam while worn.
 - Fish breeding (port of Let Fish Love Reborn): bait-fed fish lay roe that hatches, for vanilla, Tide, Upgrade Aquatic, Environmental, No Man's Land and Caverns & Chasms fish, toggled by `fishBreeding`.
 - Tide's End fish breathe, swim and stay submerged in Dimensional Tears.
-- Toggle Helmet Light keybind (H) for a worn Mining Helmet.
+- Toggle Worn Light keybind (H) for a worn Mining Helmet or a Hand Lantern in the Curios belt slot.
 - Optional `plainChatFormat`: chat shows as "Name: message" with a grey message.
+- Optional `curiosInventorySlots`: Curios charm and belt slots shown in the inventory above the offhand slot.
+- Charms, toggled by `charms`: Skyward Flask, Lucky Horseshoe, Swiftfoot Anklet, Life Charm and Thorns Charm, craftable and found in structure chests.
+- `spicedcider:ticks_in_charm_slots` item tag for items that tick while worn in a Curios slot.
+- Ammo Pouch with Supplementaries, toggled by `ammoPouch`: a quiver-style pouch for Musket ammo that can be worn on the belt.
+- Optional `inventoryTabs`: tabs above the inventory for advancements, the Field Guide and Map Atlases.
+- Optional `bookshelvesDropThemselves`: bookshelves and chiseled bookshelves drop themselves instead of Books.
+- Hand Lanterns can be worn in the Curios belt slot and light from there.
+- Optional `nirvanaHighCreepers`: creepers given Peace turn into Reefers.
+- Optional `nirvanaLongBrownieHigh`: Weed Brownies give 8 minutes of Peace.
+- Stripped Creaking Heart with Vanilla Backport: axe-stripped hearts never spawn Creaking.
+- Stone beams with Vintage Beams for vanilla and modded stones.
+- `quarkAutoRestock` client setting.
 
 ### Changed
 
+- Compatibility with Vista 6.0.5.
 - Spoons, the Basin and the Mortar show as workstations on Create's Mixing recipes instead of a separate Stirring
   category.
 - Mining Charge recipe takes 4 TNT instead of 1.
@@ -35,6 +48,8 @@
 - Distant terrain shows a quick preview of the land shape before full generation, toggled by `lodGenerationPreview`.
 - Tool stats apply their mining speed and tier to unbreakable tools, leaving their durability alone.
 - `/lodgen status` shows how many chunks were sent and their size.
+- `moveRecipeBookButton` centers the recipe book button under the crafting grid instead of beside it.
+- Creaking Heart fog also comes from deactivated hearts (greyscale filter only comes from awake ones).
 
 ### Fixed
 
@@ -55,6 +70,8 @@
 - Fog inside honey, chocolate, molten metals and other modded fluids being overridden by No Man's Land, Cirrus and distant-terrain fog.
 - Using one Cartographer's Quill from a stack turning the whole stack into a single map.
 - Musket, bows, crossbows and the Crude Bow not using ammo from a worn Reliable Backpack.
+- Musket briefly switching to its unloaded pose for a frame just after loading.
+- Reduced LOD memory usage.
 
 ### Removed
 

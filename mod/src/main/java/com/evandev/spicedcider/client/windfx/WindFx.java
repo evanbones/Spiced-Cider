@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.client.windfx;
 
+import com.evandev.spicedcider.client.windfx.foliage.FoliageColumns;
 import com.evandev.spicedcider.client.windfx.foliage.FoliageProfile;
 import com.evandev.spicedcider.client.windfx.foliage.FoliageProfiles;
 import com.evandev.spicedcider.client.windfx.state.WindFxExposure;
@@ -123,12 +124,12 @@ public final class WindFx {
     public static void reset() {
         WindFxState.reset();
         WindFxExposure.clear();
-        com.evandev.spicedcider.client.windfx.foliage.FoliageColumns.clear();
+        FoliageColumns.clear();
         for (Runnable listener : RESET_LISTENERS) listener.run();
     }
 
     public static void onProfilesReloaded() {
         WindFxExposure.clear();
-        com.evandev.spicedcider.client.windfx.foliage.FoliageColumns.clear();
+        FoliageColumns.clear();
     }
 }

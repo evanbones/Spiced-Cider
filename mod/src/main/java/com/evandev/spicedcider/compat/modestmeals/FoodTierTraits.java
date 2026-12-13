@@ -38,7 +38,7 @@ public final class FoodTierTraits {
             }
             if (trait instanceof HealthAdditionTrait || trait instanceof StaminaAdditionTrait
                     || trait instanceof StaminaCapacityTrait || trait instanceof TemporaryHealthTrait) continue;
-            if (trait instanceof EffectGrantTrait grant && beneficial(grant.effect())) {
+            if (trait instanceof EffectGrantTrait grant && beneficial(grant.effect()) && tiers.classified(grant.effect())) {
                 candidates.add(grant.effect());
                 continue;
             }
@@ -48,7 +48,7 @@ public final class FoodTierTraits {
         if (food != null) {
             for (FoodProperties.PossibleEffect possible : food.effects()) {
                 Holder<MobEffect> effect = possible.effect().getEffect();
-                if (beneficial(effect)) candidates.add(effect);
+                if (beneficial(effect) && tiers.classified(effect)) candidates.add(effect);
             }
         }
 

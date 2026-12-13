@@ -3,6 +3,7 @@ package com.evandev.spicedcider.client.options;
 import com.evandev.spicedcider.client.options.entry.CategoryEntry;
 import com.evandev.spicedcider.client.options.entry.Entry;
 import com.evandev.spicedcider.client.options.entry.SearchEntry;
+import com.evandev.spicedcider.client.options.entry.SettingEntry;
 import com.evandev.spicedcider.client.options.entry.TextEntry;
 import com.evandev.spicedcider.compat.controlify.ControlifySettings;
 import com.evandev.spicedcider.compat.sodium.SodiumSetting;
@@ -12,6 +13,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -199,7 +201,7 @@ public class SettingsScreen extends Screen {
                 Component title = Component.translatable("spicedcider.options.search.path", other.title(), category.title());
                 CategoryEntry filtered = category.filter(query, title);
                 if (filtered == null) continue;
-                filtered.children().removeIf(child -> child instanceof com.evandev.spicedcider.client.options.entry.SettingEntry setting && !seen.add(setting.setting().name().getString()));
+                filtered.children().removeIf(child -> child instanceof SettingEntry setting && !seen.add(setting.setting().name().getString()));
                 if (!filtered.children().isEmpty()) result.add(filtered);
             }
         }
@@ -479,7 +481,7 @@ public class SettingsScreen extends Screen {
 
     @Override
     public boolean keyReleased(int keyCode, int scanCode, int modifiers) {
-        if (bindingKey == null || (net.minecraft.client.Minecraft.ON_OSX && scanCode == 63)) {
+        if (bindingKey == null || (Minecraft.ON_OSX && scanCode == 63)) {
             return super.keyReleased(keyCode, scanCode, modifiers);
         }
         if (keyCode == InputConstants.KEY_ESCAPE) {

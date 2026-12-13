@@ -11,7 +11,7 @@ import com.syl.beams.event.BeamBreakHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -26,13 +26,15 @@ import org.spongepowered.asm.mixin.injection.At;
 public class BeamBreakHandlerMixin {
 
     @WrapOperation(method = "breakOneLinkAt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V", remap = true))
-    private static void spicedcider$castIronBreakSound(Level level, Player player, BlockPos pos, SoundEvent sound, SoundSource source, float volume, float pitch, Operation<Void> original, @Local BeamBlockEntity.BeamLink target) {
-        original.call(level, player, pos, BeamMaterials.isCastIron(target) ? SoundEvents.METAL_BREAK : sound, source, volume, pitch);
+    private static void spicedcider$materialBreakSound(Level level, Player player, BlockPos pos, SoundEvent sound, SoundSource source, float volume, float pitch, Operation<Void> original, @Local BeamBlockEntity.BeamLink target) {
+        BlockState reference = BeamMaterials.reference(target);
+        original.call(level, player, pos, reference != null ? reference.getSoundType().getBreakSound() : sound, source, volume, pitch);
     }
 
     @WrapOperation(method = "breakOneLinkAt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;popResource(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;)V", remap = true))
-    private static void spicedcider$castIronNeedsPickaxe(Level level, BlockPos pos, ItemStack stack, Operation<Void> original, @Local(argsOnly = true) ServerPlayer player, @Local BeamBlockEntity.BeamLink target) {
-        if (BeamMaterials.isCastIron(target) && !BeamMaterials.canHarvestCastIron(player)) return;
+    private static void spicedcider$materialNeedsTool(Level level, BlockPos pos, ItemStack stack, Operation<Void> original, @Local(argsOnly = true) ServerPlayer player, @Local BeamBlockEntity.BeamLink target) {
+        BlockState reference = BeamMaterials.reference(target);
+        if (reference != null && !player.hasCorrectToolForDrops(reference)) return;
         original.call(level, pos, stack);
     }
 

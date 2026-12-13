@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.content.item;
 
+import com.evandev.spicedcider.compat.curios.CuriosCompat;
 import com.evandev.spicedcider.registry.ModDataComponents;
 import com.evandev.spicedcider.registry.ModItems;
 import com.evandev.spicedcider.registry.ModSounds;
@@ -32,15 +33,27 @@ public class HandLanternItem extends Item {
         return entity instanceof LivingEntity living && MiningHelmetItem.isLit(living.getItemBySlot(EquipmentSlot.HEAD));
     }
 
+    public static ItemStack beltLantern(Entity entity) {
+        return entity instanceof Player player ? CuriosCompat.findEquipped(player, stack -> stack.is(ModItems.HAND_LANTERN.get())) : ItemStack.EMPTY;
+    }
+
+    public static boolean beltLit(Entity entity) {
+        return isLit(beltLantern(entity));
+    }
+
     public static boolean castsLight(Entity entity) {
-        return holdsLit(entity) || wearsLit(entity);
+        return holdsLit(entity) || wearsLit(entity) || beltLit(entity);
+    }
+
+    public static void toggle(Level level, Player player, ItemStack stack, Player except) {
+        stack.set(ModDataComponents.LIT.get(), !stack.getOrDefault(ModDataComponents.LIT.get(), false));
+        level.playSound(except, player.getX(), player.getY(), player.getZ(), ModSounds.HAND_LANTERN_TOGGLE.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
     }
 
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, Player player, @NotNull InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        stack.set(ModDataComponents.LIT.get(), !stack.getOrDefault(ModDataComponents.LIT.get(), false));
-        level.playSound(player, player.getX(), player.getY(), player.getZ(), ModSounds.HAND_LANTERN_TOGGLE.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
+        toggle(level, player, stack, player);
         return InteractionResultHolder.consume(stack);
     }
 }

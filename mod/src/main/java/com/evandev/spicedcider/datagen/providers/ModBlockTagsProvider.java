@@ -1,7 +1,10 @@
 package com.evandev.spicedcider.datagen.providers;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.compat.nirvana.BurlapCarpets;
+import com.evandev.spicedcider.registry.BundledLogs;
 import com.evandev.spicedcider.registry.ModBlocks;
+import com.evandev.spicedcider.registry.ModLeadBlocks;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -50,7 +53,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.DEAD_WOOD_BRANCH.get())
                 .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "puffball_mushroom_crate"))
                 .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "fine_wood_wall"))
-                .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "goose_egg_crate"));
+                .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "goose_egg_crate"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "stripped_creaking_heart"));
         this.tag(BlockTags.WALLS).addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "fine_wood_wall"));
 
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
@@ -266,10 +270,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
     }
 
     private void leadBlocks() {
-        Block chain = com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_CHAIN.get();
-        Block bars = com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_BARS.get();
-        Block grate = com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_GRATE.get();
-        Block weight = com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_WEIGHT.get();
+        Block chain = ModLeadBlocks.LEAD_CHAIN.get();
+        Block bars = ModLeadBlocks.LEAD_BARS.get();
+        Block grate = ModLeadBlocks.LEAD_GRATE.get();
+        Block weight = ModLeadBlocks.LEAD_WEIGHT.get();
         this.tag(blockTag("c", "chains")).add(chain);
         this.tag(blockTag("minecraft", "chains")).add(chain);
         this.tag(blockTag("snowrealmagic", "containables")).add(chain);
@@ -280,7 +284,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         this.tag(blockTag("connectiblechains", "chain_connectible")).add(bars);
         this.tag(blockTag("amendments", "bubble_column_passable")).add(grate);
         this.tag(blockTag("dynamiccrosshair", "interactable")).add(weight);
-        com.evandev.spicedcider.registry.ModLeadBlocks.blocks().forEach(block -> {
+        ModLeadBlocks.blocks().forEach(block -> {
             this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(block.get());
             this.tag(BlockTags.NEEDS_STONE_TOOL).add(block.get());
         });
@@ -304,7 +308,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
     }
 
     private void burlapCarpets() {
-        for (String kind : com.evandev.spicedcider.compat.nirvana.BurlapCarpets.KINDS) {
+        for (String kind : BurlapCarpets.KINDS) {
             TagKey<Block> carpets = blockTag("spicedcider", kind + "_carpets");
             for (TagKey<Block> tag : List.of(blockTag("offgrid", "can_overlay"), blockTag("offgrid", "layers"), BlockTags.DAMPENS_VIBRATIONS)) {
                 this.tag(tag).addOptionalTag(carpets.location());
@@ -313,7 +317,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
     }
 
     private void bundledLogs() {
-        for (com.evandev.spicedcider.registry.BundledLogs.Wood wood : com.evandev.spicedcider.registry.BundledLogs.WOODS) {
+        for (BundledLogs.Wood wood : BundledLogs.WOODS) {
             this.tag(BlockTags.MINEABLE_WITH_AXE).addOptional(ResourceLocation.fromNamespaceAndPath("spicedcider", "bundled_" + wood.name() + "_logs"));
             if (wood.hasStripped()) {
                 this.tag(BlockTags.MINEABLE_WITH_AXE).addOptional(ResourceLocation.fromNamespaceAndPath("spicedcider", "bundled_stripped_" + wood.name() + "_logs"));

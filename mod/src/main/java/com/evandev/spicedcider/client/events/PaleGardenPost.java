@@ -30,7 +30,7 @@ public class PaleGardenPost {
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) return;
-        if (PaleGardenFog.weight() < MIN_WEIGHT || failed) return;
+        if (PaleGardenFog.weight() < MIN_WEIGHT || PaleGardenFog.greyWeight() < MIN_WEIGHT || failed) return;
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null || minecraft.gameRenderer.getMainCamera().getFluidInCamera() != FogType.NONE) return;
 
@@ -47,7 +47,7 @@ public class PaleGardenPost {
         effect.safeGetUniform("FogColor").set(fogColor[0], fogColor[1], fogColor[2]);
         effect.safeGetUniform("FogRange").set(PaleGardenFog.fogStart(), PaleGardenFog.fogEnd());
         effect.safeGetUniform("InvProjMat").set(INVERSE_PROJECTION);
-        effect.safeGetUniform("HeartProximity").set(PaleGardenFog.weight());
+        effect.safeGetUniform("HeartProximity").set(PaleGardenFog.greyWeight());
     }
 
     public static void registerReloadListener(RegisterClientReloadListenersEvent event) {

@@ -1,5 +1,20 @@
 package com.evandev.spicedcider;
 
+import com.evandev.spicedcider.client.camp.CampRespawnClient;
+import com.evandev.spicedcider.client.hunger.HungerHud;
+import com.evandev.spicedcider.client.windfx.WindFxClient;
+import com.evandev.spicedcider.compat.beams.BeamContraptions;
+import com.evandev.spicedcider.compat.chimes.RedBambooChimes;
+import com.evandev.spicedcider.compat.create.MouldSpouting;
+import com.evandev.spicedcider.compat.create.rollerdoor.RollerDoorClientState;
+import com.evandev.spicedcider.compat.create.rollerdoor.RollerDoorContraptions;
+import com.evandev.spicedcider.compat.spelunkery.SpringWaterAsWater;
+import com.evandev.spicedcider.compat.supplementaries.AmmoPouchRegistration;
+import com.evandev.spicedcider.compat.supplementaries.AmmoPouches;
+import com.evandev.spicedcider.compat.supplementaries.JarFluidHandler;
+import com.evandev.spicedcider.compat.upgradeaquatic.client.ThrasherStruggleHud;
+import com.evandev.spicedcider.content.block.lead.LeadWeightItem;
+import com.evandev.spicedcider.content.camp.CampRespawn;
 import com.evandev.spicedcider.content.casting.MouldShape;
 import com.evandev.spicedcider.content.casting.CastingCapabilities;
 import com.evandev.spicedcider.compat.beams.BeamsCompat;
@@ -9,11 +24,24 @@ import com.evandev.spicedcider.compat.nirvana.BurlapCarpets;
 import com.evandev.spicedcider.compat.beams.BeamsContent;
 import com.evandev.spicedcider.compat.continuity.ContinuityLazyModelWrapping;
 import com.evandev.spicedcider.compat.dynamiccrosshair.DynamicCrosshairCompat;
+import com.evandev.spicedcider.content.charm.DoubleJump;
+import com.evandev.spicedcider.content.drawer.DrawerEvents;
+import com.evandev.spicedcider.content.item.MiningHelmetItem;
+import com.evandev.spicedcider.content.stonegen.StoneGeneration;
 import com.evandev.spicedcider.content.stuckarrows.StuckArrows;
 import com.evandev.spicedcider.client.stuckarrows.StuckArrowsClient;
 import com.evandev.spicedcider.client.crudebow.CrudeBowClient;
+import com.evandev.spicedcider.networking.CampSpawnPayload;
 import com.evandev.spicedcider.networking.CrudeArrowPayload;
+import com.evandev.spicedcider.networking.DoubleJumpPayload;
+import com.evandev.spicedcider.networking.HungerPayload;
 import com.evandev.spicedcider.networking.PullStuckArrowPayload;
+import com.evandev.spicedcider.networking.QuarkRestockPayload;
+import com.evandev.spicedcider.compat.vanillabackport.CreakingHeartStripping;
+import com.evandev.spicedcider.compat.vanillabackport.VanillaBackportCompat;
+import com.evandev.spicedcider.compat.quark.QuarkRestock;
+import com.evandev.spicedcider.networking.RespawnChoicePayload;
+import com.evandev.spicedcider.networking.RollerDoorPayload;
 import com.evandev.spicedcider.networking.StuckArrowsPayload;
 import com.evandev.spicedcider.client.ResourcePackDownloader;
 import com.evandev.spicedcider.client.mixing.BasinStirClient;
@@ -62,6 +90,8 @@ import com.evandev.spicedcider.networking.LodChunkPayload;
 import com.evandev.spicedcider.networking.LodHelloPayload;
 import com.evandev.spicedcider.lodgen.LodGen;
 import com.evandev.spicedcider.lodgen.client.LodClient;
+import com.evandev.spicedcider.networking.ThrasherStrugglePayload;
+import com.evandev.spicedcider.networking.ToggleHelmetLightPayload;
 import com.evandev.spicedcider.networking.VoidTrailPayload;
 import com.evandev.spicedcider.networking.WindPayload;
 import com.evandev.spicedcider.wind.client.ClientWind;
@@ -146,7 +176,7 @@ public class SpicedCider {
                 DynamicCrosshairCompat.register(modEventBus);
             }
             StuckArrowsClient.register();
-            com.evandev.spicedcider.client.windfx.WindFxClient.init(modEventBus);
+            WindFxClient.init(modEventBus);
             ModDecoBlocks.registerClient(modEventBus);
         }
 
@@ -155,7 +185,7 @@ public class SpicedCider {
         ModBuildingBlocks.register();
         ModPaleGardenBlocks.register();
         ModLeadedGlassBlocks.register();
-        com.evandev.spicedcider.registry.ModLeadBlocks.register();
+        ModLeadBlocks.register();
         ModDecoBlocks.register();
         BurlapCarpets.register();
         BundledLogs.register();
@@ -200,13 +230,18 @@ public class SpicedCider {
         if (ModList.get().isLoaded("slime_time")) SummonedSlimeColor.register();
         if (ModList.get().isLoaded("sage_brush") && FMLEnvironment.dist.isDedicatedServer()) SageBrushCooldowns.register();
         if (ModList.get().isLoaded("create")) VaultInterface.register();
+        if (VanillaBackportCompat.isLoaded()) NeoForge.EVENT_BUS.addListener(CreakingHeartStripping::onToolModification);
         if (ModList.get().isLoaded("treeliable") && ModList.get().isLoaded("modest_meals")) ChopStamina.register();
         modEventBus.addListener(EventPriority.HIGHEST, ChestCapabilities::register);
         modEventBus.addListener(EventPriority.LOWEST, BucketCapabilities::register);
         modEventBus.addListener(CastingCapabilities::register);
-        if (ModList.get().isLoaded("supplementaries")) modEventBus.addListener(com.evandev.spicedcider.compat.supplementaries.JarFluidHandler::register);
-        modEventBus.addListener(com.evandev.spicedcider.content.drawer.DrawerEvents::registerCapabilities);
-        NeoForge.EVENT_BUS.addListener(com.evandev.spicedcider.content.drawer.DrawerEvents::onLeftClickBlock);
+        if (ModList.get().isLoaded("supplementaries")) modEventBus.addListener(JarFluidHandler::register);
+        if (ModList.get().isLoaded("supplementaries")) {
+            AmmoPouchRegistration.register(modEventBus);
+            AmmoPouches.register();
+        }
+        modEventBus.addListener(DrawerEvents::registerCapabilities);
+        NeoForge.EVENT_BUS.addListener(DrawerEvents::onLeftClickBlock);
         ModFluidTypes.FLUID_TYPES.register(modEventBus);
         ModFluids.FLUIDS.register(modEventBus);
 
@@ -231,7 +266,7 @@ public class SpicedCider {
     private static void addSignBlocks(BlockEntityTypeAddBlocksEvent event) {
         event.modify(BlockEntityType.CAMPFIRE, ModFireBlocks.SULFUR_CAMPFIRE.get());
         if (FireVariantCompat.firePits) FirePitBlocks.addToBlockEntity(event);
-        if (ModList.get().isLoaded("chimes")) com.evandev.spicedcider.compat.chimes.RedBambooChimes.addToBlockEntity(event);
+        if (ModList.get().isLoaded("chimes")) RedBambooChimes.addToBlockEntity(event);
         if (ModBlocks.TWISTED_SIGN == null) return;
         event.modify(BlockEntityType.SIGN, ModBlocks.TWISTED_SIGN.get(), ModBlocks.TWISTED_WALL_SIGN.get());
         event.modify(BlockEntityType.HANGING_SIGN, ModBlocks.TWISTED_HANGING_SIGN.get(), ModBlocks.TWISTED_WALL_HANGING_SIGN.get());
@@ -241,28 +276,31 @@ public class SpicedCider {
         event.enqueueWork(TideCompat::registerFishingMediums);
         event.enqueueWork(BlockBoxEveryCompatAliases::register);
         event.enqueueWork(IceCubes::registerDispenserBehavior);
-        event.enqueueWork(() -> DispenserBlock.registerBehavior(com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_WEIGHT_ITEM.get(), new com.evandev.spicedcider.content.block.lead.LeadWeightItem.DispenseBehavior()));
+        event.enqueueWork(() -> DispenserBlock.registerBehavior(ModLeadBlocks.LEAD_WEIGHT_ITEM.get(), new LeadWeightItem.DispenseBehavior()));
         event.enqueueWork(ModDecoBlocks::commonSetup);
         event.enqueueWork(BurlapCarpets::commonSetup);
         event.enqueueWork(ModBuildingBlocks::commonSetup);
         event.enqueueWork(BundledLogs::commonSetup);
         event.enqueueWork(ModMoltenMetals::registerInteractions);
-        event.enqueueWork(com.evandev.spicedcider.content.stonegen.StoneGeneration::registerInteractions);
-        event.enqueueWork(com.evandev.spicedcider.compat.spelunkery.SpringWaterAsWater::registerInteractions);
+        event.enqueueWork(StoneGeneration::registerInteractions);
+        event.enqueueWork(SpringWaterAsWater::registerInteractions);
         if (ModList.get().isLoaded("nomansland") && ModList.get().isLoaded("create")) {
             event.enqueueWork(NoMansLandCreate::registerOpenPipeEffects);
         }
         if (ModList.get().isLoaded("create")) {
-            event.enqueueWork(com.evandev.spicedcider.compat.create.MouldSpouting::register);
+            event.enqueueWork(MouldSpouting::register);
         }
         if (ModList.get().isLoaded("create") && ModList.get().isLoaded("caverns_and_chasms")) {
-            event.enqueueWork(com.evandev.spicedcider.compat.create.rollerdoor.RollerDoorContraptions::register);
+            event.enqueueWork(RollerDoorContraptions::register);
         }
         if (ModList.get().isLoaded("create") && BeamsCompat.isLoaded()) {
-            event.enqueueWork(com.evandev.spicedcider.compat.beams.BeamContraptions::register);
+            event.enqueueWork(BeamContraptions::register);
         }
         if (ModItems.CAST_IRON_BEAM != null) {
-            event.enqueueWork(() -> BeamsContent.registerCastIron(ModItems.CAST_IRON_BEAM));
+            event.enqueueWork(() -> {
+                BeamsContent.registerCastIron(ModItems.CAST_IRON_BEAM);
+                ModItems.STONE_BEAMS.forEach(BeamsContent::registerStone);
+            });
         }
         event.enqueueWork(() -> ModItems.BALLOONS.values().forEach(balloon -> DispenserBlock.registerBehavior(balloon.get(), new BalloonItem.DispenseBehavior())));
         if (ModItems.GOOSE_EGG != null) event.enqueueWork(() -> DispenserBlock.registerProjectileBehavior(ModItems.GOOSE_EGG.get()));
@@ -379,7 +417,7 @@ public class SpicedCider {
             event.accept(ModItems.CACAO_POD.get(), vis);
         }
         FireVariantCompat.addToTabs(event, vis);
-        if (ModList.get().isLoaded("chimes")) com.evandev.spicedcider.compat.chimes.RedBambooChimes.addToTabs(event, vis);
+        if (ModList.get().isLoaded("chimes")) RedBambooChimes.addToTabs(event, vis);
         ModDecoBlocks.addToTabs(event, vis);
         BurlapCarpets.addToTabs(event, vis);
         BundledLogs.addToTabs(event, vis);
@@ -437,23 +475,27 @@ public class SpicedCider {
             event.insertAfter(new ItemStack(Items.WARPED_HANGING_SIGN), new ItemStack(ModItems.TWISTED_SIGN.get()), vis);
             event.insertAfter(new ItemStack(ModItems.TWISTED_SIGN.get()), new ItemStack(ModItems.TWISTED_HANGING_SIGN.get()), vis);
         }
+        if (ModItems.STRIPPED_CREAKING_HEART != null && event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+            event.accept(ModItems.STRIPPED_CREAKING_HEART.get(), vis);
+        }
         if (ModItems.CAST_IRON_BEAM != null && event.getTabKey().location().equals(BeamsCompat.BEAMS_TAB)) {
             event.accept(ModItems.CAST_IRON_BEAM.get(), vis);
+            ModItems.STONE_BEAMS.values().forEach(beam -> event.accept(beam.get(), vis));
         }
         if (event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
-            event.accept(com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_BULB_ITEM.get(), vis);
-            event.accept(com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_WEIGHT_ITEM.get(), vis);
+            event.accept(ModLeadBlocks.LEAD_BULB_ITEM.get(), vis);
+            event.accept(ModLeadBlocks.LEAD_WEIGHT_ITEM.get(), vis);
             event.accept(ModItems.MINING_CHARGE.get(), vis);
         }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
-            event.accept(com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_WEIGHT_ITEM.get(), vis);
+            event.accept(ModLeadBlocks.LEAD_WEIGHT_ITEM.get(), vis);
         }
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.insertAfter(new ItemStack(Items.IRON_BLOCK), new ItemStack(ModItems.CAST_IRON_BLOCK.get()), vis);
             Stream.of(ModItems.DRIED_DEEPSILT, ModItems.CUT_DRIED_DEEPSILT, ModItems.POLISHED_DRIED_DEEPSILT, ModItems.CHISELED_DRIED_DEEPSILT).forEach(item -> event.accept(item.get(), vis));
             ModBuildingBlocks.ITEMS.values().forEach(item -> event.accept(item.get(), vis));
-            Stream.of(com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_GRATE_ITEM, com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_BARS_ITEM,
-                    com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_CHAIN_ITEM).forEach(item -> event.accept(item.get(), vis));
+            Stream.of(ModLeadBlocks.LEAD_GRATE_ITEM, ModLeadBlocks.LEAD_BARS_ITEM,
+                    ModLeadBlocks.LEAD_CHAIN_ITEM).forEach(item -> event.accept(item.get(), vis));
             event.accept(ModItems.GLOWSTONE_BRICKS.get(), vis);
             event.accept(ModItems.GLOWSTONE_BRICK_STAIRS.get(), vis);
             event.accept(ModItems.GLOWSTONE_BRICK_SLAB.get(), vis);
@@ -497,6 +539,12 @@ public class SpicedCider {
             event.insertAfter(new ItemStack(ModItems.MUSKET.get()), new ItemStack(ModItems.LEAD_BALL.get()), vis);
             event.insertAfter(new ItemStack(ModItems.LEAD_BALL.get()), new ItemStack(ModItems.SILVER_BALL.get()), vis);
             event.insertAfter(new ItemStack(ModItems.SILVER_BALL.get()), new ItemStack(ModItems.RUBBER_BALL.get()), vis);
+            if (ModItems.AMMO_POUCH != null) event.insertAfter(new ItemStack(ModItems.RUBBER_BALL.get()), new ItemStack(ModItems.AMMO_POUCH.get()), vis);
+            event.accept(ModItems.SKYWARD_FLASK.get(), vis);
+            event.accept(ModItems.LUCKY_HORSESHOE.get(), vis);
+            event.accept(ModItems.SWIFTFOOT_ANKLET.get(), vis);
+            event.accept(ModItems.LIFE_CHARM.get(), vis);
+            event.accept(ModItems.THORNS_CHARM.get(), vis);
             if (ModItems.UNFINISHED_BOW != null) event.insertBefore(new ItemStack(Items.BOW), new ItemStack(ModItems.UNFINISHED_BOW.get()), vis);
             event.insertAfter(new ItemStack(Items.NETHERITE_AXE), new ItemStack(ModItems.INFERNITE_CLEAVER.get()), vis);
             event.insertAfter(new ItemStack(Items.GOLDEN_SWORD), new ItemStack(ModItems.PIGLIN_BROADSWORD.get()), vis);
@@ -512,9 +560,9 @@ public class SpicedCider {
         PayloadRegistrar registrar = event.registrar(MOD_ID);
 
         registrar.playToClient(
-                com.evandev.spicedcider.networking.RollerDoorPayload.TYPE,
-                com.evandev.spicedcider.networking.RollerDoorPayload.CODEC,
-                (payload, context) -> context.enqueueWork(() -> com.evandev.spicedcider.compat.create.rollerdoor.RollerDoorClientState.receive(payload))
+                RollerDoorPayload.TYPE,
+                RollerDoorPayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> RollerDoorClientState.receive(payload))
         );
         registrar.playToClient(
                 VoidTrailPayload.TYPE,
@@ -527,14 +575,14 @@ public class SpicedCider {
                 (payload, context) -> context.enqueueWork(() -> BasinStirClient.receive(payload))
         );
         registrar.playToClient(
-                com.evandev.spicedcider.networking.ThrasherStrugglePayload.TYPE,
-                com.evandev.spicedcider.networking.ThrasherStrugglePayload.CODEC,
-                (payload, context) -> context.enqueueWork(() -> com.evandev.spicedcider.compat.upgradeaquatic.client.ThrasherStruggleHud.receive(payload))
+                ThrasherStrugglePayload.TYPE,
+                ThrasherStrugglePayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> ThrasherStruggleHud.receive(payload))
         );
         registrar.playToClient(
-                com.evandev.spicedcider.networking.HungerPayload.TYPE,
-                com.evandev.spicedcider.networking.HungerPayload.CODEC,
-                (payload, context) -> context.enqueueWork(() -> com.evandev.spicedcider.client.hunger.HungerHud.receive(payload))
+                HungerPayload.TYPE,
+                HungerPayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> HungerHud.receive(payload))
         );
         registrar.playToClient(
                 CloudCoverPayload.TYPE,
@@ -591,19 +639,29 @@ public class SpicedCider {
                 (payload, context) -> context.enqueueWork(() -> StuckArrows.pull((ServerPlayer) context.player(), payload.entityId(), payload.slot(), payload.part()))
         );
         registrar.playToServer(
-                com.evandev.spicedcider.networking.RespawnChoicePayload.TYPE,
-                com.evandev.spicedcider.networking.RespawnChoicePayload.CODEC,
-                (payload, context) -> context.enqueueWork(() -> com.evandev.spicedcider.content.camp.CampRespawn.choose((ServerPlayer) context.player(), payload.camp()))
+                RespawnChoicePayload.TYPE,
+                RespawnChoicePayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> CampRespawn.choose((ServerPlayer) context.player(), payload.camp()))
         );
         registrar.playToClient(
-                com.evandev.spicedcider.networking.CampSpawnPayload.TYPE,
-                com.evandev.spicedcider.networking.CampSpawnPayload.CODEC,
-                (payload, context) -> context.enqueueWork(() -> com.evandev.spicedcider.client.camp.CampRespawnClient.receive(payload))
+                CampSpawnPayload.TYPE,
+                CampSpawnPayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> CampRespawnClient.receive(payload))
         );
         registrar.playToServer(
-                com.evandev.spicedcider.networking.ToggleHelmetLightPayload.TYPE,
-                com.evandev.spicedcider.networking.ToggleHelmetLightPayload.CODEC,
-                (payload, context) -> context.enqueueWork(() -> com.evandev.spicedcider.content.item.MiningHelmetItem.toggleWorn(context.player()))
+                DoubleJumpPayload.TYPE,
+                DoubleJumpPayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> DoubleJump.onServer((ServerPlayer) context.player()))
+        );
+        registrar.playToServer(
+                QuarkRestockPayload.TYPE,
+                QuarkRestockPayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> QuarkRestock.set(context.player(), payload.enabled()))
+        );
+        registrar.playToServer(
+                ToggleHelmetLightPayload.TYPE,
+                ToggleHelmetLightPayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> MiningHelmetItem.toggleWorn(context.player()))
         );
         registrar.playToServer(
                 LedgeClimbPayload.TYPE,

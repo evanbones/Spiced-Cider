@@ -25,14 +25,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class BeamMiningHandlerMixin {
 
     @WrapOperation(method = "onClientTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;getDestroyProgress(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)F", remap = true))
-    private static float spicedcider$castIronProgress(BlockState state, Player player, BlockGetter level, BlockPos pos, Operation<Float> original, @Local BeamTargeting.Result result) {
-        if (BeamMaterials.isCastIron(result.link())) return BeamMaterials.castIronDestroyProgress(player, level, pos);
+    private static float spicedcider$materialProgress(BlockState state, Player player, BlockGetter level, BlockPos pos, Operation<Float> original, @Local BeamTargeting.Result result) {
+        BlockState reference = BeamMaterials.reference(result.link());
+        if (reference != null) return reference.getDestroyProgress(player, level, pos);
         return original.call(state, player, level, pos);
     }
 
     @WrapOperation(method = "onClientTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;getSoundType()Lnet/minecraft/world/level/block/SoundType;", remap = true))
-    private static SoundType spicedcider$castIronHitSound(BlockState state, Operation<SoundType> original, @Local BeamTargeting.Result result) {
-        if (BeamMaterials.isCastIron(result.link())) return SoundType.METAL;
+    private static SoundType spicedcider$materialHitSound(BlockState state, Operation<SoundType> original, @Local BeamTargeting.Result result) {
+        BlockState reference = BeamMaterials.reference(result.link());
+        if (reference != null) return reference.getSoundType();
         return original.call(state);
     }
 

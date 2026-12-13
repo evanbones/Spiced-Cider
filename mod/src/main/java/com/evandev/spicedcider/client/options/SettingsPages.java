@@ -1,6 +1,8 @@
 package com.evandev.spicedcider.client.options;
 
 import com.evandev.spicedcider.client.options.entry.ButtonEntry;
+import com.evandev.spicedcider.compat.quark.client.QuarkRestockClient;
+import com.evandev.spicedcider.compat.voxy.VoxyGpuSupport;
 import com.evandev.spicedcider.config.LocatorBarStyle;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.client.options.entry.CategoryEntry;
@@ -99,7 +101,8 @@ public final class SettingsPages {
         add(entries, category(screen, "gameplay",
                 vanilla(o.fov()),
                 difficulty(),
-                lockDifficulty(screen)));
+                lockDifficulty(screen),
+                ModList.get().isLoaded("quark") ? autoRestock() : null));
         add(entries, category(screen, "interface",
                 setting(new GuiScaleSetting()),
                 sodium("sodium:general.attack_indicator", o.attackIndicator()),
@@ -382,6 +385,15 @@ public final class SettingsPages {
         }).defaultValue(value.getDefault()).tooltip(Component.translatable("option.spicedcider." + key + ".tooltip")));
     }
 
+    private static Entry autoRestock() {
+        ModConfigSpec.BooleanValue value = SpicedCiderConfig.CLIENT.quarkAutoRestock;
+        return setting(CycleSetting.toggle(Component.translatable("option.spicedcider.quarkAutoRestock"), value::get, enabled -> {
+            value.set(enabled);
+            value.save();
+            QuarkRestockClient.sync();
+        }).defaultValue(value.getDefault()).tooltip(Component.translatable("option.spicedcider.quarkAutoRestock.tooltip")));
+    }
+
     private static Entry locatorBarStyle() {
         ModConfigSpec.EnumValue<LocatorBarStyle> value = SpicedCiderConfig.CLIENT.locatorBarStyle;
         return setting(new CycleSetting<>(
@@ -427,7 +439,7 @@ public final class SettingsPages {
     @Nullable
     private static Setting lodTerrain() {
         Setting setting = sodiumOnly("voxy:enabled");
-        if (setting == null || !com.evandev.spicedcider.compat.voxy.VoxyGpuSupport.unsupported()) return setting;
+        if (setting == null || !VoxyGpuSupport.unsupported()) return setting;
         return setting.unavailable(Component.translatable("spicedcider.options.lod_terrain.unsupported"));
     }
 

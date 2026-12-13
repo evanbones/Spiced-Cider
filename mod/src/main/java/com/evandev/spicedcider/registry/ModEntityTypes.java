@@ -1,6 +1,10 @@
 package com.evandev.spicedcider.registry;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.compat.nomansland.Geese;
+import com.evandev.spicedcider.content.entity.MeteorEntity;
+import com.evandev.spicedcider.content.item.musket.MusketBallEntity;
+import com.evandev.spicedcider.entities.pathfinder.PathfinderEntity;
 import com.evandev.spicedcider.entities.projectiles.CobwebProjectileEntity;
 import com.evandev.spicedcider.compat.tide.TideCompat;
 import com.evandev.spicedcider.entities.balloon.BalloonEntity;
@@ -11,6 +15,7 @@ import com.evandev.spicedcider.entities.leadweight.LeadWeightEntity;
 import com.evandev.spicedcider.entities.panning.PanningSpot;
 import com.evandev.spicedcider.entities.lumberjackgolem.LumberjackGolem;
 import com.evandev.spicedcider.entities.projectiles.GrapplingHookEntity;
+import com.evandev.spicedcider.entities.projectiles.ThrownGooseEgg;
 import com.evandev.spicedcider.entities.sputter.SputterEntity;
 import com.evandev.spicedcider.entities.strawgolem.StrawGolem;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -41,9 +46,9 @@ public class ModEntityTypes {
                     .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "cobweb_projectile").toString())
     );
 
-    public static final DeferredHolder<EntityType<?>, EntityType<com.evandev.spicedcider.entities.projectiles.ThrownGooseEgg>> GOOSE_EGG = com.evandev.spicedcider.compat.nomansland.Geese.EGGS
+    public static final DeferredHolder<EntityType<?>, EntityType<ThrownGooseEgg>> GOOSE_EGG = Geese.EGGS
             ? registerEntityWithoutEgg("goose_egg", () ->
-            EntityType.Builder.<com.evandev.spicedcider.entities.projectiles.ThrownGooseEgg>of(com.evandev.spicedcider.entities.projectiles.ThrownGooseEgg::new, MobCategory.MISC)
+            EntityType.Builder.<ThrownGooseEgg>of(ThrownGooseEgg::new, MobCategory.MISC)
                     .sized(0.25F, 0.25F)
                     .clientTrackingRange(4)
                     .updateInterval(10)
@@ -67,8 +72,8 @@ public class ModEntityTypes {
             0x8C6239, 0xE38A1D
     );
 
-    public static final DeferredHolder<EntityType<?>, EntityType<com.evandev.spicedcider.entities.pathfinder.PathfinderEntity>> PATHFINDER = registerEntity("pathfinder", () ->
-            EntityType.Builder.<com.evandev.spicedcider.entities.pathfinder.PathfinderEntity>of(com.evandev.spicedcider.entities.pathfinder.PathfinderEntity::new, MobCategory.MISC)
+    public static final DeferredHolder<EntityType<?>, EntityType<PathfinderEntity>> PATHFINDER = registerEntity("pathfinder", () ->
+            EntityType.Builder.<PathfinderEntity>of(PathfinderEntity::new, MobCategory.MISC)
                     .sized(0.6F, 2.1F)
                     .eyeHeight(1.75F)
                     .clientTrackingRange(10)
@@ -93,8 +98,8 @@ public class ModEntityTypes {
             0x6B5231, 0xB8945F
     );
 
-    public static final DeferredHolder<EntityType<?>, EntityType<com.evandev.spicedcider.content.item.musket.MusketBallEntity>> MUSKET_BALL = registerEntityWithoutEgg("musket_ball", () ->
-            EntityType.Builder.<com.evandev.spicedcider.content.item.musket.MusketBallEntity>of(com.evandev.spicedcider.content.item.musket.MusketBallEntity::new, MobCategory.MISC)
+    public static final DeferredHolder<EntityType<?>, EntityType<MusketBallEntity>> MUSKET_BALL = registerEntityWithoutEgg("musket_ball", () ->
+            EntityType.Builder.<MusketBallEntity>of(MusketBallEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F)
                     .clientTrackingRange(64)
                     .updateInterval(20)
@@ -102,8 +107,8 @@ public class ModEntityTypes {
                     .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "musket_ball").toString())
     );
 
-    public static final DeferredHolder<EntityType<?>, EntityType<com.evandev.spicedcider.content.entity.MeteorEntity>> METEOR = registerEntityWithoutEgg("meteor", () ->
-            EntityType.Builder.<com.evandev.spicedcider.content.entity.MeteorEntity>of(com.evandev.spicedcider.content.entity.MeteorEntity::new, MobCategory.MISC)
+    public static final DeferredHolder<EntityType<?>, EntityType<MeteorEntity>> METEOR = registerEntityWithoutEgg("meteor", () ->
+            EntityType.Builder.<MeteorEntity>of(MeteorEntity::new, MobCategory.MISC)
                     .sized(2.0F, 2.0F)
                     .fireImmune()
                     .clientTrackingRange(16)

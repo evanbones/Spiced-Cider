@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.12
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "spicedcider:skyward_flask"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "spicedcider:lucky_horseshoe"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "spicedcider:swiftfoot_anklet"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "spicedcider:life_charm"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "spicedcider:thorns_charm"
+        }
+      ]
+    }
+  ]
+}

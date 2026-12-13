@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.compat.yacl;
 
+import com.evandev.spicedcider.client.windfx.WindFxConfig;
 import com.evandev.spicedcider.compat.ModVersions;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import dev.isxander.yacl3.api.ConfigCategory;
@@ -165,6 +166,7 @@ public class SpicedCiderConfigScreen {
                         .option(toggle("anvilHideNameField", client.anvilHideNameField))
                         .option(toggle("bedScreenTips", client.bedScreenTips))
                         .option(toggle("plainChatFormat", client.plainChatFormat))
+                        .option(toggle("inventoryTabs", client.inventoryTabs))
                         .option(toggle("moveRecipeBookButton", client.moveRecipeBookButton))
                         .option(toggle("inventoryModelRotation", client.inventoryModelRotation))
                         .option(toggle("invertInventoryModelRotation", client.invertInventoryModelRotation))
@@ -291,6 +293,8 @@ public class SpicedCiderConfigScreen {
                 stringField("forgottenSword", common.forgottenSword),
                 toggle("quarkHideHints", client.quarkHideHints),
                 toggle("oceanRuinPrismarineChests", common.oceanRuinPrismarineChests));
+        group(groups, List.of("curios"),
+                toggle("curiosInventorySlots", common.curiosInventorySlots));
         group(groups, List.of("reliable_backpacks"),
                 toggle("backpackInventoryRows", common.backpackInventoryRows),
                 toggle("backpackAcceptAnything", common.backpackAcceptAnything));
@@ -404,7 +408,7 @@ public class SpicedCiderConfigScreen {
         return builder.build();
     }
 
-    private static ConfigCategory windfx(com.evandev.spicedcider.client.windfx.WindFxConfig windfx) {
+    private static ConfigCategory windfx(WindFxConfig windfx) {
         return ConfigCategory.createBuilder()
                 .name(Component.translatable("category.spicedcider.windfx"))
                 .tooltip(Component.translatable("category.spicedcider.windfx.tooltip"))

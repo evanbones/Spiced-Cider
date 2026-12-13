@@ -19,7 +19,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(InventoryScreen.class)
 public abstract class InventoryScreenRecipeButtonMixin extends EffectRenderingInventoryScreen<InventoryMenu> {
     @Unique
-    private static final int SPICEDCIDER$RECIPE_BUTTON_X = 125;
+    private static final int SPICEDCIDER$RECIPE_BUTTON_X = 105;
+
+    @Unique
+    private static final int SPICEDCIDER$RECIPE_BUTTON_Y = 61;
 
     @Unique
     @Nullable
@@ -38,7 +41,7 @@ public abstract class InventoryScreenRecipeButtonMixin extends EffectRenderingIn
     @Inject(method = "renderBg", at = @At("HEAD"))
     private void spicedcider$placeBookButton(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY, CallbackInfo ci) {
         if (this.spicedcider$bookButton != null && SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.moveRecipeBookButton, false)) {
-            this.spicedcider$bookButton.setX(this.leftPos + SPICEDCIDER$RECIPE_BUTTON_X);
+            this.spicedcider$bookButton.setPosition(this.leftPos + SPICEDCIDER$RECIPE_BUTTON_X, this.topPos + SPICEDCIDER$RECIPE_BUTTON_Y);
         }
     }
 }

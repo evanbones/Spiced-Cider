@@ -5,6 +5,7 @@ import com.evandev.spicedcider.content.entity.MeteorEntity;
 import com.evandev.spicedcider.content.item.MeteorWandItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.LightTexture;
@@ -62,7 +63,7 @@ public class MeteorLandingPreview {
         }
         float spin = time * 40.0F;
         pose.pushPose();
-        pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(spin));
+        pose.mulPose(Axis.YP.rotationDegrees(spin));
         sprite(buffers, pose, CENTER, 1.0F, 0.01F, 1.0F, 0.3F, 0.08F, throb);
         pose.popPose();
         buffers.endBatch();

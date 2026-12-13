@@ -10,7 +10,7 @@
 		#number of uses after which smoking causes reefers to spawn
 		# Default: 3
 		# Range: -1 ~ 256
-		reeferAfterHits = 3
+		reeferAfterHits = -1
 		#chance of a reefer spawning
 		# Default: 0.5
 		# Range: 0.0 ~ 1.0
@@ -27,7 +27,7 @@
 			#number of seconds the peace effect from a joint lasts
 			# Default: 20
 			# Range: 1 ~ 3600
-			peaceSeconds = 20
+			peaceSeconds = 180
 
 		#Bong
 		[nirvana.smoking.bong]
@@ -38,7 +38,7 @@
 			#number of seconds the peace effect from a normal bong lasts
 			# Default: 30
 			# Range: 1 ~ 3600
-			peaceSeconds = 30
+			peaceSeconds = 300
 			#(ADVANCED) when on, translations for potion bongs are dynamically generated, allowing support for modded potions.
 			#If disabled, falls back to the default translations as provided in the language file (for example en_us.json).
 			generateTranslations = true

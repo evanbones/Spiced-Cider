@@ -15,6 +15,9 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
@@ -383,7 +386,7 @@ public class BasinScenes {
     private static void addItem(SceneBuilder scene, SceneBuildingUtil util, BlockPos basin, ItemStack stack) {
         scene.world().createItemEntity(util.vector().topOf(basin).add(0, 1, 0), util.vector().of(0, 0.05, 0), stack);
         scene.idle(15);
-        scene.world().modifyEntities(net.minecraft.world.entity.item.ItemEntity.class, net.minecraft.world.entity.Entity::discard);
+        scene.world().modifyEntities(ItemEntity.class, Entity::discard);
         scene.world().modifyBlockEntity(basin, BasinBlockEntity.class, be -> be.getInputInventory().insertItem(0, stack.copy(), false));
         scene.idle(5);
     }
@@ -410,7 +413,7 @@ public class BasinScenes {
         }
     }
 
-    private static FluidStack potion(Holder<Potion> potion, List<net.minecraft.world.effect.MobEffectInstance> effects) {
+    private static FluidStack potion(Holder<Potion> potion, List<MobEffectInstance> effects) {
         FluidStack stack = new FluidStack(potionFluid(), 1000);
         stack.set(DataComponents.POTION_CONTENTS, new PotionContents(Optional.of(potion), Optional.empty(), effects));
         return stack;

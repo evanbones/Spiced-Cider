@@ -1,6 +1,38 @@
 package com.evandev.spicedcider.client.events;
 
+import com.evandev.spicedcider.client.FirePitColors;
+import com.evandev.spicedcider.client.block.DryingRackClientExtensions;
+import com.evandev.spicedcider.client.meteor.MeteorRenderer;
+import com.evandev.spicedcider.client.models.dungeonsmobs.WildfireModel;
+import com.evandev.spicedcider.client.models.dungeonsmobs.WraithModel;
+import com.evandev.spicedcider.client.models.pathfinder.PathfinderModel;
+import com.evandev.spicedcider.client.musket.MusketBallRenderer;
+import com.evandev.spicedcider.client.musket.MusketClient;
 import com.evandev.spicedcider.client.panning.PanningClient;
+import com.evandev.spicedcider.client.particle.EruptionPlumeParticle;
+import com.evandev.spicedcider.client.particle.LavaSprayParticle;
+import com.evandev.spicedcider.client.particle.ThermalSteamParticle;
+import com.evandev.spicedcider.client.render.LateFluidRenderType;
+import com.evandev.spicedcider.client.renderer.ItemDrawerRenderer;
+import com.evandev.spicedcider.client.renderer.dungeonsmobs.WildfireRenderer;
+import com.evandev.spicedcider.client.renderer.dungeonsmobs.WraithFireballRenderers;
+import com.evandev.spicedcider.client.renderer.dungeonsmobs.WraithRenderer;
+import com.evandev.spicedcider.client.renderer.lumberjackgolem.LogSprites;
+import com.evandev.spicedcider.client.renderer.lumberjackgolem.LumberjackGolemRenderer;
+import com.evandev.spicedcider.client.renderer.pathfinder.PathfinderRenderer;
+import com.evandev.spicedcider.client.screen.FishTrapScreen;
+import com.evandev.spicedcider.client.screen.SmelteryScreen;
+import com.evandev.spicedcider.client.screen.VaultScreen;
+import com.evandev.spicedcider.client.tooltip.RepairTooltip;
+import com.evandev.spicedcider.client.tooltip.RepairTooltipRenderer;
+import com.evandev.spicedcider.compat.firevariants.FireVariantCompat;
+import com.evandev.spicedcider.compat.particular.SubmergedCascades;
+import com.evandev.spicedcider.compat.quark.client.QuarkEmiSearchSync;
+import com.evandev.spicedcider.compat.quark.client.QuiverUsageTicker;
+import com.evandev.spicedcider.compat.supplementaries.AmmoPouchClient;
+import com.evandev.spicedcider.compat.supplementaries.CanvasWaySignsClient;
+import com.evandev.spicedcider.compat.supplementaries.SelectableContainerScrolling;
+import com.evandev.spicedcider.compat.voxy.VoxyGpuSupport;
 import com.evandev.spicedcider.content.item.HandLanternItem;
 import com.evandev.spicedcider.content.item.MiningHelmetItem;
 import com.evandev.spicedcider.client.crudebow.CrudeBowClient;
@@ -42,9 +74,18 @@ import com.evandev.spicedcider.content.block.TubewormBlock;
 import com.evandev.spicedcider.registry.*;
 import com.evandev.spicedcider.resource.ResourceBaker;
 import com.evandev.spicedcider.weather.client.CloudCoverClient;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.renderer.entity.FallingBlockRenderer;
+import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.minecraft.client.particle.AshParticle;
 import net.minecraft.client.particle.FlameParticle;
@@ -85,6 +126,9 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RegisterRenderBuffersEvent;
 import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
@@ -114,41 +158,41 @@ public class ClientModEvents {
     private static final ResourceLocation MAP_ICON = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "map_icon");
 
     @SubscribeEvent
-    public static void registerRenderBuffers(net.neoforged.neoforge.client.event.RegisterRenderBuffersEvent event) {
-        event.registerRenderBuffer(com.evandev.spicedcider.client.render.LateFluidRenderType.TYPE);
+    public static void registerRenderBuffers(RegisterRenderBuffersEvent event) {
+        event.registerRenderBuffer(LateFluidRenderType.TYPE);
     }
 
     @SubscribeEvent
-    public static void registerScreens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
-        event.register(com.evandev.spicedcider.registry.ModMenuTypes.SMELTERY.get(), com.evandev.spicedcider.client.screen.SmelteryScreen::new);
-        event.register(com.evandev.spicedcider.registry.ModMenuTypes.FISH_TRAP.get(), com.evandev.spicedcider.client.screen.FishTrapScreen::new);
-        event.register(com.evandev.spicedcider.registry.ModMenuTypes.ITEM_VAULT.get(), com.evandev.spicedcider.client.screen.VaultScreen::new);
+    public static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(ModMenuTypes.SMELTERY.get(), SmelteryScreen::new);
+        event.register(ModMenuTypes.FISH_TRAP.get(), FishTrapScreen::new);
+        event.register(ModMenuTypes.ITEM_VAULT.get(), VaultScreen::new);
     }
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntityTypes.COBWEB_PROJECTILE.get(), CobwebProjectileRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.BALLOON.get(), BalloonRenderer::new);
-        event.registerEntityRenderer(ModEntityTypes.LEAD_WEIGHT.get(), net.minecraft.client.renderer.entity.FallingBlockRenderer::new);
-        event.registerEntityRenderer(ModEntityTypes.PANNING_SPOT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
-        event.registerEntityRenderer(ModEntityTypes.METEOR.get(), com.evandev.spicedcider.client.meteor.MeteorRenderer::new);
-        event.registerEntityRenderer(ModEntityTypes.MUSKET_BALL.get(), com.evandev.spicedcider.client.musket.MusketBallRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.LEAD_WEIGHT.get(), FallingBlockRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.PANNING_SPOT.get(), NoopRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.METEOR.get(), MeteorRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.MUSKET_BALL.get(), MusketBallRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.SPUTTER.get(), SputterRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.STRAW_GOLEM.get(), StrawGolemRenderer::new);
-        event.registerEntityRenderer(ModEntityTypes.LUMBERJACK_GOLEM.get(), com.evandev.spicedcider.client.renderer.lumberjackgolem.LumberjackGolemRenderer::new);
-        event.registerEntityRenderer(ModEntityTypes.PATHFINDER.get(), com.evandev.spicedcider.client.renderer.pathfinder.PathfinderRenderer::new);
-        event.registerEntityRenderer(ModEntityTypes.WRAITH.get(), com.evandev.spicedcider.client.renderer.dungeonsmobs.WraithRenderer::new);
-        event.registerEntityRenderer(ModEntityTypes.WRAITH_FIREBALL.get(), com.evandev.spicedcider.client.renderer.dungeonsmobs.WraithFireballRenderers::create);
-        event.registerEntityRenderer(ModEntityTypes.WILDFIRE.get(), com.evandev.spicedcider.client.renderer.dungeonsmobs.WildfireRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.LUMBERJACK_GOLEM.get(), LumberjackGolemRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.PATHFINDER.get(), PathfinderRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.WRAITH.get(), WraithRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.WRAITH_FIREBALL.get(), WraithFireballRenderers::create);
+        event.registerEntityRenderer(ModEntityTypes.WILDFIRE.get(), WildfireRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GRAVE.get(), GraveRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.TANNING_RACK.get(), TanningRackRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.ITEM_DRAWER.get(), com.evandev.spicedcider.client.renderer.ItemDrawerRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.ITEM_DRAWER.get(), ItemDrawerRenderer::new);
         CastingRenderers.register(event);
         if (TideCompat.isLoaded()) {
             event.registerEntityRenderer(ModEntityTypes.GRAPPLING_HOOK.get(), GrapplingHookRenderer::new);
         }
         if (ModEntityTypes.GOOSE_EGG != null) {
-            event.registerEntityRenderer(ModEntityTypes.GOOSE_EGG.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+            event.registerEntityRenderer(ModEntityTypes.GOOSE_EGG.get(), ThrownItemRenderer::new);
         }
         if (ModList.get().isLoaded("nomansland") && ModList.get().isLoaded("supplementaries")) {
             TapStreamRenderer.register(event);
@@ -156,9 +200,9 @@ public class ClientModEvents {
     }
 
     @SubscribeEvent
-    public static void registerAdditionalModels(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional event) {
+    public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         if (ModList.get().isLoaded("supplementaries") && ModList.get().isLoaded("farmersdelight")) {
-            com.evandev.spicedcider.compat.supplementaries.CanvasWaySignsClient.registerModels(event);
+            CanvasWaySignsClient.registerModels(event);
         }
     }
 
@@ -169,9 +213,9 @@ public class ClientModEvents {
         event.registerLayerDefinition(ModModelLayers.SPUTTER, SputterModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.SPUTTER_ARROWFUL, SputterArrowfulModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.STRAW_GOLEM, StrawGolemModel::createBodyLayer);
-        event.registerLayerDefinition(ModModelLayers.PATHFINDER, com.evandev.spicedcider.client.models.pathfinder.PathfinderModel::createBodyLayer);
-        event.registerLayerDefinition(ModModelLayers.WRAITH, com.evandev.spicedcider.client.models.dungeonsmobs.WraithModel::createBodyLayer);
-        event.registerLayerDefinition(ModModelLayers.WILDFIRE, com.evandev.spicedcider.client.models.dungeonsmobs.WildfireModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.PATHFINDER, PathfinderModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.WRAITH, WraithModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.WILDFIRE, WildfireModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -179,11 +223,11 @@ public class ClientModEvents {
         event.registerSpriteSet(ModParticleTypes.CLEAVER_SWEEP.get(), CleaverSweepParticle.Factory::new);
         event.registerSpriteSet(ModParticleTypes.WHITE_VENT_SMOKE.get(), sprites -> new VentSmokeParticle.Provider(sprites, 0.92F));
         event.registerSpriteSet(ModParticleTypes.BLACK_VENT_SMOKE.get(), sprites -> new VentSmokeParticle.Provider(sprites, 0.1F));
-        event.registerSpriteSet(ModParticleTypes.THERMAL_STEAM.get(), sprites -> new com.evandev.spicedcider.client.particle.ThermalSteamParticle.Provider(sprites, 0.84F, 0.92F, 1.0F));
-        event.registerSpriteSet(ModParticleTypes.ERUPTION_SMOKE.get(), sprites -> new com.evandev.spicedcider.client.particle.EruptionPlumeParticle.Provider(sprites, 0.14F, 50));
-        event.registerSpriteSet(ModParticleTypes.ERUPTION_SOOT.get(), sprites -> new com.evandev.spicedcider.client.particle.EruptionPlumeParticle.Provider(sprites, 0.08F, 110));
-        event.registerSpriteSet(ModParticleTypes.ERUPTION_ASH.get(), sprites -> new com.evandev.spicedcider.client.particle.EruptionPlumeParticle.Provider(sprites, 0.42F, 110));
-        event.registerSpriteSet(ModParticleTypes.LAVA_SPRAY.get(), com.evandev.spicedcider.client.particle.LavaSprayParticle.Provider::new);
+        event.registerSpriteSet(ModParticleTypes.THERMAL_STEAM.get(), sprites -> new ThermalSteamParticle.Provider(sprites, 0.84F, 0.92F, 1.0F));
+        event.registerSpriteSet(ModParticleTypes.ERUPTION_SMOKE.get(), sprites -> new EruptionPlumeParticle.Provider(sprites, 0.14F, 50));
+        event.registerSpriteSet(ModParticleTypes.ERUPTION_SOOT.get(), sprites -> new EruptionPlumeParticle.Provider(sprites, 0.08F, 110));
+        event.registerSpriteSet(ModParticleTypes.ERUPTION_ASH.get(), sprites -> new EruptionPlumeParticle.Provider(sprites, 0.42F, 110));
+        event.registerSpriteSet(ModParticleTypes.LAVA_SPRAY.get(), LavaSprayParticle.Provider::new);
         event.registerSpriteSet(ModParticleTypes.GOLDEN_DANDELION.get(), GoldenDandelionParticle.Provider::new);
         event.registerSpriteSet(ModParticleTypes.SULFUR_FIRE_FLAME.get(), FlameParticle.Provider::new);
         event.registerSpriteSet(ModParticleTypes.SMALL_SULFUR_FIRE_FLAME.get(), FlameParticle.SmallFlameProvider::new);
@@ -195,15 +239,15 @@ public class ClientModEvents {
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         event.registerItem(PanningClient.EXTENSIONS, ModItems.COPPER_PAN.get());
-        event.registerBlock(new com.evandev.spicedcider.client.block.DryingRackClientExtensions(), ModBlocks.TANNING_RACK.get());
-        event.registerItem(com.evandev.spicedcider.client.musket.MusketClient.EXTENSIONS, ModItems.MUSKET.get());
+        event.registerBlock(new DryingRackClientExtensions(), ModBlocks.TANNING_RACK.get());
+        event.registerItem(MusketClient.EXTENSIONS, ModItems.MUSKET.get());
         IClientItemExtensions mischiefArmorExtensions = new IClientItemExtensions() {
             @Override
-            public net.minecraft.client.model.HumanoidModel<?> getHumanoidArmorModel(
-                    net.minecraft.world.entity.LivingEntity livingEntity,
-                    net.minecraft.world.item.ItemStack itemStack,
-                    net.minecraft.world.entity.EquipmentSlot equipmentSlot,
-                    net.minecraft.client.model.HumanoidModel<?> original
+            public HumanoidModel<?> getHumanoidArmorModel(
+                    LivingEntity livingEntity,
+                    ItemStack itemStack,
+                    EquipmentSlot equipmentSlot,
+                    HumanoidModel<?> original
             ) {
                 return MischiefArmorModel.getModel(equipmentSlot, livingEntity);
             }
@@ -226,10 +270,10 @@ public class ClientModEvents {
                 ModBlocks.PEAR_LOG.get(), ModBlocks.PEAR_WOOD.get(), ModBlocks.STRIPPED_PEAR_LOG.get(), ModBlocks.STRIPPED_PEAR_WOOD.get());
         Block[] grassThatch = grassThatch().map(DeferredBlock::get).toArray(Block[]::new);
         event.register((state, level, pos, tintIndex) -> level != null && pos != null ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.getDefaultColor(), grassThatch);
-        if (com.evandev.spicedcider.compat.firevariants.FireVariantCompat.firePits) com.evandev.spicedcider.client.FirePitColors.register(event);
+        if (FireVariantCompat.firePits) FirePitColors.register(event);
         for (String id : new String[]{"wooden_channel", "stone_channel", "wooden_sluice", "stone_sluice"}) {
-            net.minecraft.world.level.block.Block channel = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("spelunkery", id));
-            if (channel == net.minecraft.world.level.block.Blocks.AIR) continue;
+            Block channel = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("spelunkery", id));
+            if (channel == Blocks.AIR) continue;
             event.register((state, level, pos, tintIndex) -> tintIndex != 0 ? -1 : level != null && pos != null ? BiomeColors.getAverageWaterColor(level, pos) : 0x3F76E4, channel);
         }
     }
@@ -311,7 +355,7 @@ public class ClientModEvents {
         event.registerReloadListener(SpicedCider.RANDOM_NAME_GENERATOR);
         event.registerReloadListener(new BrokenTextureReloadListener());
         event.registerReloadListener((ResourceManagerReloadListener) resourceManager -> CopperPatina.clearCache());
-        event.registerReloadListener((ResourceManagerReloadListener) resourceManager -> com.evandev.spicedcider.client.renderer.lumberjackgolem.LogSprites.clear());
+        event.registerReloadListener((ResourceManagerReloadListener) resourceManager -> LogSprites.clear());
         CloudCoverClient.registerReloadListener(event);
         NetherHeatHaze.registerReloadListener(event);
         PaleGardenPost.registerReloadListener(event);
@@ -320,7 +364,13 @@ public class ClientModEvents {
     @SubscribeEvent
     public static void registerTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {
         event.register(PocketJukeboxTooltip.class, PocketJukeboxTooltipRenderer::new);
-        event.register(com.evandev.spicedcider.client.tooltip.RepairTooltip.class, com.evandev.spicedcider.client.tooltip.RepairTooltipRenderer::new);
+        event.register(RepairTooltip.class, RepairTooltipRenderer::new);
+        if (ModList.get().isLoaded("supplementaries")) AmmoPouchClient.registerTooltip(event);
+    }
+
+    @SubscribeEvent
+    public static void registerItemDecorations(RegisterItemDecorationsEvent event) {
+        if (ModList.get().isLoaded("supplementaries")) AmmoPouchClient.registerDecorations(event);
     }
 
     @SubscribeEvent
@@ -333,21 +383,22 @@ public class ClientModEvents {
             LodDebugEntry.register();
         }
         PonderCompat.register();
-        if (ModList.get().isLoaded("voxy")) event.enqueueWork(com.evandev.spicedcider.compat.voxy.VoxyGpuSupport::check);
+        if (ModList.get().isLoaded("voxy")) event.enqueueWork(VoxyGpuSupport::check);
         if (ModList.get().isLoaded("supplementaries")) {
-            com.evandev.spicedcider.compat.supplementaries.SelectableContainerScrolling.register();
+            SelectableContainerScrolling.register();
+            AmmoPouchClient.register();
         }
         if (ModList.get().isLoaded("quark") && ModList.get().isLoaded("supplementaries")) {
-            com.evandev.spicedcider.compat.quark.client.QuiverUsageTicker.register();
+            QuiverUsageTicker.register();
         }
         if (ModList.get().isLoaded("quark") && ModList.get().isLoaded("emi")) {
-            com.evandev.spicedcider.compat.quark.client.QuarkEmiSearchSync.register();
+            QuarkEmiSearchSync.register();
         }
         if (ModList.get().isLoaded("vanillabackport")) {
             GraveWaypointProvider.register();
         }
         if (ModList.get().isLoaded("particular")) {
-            com.evandev.spicedcider.compat.particular.SubmergedCascades.register();
+            SubmergedCascades.register();
         }
         event.enqueueWork(() -> {
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.TEMPORARY_COBWEB.get(), RenderType.cutout());
@@ -374,7 +425,7 @@ public class ClientModEvents {
             ModItems.POCKET_JUKEBOXES.values().forEach(item -> ItemProperties.register(item.get(), PLAYING, PocketJukeboxClient::playingProperty));
             ItemProperties.register(Items.FILLED_MAP, MAP_ICON, MapIconProperty::get);
             CrudeBowClient.registerItemProperties();
-            com.evandev.spicedcider.client.musket.MusketClient.registerItemProperties();
+            MusketClient.registerItemProperties();
             ItemProperties.register(ModItems.HAND_LANTERN.get(), ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "lit"),
                     (stack, level, entity, seed) -> HandLanternItem.isLit(stack) ? 1.0F : 0.0F);
             ItemProperties.register(ModItems.MINING_HELMET.get(), ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "lit"),

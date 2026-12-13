@@ -3,6 +3,7 @@ package com.evandev.spicedcider.datagen.providers;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.registry.ModBuildingBlocks;
 import com.evandev.spicedcider.registry.ModItems;
+import com.evandev.spicedcider.registry.ModLeadBlocks;
 import com.evandev.spicedcider.registry.ModPaleGardenBlocks;
 import com.evandev.spicedcider.registry.ModFireBlocks;
 import com.evandev.spicedcider.registry.ModTags;
@@ -34,12 +35,12 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
-        Item leadChain = com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_CHAIN_ITEM.get();
+        Item leadChain = ModLeadBlocks.LEAD_CHAIN_ITEM.get();
         for (String[] chainTag : new String[][]{{"c", "chains"}, {"minecraft", "chains"}, {"connectiblechains", "hanging_chain_sources"},
                 {"connectiblechains", "banner_chain_sources"}, {"connectiblechains", "glow_lights_chain_sources"}}) {
             this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath(chainTag[0], chainTag[1]))).add(leadChain);
         }
-        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "bars"))).add(com.evandev.spicedcider.registry.ModLeadBlocks.LEAD_BARS_ITEM.get());
+        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "bars"))).add(ModLeadBlocks.LEAD_BARS_ITEM.get());
         this.tag(ModTags.Items.TIDE_HOOKS)
                 .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "grappling_hook"))
                 .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "sticky_grappling_hook"))
@@ -112,7 +113,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.CRUDE_BOW.get(), ModItems.MUSKET.get());
         this.tag(ItemTags.DURABILITY_ENCHANTABLE)
                 .add(ModItems.CRUDE_BOW.get(), ModItems.MUSKET.get());
-        this.tag(com.evandev.spicedcider.registry.ModTags.Items.MUSKET_AMMO)
+        this.tag(ModTags.Items.MUSKET_AMMO)
                 .add(ModItems.LEAD_BALL.get(), ModItems.SILVER_BALL.get(), ModItems.RUBBER_BALL.get());
 
         this.tag(ItemTags.SWORDS)
@@ -189,21 +190,21 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         this.tag(ItemTags.FOOT_ARMOR_ENCHANTABLE)
                 .add(ModItems.MISCHIEF_BOOTS.get());
 
-        this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "ingots")))
+        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots")))
                 .add(ModItems.CAST_IRON_INGOT.get());
-        this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "ingots/cast_iron")))
+        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/cast_iron")))
                 .add(ModItems.CAST_IRON_INGOT.get());
 
-        this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "nuggets")))
+        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "nuggets")))
                 .add(ModItems.CAST_IRON_NUGGET.get());
-        this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "nuggets/cast_iron")))
+        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "nuggets/cast_iron")))
                 .add(ModItems.CAST_IRON_NUGGET.get());
 
-        this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "storage_blocks")))
+        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks")))
                 .add(ModItems.CAST_IRON_BLOCK.get())
                 .add(ModItems.TALLOW_BLOCK.get())
                 .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "goose_egg_crate"));
-        this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/tallow")))
+        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/tallow")))
                 .add(ModItems.TALLOW_BLOCK.get());
         this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/goose_egg")))
                 .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "goose_egg_crate"));
@@ -211,9 +212,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         this.tag(ModTags.Items.WAX_OR_TALLOW)
                 .add(Items.HONEYCOMB)
                 .add(ModItems.TALLOW.get());
-        this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "cooking_oil")))
+        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "cooking_oil")))
                 .add(ModItems.TALLOW.get());
-        this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/cast_iron")))
+        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/cast_iron")))
                 .add(ModItems.CAST_IRON_BLOCK.get());
 
         this.tag(ItemTags.STAIRS).add(ModItems.GLOWSTONE_BRICK_STAIRS.get());
@@ -254,21 +255,21 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             this.tag(color.getDyedTag()).add(item.get());
         });
 
-        this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "plates")))
+        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "plates")))
                 .add(ModItems.CAST_IRON_SHEET.get());
-        this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "plates/cast_iron")))
+        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "plates/cast_iron")))
                 .add(ModItems.CAST_IRON_SHEET.get());
-        this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "plates"))).add(ModItems.DIAMOND_PLATING.get());
-        this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "plates/diamond"))).add(ModItems.DIAMOND_PLATING.get());
+        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "plates"))).add(ModItems.DIAMOND_PLATING.get());
+        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "plates/diamond"))).add(ModItems.DIAMOND_PLATING.get());
         ModItems.SHEET_INGOTS.keySet().forEach(metal -> {
-            net.minecraft.resources.ResourceLocation sheet = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, metal + "_sheet");
-            this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "plates"))).addOptional(sheet);
-            this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "plates/" + metal))).addOptional(sheet);
+            ResourceLocation sheet = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, metal + "_sheet");
+            this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "plates"))).addOptional(sheet);
+            this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "plates/" + metal))).addOptional(sheet);
         });
 
-        net.minecraft.resources.ResourceLocation mintSeeds = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "mint_seeds");
-        for (String tag : java.util.List.of("c:seeds", "c:seeds/mint", "minecraft:chicken_food", "minecraft:parrot_food", "quark:seed_pouch_holdable")) {
-            this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.parse(tag))).addOptional(mintSeeds);
+        ResourceLocation mintSeeds = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "mint_seeds");
+        for (String tag : List.of("c:seeds", "c:seeds/mint", "minecraft:chicken_food", "minecraft:parrot_food", "quark:seed_pouch_holdable")) {
+            this.tag(ItemTags.create(ResourceLocation.parse(tag))).addOptional(mintSeeds);
         }
 
         addTierItemTags();

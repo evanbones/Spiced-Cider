@@ -96,7 +96,11 @@ public final class FoodTiers {
     }
 
     public static boolean replacesBonus(ItemStack stack, Holder<MobEffect> effect) {
-        return effect.value().getCategory() == MobEffectCategory.BENEFICIAL && activeTier(stack).isPresent();
+        return effect.value().getCategory() == MobEffectCategory.BENEFICIAL && activeTier(stack).isPresent() && get().classified(effect);
+    }
+
+    public boolean classified(Holder<MobEffect> effect) {
+        return effect.unwrapKey().map(key -> classSeconds.containsKey(key.location())).orElse(false);
     }
 
     public Optional<Holder<MobEffect>> nourishmentEffect() {

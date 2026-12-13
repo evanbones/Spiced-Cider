@@ -1,15 +1,18 @@
 package com.evandev.spicedcider.registry;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.content.drawer.DrawerContents;
 import com.evandev.spicedcider.content.item.PocketJukeboxContents;
 import com.evandev.spicedcider.content.item.RuinedPageItem;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Unit;
+import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -32,9 +35,9 @@ public class ModDataComponents {
             builder -> builder.persistent(SimpleFluidContent.CODEC).networkSynchronized(SimpleFluidContent.STREAM_CODEC)
     );
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.world.item.Item>> MUSKET_AMMO = DATA_COMPONENTS.registerComponentType(
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Item>> MUSKET_AMMO = DATA_COMPONENTS.registerComponentType(
             "musket_ammo",
-            builder -> builder.persistent(net.minecraft.core.registries.BuiltInRegistries.ITEM.byNameCodec()).networkSynchronized(ByteBufCodecs.registry(Registries.ITEM))
+            builder -> builder.persistent(BuiltInRegistries.ITEM.byNameCodec()).networkSynchronized(ByteBufCodecs.registry(Registries.ITEM))
     );
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Byte>> MUSKET_LOADING_STAGE = DATA_COMPONENTS.registerComponentType(
@@ -57,9 +60,9 @@ public class ModDataComponents {
             builder -> builder.persistent(Codec.intRange(1, RuinedPageItem.PAGES)).networkSynchronized(ByteBufCodecs.VAR_INT)
     );
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.evandev.spicedcider.content.drawer.DrawerContents>> DRAWER_CONTENTS = DATA_COMPONENTS.registerComponentType(
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<DrawerContents>> DRAWER_CONTENTS = DATA_COMPONENTS.registerComponentType(
             "drawer_contents",
-            builder -> builder.persistent(com.evandev.spicedcider.content.drawer.DrawerContents.CODEC).networkSynchronized(com.evandev.spicedcider.content.drawer.DrawerContents.STREAM_CODEC).cacheEncoding()
+            builder -> builder.persistent(DrawerContents.CODEC).networkSynchronized(DrawerContents.STREAM_CODEC).cacheEncoding()
     );
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> SHARPENED = DATA_COMPONENTS.registerComponentType(

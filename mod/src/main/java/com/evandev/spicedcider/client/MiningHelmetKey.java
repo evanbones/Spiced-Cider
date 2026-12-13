@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.client;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.content.item.HandLanternItem;
 import com.evandev.spicedcider.content.item.MiningHelmetItem;
 import com.evandev.spicedcider.networking.ToggleHelmetLightPayload;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -30,7 +31,8 @@ public class MiningHelmetKey {
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
         while (TOGGLE.consumeClick()) {
-            if (minecraft.player != null && minecraft.player.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof MiningHelmetItem) {
+            if (minecraft.player == null) continue;
+            if (minecraft.player.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof MiningHelmetItem || !HandLanternItem.beltLantern(minecraft.player).isEmpty()) {
                 PacketDistributor.sendToServer(ToggleHelmetLightPayload.INSTANCE);
             }
         }

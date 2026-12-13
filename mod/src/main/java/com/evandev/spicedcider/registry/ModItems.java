@@ -1,12 +1,20 @@
 package com.evandev.spicedcider.registry;
 
+import com.evandev.spicedcider.compat.boatload.LuminousBoats;
+import com.evandev.spicedcider.compat.chimes.RedBambooChimes;
+import com.evandev.spicedcider.compat.nomansland.Geese;
+import com.evandev.spicedcider.compat.supplementaries.AmmoPouchRegistration;
+import com.evandev.spicedcider.compat.supplementaries.CanvasWaySigns;
 import com.evandev.spicedcider.content.casting.CrucibleItem;
 import com.evandev.spicedcider.content.casting.MouldShape;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.compat.beams.BeamsCompat;
 import com.evandev.spicedcider.compat.beams.BeamsContent;
+import com.evandev.spicedcider.compat.beams.StoneBeams;
 import com.evandev.spicedcider.compat.create.CreateItems;
+import com.evandev.spicedcider.content.item.GooseEggItem;
 import com.evandev.spicedcider.content.item.HandLanternItem;
+import com.evandev.spicedcider.content.item.MeteorWandItem;
 import com.evandev.spicedcider.content.item.MiningHelmetItem;
 import com.evandev.spicedcider.content.item.PanItem;
 import com.evandev.spicedcider.content.item.CrudeBowItem;
@@ -21,6 +29,8 @@ import com.evandev.spicedcider.content.item.LootPouchItem;
 import com.evandev.spicedcider.compat.architectspalette.ArchitectsPaletteCompat;
 import com.evandev.spicedcider.compat.farmersdelight.FarmersDelightCompat;
 import com.evandev.spicedcider.compat.tide.TideCompat;
+import com.evandev.spicedcider.content.item.musket.MusketAmmoItem;
+import com.evandev.spicedcider.content.item.musket.MusketItem;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -49,15 +59,23 @@ public class ModItems {
             () -> new FireStrikerItem(new Item.Properties()));
 
     public static final DeferredItem<Item> MUSKET = ITEMS.register("musket",
-            () -> new com.evandev.spicedcider.content.item.musket.MusketItem(new Item.Properties().durability(250)));
+            () -> new MusketItem(new Item.Properties().durability(250)));
     public static final DeferredItem<Item> LEAD_BALL = ITEMS.register("lead_ball",
-            () -> new com.evandev.spicedcider.content.item.musket.MusketAmmoItem(new Item.Properties(), com.evandev.spicedcider.content.item.musket.MusketAmmoItem.Type.LEAD));
+            () -> new MusketAmmoItem(new Item.Properties(), MusketAmmoItem.Type.LEAD));
     public static final DeferredItem<Item> RUBBER_BALL = ITEMS.register("rubber_ball",
-            () -> new com.evandev.spicedcider.content.item.musket.MusketAmmoItem(new Item.Properties(), com.evandev.spicedcider.content.item.musket.MusketAmmoItem.Type.RUBBER));
+            () -> new MusketAmmoItem(new Item.Properties(), MusketAmmoItem.Type.RUBBER));
     public static final DeferredItem<Item> SILVER_BALL = ITEMS.register("silver_ball",
-            () -> new com.evandev.spicedcider.content.item.musket.MusketAmmoItem(new Item.Properties(), com.evandev.spicedcider.content.item.musket.MusketAmmoItem.Type.SILVER));
+            () -> new MusketAmmoItem(new Item.Properties(), MusketAmmoItem.Type.SILVER));
+    public static final DeferredItem<Item> AMMO_POUCH = ModList.get().isLoaded("supplementaries")
+            ? ITEMS.register("ammo_pouch", AmmoPouchRegistration::createItem)
+            : null;
+    public static final DeferredItem<Item> SKYWARD_FLASK = charm("skyward_flask");
+    public static final DeferredItem<Item> LUCKY_HORSESHOE = charm("lucky_horseshoe");
+    public static final DeferredItem<Item> SWIFTFOOT_ANKLET = charm("swiftfoot_anklet");
+    public static final DeferredItem<Item> LIFE_CHARM = charm("life_charm");
+    public static final DeferredItem<Item> THORNS_CHARM = charm("thorns_charm");
     public static final DeferredItem<Item> METEOR_WAND = ITEMS.register("meteor_wand",
-            () -> new com.evandev.spicedcider.content.item.MeteorWandItem(new Item.Properties().stacksTo(1).fireResistant().rarity(net.minecraft.world.item.Rarity.RARE)));
+            () -> new MeteorWandItem(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.RARE)));
 
     public static final DeferredItem<Item> CRUDE_BOW = ITEMS.register("crude_bow",
             () -> new CrudeBowItem(new Item.Properties().durability(96)));
@@ -144,6 +162,7 @@ public class ModItems {
     public static final DeferredItem<Item> CAST_IRON_BEAM = BeamsCompat.isLoaded()
             ? ITEMS.register("cast_iron_beam", BeamsContent::castIronBeam)
             : null;
+    public static final Map<StoneBeams.Entry, DeferredItem<Item>> STONE_BEAMS = stoneBeams();
     public static final DeferredItem<Item> CRUCIBLE = ITEMS.register("crucible",
             () -> new CrucibleItem(ModBlocks.CRUCIBLE.get(), new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> SMELTERY = ITEMS.register("smeltery",
@@ -243,13 +262,13 @@ public class ModItems {
     public static final DeferredItem<BlockItem> BRONZE_LADDER = ITEMS.registerSimpleBlockItem(ModBlocks.BRONZE_LADDER);
     static {
         if (ModList.get().isLoaded("supplementaries") && ModList.get().isLoaded("farmersdelight")) {
-            com.evandev.spicedcider.compat.supplementaries.CanvasWaySigns.register(ITEMS);
+            CanvasWaySigns.register(ITEMS);
         }
         if (ModList.get().isLoaded("chimes")) {
-            com.evandev.spicedcider.compat.chimes.RedBambooChimes.registerItems(ITEMS);
+            RedBambooChimes.registerItems(ITEMS);
         }
         if (ModList.get().isLoaded("boatload") && ModList.get().isLoaded("blueprint") && ModList.get().isLoaded("infernalexp")) {
-            LUMINOUS_BOATS.addAll(com.evandev.spicedcider.compat.boatload.LuminousBoats.register(ITEMS));
+            LUMINOUS_BOATS.addAll(LuminousBoats.register(ITEMS));
         }
     }
 
@@ -269,8 +288,9 @@ public class ModItems {
             ? ITEMS.register("unfinished_bow", CreateItems::unfinishedBow)
             : null;
     @Nullable
-    public static final DeferredItem<Item> GOOSE_EGG = com.evandev.spicedcider.compat.nomansland.Geese.EGGS
-            ? ITEMS.register("goose_egg", () -> new com.evandev.spicedcider.content.item.GooseEggItem(new Item.Properties().stacksTo(16))) : null;
+    public static final DeferredItem<Item> GOOSE_EGG = Geese.EGGS
+            ? ITEMS.register("goose_egg", () -> new GooseEggItem(new Item.Properties().stacksTo(16))) : null;
+    public static final DeferredItem<BlockItem> STRIPPED_CREAKING_HEART = ModBlocks.STRIPPED_CREAKING_HEART != null ? ITEMS.registerSimpleBlockItem(ModBlocks.STRIPPED_CREAKING_HEART) : null;
     public static final DeferredItem<BlockItem> FINE_WOOD_WALL = ModBlocks.FINE_WOOD_WALL != null ? ITEMS.registerSimpleBlockItem(ModBlocks.FINE_WOOD_WALL) : null;
     @Nullable
     public static final DeferredItem<BlockItem> ORANGE_CRATE = ModBlocks.ORANGE_CRATE != null ? ITEMS.registerSimpleBlockItem(ModBlocks.ORANGE_CRATE) : null;
@@ -445,7 +465,7 @@ public class ModItems {
     }
 
     private static Map<MouldShape, DeferredItem<Item>> moulds(String pattern, boolean fired) {
-        Map<MouldShape, DeferredItem<Item>> map = new java.util.EnumMap<>(MouldShape.class);
+        Map<MouldShape, DeferredItem<Item>> map = new EnumMap<>(MouldShape.class);
         for (MouldShape shape : MouldShape.values()) {
             String name = pattern.formatted(shape.getSerializedName());
             map.put(shape, ITEMS.register(name, () -> fired ? new BlockItem(ModBlocks.MOULDS.get(shape).get(), new Item.Properties().stacksTo(16)) : new Item(new Item.Properties().stacksTo(16))));
@@ -466,6 +486,15 @@ public class ModItems {
         return ingots;
     }
 
+    private static Map<StoneBeams.Entry, DeferredItem<Item>> stoneBeams() {
+        Map<StoneBeams.Entry, DeferredItem<Item>> beams = new LinkedHashMap<>();
+        if (!BeamsCompat.isLoaded()) return beams;
+        for (StoneBeams.Entry entry : StoneBeams.load()) {
+            beams.put(entry, ITEMS.register(entry.itemId(), () -> BeamsContent.stoneBeam(entry)));
+        }
+        return beams;
+    }
+
     private static Map<String, DeferredItem<Item>> metalSheets() {
         Map<String, DeferredItem<Item>> sheets = new LinkedHashMap<>();
         SHEET_INGOTS.forEach((metal, ingot) -> {
@@ -476,5 +505,9 @@ public class ModItems {
                     () -> new Item(fireResistant ? new Item.Properties().fireResistant() : new Item.Properties())));
         });
         return sheets;
+    }
+
+    private static DeferredItem<Item> charm(String name) {
+        return ITEMS.register(name, () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
     }
 }

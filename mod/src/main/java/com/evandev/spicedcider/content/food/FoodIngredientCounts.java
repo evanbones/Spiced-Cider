@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.content.food;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
@@ -109,7 +110,7 @@ public final class FoodIngredientCounts {
     private static final class ClientSource {
         @Nullable
         static Source get() {
-            var connection = net.minecraft.client.Minecraft.getInstance().getConnection();
+            var connection = Minecraft.getInstance().getConnection();
             if (connection == null) return null;
             return new Source(connection.getRecipeManager(), connection.registryAccess());
         }

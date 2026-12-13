@@ -21,6 +21,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerEntity;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
@@ -268,7 +269,7 @@ public class MusketBallEntity extends AbstractHurtingProjectile {
         DamageSource source = level().damageSources().source(DAMAGE_TYPE, this, attacker);
         target.invulnerableTime = 0;
         float amount = damage * (headshot ? HEADSHOT_MULTIPLIER : 1.0F);
-        if (ammo() == MusketAmmoItem.Type.SILVER && target.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD)) amount *= SILVER_UNDEAD_MULTIPLIER;
+        if (ammo() == MusketAmmoItem.Type.SILVER && target.getType().is(EntityTypeTags.UNDEAD)) amount *= SILVER_UNDEAD_MULTIPLIER;
         target.hurt(source, amount);
         if (punch > 0 && target instanceof LivingEntity living && push.lengthSqr() > 1.0E-7) {
             living.knockback(punch * 0.6, -push.x, -push.z);

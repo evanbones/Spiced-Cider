@@ -18,6 +18,7 @@ public class ModTags {
     public static class Items {
         public static final TagKey<Item> HAMMERS = tag("hammers");
         public static final TagKey<Item> UNPLACEABLE = tag("unplaceable");
+        public static final TagKey<Item> TICKS_IN_CHARM_SLOTS = tag("ticks_in_charm_slots");
         public static final TagKey<Item> HEAD_WEARABLE = tag("head_wearable");
         public static final TagKey<Item> GRINDSTONE_SHARPENABLE = tag("grindstone_sharpenable");
         public static final TagKey<Item> GRINDSTONE_UNSHARPENABLE = tag("grindstone_unsharpenable");

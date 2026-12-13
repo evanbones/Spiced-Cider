@@ -20,6 +20,11 @@ public class WornBackpackItems {
         return slot < 0 ? ItemStack.EMPTY : new WornBackpackContainer(player).getItem(slot);
     }
 
+    public static ItemStack find(Player player, Predicate<ItemStack> predicate) {
+        int slot = slotOf(player, predicate);
+        return slot < 0 ? ItemStack.EMPTY : new WornBackpackContainer(player).getItem(slot);
+    }
+
     public static ItemStack takeOne(Player player, TagKey<Item> tag) {
         int slot = slotOf(player, stack -> stack.is(tag));
         return slot < 0 ? ItemStack.EMPTY : new WornBackpackContainer(player).removeItem(slot, 1);

@@ -11,6 +11,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
@@ -40,7 +41,7 @@ public class ModDataMaps {
             BrewingIngredient.CODEC
     ).synced(BrewingIngredient.CODEC, true).build();
 
-    public static final DataMapType<net.minecraft.world.level.block.Block, ImpactTransform> LEAD_WEIGHT_IMPACTS = DataMapType.builder(
+    public static final DataMapType<Block, ImpactTransform> LEAD_WEIGHT_IMPACTS = DataMapType.builder(
             ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "lead_weight_impacts"),
             Registries.BLOCK,
             ImpactTransform.CODEC
@@ -54,7 +55,7 @@ public class ModDataMaps {
         event.register(BREWING_INGREDIENTS);
     }
 
-    public record ImpactTransform(net.minecraft.world.level.block.Block block) {
+    public record ImpactTransform(Block block) {
         public static final Codec<ImpactTransform> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 BuiltInRegistries.BLOCK.byNameCodec().fieldOf("block").forGetter(ImpactTransform::block)
         ).apply(instance, ImpactTransform::new));

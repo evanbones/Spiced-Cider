@@ -11,6 +11,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -42,7 +43,7 @@ public class RepairTooltips {
         List<List<ItemStack>> materials = CACHE.computeIfAbsent(stack.getItem(), item -> find(stack));
         boolean sharpenable = SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.grindstoneSharpening, false) && GrindstoneSharpeningEvents.canSharpen(stack);
         if (materials.isEmpty() && !sharpenable) return;
-        List<Either<FormattedText, net.minecraft.world.inventory.tooltip.TooltipComponent>> elements = event.getTooltipElements();
+        List<Either<FormattedText, TooltipComponent>> elements = event.getTooltipElements();
         elements.add(Math.min(1, elements.size()), Either.right(new RepairTooltip(materials, sharpenable)));
     }
 

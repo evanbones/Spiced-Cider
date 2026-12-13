@@ -29,3 +29,7 @@ idle_yaw_follows_body = false
 catch_up_frame_time_after_tick = true
 #Slows down turning of mobs slightly, mostly matter from a standstill. In essence you'll see less mobs instantly flipping to the other direction when gaining a new goal. This works by making their max turn 40 instead of 90 and slowing down their speed as they do so
 smooth_walk_turning = true
+#Fixes mob heads getting stuck sideways in boats
+boat_rider_head_fix = true
+#Multiplayer only, needs the mod on the server. Makes mobs that were just hit send their position instantly so knockback appears faster. Obviously not as fast as the singleplayer behavior due to server latency.
+early_knockback_sync = true

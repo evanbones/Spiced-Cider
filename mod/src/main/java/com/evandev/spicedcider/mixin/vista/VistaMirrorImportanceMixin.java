@@ -21,13 +21,13 @@ public abstract class VistaMirrorImportanceMixin {
     @Unique
     private double spicedcider$credit;
 
-    @WrapOperation(method = "maybeRenderReflection", at = @At(value = "INVOKE", target = "Lnet/mehvahdjukaar/vista/client/AdaptiveUpdateScheduler;runIfShouldUpdate(Ljava/lang/Object;Ljava/lang/Runnable;)V"))
+    @WrapOperation(method = "requestReflection", at = @At(value = "INVOKE", target = "Lnet/mehvahdjukaar/vista/client/AdaptiveUpdateScheduler;requestUpdate(Ljava/lang/Object;Ljava/lang/Runnable;)V"))
     private void spicedcider$weightMoving(AdaptiveUpdateScheduler<Object> scheduler, Object id, Runnable render, Operation<Void> original,
                                           @Local(argsOnly = true) MirrorBlockEntity mirror, @Local(argsOnly = true) Vec3 eye) {
         original.call(scheduler, id, spicedcider$weighted(render, mirror, eye));
     }
 
-    @WrapOperation(method = "maybeRenderReflection", at = @At(value = "INVOKE", target = "Lnet/mehvahdjukaar/vista/client/AdaptiveUpdateScheduler;runIfShouldUpdate(Ljava/lang/Object;DLjava/lang/Runnable;)V"))
+    @WrapOperation(method = "requestReflection", at = @At(value = "INVOKE", target = "Lnet/mehvahdjukaar/vista/client/AdaptiveUpdateScheduler;requestUpdate(Ljava/lang/Object;DLjava/lang/Runnable;)V"))
     private void spicedcider$weightIdle(AdaptiveUpdateScheduler<Object> scheduler, Object id, double maxFps, Runnable render, Operation<Void> original,
                                         @Local(argsOnly = true) MirrorBlockEntity mirror, @Local(argsOnly = true) Vec3 eye) {
         original.call(scheduler, id, maxFps, spicedcider$weighted(render, mirror, eye));

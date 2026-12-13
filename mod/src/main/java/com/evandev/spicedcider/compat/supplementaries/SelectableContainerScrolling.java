@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.compat.supplementaries;
 
+import com.evandev.spicedcider.compat.curios.CuriosCompat;
 import net.mehvahdjukaar.supplementaries.common.items.SelectableContainerItem;
 import net.mehvahdjukaar.supplementaries.common.network.ServerBoundCycleSelectableContainerItemPacket;
 import net.mehvahdjukaar.supplementaries.common.utils.SlotReference;
@@ -22,8 +23,10 @@ public class SelectableContainerScrolling {
         Slot slot = screen.getSlotUnderMouse();
         if (slot == null || !screen.getMenu().getCarried().isEmpty()) return;
         if (!(slot.getItem().getItem() instanceof SelectableContainerItem<?, ?>)) return;
-        if (slot.container instanceof Inventory) {
-            PacketDistributor.sendToServer(new ServerBoundCycleSelectableContainerItemPacket(event.getScrollDeltaY() > 0 ? -1 : 1, SlotReference.inv(slot.getContainerSlot())));
+        SlotReference reference = slot.container instanceof Inventory ? SlotReference.inv(slot.getContainerSlot())
+                : CuriosCompat.isLoaded() ? CharmSlotReferences.of(slot) : SlotReference.EMPTY;
+        if (!reference.isEmpty()) {
+            PacketDistributor.sendToServer(new ServerBoundCycleSelectableContainerItemPacket(event.getScrollDeltaY() > 0 ? -1 : 1, reference));
         }
         event.setCanceled(true);
     }

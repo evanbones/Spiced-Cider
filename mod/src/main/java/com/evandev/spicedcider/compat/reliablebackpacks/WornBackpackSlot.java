@@ -1,12 +1,13 @@
 package com.evandev.spicedcider.compat.reliablebackpacks;
 
+import com.evandev.spicedcider.content.inventory.ExtraInventorySlot;
 import com.evandev.spicedcider.mixin.reliablebackpacks.SlotAccessor;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-public class WornBackpackSlot extends Slot {
+public class WornBackpackSlot extends Slot implements ExtraInventorySlot {
     public static final int FIRST = InventoryMenu.SHIELD_SLOT + 1;
     public static final int END = FIRST + WornBackpackContainer.SIZE;
     public static final int EXPANDED_HEIGHT = 224;

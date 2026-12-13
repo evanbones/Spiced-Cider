@@ -39,10 +39,6 @@
 	sittingStaminaRegen = true
 	#Mobs can sit on Quark stools like Create seats. Walk or lead them onto one. Requires Quark and Create.
 	quarkStoolSeats = true
-	#Quark's Forgotten spawn with a Musket instead of a bow. Their shots blind, like their arrows did. Requires Quark.
-	forgottenMuskets = true
-	#Item id of the sword Quark's Forgotten keep sheathed. Leave empty for an Iron Sword. Requires Quark.
-	forgottenSword = "modestmining:bronze_sword"
 	#Mobs that walk onto a Block Box seat sit in it, and using a seat while holding a mob on a lead sits it down. Using the seat again stands it back up.
 	blockBoxSeatMobs = true
 	#Buckets, bottles and other fluid containers can fill and empty Create Fluid Tanks in Survival, like Basins.
@@ -95,14 +91,20 @@
 	foodTiers = true
 	#Healing food can't be eaten while your health plus the healing still being digested would reach your max health. Requires Modest Meals.
 	foodOvereatingCap = true
+	#Shows the charm and belt slots in the inventory above the offhand slot, instead of in a separate screen.
+	curiosInventorySlots = true
 	#Food fills a hunger bar instead of healing directly. Hunger turns into health a few seconds after you were last hurt, and a fuller bar refills stamina faster. Better food tiers can fill more of the bar. Tuned in config/spicedcider/food_tiers.json. Requires Modest Meals.
 	hungerBar = true
+	#Quark's Forgotten spawn with a Musket instead of a bow. Their shots blind, like their arrows did. Requires Quark.
+	forgottenMuskets = true
+	#Item id of the sword Quark's Forgotten keep sheathed. Leave empty for an Iron Sword. Requires Quark.
+	forgottenSword = "modestmining:bronze_sword"
+	#Creepers that get the Peace effect, from someone smoking nearby or from a weed cloud, turn into Reefers. Requires Nirvana.
+	nirvanaHighCreepers = true
 
 [features]
 	#Cats that spawn naturally stay in the world like other animals instead of despawning when nobody is near.
 	persistentWildCats = true
-	#Mobs never drop the weapons and armor they spawned with. Items they picked up still drop.
-	mobsKeepSpawnedGear = true
 	#Combine a named name tag with an item in the crafting grid to rename it. Takes effect after /reload.
 	renameRecipe = true
 	#Repeaters, comparators and other diodes can be placed in water.
@@ -121,8 +123,6 @@
 	grapplingHooks = true
 	#Straw Golems can be built from a hay bale and a carved pumpkin.
 	strawGolems = true
-	#Lumberjack Golems can be built from a log and a carved pumpkin.
-	lumberjackGolems = true
 	#Sputters can be built from a barrel and a carved pumpkin.
 	sputters = true
 	#Wraiths haunt Soul Sand Valleys, teleporting around and hurling soul fireballs.
@@ -169,10 +169,20 @@
 	bananaTrees = true
 	#With Upgrade Aquatic, a few bare dead trees with jutting branches stand in deserts. Needs a world restart and only affects new chunks.
 	deadTrees = true
+	#Lumberjack Golems can be built from a log and a carved pumpkin.
+	lumberjackGolems = true
 	#Glimmering spots appear in shallow water and can be sifted with a Copper Pan, which can be crafted. Takes effect after /reload.
 	panning = true
 	#Fish fed with bait breed and lay roe on the surface, which hatches into new fish.
 	fishBreeding = true
+	#Mobs never drop the weapons and armor they spawned with. Items they picked up still drop.
+	mobsKeepSpawnedGear = true
+	#Adds charms that grant movement and survival bonuses while worn, found in structure chests and craftable. Takes effect after /reload.
+	charms = true
+	#Adds a craftable pouch that holds musket ammo, collects it on pickup and lets you pick which ammo to fire. Takes effect after /reload.
+	ammoPouch = true
+	#Bookshelves and Chiseled Bookshelves drop themselves when broken without Silk Touch, instead of Books.
+	bookshelvesDropThemselves = true
 
 	[features.gameplay]
 		#Beds don't explode outside the Overworld. They show a message and wake nearby villagers instead.
