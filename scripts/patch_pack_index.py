@@ -27,7 +27,8 @@ def main():
     entries = {}
     for block in blocks:
         name = re.search(r'^file = "(.*)"$', block, re.M).group(1)
-        entries[name] = block.rstrip("\n")
+        if (pack / name).is_file():
+            entries[name] = block.rstrip("\n")
     for name, exists in changed.items():
         if not exists:
             entries.pop(name, None)
