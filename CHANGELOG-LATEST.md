@@ -86,6 +86,7 @@
 - More stack groups: ladders, planks, panels, logs, stripped logs, wooden pillars, tiles, carved and chiseled planks, coral blocks and raw ore blocks; searches like "chest" or "boat" now show one group.
 - End stone blocks and Cherry Posts sit in their proper creative tab spots.
 - Water caustics animate at a lower framerate to suit the pixel art.
+- Flags and buntings now turn and flutter with the wind.
 
 ### Fixed
 
@@ -132,6 +133,8 @@
 - Right-clicking grass or wild crops with a hoe harvesting and tilling everything around it.
 - Milkable animals ignoring their milking cooldown on servers.
 - Bullet Peppers on top of Powdery Cane swaying out of step with the cane.
+- Doors and other blocks sometimes getting stuck out of sync on servers until another block nearby was changed.
+- Crash on startup with Reconnectible Chains 2.7.0.
 
 ### Removed
 

@@ -1,6 +1,8 @@
 package com.evandev.spicedcider.mixin.amendments;
 
 import com.evandev.spicedcider.wind.client.ClientWind;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.moulberry.mixinconstraints.annotations.IfModLoaded;
 import net.mehvahdjukaar.amendments.common.PendulumAnimation;
 import net.mehvahdjukaar.amendments.common.SwingAnimation;
@@ -53,5 +55,10 @@ public abstract class PendulumAnimationWindMixin extends SwingAnimation {
         float torque = facing * strength * TORQUE_PER_STRENGTH + flutter * ClientWind.turbulence() * exposure * TURBULENCE_TORQUE;
         angularVel += 0.05F * torque * Mth.cos(angle);
         hasDrag = true;
+    }
+
+    @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/mehvahdjukaar/moonlight/api/util/WindHelper;hasWind()Z"))
+    private boolean spicedcider$skipMoonlightWind(Operation<Boolean> original) {
+        return false;
     }
 }

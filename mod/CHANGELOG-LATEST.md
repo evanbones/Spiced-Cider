@@ -52,6 +52,7 @@
 - `moveRecipeBookButton` centers the recipe book button under the crafting grid instead of beside it.
 - Creaking Heart fog also comes from deactivated hearts (greyscale filter only comes from awake ones).
 - Water caustics animate at 10 fps.
+- Moonlight's wind now comes from Cider's wind, so Supplementaries flags and buntings and Reconnectible Chains buntings follow it; Amendments pendulums and Supplementaries particles keep Cider's own wind handling.
 
 ### Fixed
 
@@ -84,6 +85,8 @@
 - Quark simple harvest with a hoe tilling under every modded grass and wild crop in range.
 - Milky Way milking cooldowns being ignored on dedicated servers.
 - My Nether's Delight Bullet Peppers swaying separately from the Powdery Cane below them.
+- Block changes in loaded but non-ticking chunks never reaching players on servers with ServerCore and C2ME.
+- Crash on startup with Reconnectible Chains 2.7.0.
 
 ### Removed
 

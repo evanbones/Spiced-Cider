@@ -26,6 +26,7 @@ import com.evandev.spicedcider.client.screen.VaultScreen;
 import com.evandev.spicedcider.client.tooltip.RepairTooltip;
 import com.evandev.spicedcider.client.tooltip.RepairTooltipRenderer;
 import com.evandev.spicedcider.compat.firevariants.FireVariantCompat;
+import com.evandev.spicedcider.compat.moonlight.client.MoonlightWind;
 import com.evandev.spicedcider.compat.particular.SubmergedCascades;
 import com.evandev.spicedcider.compat.quark.client.QuarkEmiSearchSync;
 import com.evandev.spicedcider.compat.quark.client.QuiverUsageTicker;
@@ -384,6 +385,7 @@ public class ClientModEvents {
         }
         PonderCompat.register();
         if (ModList.get().isLoaded("voxy")) event.enqueueWork(VoxyGpuSupport::check);
+        if (ModList.get().isLoaded("moonlight")) MoonlightWind.register();
         if (ModList.get().isLoaded("supplementaries")) {
             SelectableContainerScrolling.register();
             AmmoPouchClient.register();

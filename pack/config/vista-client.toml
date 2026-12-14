@@ -141,3 +141,9 @@
 	# Default: 0.07999999821186066
 	# Range: 0.0 ~ 1.0
 	beam_strength = 0.15000000596046448
+
+[performance]
+	#Don't fire other mods level render events in mirrors and feeds. Can make them faster in big modpacks at the cost of visual accuracy. Turn ON to have more stuff render in mirrors and feeds
+	skip_mod_render_events = true
+	#Skip particles in mirrors and live feeds
+	skip_particles = true
