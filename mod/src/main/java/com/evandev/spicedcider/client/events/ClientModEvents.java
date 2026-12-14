@@ -101,6 +101,7 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -135,7 +136,6 @@ import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
-import net.neoforged.neoforge.registries.DeferredBlock;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -239,7 +239,7 @@ public class ClientModEvents {
 
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
-        event.registerItem(PanningClient.EXTENSIONS, ModItems.COPPER_PAN.get());
+        event.registerItem(PanningClient.EXTENSIONS, ModItems.PAN.get());
         event.registerBlock(new DryingRackClientExtensions(), ModBlocks.TANNING_RACK.get());
         event.registerItem(MusketClient.EXTENSIONS, ModItems.MUSKET.get());
         IClientItemExtensions mischiefArmorExtensions = new IClientItemExtensions() {
@@ -269,8 +269,7 @@ public class ClientModEvents {
                         : level != null && pos != null ? BiomeColors.getAverageFoliageColor(level, pos) : FoliageColor.getDefaultColor(),
                 ModBlocks.CACAO_LOG.get(), ModBlocks.CACAO_WOOD.get(), ModBlocks.STRIPPED_CACAO_LOG.get(), ModBlocks.STRIPPED_CACAO_WOOD.get(),
                 ModBlocks.PEAR_LOG.get(), ModBlocks.PEAR_WOOD.get(), ModBlocks.STRIPPED_PEAR_LOG.get(), ModBlocks.STRIPPED_PEAR_WOOD.get());
-        Block[] grassThatch = grassThatch().map(DeferredBlock::get).toArray(Block[]::new);
-        event.register((state, level, pos, tintIndex) -> level != null && pos != null ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.getDefaultColor(), grassThatch);
+        event.register((state, level, pos, tintIndex) -> level != null && pos != null ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.getDefaultColor(), grassThatchBlocks());
         if (FireVariantCompat.firePits) FirePitColors.register(event);
         for (String id : new String[]{"wooden_channel", "stone_channel", "wooden_sluice", "stone_sluice"}) {
             Block channel = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("spelunkery", id));
@@ -279,9 +278,13 @@ public class ClientModEvents {
         }
     }
 
-    private static Stream<DeferredBlock<Block>> grassThatch() {
-        return Stream.of("grass_thatch", "grass_thatch_stairs", "grass_thatch_slab")
-                .map(path -> ModBuildingBlocks.BLOCKS.get(SpicedCider.MOD_ID + ":" + path));
+    private static Block[] grassThatchBlocks() {
+        Stream<Block> own = Stream.of("grass_thatch", "grass_thatch_stairs", "grass_thatch_slab")
+                .map(path -> ModBuildingBlocks.BLOCKS.get(SpicedCider.MOD_ID + ":" + path).get());
+        Stream<Block> shapes = Stream.of("spicedcider/grass_thatch_step", "spicedcider/vertical_grass_thatch_slab")
+                .map(path -> BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("clutternomore", path)))
+                .filter(block -> block != Blocks.AIR);
+        return Stream.concat(own, shapes).toArray(Block[]::new);
     }
 
     private static int tubewormColor(DyeColor color) {
@@ -316,11 +319,15 @@ public class ClientModEvents {
         if (TideCompat.isLoaded() && SpicedCiderConfig.startupOr(SpicedCiderConfig.STARTUP.tideSpawnEggs, false)) {
             registerTideSpawnEggColors(event);
         }
-        event.register((stack, tintIndex) -> 0xFF000000 | GrassColor.getDefaultColor(), grassThatch().map(DeferredBlock::get).toArray(Block[]::new));
+        event.register((stack, tintIndex) -> 0xFF000000 | GrassColor.getDefaultColor(), grassThatchBlocks());
         RuneClientEvents.registerColors(event);
         Item smallLilyPad = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("abundant_atmosphere", "small_lily_pad"));
         if (smallLilyPad != Items.AIR) {
             event.register((stack, tintIndex) -> 0xFF8AD34A, smallLilyPad, Items.LILY_PAD);
+        }
+        Item fishingLine = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("tide", "fishing_line"));
+        if (fishingLine != Items.AIR) {
+            event.register((stack, tintIndex) -> tintIndex == 0 ? DyedItemColor.getOrDefault(stack, -1) : -1, fishingLine);
         }
         Item explorersTent = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("valhelsia_structures", "explorers_tent"));
         if (explorersTent != Items.AIR) {
@@ -432,8 +439,13 @@ public class ClientModEvents {
                     (stack, level, entity, seed) -> HandLanternItem.isLit(stack) ? 1.0F : 0.0F);
             ItemProperties.register(ModItems.MINING_HELMET.get(), ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "lit"),
                     (stack, level, entity, seed) -> MiningHelmetItem.isLit(stack) ? 1.0F : 0.0F);
-            ItemProperties.register(ModItems.COPPER_PAN.get(), ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "panning"),
+            ItemProperties.register(ModItems.PAN.get(), ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "panning"),
                     (stack, level, entity, seed) -> entity != null && PanningClient.isPanning(entity, stack) ? 1.0F : 0.0F);
+            Item fishingLine = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("tide", "fishing_line"));
+            if (fishingLine != Items.AIR) {
+                ItemProperties.register(fishingLine, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "dyed"),
+                        (stack, level, entity, seed) -> stack.has(DataComponents.DYED_COLOR) ? 1.0F : 0.0F);
+            }
             if (ModItems.ADAMANTITE_FISHING_ROD != null) {
                 ItemProperties.register(ModItems.ADAMANTITE_FISHING_ROD.get(), ResourceLocation.withDefaultNamespace("cast"), (stack, level, entity, seed) -> {
                     if (!(entity instanceof Player player) || player.fishing == null) return 0.0F;

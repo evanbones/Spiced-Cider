@@ -138,6 +138,8 @@
 	emiFishingCrateCategory = true
 	#When a tool breaks or the last item of a stack is used, a matching one from your inventory takes its place in your hand.
 	quarkAutoRestock = true
+	#Picking from a Lunch Basket, Quiver or Toolbox shows a radial wheel of its contents instead of a bar. Hold the Open Item Wheel key (Left Alt) to open it.
+	itemWheels = true
 
 [voxy]
 	#Replaces the terrain fog with configurable start and end distances that cover Voxy's LoD terrain, plus weather and cave fog. Disable to use Roxy's own fog.

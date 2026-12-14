@@ -43,7 +43,8 @@ public class InventoryTabButton extends AbstractButton {
             return;
         }
         this.updatedTick = tick;
-        this.icon = player == null ? ItemStack.EMPTY : this.tab.icon().apply(player);
+        ItemStack found = player == null ? ItemStack.EMPTY : this.tab.icon().apply(player);
+        if (!ItemStack.isSameItemSameComponents(found, this.icon)) this.icon = found.copyWithCount(1);
         this.active = !this.icon.isEmpty();
         this.index = 0;
         for (InventoryTabs.Tab other : this.tabs) {

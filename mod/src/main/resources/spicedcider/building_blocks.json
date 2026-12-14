@@ -8974,6 +8974,68 @@
   "needs": "stone"
  },
  {
+  "id": "spicedcider:cut_lead",
+  "kind": "CUBE",
+  "mod": "modestmining",
+  "properties": "modestmining:lead_block",
+  "parent": null,
+  "side": "spicedcider:block/cut_lead",
+  "top": "spicedcider:block/cut_lead",
+  "bottom": "spicedcider:block/cut_lead",
+  "craft": "TILES",
+  "craftFrom": "modestmining:lead_block",
+  "cut": [
+   "modestmining:lead_block"
+  ],
+  "requires": [
+   "modestmining"
+  ],
+  "tool": "pickaxe",
+  "needs": "stone"
+ },
+ {
+  "id": "spicedcider:cut_lead_stairs",
+  "kind": "STAIRS",
+  "mod": "modestmining",
+  "properties": "modestmining:lead_block",
+  "parent": "spicedcider:cut_lead",
+  "side": "spicedcider:block/cut_lead",
+  "top": "spicedcider:block/cut_lead",
+  "bottom": "spicedcider:block/cut_lead",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:cut_lead",
+  "cut": [
+   "spicedcider:cut_lead",
+   "modestmining:lead_block"
+  ],
+  "requires": [
+   "modestmining"
+  ],
+  "tool": "pickaxe",
+  "needs": "stone"
+ },
+ {
+  "id": "spicedcider:cut_lead_slab",
+  "kind": "SLAB",
+  "mod": "modestmining",
+  "properties": "modestmining:lead_block",
+  "parent": "spicedcider:cut_lead",
+  "side": "spicedcider:block/cut_lead",
+  "top": "spicedcider:block/cut_lead",
+  "bottom": "spicedcider:block/cut_lead",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:cut_lead",
+  "cut": [
+   "spicedcider:cut_lead",
+   "modestmining:lead_block"
+  ],
+  "requires": [
+   "modestmining"
+  ],
+  "tool": "pickaxe",
+  "needs": "stone"
+ },
+ {
   "id": "spicedcider:lead_pillar",
   "kind": "PILLAR",
   "mod": "modestmining",

@@ -50,6 +50,9 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
         if (ModList.get().isLoaded("clayworks")) {
             KilnBakingEmi.register(registry);
         }
+        if (ModList.get().isLoaded("bountifulfares")) {
+            SpongekinEmiRecipes.register(registry);
+        }
         if (ModList.get().isLoaded("create")) {
             addMixingWorkstations(registry);
             BasinWashingEmiRecipes.register(registry);

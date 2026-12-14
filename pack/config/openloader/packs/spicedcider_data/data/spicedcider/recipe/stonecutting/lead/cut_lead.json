@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "modestmining"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": [
+    {
+      "item": "modestmining:lead_block"
+    },
+    {
+      "item": "spicedcider:lead_grate"
+    },
+    {
+      "item": "spicedcider:lead_pillar"
+    }
+  ],
+  "result": {
+    "id": "spicedcider:cut_lead",
+    "count": 1
+  }
+}

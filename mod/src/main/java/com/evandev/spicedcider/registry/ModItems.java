@@ -156,7 +156,7 @@ public class ModItems {
             () -> new HandLanternItem(new Item.Properties().stacksTo(1).component(ModDataComponents.LIT, false)));
     public static final DeferredItem<Item> MINING_HELMET = ITEMS.register("mining_helmet",
             () -> new MiningHelmetItem(new Item.Properties().component(ModDataComponents.LIT, false)));
-    public static final DeferredItem<Item> COPPER_PAN = ITEMS.register("copper_pan",
+    public static final DeferredItem<Item> PAN = ITEMS.register("pan",
             () -> new PanItem(new Item.Properties().stacksTo(1).durability(48)));
     @Nullable
     public static final DeferredItem<Item> CAST_IRON_BEAM = BeamsCompat.isLoaded()
@@ -281,6 +281,7 @@ public class ModItems {
     static {
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "diamond_sheet"), ResourceLocation.fromNamespaceAndPath("spicedcider", "diamond_plating"));
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "rich_gravel"), ResourceLocation.withDefaultNamespace("gravel"));
+        ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "copper_pan"), ResourceLocation.fromNamespaceAndPath("spicedcider", "pan"));
     }
 
     @Nullable

@@ -253,7 +253,8 @@ crops are left alone, and Silk Touch turns it off.
 Thermal Calcite steams under water and gives Comfort to anything bathing above it. Smoldering Basalt smokes and forms
 patches on the Abyss floor and in basalt deltas. Either one erupts now and then with magma beneath it, or nonstop with
 lava beneath, launching whatever is above: Thermal Calcite as a water geyser, Smoldering Basalt as a pillar of fire that
-sets things alight, or a plume of black smoke under water that blinds.
+sets things alight, or a plume of black smoke under water that blinds. Thermal Calcite generation is toggled by
+`thermalCalcite`.
 
 **Dead Trees & Branches**
 
@@ -308,7 +309,7 @@ press the Toggle Worn Light key (H) while wearing it, to switch the light on or 
 
 **Panning**
 
-Glimmering spots appear in shallow water over sand, gravel, clay or dirt. Sifting one with a Copper Pan gives an item
+Glimmering spots appear in shallow water over sand, gravel, clay or dirt. Sifting one with a Pan gives an item
 from the `spicedcider:gameplay/panning` loot table, with extra drops by biome. Toggled by `panning`.
 
 **Building Blocks**
@@ -557,8 +558,8 @@ permission for the textures.
 The Puffball Mushroom Crate is ported from [Abundant Delight](https://modrinth.com/mod/abundant-delight) by Magafin,
 used under its MIT license (included at `META-INF/licenses/abundant_delight-LICENSE.txt`).
 
-Panning, the Copper Pan and the Mining Helmet are ported from [Prospect](https://github.com/AlabasterLeking/Prospect) by
-AlabasterLeking, including their textures, models and animations, used under its MIT license (included at
+Panning, the Pan and the Mining Helmet are ported from [Prospect](https://github.com/AlabasterLeking/Prospect) by
+AlabasterLeking, including some of their textures, models and animations, used under its MIT license (included at
 `META-INF/licenses/prospect-LICENSE.txt`).
 
 Lucky Horseshoe texture is from [Horseshoes](https://github.com/HyperPigeon/Horseshoes) by CyborgPigeon, used under its

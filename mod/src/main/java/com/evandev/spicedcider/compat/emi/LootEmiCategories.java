@@ -116,7 +116,7 @@ public class LootEmiCategories {
         for (Table table : of(tables, LootDisplays.PANNING)) {
             List<Drop> drops = LootEmiRecipe.visible(table.drops());
             if (drops.isEmpty()) continue;
-            EmiStack pan = EmiStack.of(ModItems.COPPER_PAN.get());
+            EmiStack pan = EmiStack.of(ModItems.PAN.get());
             EmiRecipeCategory category = category(registry, "panning", pan, pan);
             List<List<Drop>> pages = LootEmiRecipe.pages(drops, PanningEmiRecipe.COLUMNS);
             for (int page = 0; page < pages.size(); page++) {

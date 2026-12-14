@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tide:item/fishing_line"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "spicedcider:dyed": 1
+      },
+      "model": "tide:item/fishing_line_dyed"
+    }
+  ]
+}

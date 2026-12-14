@@ -171,7 +171,7 @@
 	deadTrees = true
 	#Lumberjack Golems can be built from a log and a carved pumpkin.
 	lumberjackGolems = true
-	#Glimmering spots appear in shallow water and can be sifted with a Copper Pan, which can be crafted. Takes effect after /reload.
+	#Glimmering spots appear in shallow water and can be sifted with a Pan, which can be crafted. Takes effect after /reload.
 	panning = true
 	#Fish fed with bait breed and lay roe on the surface, which hatches into new fish.
 	fishBreeding = true
@@ -183,6 +183,8 @@
 	ammoPouch = true
 	#Bookshelves and Chiseled Bookshelves drop themselves when broken without Silk Touch, instead of Books.
 	bookshelvesDropThemselves = true
+	#Steaming Thermal Calcite generates around sulfur pools and spring pools; when off, plain Calcite generates instead. Only affects new chunks.
+	thermalCalcite = true
 
 	[features.gameplay]
 		#Beds don't explode outside the Overworld. They show a message and wake nearby villagers instead.

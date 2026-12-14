@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -48,8 +49,8 @@ public class HandLanternLight implements DynamicLightBehavior {
     }
 
     void update() {
-        float pitch = this.entity.getXRot();
-        float yaw = this.entity.getYRot();
+        float pitch = this.pitch(1.0F);
+        float yaw = this.yaw(1.0F);
         Vec3 eye = this.entity.getEyePosition();
         Vec3 forward = Vec3.directionFromRotation(pitch, yaw);
         Vec3 side = Vec3.directionFromRotation(0.0F, yaw + 90.0F);
@@ -118,6 +119,16 @@ public class HandLanternLight implements DynamicLightBehavior {
         out[6] = this.length;
     }
 
+    private float pitch(float partialTick) {
+        if (this.entity instanceof ArmorStand stand) return stand.getHeadPose().getX();
+        return this.entity.getViewXRot(partialTick);
+    }
+
+    private float yaw(float partialTick) {
+        if (this.entity instanceof ArmorStand stand) return Mth.rotLerp(partialTick, stand.yRotO, stand.getYRot()) + stand.getHeadPose().getY();
+        return this.entity.getViewYRot(partialTick);
+    }
+
     private double handSign() {
         boolean mainHand = HandLanternItem.isLit(this.entity.getMainHandItem());
         boolean rightArm = this.entity.getMainArm() == HumanoidArm.RIGHT;
@@ -148,8 +159,7 @@ public class HandLanternLight implements DynamicLightBehavior {
             this.untint();
             return;
         }
-        this.fill(this.frame, this.entity.getEyePosition(partialTick),
-                this.entity.getViewXRot(partialTick), this.entity.getViewYRot(partialTick));
+        this.fill(this.frame, this.entity.getEyePosition(partialTick), this.pitch(partialTick), this.yaw(partialTick));
         HandLanternCones.set(this, this.frame);
     }
 

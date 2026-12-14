@@ -2,6 +2,7 @@ package com.evandev.spicedcider.entities.panning;
 
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.content.item.PanItem;
+import com.evandev.spicedcider.registry.ModCriteria;
 import com.evandev.spicedcider.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -15,6 +16,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -135,6 +137,7 @@ public class PanningSpot extends Entity {
         server.sendParticles(ParticleTypes.SPLASH, this.getX(), this.getY() + 0.1, this.getZ(), 24, 0.3, 0.05, 0.3, 0.1);
         server.sendParticles(ParticleTypes.BUBBLE_POP, this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.25, 0.02, 0.25, 0.02);
         server.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 0.5F, 1.2F + this.random.nextFloat() * 0.2F);
+        if (!drops.isEmpty() && player instanceof ServerPlayer serverPlayer) ModCriteria.PANNED.get().trigger(serverPlayer);
         for (ItemStack drop : drops) {
             if (!player.getInventory().add(drop)) player.drop(drop, false);
         }

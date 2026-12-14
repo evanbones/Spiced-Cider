@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.content.worldgen;
 
+import com.evandev.spicedcider.content.block.geyser.ThermalCalciteBlock;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
@@ -88,9 +89,9 @@ public class SpringPoolFeature extends Feature<SpringPoolFeature.Config> {
                 }
                 pos.set(x, surface - d, z);
                 if (!isSolid(level, pos)) {
-                    level.setBlock(pos, config.wall.getState(random, pos), Block.UPDATE_CLIENTS);
+                    level.setBlock(pos, ThermalCalciteBlock.unlessDisabled(config.wall.getState(random, pos)), Block.UPDATE_CLIENTS);
                 } else if (random.nextFloat() < config.bedChance && level.getBlockState(pos).is(config.ground)) {
-                    level.setBlock(pos, config.bed.getState(random, pos), Block.UPDATE_CLIENTS);
+                    level.setBlock(pos, ThermalCalciteBlock.unlessDisabled(config.bed.getState(random, pos)), Block.UPDATE_CLIENTS);
                 }
             }
         }
@@ -109,7 +110,7 @@ public class SpringPoolFeature extends Feature<SpringPoolFeature.Config> {
                             continue;
                         }
                         side.set(origin.getX() + ni - SPAN, y, origin.getZ() + nk - SPAN);
-                        if (!isSolid(level, side)) level.setBlock(side, config.wall.getState(random, side), Block.UPDATE_CLIENTS);
+                        if (!isSolid(level, side)) level.setBlock(side, ThermalCalciteBlock.unlessDisabled(config.wall.getState(random, side)), Block.UPDATE_CLIENTS);
                     }
                 }
             }
@@ -123,7 +124,7 @@ public class SpringPoolFeature extends Feature<SpringPoolFeature.Config> {
                 pos.set(origin.getX() + i - SPAN, top, origin.getZ() + k - SPAN);
                 side.set(pos.getX(), top + 1, pos.getZ());
                 if (!level.getBlockState(side).isAir() || !isSolid(level, pos)) continue;
-                level.setBlock(pos, config.shore.getState(random, pos), Block.UPDATE_CLIENTS);
+                level.setBlock(pos, ThermalCalciteBlock.unlessDisabled(config.shore.getState(random, pos)), Block.UPDATE_CLIENTS);
             }
         }
         return true;

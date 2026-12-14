@@ -190,6 +190,7 @@ public class SpicedCiderConfig {
                 "deposits",
                 "wormyDirt",
                 "springPools",
+                "thermalCalcite",
                 "panning",
                 "fishBreeding",
                 "smolderingBasalt",
@@ -1287,6 +1288,7 @@ public class SpicedCiderConfig {
 
         public final ModConfigSpec.BooleanValue voiceChatHideSingleplayerHud;
         public final ModConfigSpec.BooleanValue clutterNoMoreShapeWheel;
+        public final ModConfigSpec.BooleanValue itemWheels;
         public final ModConfigSpec.BooleanValue remiRightSideTabs;
         public final ModConfigSpec.BooleanValue roughGemsOnGrindstone;
         public final ModConfigSpec.BooleanValue emiHideSmithingCategory;
@@ -1366,6 +1368,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("clutterNoMoreShapeWheel"))
                     .translation("option.spicedcider.clutterNoMoreShapeWheel")
                     .define("clutterNoMoreShapeWheel", false);
+
+            itemWheels = builder
+                    .comment(tooltip("itemWheels"))
+                    .translation("option.spicedcider.itemWheels")
+                    .define("itemWheels", false);
 
             remiRightSideTabs = builder
                     .comment(tooltip("remiRightSideTabs"))

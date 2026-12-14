@@ -29,6 +29,7 @@ import com.evandev.spicedcider.compat.mapatlases.MinimapSettings;
 import com.evandev.spicedcider.compat.musictweaks.MusicTweaksSettings;
 import com.evandev.spicedcider.compat.nomansland.NoMansLandSettings;
 import com.evandev.spicedcider.compat.particular.ParticularSettings;
+import com.evandev.spicedcider.compat.modulation.ImprovedFogSettings;
 import com.evandev.spicedcider.compat.polytone.GodraysSettings;
 import com.evandev.spicedcider.compat.treeliable.TreeliableSettings;
 import com.evandev.spicedcider.compat.presencefootsteps.FootstepsVolumeSetting;
@@ -211,6 +212,7 @@ public final class SettingsPages {
                 cirrus ? impact(CirrusSettings.aurora(), Impact.LOW) : null,
                 ModList.get().isLoaded("nomansland") ? impact(NoMansLandSettings.sunDogs(), Impact.LOW) : null,
                 impact(WindFxSettings.foliageSway(), Impact.MEDIUM),
+                ModList.get().isLoaded("modulation") ? impact(ImprovedFogSettings.improvedFog(), Impact.MEDIUM) : null,
                 impact(NetherSettings.mist(), Impact.LOW),
                 ModList.get().isLoaded("sodium") ? impact(configToggle("waterCaustics", SpicedCiderConfig.CLIENT.waterCaustics), Impact.LOW) : null,
                 configToggle("smoothStepUp", SpicedCiderConfig.CLIENT.smoothStepUp)));

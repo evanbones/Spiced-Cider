@@ -34,6 +34,16 @@
 - Stone beams with Vintage Beams for vanilla and modded stones.
 - `quarkAutoRestock` client setting.
 - Cherry posts with Valhelsia Structures: post, stripped, cut, cut stripped and bundled versions.
+- `spicedcider:panned` advancement trigger for finding something while panning.
+- Optional `thermalCalcite` feature: when off, plain Calcite generates instead of Thermal Calcite.
+- Improved Fog setting under Video > Visuals with Modulation.
+- Optional `itemWheels`: Lunch Baskets, Quivers and Create Toolboxes pick from a radial wheel.
+- EMI recipes for stripping or shearing Spongekin into a Wet Sponge.
+- Models for Clutter No More thatch steps and vertical slabs.
+- Open Item Wheel keybind (Left Alt): hold it to open the Lunch Basket, Quiver or Toolbox wheel.
+- Tide fishing lines can be dyed, and some names give the cast line pride flag colours.
+- Dyed Tide fishing lines show their colour on the item icon.
+- Cut Lead, Cut Lead Stairs and Cut Lead Slab.
 
 ### Changed
 
@@ -53,6 +63,8 @@
 - Creaking Heart fog also comes from deactivated hearts (greyscale filter only comes from awake ones).
 - Water caustics animate at 10 fps.
 - Moonlight's wind now comes from Cider's wind, so Supplementaries flags and buntings and Reconnectible Chains buntings follow it; Amendments pendulums and Supplementaries particles keep Cider's own wind handling.
+- Thermal Calcite generates much less densely around sulfur pools.
+- The Nether heat haze is no longer scaled by the Distortion Effects setting.
 
 ### Fixed
 
@@ -87,6 +99,7 @@
 - My Nether's Delight Bullet Peppers swaying separately from the Powdery Cane below them.
 - Block changes in loaded but non-ticking chunks never reaching players on servers with ServerCore and C2ME.
 - Crash on startup with Reconnectible Chains 2.7.0.
+- Copper, Netherite and Steel horse armor not being enchantable.
 
 ### Removed
 

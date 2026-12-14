@@ -2,6 +2,7 @@ package com.evandev.spicedcider.mixin.vanillabackport;
 
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
 import com.evandev.spicedcider.content.block.geyser.GeyserBlock;
+import com.evandev.spicedcider.content.block.geyser.ThermalCalciteBlock;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.moulberry.mixinconstraints.annotations.IfModLoaded;
@@ -38,9 +39,10 @@ public class SulfurPoolCalciteMixin {
         if (state.is(ModBlocks.SULFUR.get())) {
             int originY = context.origin().getY();
             long roll = (Mth.getSeed(pos.getX(), pos.getY(), pos.getZ()) >>> 16) & 15L;
+            boolean thermal = ThermalCalciteBlock.generates();
             if (pos.getY() >= originY - 1 && pos.getY() <= originY) {
-                state = roll < 6 ? spicedcider$thermalCalcite(level, pos) : Blocks.CALCITE.defaultBlockState();
-            } else if (pos.getY() >= originY - 3 && roll < 3 && GeyserBlock.isWaterSource(level.getFluidState(pos.above()))) {
+                state = thermal && roll < 2 ? spicedcider$thermalCalcite(level, pos) : Blocks.CALCITE.defaultBlockState();
+            } else if (thermal && pos.getY() >= originY - 3 && roll < 1 && GeyserBlock.isWaterSource(level.getFluidState(pos.above()))) {
                 state = spicedcider$thermalCalcite(level, pos);
             }
         }

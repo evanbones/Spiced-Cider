@@ -384,7 +384,7 @@ public class SpicedCider {
             event.insertAfter(new ItemStack(Items.MAP), new ItemStack(ModItems.MAP_IN_A_BOTTLE.get()), vis);
             event.insertAfter(new ItemStack(Items.SPYGLASS), new ItemStack(ModItems.HAND_LANTERN.get()), vis);
             event.insertAfter(new ItemStack(ModItems.HAND_LANTERN.get()), new ItemStack(ModItems.MINING_HELMET.get()), vis);
-            event.insertAfter(new ItemStack(Items.BRUSH), new ItemStack(ModItems.COPPER_PAN.get()), vis);
+            event.insertAfter(new ItemStack(Items.BRUSH), new ItemStack(ModItems.PAN.get()), vis);
             event.insertAfter(new ItemStack(ModItems.MAP_IN_A_BOTTLE.get()), new ItemStack(ModItems.RUINED_PAGE.get()), vis);
             event.insertAfter(new ItemStack(ModItems.MAP_IN_A_BOTTLE.get()), new ItemStack(ModItems.SEED_POUCH.get()), vis);
             event.insertAfter(new ItemStack(ModItems.SEED_POUCH.get()), new ItemStack(ModItems.TRAVELERS_POUCH.get()), vis);

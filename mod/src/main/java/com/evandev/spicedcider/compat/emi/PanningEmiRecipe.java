@@ -42,7 +42,7 @@ public class PanningEmiRecipe extends LootEmiRecipe {
         EmiScenes.beginIso(graphics, SCENE_W / 2f, SCENE_H / 2f + 6, 18);
         EmiScenes.block(graphics, Blocks.GRAVEL.defaultBlockState(), 0, -1, 0);
         EmiScenes.fluid(graphics, Fluids.WATER, 0, 0.875f);
-        EmiScenes.itemFlat(graphics, new ItemStack(ModItems.COPPER_PAN.get()), 0.5f + swish * 0.08f, 1.25f + Math.abs(swish) * 0.04f, 0.5f, 0.8f, swish * 22f);
+        EmiScenes.itemFlat(graphics, new ItemStack(ModItems.PAN.get()), 0.5f + swish * 0.08f, 1.25f + Math.abs(swish) * 0.04f, 0.5f, 0.8f, swish * 22f);
         EmiScenes.endIso(graphics);
     }
 }

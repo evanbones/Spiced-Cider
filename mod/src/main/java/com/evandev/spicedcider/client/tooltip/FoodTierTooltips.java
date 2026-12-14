@@ -10,6 +10,7 @@ import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -22,7 +23,7 @@ public class FoodTierTooltips {
     private static final String PREFIX = "spicedcider.tooltip.food_tier.";
     private static final int DEFAULT_EAT_TICKS = 32;
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
         FoodTiers.Tier tier = FoodTiers.activeTier(stack).orElse(null);
@@ -33,15 +34,20 @@ public class FoodTierTooltips {
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable(key).withStyle(ChatFormatting.GRAY));
         if (Screen.hasShiftDown() && Hunger.enabled()) {
-            int cap = FoodTiers.get().hungerCap(stack);
-            String apples = cap % 2 == 0 ? String.valueOf(cap / 2) : String.valueOf(cap / 2.0F);
-            lines.add(detail(Component.translatable(PREFIX + "cap", apples)));
             int ticks = QuickFood.eatTicks(stack);
             if (ticks >= 0 && ticks < DEFAULT_EAT_TICKS) lines.add(detail(Component.translatable(PREFIX + "quick")));
             if (ticks > DEFAULT_EAT_TICKS) lines.add(detail(Component.translatable(PREFIX + "slow")));
         }
         List<Component> tooltip = event.getToolTip();
-        tooltip.addAll(Math.min(1, tooltip.size()), lines);
+        tooltip.addAll(insertIndex(tooltip), lines);
+    }
+
+    private static int insertIndex(List<Component> tooltip) {
+        int index = Math.min(1, tooltip.size());
+        for (int i = 0; i < tooltip.size(); i++) {
+            if (tooltip.get(i).getClass().getName().endsWith("IconRowTooltip$Marker")) index = i + 1;
+        }
+        return index;
     }
 
     private static Component detail(Component line) {

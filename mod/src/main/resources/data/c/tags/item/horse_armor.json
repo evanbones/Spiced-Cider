@@ -21,6 +21,18 @@
     "spicedcider:rose_gold_horse_armor",
     "spicedcider:prismarite_horse_armor",
     "spicedcider:valkyrium_horse_armor",
-    "spicedcider:adamantite_horse_armor"
+    "spicedcider:adamantite_horse_armor",
+    {
+      "id": "minecraft:copper_horse_armor",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_horse_armor",
+      "required": false
+    },
+    {
+      "id": "alloyed:steel_horse_armor",
+      "required": false
+    }
   ]
 }

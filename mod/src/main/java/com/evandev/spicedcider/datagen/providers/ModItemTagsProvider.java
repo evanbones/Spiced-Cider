@@ -141,7 +141,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.INFERNITE_CLEAVER.get())
                 .add(ModItems.MISCHIEF_HELMET.get())
                 .add(ModItems.MINING_HELMET.get())
-                .add(ModItems.COPPER_PAN.get())
+                .add(ModItems.PAN.get())
                 .add(ModItems.MISCHIEF_CHESTPLATE.get())
                 .add(ModItems.MISCHIEF_LEGGINGS.get())
                 .add(ModItems.MISCHIEF_BOOTS.get());

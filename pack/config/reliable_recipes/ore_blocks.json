@@ -1,0 +1,12 @@
+[
+  {
+    "action": "remove_recipe",
+    "type": [
+      "create:crushing",
+      "create:milling",
+      "manual_labour:workstone",
+      "modestmining:milling"
+    ],
+    "input": "/#c:ores(_in_ground)?(\\/.*)?|[a-z0-9_.-]+:[a-z0-9_.\\/-]*_ore/"
+  }
+]

@@ -75,6 +75,11 @@ public final class ShapeWheel {
         return open() != null;
     }
 
+    public static boolean claimsHeldItem() {
+        Minecraft minecraft = Minecraft.getInstance();
+        return minecraft.player != null && ClutterNoMoreClient.shapeHand(minecraft) != null;
+    }
+
     public static boolean canChangeShape() {
         Minecraft minecraft = Minecraft.getInstance();
         return minecraft.player != null && minecraft.screen == null && !isShowing() && ClutterNoMoreClient.shapeHand(minecraft) != null;

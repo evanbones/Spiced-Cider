@@ -73,7 +73,6 @@ public final class NetherHeatHaze {
                 targetNear = LAVA_NEAR;
                 targetFar = LAVA_FAR;
             }
-            targetStrength *= minecraft.options.screenEffectScale().get().floatValue();
         } else {
             nearLava = false;
         }

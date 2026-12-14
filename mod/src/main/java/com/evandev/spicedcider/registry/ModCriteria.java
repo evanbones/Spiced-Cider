@@ -26,6 +26,9 @@ public class ModCriteria {
     public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> FISH_TRAP_CATCH =
             TRIGGERS.register("fish_trap_catch", PlayerTrigger::new);
 
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> PANNED =
+            TRIGGERS.register("panned", PlayerTrigger::new);
+
     public static final DeferredHolder<CriterionTrigger<?>, SluiceSiftTrigger> SLUICE_SIFT =
             TRIGGERS.register("sluice_sift", SluiceSiftTrigger::new);
 

@@ -1,0 +1,25 @@
+{
+  "parent": "spicedcider:industry/root",
+  "display": {
+    "icon": {
+      "id": "spicedcider:pan"
+    },
+    "title": {
+      "text": "Gold Rush"
+    },
+    "description": {
+      "text": "Pan a glimmering spot in shallow water and find something"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "panned": {
+      "trigger": "spicedcider:panned"
+    }
+  },
+  "requirements": [
+    [
+      "panned"
+    ]
+  ]
+}

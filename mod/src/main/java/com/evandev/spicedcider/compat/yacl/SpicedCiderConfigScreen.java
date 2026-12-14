@@ -253,7 +253,8 @@ public class SpicedCiderConfigScreen {
                 toggle("createSawsKeepBlocks", common.createSawsKeepBlocks),
                 toggle("basinCampfireHeat", common.basinCampfireHeat),
                 toggle("basinDyeing", common.basinDyeing),
-                toggle("createHideItemDescriptions", client.createHideItemDescriptions));
+                toggle("createHideItemDescriptions", client.createHideItemDescriptions),
+                ModList.get().isLoaded("supplementaries") ? null : toggle("itemWheels", client.itemWheels));
         group(groups, List.of("culturaldelights"),
                 toggle("drinkIntoxication", startup.drinkIntoxication));
         group(groups, List.of("farmersdelight"),
@@ -353,7 +354,8 @@ public class SpicedCiderConfigScreen {
                 toggle("roughGemsOnGrindstone", client.roughGemsOnGrindstone));
         group(groups, List.of("supplementaries"),
                 toggle("windVaneSignal", common.windVaneSignal),
-                toggle("jugShapedJars", common.jugShapedJars));
+                toggle("jugShapedJars", common.jugShapedJars),
+                toggle("itemWheels", client.itemWheels));
         group(groups, List.of("upgrade_aquatic"),
                 toggle("thrasherStruggling", common.thrasherStruggling),
                 intSlider("thrasherSpawnLimit", common.thrasherSpawnLimit, 0, 8, 1));

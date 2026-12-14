@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.content.block.geyser;
 
 import com.evandev.spicedcider.compat.vanillabackport.VanillaBackportCompat;
+import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.content.effect.AmbientComfort;
 import com.evandev.spicedcider.registry.ModParticleTypes;
 import com.mojang.serialization.MapCodec;
@@ -17,6 +18,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
@@ -30,6 +32,14 @@ public class ThermalCalciteBlock extends GeyserBlock {
 
     public ThermalCalciteBlock(Properties properties) {
         super(properties, GeyserState.IDLE);
+    }
+
+    public static boolean generates() {
+        return SpicedCiderConfig.feature("thermalCalcite");
+    }
+
+    public static BlockState unlessDisabled(BlockState state) {
+        return state.getBlock() instanceof ThermalCalciteBlock && !generates() ? Blocks.CALCITE.defaultBlockState() : state;
     }
 
     @Override

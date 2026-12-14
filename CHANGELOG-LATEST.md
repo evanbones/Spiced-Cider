@@ -31,6 +31,14 @@
 - Automatic Restock can be switched off in Settings.
 - Esoterrock and its building blocks.
 - Cherry Posts, with stripped, cut and bundled versions.
+- Target dummies.
+- Gold Rush advancement for panning up your first find.
+- Spiced Cider version on the title screen.
+- Radial wheels for picking from Lunch Baskets, Quivers and Toolboxes.
+- Stripping or shearing Spongekin into a Wet Sponge is shown in EMI.
+- Hold Left Alt to open the Lunch Basket, Quiver or Toolbox wheel.
+- Fishing lines can be dyed.
+- Cut Lead, Cut Lead Stairs and Cut Lead Slab.
 
 ### Changed
 
@@ -87,6 +95,19 @@
 - End stone blocks and Cherry Posts sit in their proper creative tab spots.
 - Water caustics animate at a lower framerate to suit the pixel art.
 - Flags and buntings now turn and flutter with the wind.
+- Golden tools last much longer but mine slower than Valkyrium, with Fortune II and Looting II.
+- Ore blocks can no longer be crushed, milled or broken down.
+- Awnings are made with Canvas and craft 6.
+- Wicker Fences are made with Straw.
+- Name Tags take 1 Cardboard and craft 2.
+- Distortion Effects default to 0%.
+- Improved Fog is off by default and can be switched on in Video settings.
+- Tall Stools are a shape of the regular Stools.
+- Thermal Calcite is much less common in sulfur caves.
+- Block of Lead costs 4 ingots and makes 4, Chiseled Lead is the 9-ingot storage block, and Lead Bulbs are much cheaper.
+- Block of Lead, Cut Lead, Lead Grate and Lead Pillar can be stonecut into each other.
+- Infernite Doors and Trapdoors are now Lead Doors and Trapdoors, crafted from Lead Ingots.
+- Retextured the Infernite Bobber.
 
 ### Fixed
 
@@ -135,6 +156,8 @@
 - Bullet Peppers on top of Powdery Cane swaying out of step with the cane.
 - Doors and other blocks sometimes getting stuck out of sync on servers until another block nearby was changed.
 - Crash on startup with Reconnectible Chains 2.7.0.
+- Straw Golems stopping work when no player was nearby on servers.
+- Copper, Netherite, and Steel horse armor not being enchantable.
 
 ### Removed
 
