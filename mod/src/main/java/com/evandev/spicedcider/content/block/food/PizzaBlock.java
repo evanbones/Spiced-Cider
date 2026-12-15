@@ -32,7 +32,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.function.Supplier;
 
 public class PizzaBlock extends Block {
-    public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, 3);
+    public static final int SLICES = 4;
+    public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, SLICES - 1);
     private static final TagKey<Item> KNIVES = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "tools/knife"));
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 2, 16);
 

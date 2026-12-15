@@ -47,7 +47,7 @@ public record RenderScaleSetting(ModConfigSpec.IntValue value) implements Settin
 
     @Override
     public AbstractWidget createWidget(int width) {
-        return new StepSlider(width, 50, 200, 25, value.get(),
+        return new StepSlider(width, 10, 200, 5, value.get(),
                 percent -> Component.translatable("spicedcider.options.value.percent", percent),
                 value::set,
                 this::save);

@@ -42,6 +42,9 @@
 - Cut Lead, Cut Lead Stairs and Cut Lead Slab.
 - Twisted Boat with Furnace and Large Twisted Boat.
 - Controller Support can be switched off in Settings > Controls.
+- A GUI to control armor stands.
+- Frogs can be tamed with Slime Balls.
+- Sun and White Eyes paintings.
 
 ### Changed
 
@@ -112,6 +115,15 @@
 - Block of Lead, Cut Lead, Lead Grate and Lead Pillar can be stonecut into each other.
 - Infernite Doors and Trapdoors are now Lead Doors and Trapdoors, crafted from Lead Ingots.
 - Retextured the Infernite Bobber.
+- Render Scale can go down to 10%.
+- The Name Tag's description explains how to rename things.
+- You can no longer hop from one cushion to another while seated.
+- Cloud layers no longer show through each other.
+- Glow Lights are brighter.
+- Ancestral Carvings and Effigies drop themselves.
+- Dye Bottles stack to 16.
+- Ceramic Mugs are made from 2 stacked Ceramic Tiles and craft 2.
+- Shift-clicking hotbar items in the creative inventory no longer deletes them.
 
 ### Fixed
 
@@ -164,8 +176,26 @@
 - Copper, Netherite, and Steel horse armor not being enchantable.
 - Luminous Boats with Furnace and Large Luminous Boats turning into oak boats that could burn.
 - Luminous boats missing from the creative tabs.
+- Some pizzas not showing their food value per slice.
+- Maple Mead listing its cleansed effects twice.
+- The bottom half of Cattails, Reeds, and Wild Rice not swaying with the top.
+- Engineer's Goggles strap flickering on the player's head.
+- Stars showing in front of the Moon.
+- Paintings breaking when a carpet is in front of them.
+- Lanterns and Hanging Signs not hanging from fences and chains inside other blocks.
+- Cowls missing from Ancient City chests.
+- Lava sluice drops not saying they only come from the Nether.
+- Ceramic Flower Pots being uncraftable.
+- Bundled Pine Posts not looking bundled.
+- Safe recipe showing a Barrier.
+- Flux Ores having no smelting recipe.
+- Locator bar disappearing for everyone when a player sneaks.
+- Slime Boots not preventing fall damage when landing in shallow water.
+- Emptying stacked Lava Buckets into a busy Smeltery losing buckets on servers.
+- Other players' Hand Lantern beams flickering while they're out of view.
 
 ### Removed
 
 - Every javelin except the Flint Javelin.
 - Rich Gravel.
+- Fast Paintings.

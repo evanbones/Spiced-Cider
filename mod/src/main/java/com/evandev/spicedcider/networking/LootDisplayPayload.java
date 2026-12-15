@@ -15,13 +15,14 @@ public record LootDisplayPayload(List<Table> tables) implements CustomPacketPayl
     public static final Type<LootDisplayPayload> TYPE =
             new Type<>(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "loot_display"));
 
-    public record Drop(ItemStack stack, int min, int max, List<String> biomes, List<String> structures) {
+    public record Drop(ItemStack stack, int min, int max, List<String> biomes, List<String> structures, List<String> dimensions) {
         public static final StreamCodec<RegistryFriendlyByteBuf, Drop> STREAM_CODEC = StreamCodec.composite(
                 ItemStack.STREAM_CODEC, Drop::stack,
                 ByteBufCodecs.VAR_INT, Drop::min,
                 ByteBufCodecs.VAR_INT, Drop::max,
                 ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()), Drop::biomes,
                 ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()), Drop::structures,
+                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()), Drop::dimensions,
                 Drop::new);
     }
 

@@ -69,8 +69,7 @@ public final class FoliageShapes {
     static Segment segment(BlockGetter level, BlockPos pos, BlockState state, FoliageProfile profile, int minY, int maxY) {
         if (state.getBlock() instanceof DoublePlantBlock) {
             boolean upper = state.getOptionalValue(DoublePlantBlock.HALF).orElse(DoubleBlockHalf.LOWER) == DoubleBlockHalf.UPPER;
-            if (submerged(level, pos)) return sunk(profile);
-            if (upper && submerged(level, pos.below())) return sanitize(0, 1, false, profile.heightScale());
+            if (submerged(level, upper ? pos : pos.above())) return sunk(profile);
             return sanitize(upper ? 1 : 0, 2, false, profile.heightScale());
         }
         if (state.getBlock() instanceof PinkPetalsBlock) {
@@ -85,7 +84,6 @@ public final class FoliageShapes {
     }
 
     private static Segment column(BlockGetter level, BlockPos pos, FoliageProfile profile, int minY, int maxY, boolean strict) {
-        if (submerged(level, pos)) return sunk(profile);
         boolean hanging = profile.hanging();
         int toAnchor = hanging ? 1 : -1;
         BlockPos.MutableBlockPos cursor = pos.mutable();
@@ -96,7 +94,7 @@ public final class FoliageShapes {
                 if (strict) throw Cut.INSTANCE;
                 break;
             }
-            if (!member(level, cursor.setY(y), profile)) break;
+            if (!member(level, cursor.setY(y), profile, hanging)) break;
             offset++;
         }
         int height = sameProfile(level, pos, profile) ? 1 : 0;
@@ -106,10 +104,15 @@ public final class FoliageShapes {
                 if (strict) throw Cut.INSTANCE;
                 break;
             }
-            if (!member(level, cursor.setY(y), profile)) break;
+            if (!member(level, cursor.setY(y), profile, hanging)) break;
             height++;
         }
+        if (submerged(level, pos) && (hanging || submerged(level, cursor.setY(pos.getY() + toAnchor * (offset - Math.max(1, height) + 1))))) return sunk(profile);
         return sanitize(offset, height, hanging, profile.heightScale());
+    }
+
+    private static boolean member(BlockGetter level, BlockPos pos, FoliageProfile profile, boolean hanging) {
+        return sameProfile(level, pos, profile) && !(hanging && submerged(level, pos));
     }
 
     public static boolean submerged(BlockGetter level, BlockPos pos) {
@@ -119,10 +122,6 @@ public final class FoliageShapes {
     private static Segment sunk(FoliageProfile profile) {
         Segment single = sanitize(0, 1, profile.hanging(), profile.heightScale());
         return new Segment(single.offset(), single.height(), single.hanging(), single.localScale(), true);
-    }
-
-    private static boolean member(BlockGetter level, BlockPos pos, FoliageProfile profile) {
-        return sameProfile(level, pos, profile) && !submerged(level, pos);
     }
 
     @Nullable

@@ -116,9 +116,11 @@ public class ChannelFluidModel extends BakedModelWrapper<BakedModel> {
 
     @Override
     public @NotNull List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, @NotNull RandomSource rand, @NotNull ModelData data, @Nullable RenderType renderType) {
-        List<BakedQuad> quads = super.getQuads(state, side, rand, data, renderType);
         Surface surface = data.get(SURFACE);
-        if (side != null || surface == null || renderType != null && renderType != layer(surface.kind)) return quads;
+        boolean fluidLayer = surface != null && (renderType == null || renderType == layer(surface.kind));
+        boolean ownLayer = renderType == null || state == null || super.getRenderTypes(state, rand, data).contains(renderType);
+        List<BakedQuad> quads = ownLayer ? super.getQuads(state, side, rand, data, renderType) : List.of();
+        if (side != null || !fluidLayer) return quads;
         List<BakedQuad> combined = new ArrayList<>(quads.size() + 5);
         combined.addAll(quads);
         build(surface, combined);

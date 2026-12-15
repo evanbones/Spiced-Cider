@@ -58,6 +58,26 @@
         "name": "caverns_and_chasms:zirconia",
         "weight": 1
       }
+    },
+    {
+      "type": "add",
+      "target": "pools[0].entries[]",
+      "value": {
+        "type": "minecraft:item",
+        "functions": [
+          {
+            "function": "minecraft:enchant_with_levels",
+            "levels": {
+              "type": "minecraft:uniform",
+              "max": 39.0,
+              "min": 20.0
+            },
+            "options": "#minecraft:on_random_loot"
+          }
+        ],
+        "name": "caverns_and_chasms:cowl",
+        "weight": 2
+      }
     }
   ],
   "selector": "minecraft:loot_table/chests/ancient_city"

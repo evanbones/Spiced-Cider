@@ -314,6 +314,7 @@ public class SpicedCiderConfigScreen {
                 toggle("vanillaBackportLightTweaks", common.vanillaBackportLightTweaks),
                 toggle("creakingBuff", common.creakingBuff),
                 toggle("copperGolemNoChest", common.copperGolemNoChest),
+                toggle("noCushionHopping", common.noCushionHopping),
                 toggle("paleOakGrowsGloomwood", common.paleOakGrowsGloomwood),
                 toggle("graveLocatorBar", client.graveLocatorBar));
         group(groups, List.of("tiny_takeover_backport"),
@@ -352,6 +353,8 @@ public class SpicedCiderConfigScreen {
                 toggle("windGliders", common.windGliders));
         group(groups, List.of("spelunkery", "emi"),
                 toggle("roughGemsOnGrindstone", client.roughGemsOnGrindstone));
+        group(groups, List.of("snowyspirit"),
+                toggle("brightGlowLights", startup.brightGlowLights));
         group(groups, List.of("supplementaries"),
                 toggle("windVaneSignal", common.windVaneSignal),
                 toggle("jugShapedJars", common.jugShapedJars),

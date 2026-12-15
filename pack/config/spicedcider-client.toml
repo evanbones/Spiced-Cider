@@ -212,7 +212,7 @@
 	netherAmbientTint = 60
 	#Renders the world at a different resolution than the window. Above 100% smooths jagged edges at a large performance cost. Below 100% runs faster but looks more pixelated.
 	# Default: 100
-	# Range: 50 ~ 200
+	# Range: 10 ~ 200
 	renderScale = 100
 
 [windfx]

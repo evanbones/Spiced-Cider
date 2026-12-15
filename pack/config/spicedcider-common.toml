@@ -27,6 +27,8 @@
 	pineconesOnTrees = true
 	#Building a copper golem doesn't leave a copper chest behind. Requires Vanilla Backport.
 	copperGolemNoChest = true
+	#You can't sit on a cushion while already sitting on one, so lines of cushions can't be used to travel. Requires Vanilla Backport.
+	noCushionHopping = true
 	#Jack-o'-Straws can be placed facing any of 16 directions, like heads. Requires Bountiful Fares.
 	jackOStrawRotation = true
 	#Each Treeliable chop costs half a bolt of Modest Meals stamina. Without stamina, logs break normally without counting as a chop. Requires Treeliable and Modest Meals.

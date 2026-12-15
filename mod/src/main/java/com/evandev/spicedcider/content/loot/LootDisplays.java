@@ -194,7 +194,7 @@ public class LootDisplays {
             all.stream().flatMap(source -> additions.getOrDefault(source, Set.of()).stream()).distinct().forEach(itemId -> {
                 Item item = BuiltInRegistries.ITEM.get(itemId);
                 if (item != Items.AIR && drops.stream().noneMatch(drop -> drop.stack().is(item))) {
-                    drops.add(new Drop(new ItemStack(item), 1, 1, List.of(), List.of()));
+                    drops.add(new Drop(new ItemStack(item), 1, 1, List.of(), List.of(), List.of()));
                 }
             });
             tables.add(new Table(kind, id, inputs, drops));
@@ -436,13 +436,14 @@ public class LootDisplays {
             int weight = entry.has("weight") ? entry.get("weight").getAsInt() : 1;
             Set<String> biomes = new LinkedHashSet<>();
             Set<String> structures = new LinkedHashSet<>();
-            conditions.forEach(condition -> describe(condition, biomes, structures));
+            Set<String> dimensions = new LinkedHashSet<>();
+            conditions.forEach(condition -> describe(condition, biomes, structures, dimensions));
             boolean structureBound = !structures.isEmpty();
             structures.removeIf(disabledStructures::contains);
             if (structureBound && structures.isEmpty() && biomes.isEmpty()) return;
             stacks.forEach((key, stack) -> {
                 int[] range = Objects.requireNonNullElse(counts.get(key), new int[]{1, 1});
-                out.add(new Weighted(weight, out.size(), new Drop(stack, range[0], range[1], List.copyOf(biomes), List.copyOf(structures))));
+                out.add(new Weighted(weight, out.size(), new Drop(stack, range[0], range[1], List.copyOf(biomes), List.copyOf(structures), List.copyOf(dimensions))));
             });
         }
 
@@ -484,16 +485,17 @@ public class LootDisplays {
             return new Rolled(stacks, counts);
         }
 
-        void describe(JsonElement element, Set<String> biomes, Set<String> structures) {
+        void describe(JsonElement element, Set<String> biomes, Set<String> structures, Set<String> dimensions) {
             if (!(element instanceof JsonObject condition)) return;
             switch (type(condition, "condition")) {
                 case "any_of", "all_of" -> {
-                    if (condition.get("terms") instanceof JsonArray terms) terms.forEach(term -> describe(term, biomes, structures));
+                    if (condition.get("terms") instanceof JsonArray terms) terms.forEach(term -> describe(term, biomes, structures, dimensions));
                 }
                 case "location_check" -> {
                     if (condition.get("predicate") instanceof JsonObject predicate) {
                         addAll(predicate.get("biomes"), biomes);
                         addAll(predicate.get("structures"), structures);
+                        addAll(predicate.get("dimension"), dimensions);
                     }
                 }
                 default -> {

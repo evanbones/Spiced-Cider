@@ -207,9 +207,13 @@ public class SmelteryBlock extends BaseEntityBlock {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (FluidUtil.getFluidHandler(stack).isPresent() && controller(level, pos, state) != null
-                && FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection())) {
-            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        if (FluidUtil.getFluidHandler(stack).isPresent() && controller(level, pos, state) != null) {
+            if (level.isClientSide()) {
+                return ItemInteractionResult.SUCCESS;
+            }
+            if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection())) {
+                return ItemInteractionResult.CONSUME;
+            }
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }

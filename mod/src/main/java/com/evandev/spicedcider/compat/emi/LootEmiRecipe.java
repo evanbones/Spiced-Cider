@@ -103,6 +103,9 @@ public abstract class LootEmiRecipe extends BasicEmiRecipe {
         if (!drop.biomes().isEmpty()) {
             lines.add(Component.translatable("emi.spicedcider.loot.biomes", names(drop.biomes(), "biome")).withStyle(ChatFormatting.GREEN));
         }
+        if (!drop.dimensions().isEmpty()) {
+            lines.add(Component.translatable("emi.spicedcider.loot.dimensions", names(drop.dimensions(), "dimension")).withStyle(ChatFormatting.GREEN));
+        }
         if (!drop.structures().isEmpty()) {
             lines.add(Component.translatable("emi.spicedcider.loot.structures", names(drop.structures(), "structure")).withStyle(ChatFormatting.GREEN));
         }

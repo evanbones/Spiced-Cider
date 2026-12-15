@@ -3,6 +3,7 @@ package com.evandev.spicedcider.client.handlantern;
 import com.evandev.spicedcider.compat.polytone.HandLanternCones;
 import com.evandev.spicedcider.content.item.HandLanternItem;
 import dev.lambdaurora.lambdynlights.api.behavior.DynamicLightBehavior;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
@@ -39,6 +40,8 @@ public class HandLanternLight implements DynamicLightBehavior {
     private double length = -1.0;
     private final double[] recent = new double[HOLD_TICKS];
     private int recentIndex;
+    private float yawO = Float.NaN;
+    private float yawNow;
 
     public HandLanternLight(LivingEntity entity) {
         this.entity = entity;
@@ -49,6 +52,8 @@ public class HandLanternLight implements DynamicLightBehavior {
     }
 
     void update() {
+        this.yawO = Float.isNaN(this.yawO) ? this.entity.getViewYRot(1.0F) : this.yawNow;
+        this.yawNow = this.entity.getViewYRot(1.0F);
         float pitch = this.pitch(1.0F);
         float yaw = this.yaw(1.0F);
         Vec3 eye = this.entity.getEyePosition();
@@ -126,7 +131,8 @@ public class HandLanternLight implements DynamicLightBehavior {
 
     private float yaw(float partialTick) {
         if (this.entity instanceof ArmorStand stand) return Mth.rotLerp(partialTick, stand.yRotO, stand.getYRot()) + stand.getHeadPose().getY();
-        return this.entity.getViewYRot(partialTick);
+        if (this.entity instanceof LocalPlayer || Float.isNaN(this.yawO)) return this.entity.getViewYRot(partialTick);
+        return Mth.rotLerp(partialTick, this.yawO, this.yawNow);
     }
 
     private double handSign() {

@@ -50,6 +50,8 @@
 - `controllerSupport` client option: when off, Controlify never detects controllers.
 - Luminous boats show in the creative tab.
 - Twisted Boat with Furnace and Large Twisted Boat with Boatload.
+- Optional `noCushionHopping`: seated players can't hop onto another Vanilla Backport cushion.
+- Optional `brightGlowLights`: Snowy Spirit glow lights give light level 10.
 
 ### Changed
 
@@ -72,6 +74,8 @@
   follow it.
 - Thermal Calcite generates much less densely around sulfur pools.
 - The Nether heat haze is no longer scaled by the Distortion Effects setting.
+- Render Scale can go down to 10%.
+- EMI loot displays show drops limited to a dimension.
 
 ### Fixed
 
@@ -110,6 +114,16 @@
 - Copper, Netherite and Steel horse armor not being enchantable.
 - Luminous Boats with Furnace and Large Luminous Boats spawning as oak boats, with Boatload 6.1.3.
 - No Man's Land mob patterns and antlers showing the wrong variant with Mixed Litter 1.2.3.
+- Cider pizzas not showing their food per slice in Modest Meals tooltips.
+- Bountiful Fares Maple Mead listing its cleansed effects twice.
+- The bottom half of two-block plants in water not swaying with the top half.
+- Cirrus stars showing in front of the moon.
+- Paintings popping off over carpets, with or without Offgrid.
+- Lanterns and hanging signs not hanging from Offgrid fences and chains inside other blocks.
+- Locator bar disappearing for everyone when another player sneaks.
+- Slime Time slimy boots not preventing fall damage in shallow water with Break My Fall.
+- Emptying stacked buckets into a busy Smeltery desyncing or losing buckets on servers.
+- Hand Lantern beams of culled entities (Entity Culling) flickering.
 
 ### Removed
 

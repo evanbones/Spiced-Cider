@@ -13,7 +13,7 @@
 [general]
 	#Does dps message update dynamically or will it only appear after each parse?
 	#Allowed Values: DYNAMIC, STATIC, OFF
-	DPS_mode = "DYNAMIC"
+	DPS_mode = "OFF"
 	#Enable this to prevent your equipment from getting damaged when attacking the dummy
 	disable_equipment_damage = true
 	#Makes dummy drop xp when hit. Training yay! Depends on damage done

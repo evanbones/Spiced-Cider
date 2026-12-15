@@ -93,6 +93,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue sulfurCavesRework;
         public final ModConfigSpec.BooleanValue noBorderStripBiomes;
         public final ModConfigSpec.BooleanValue brightCageLanterns;
+        public final ModConfigSpec.BooleanValue brightGlowLights;
         public final ModConfigSpec.BooleanValue customWindowIcon;
         public final ModConfigSpec.BooleanValue nirvanaLongBrownieHigh;
         public final ModConfigSpec.ConfigValue<List<? extends String>> unbreakableItems;
@@ -148,6 +149,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("brightCageLanterns"))
                     .translation("option.spicedcider.brightCageLanterns")
                     .define("brightCageLanterns", false);
+
+            brightGlowLights = builder
+                    .comment(tooltip("brightGlowLights"))
+                    .translation("option.spicedcider.brightGlowLights")
+                    .define("brightGlowLights", false);
 
             nirvanaLongBrownieHigh = builder
                     .comment(tooltip("nirvanaLongBrownieHigh"))
@@ -229,6 +235,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue tapFaucetFluids;
         public final ModConfigSpec.BooleanValue pineconesOnTrees;
         public final ModConfigSpec.BooleanValue copperGolemNoChest;
+        public final ModConfigSpec.BooleanValue noCushionHopping;
         public final ModConfigSpec.BooleanValue jackOStrawRotation;
         public final ModConfigSpec.BooleanValue treeChoppingStamina;
         public final ModConfigSpec.BooleanValue ledgeClimbRework;
@@ -452,6 +459,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("copperGolemNoChest"))
                     .translation("option.spicedcider.copperGolemNoChest")
                     .define("copperGolemNoChest", false);
+
+            noCushionHopping = builder
+                    .comment(tooltip("noCushionHopping"))
+                    .translation("option.spicedcider.noCushionHopping")
+                    .define("noCushionHopping", false);
 
             jackOStrawRotation = builder
                     .comment(tooltip("jackOStrawRotation"))
@@ -1768,7 +1780,7 @@ public class SpicedCiderConfig {
             renderScale = builder
                     .comment(tooltip("renderScale"))
                     .translation("option.spicedcider.renderScale")
-                    .defineInRange("renderScale", 100, 50, 200);
+                    .defineInRange("renderScale", 100, 10, 200);
 
             builder.pop();
             builder.push("ponders");

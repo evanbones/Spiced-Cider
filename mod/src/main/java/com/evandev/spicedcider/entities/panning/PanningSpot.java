@@ -3,6 +3,7 @@ package com.evandev.spicedcider.entities.panning;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.content.item.PanItem;
 import com.evandev.spicedcider.registry.ModCriteria;
+import com.evandev.spicedcider.registry.ModParticleTypes;
 import com.evandev.spicedcider.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -73,7 +74,7 @@ public class PanningSpot extends Entity {
         }
         float fade = Math.max(0.1F, Math.min(1.0F, (float) (LIFETIME - this.age()) / FADE_TICKS));
         if (this.random.nextFloat() < SPARKLE_CHANCE * fade) {
-            level.addParticle(ParticleTypes.WAX_OFF, this.getX() + (this.random.nextDouble() - 0.5) * 0.9, this.getY() + 0.02,
+            level.addParticle(ModParticleTypes.PANNING_SPARKLE.get(), this.getX() + (this.random.nextDouble() - 0.5) * 0.9, this.getY() + 0.02,
                     this.getZ() + (this.random.nextDouble() - 0.5) * 0.9, 0.0, 0.01, 0.0);
         }
         if (this.random.nextFloat() * SHIMMER_CHANCE < fade) {
