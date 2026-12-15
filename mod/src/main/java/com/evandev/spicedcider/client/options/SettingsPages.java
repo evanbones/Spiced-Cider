@@ -254,7 +254,7 @@ public final class SettingsPages {
                 ModList.get().isLoaded("getoverit") ? configToggle("ledgeClimbing", SpicedCiderConfig.CLIENT.ledgeClimbing) : null,
                 ModList.get().isLoaded("treeliable") ? TreeliableSettings.fellOnlyWhileSneaking() : null));
         if (ModList.get().isLoaded("controlify")) {
-            entries.add(ControlifySettings.settingsCategory(screen));
+            entries.add(ControlifySettings.settingsCategory(screen, configToggle("controllerSupport", SpicedCiderConfig.CLIENT.controllerSupport)));
         }
 
         Map<String, List<KeyMapping>> groups = new LinkedHashMap<>();

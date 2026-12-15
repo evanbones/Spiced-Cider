@@ -16,7 +16,8 @@
 - Toggle Worn Light key (H) switches a worn Mining Helmet's light, or a Hand Lantern on your belt.
 - Advancement for forging a Musket.
 - Charm and belt slots in the inventory, just above the offhand.
-- Charms, found in structure chests or crafted: Skyward Flask (double jump), Lucky Horseshoe (+1 Luck), Swiftfoot Anklet (faster walking), Life Charm (more health), and Thorns Charm (hurts attackers).
+- Charms, found in structure chests or crafted: Skyward Flask (double jump), Lucky Horseshoe (+1 Luck), Swiftfoot
+  Anklet (faster walking), Life Charm (more health), and Thorns Charm (hurts attackers).
 - Item Magnets work from charm slots.
 - Ammo Pouch: holds Musket ammo, picks it up for you and lets you choose which ammo to fire, like the Quiver.
 - Inventory tabs for Advancements, plus the Field Guide and Map Atlas while you carry them.
@@ -39,6 +40,8 @@
 - Hold Left Alt to open the Lunch Basket, Quiver or Toolbox wheel.
 - Fishing lines can be dyed.
 - Cut Lead, Cut Lead Stairs and Cut Lead Slab.
+- Twisted Boat with Furnace and Large Twisted Boat.
+- Controller Support can be switched off in Settings > Controls.
 
 ### Changed
 
@@ -91,7 +94,8 @@
 - Creaking Hearts give off fog even while deactivated, the greyscale filter only shows while one is active.
 - Automatic Restock ignores Sacks.
 - Items can belong to more than one stack group, so searches like "pressure plate" group them properly.
-- More stack groups: ladders, planks, panels, logs, stripped logs, wooden pillars, tiles, carved and chiseled planks, coral blocks and raw ore blocks; searches like "chest" or "boat" now show one group.
+- More stack groups: ladders, planks, panels, logs, stripped logs, wooden pillars, tiles, carved and chiseled planks,
+  coral blocks, and raw ore blocks.
 - End stone blocks and Cherry Posts sit in their proper creative tab spots.
 - Water caustics animate at a lower framerate to suit the pixel art.
 - Flags and buntings now turn and flutter with the wind.
@@ -158,9 +162,10 @@
 - Crash on startup with Reconnectible Chains 2.7.0.
 - Straw Golems stopping work when no player was nearby on servers.
 - Copper, Netherite, and Steel horse armor not being enchantable.
+- Luminous Boats with Furnace and Large Luminous Boats turning into oak boats that could burn.
+- Luminous boats missing from the creative tabs.
 
 ### Removed
 
 - Every javelin except the Flint Javelin.
 - Rich Gravel.
-- Roe for End fish that are no longer in the game.

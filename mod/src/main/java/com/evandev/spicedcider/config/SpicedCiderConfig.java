@@ -1235,6 +1235,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue anvilHideNameField;
         public final ModConfigSpec.BooleanValue bedScreenTips;
         public final ModConfigSpec.BooleanValue plainChatFormat;
+        public final ModConfigSpec.BooleanValue controllerSupport;
         public final ModConfigSpec.BooleanValue inventoryTabs;
         public final ModConfigSpec.BooleanValue moveRecipeBookButton;
         public final ModConfigSpec.BooleanValue inventoryModelRotation;
@@ -1523,6 +1524,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("plainChatFormat"))
                     .translation("option.spicedcider.plainChatFormat")
                     .define("plainChatFormat", false);
+
+            controllerSupport = builder
+                    .comment(tooltip("controllerSupport"))
+                    .translation("option.spicedcider.controllerSupport")
+                    .define("controllerSupport", true);
 
             inventoryTabs = builder
                     .comment(tooltip("inventoryTabs"))

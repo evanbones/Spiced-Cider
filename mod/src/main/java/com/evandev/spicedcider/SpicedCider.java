@@ -356,6 +356,12 @@ public class SpicedCider {
             if (ModItems.TWISTED_BOAT != null) {
                 event.insertAfter(new ItemStack(Items.BAMBOO_CHEST_RAFT), new ItemStack(ModItems.TWISTED_BOAT.get()), vis);
                 event.insertAfter(new ItemStack(ModItems.TWISTED_BOAT.get()), new ItemStack(ModItems.TWISTED_CHEST_BOAT.get()), vis);
+                ItemStack twistedAnchor = new ItemStack(ModItems.TWISTED_CHEST_BOAT.get());
+                for (var boat : ModItems.TWISTED_BOATLOAD_BOATS) {
+                    ItemStack stack = new ItemStack(boat.get());
+                    event.insertAfter(twistedAnchor, stack, vis);
+                    twistedAnchor = stack;
+                }
             }
             ItemStack warpedAnchor = BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("boatload", "large_warped_boat")).map(ItemStack::new).orElse(ItemStack.EMPTY);
             if (!warpedAnchor.isEmpty() && event.getParentEntries().stream().anyMatch(stack -> ItemStack.isSameItem(stack, warpedAnchor))) {

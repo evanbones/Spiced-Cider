@@ -97,5 +97,34 @@
       "woodworks:cherry_boards"
     ],
     "replace_with": "everycomp:mm/minecraft/cherry_boards"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "woodworks:poplar_boards",
+      "woodworks:poplar_bookshelf",
+      "woodworks:chiseled_poplar_bookshelf",
+      "woodworks:poplar_chest",
+      "woodworks:trapped_poplar_chest",
+      "woodworks:poplar_ladder",
+      "woodworks:poplar_beehive",
+      "woodworks:red_poplar_leaf_pile",
+      "woodworks:orange_poplar_leaf_pile",
+      "woodworks:yellow_poplar_leaf_pile"
+    ]
+  },
+  {
+    "action": "remove",
+    "items": [
+      "woodworks:pale_oak_boards"
+    ],
+    "replace_with": "everycomp:mm/minecraft/pale_oak_boards"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "woodworks:pale_oak_bookshelf"
+    ],
+    "replace_with": "everycomp:nml/minecraft/pale_oak_bookshelf"
   }
 ]

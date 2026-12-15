@@ -228,5 +228,16 @@
       "environmental:cooked_venison"
     ],
     "replace_with": "nomansland:cooked_venison"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "environmental:pine_cabinet",
+      "environmental:pine_shelf",
+      "environmental:plum_cabinet",
+      "environmental:plum_shelf",
+      "environmental:willow_cabinet",
+      "environmental:willow_shelf"
+    ]
   }
 ]

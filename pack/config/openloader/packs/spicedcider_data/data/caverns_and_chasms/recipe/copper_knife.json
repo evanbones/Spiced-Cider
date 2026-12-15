@@ -2,7 +2,11 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "abnormals_delight"
+      "modid": "caverns_and_chasms"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
     }
   ],
   "type": "minecraft:crafting_shaped",
@@ -21,6 +25,6 @@
   ],
   "result": {
     "count": 1,
-    "id": "abnormals_delight:copper_knife"
+    "id": "caverns_and_chasms:copper_knife"
   }
 }

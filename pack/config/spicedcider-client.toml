@@ -63,6 +63,8 @@
 	plainChatFormat = true
 	#Adds tabs above the inventory for advancements, plus the Field Guide and Map Atlas while you carry them.
 	inventoryTabs = true
+	#Detects and uses connected controllers. Turn off if a controller or Steam Input sends stray inputs. Takes effect after restarting.
+	controllerSupport = true
 
 [vista]
 	#Applies performance fixes to Vista's mirror/TV reflection rendering (better culling, better shared-states, re-render throttling). Requires Vista (obviously).

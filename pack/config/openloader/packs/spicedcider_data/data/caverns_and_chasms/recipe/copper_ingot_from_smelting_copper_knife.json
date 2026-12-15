@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "caverns_and_chasms"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
     }
   ],
   "type": "minecraft:smelting",
@@ -10,7 +14,7 @@
   "cookingtime": 200,
   "experience": 0.1,
   "ingredient": {
-    "item": "abnormals_delight:copper_knife"
+    "item": "caverns_and_chasms:copper_knife"
   },
   "result": {
     "count": 1,

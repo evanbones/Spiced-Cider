@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.registry;
 
 import com.evandev.spicedcider.compat.boatload.LuminousBoats;
+import com.evandev.spicedcider.compat.boatload.TwistedBoats;
 import com.evandev.spicedcider.compat.chimes.RedBambooChimes;
 import com.evandev.spicedcider.compat.nomansland.Geese;
 import com.evandev.spicedcider.compat.supplementaries.AmmoPouchRegistration;
@@ -54,6 +55,7 @@ import java.util.Map;
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SpicedCider.MOD_ID);
     public static final List<DeferredItem<Item>> LUMINOUS_BOATS = new ArrayList<>();
+    public static final List<DeferredItem<Item>> TWISTED_BOATLOAD_BOATS = new ArrayList<>();
 
     public static final DeferredItem<Item> FIRE_STRIKER = ITEMS.register("fire_striker",
             () -> new FireStrikerItem(new Item.Properties()));
@@ -418,6 +420,12 @@ public class ModItems {
     public static final DeferredItem<Item> TWISTED_CHEST_BOAT = ArchitectsPaletteCompat.isLoaded()
             ? ITEMS.register("twisted_chest_boat", () -> new BoatItem(true, ModBoatTypes.TWISTED.getValue(), new Item.Properties().stacksTo(1)))
             : null;
+
+    static {
+        if (TWISTED_BOAT != null && ModList.get().isLoaded("boatload")) {
+            TWISTED_BOATLOAD_BOATS.addAll(TwistedBoats.register(ITEMS));
+        }
+    }
 
     public static final Map<DyeColor, DeferredItem<Item>> BALLOONS = new EnumMap<>(DyeColor.class);
     public static final DeferredItem<Item> BRONZE_MOVEMENT = ITEMS.registerSimpleItem("bronze_movement");

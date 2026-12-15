@@ -2,23 +2,27 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "abnormals_delight"
+      "modid": "caverns_and_chasms"
     },
     {
       "type": "neoforge:mod_loaded",
       "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
     }
   ],
   "type": "create:milling",
   "ingredients": [
     {
-      "item": "abnormals_delight:copper_knife"
+      "item": "caverns_and_chasms:silver_knife"
     }
   ],
   "processing_time": 200,
   "results": [
     {
-      "id": "minecraft:copper_nugget",
+      "id": "caverns_and_chasms:silver_nugget",
       "count": 2
     },
     {

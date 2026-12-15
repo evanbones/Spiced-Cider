@@ -246,8 +246,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         ResourceLocation largeLuminousBoat = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "large_luminous_boat");
         this.tag(ItemTags.BOATS).addOptional(luminousBoat);
         this.tag(ItemTags.CHEST_BOATS).addOptional(luminousChestBoat);
-        this.tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("boatload", "furnace_boats"))).addOptional(luminousFurnaceBoat);
-        this.tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("boatload", "large_boats"))).addOptional(largeLuminousBoat);
+        this.tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("boatload", "furnace_boats"))).addOptional(luminousFurnaceBoat)
+                .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "twisted_furnace_boat"));
+        this.tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("boatload", "large_boats"))).addOptional(largeLuminousBoat)
+                .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "large_twisted_boat"));
         this.tag(ItemTags.NON_FLAMMABLE_WOOD).addOptional(luminousBoat).addOptional(luminousChestBoat).addOptional(luminousFurnaceBoat).addOptional(largeLuminousBoat);
         ModItems.BALLOONS.forEach((color, item) -> {
             this.tag(ModTags.Items.BALLOONS).add(item.get());

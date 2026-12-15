@@ -17,14 +17,17 @@
   wells, bell sanctuaries, cabins, igloos and nether towers.
 - Panning: glimmering spots in shallow water can be sifted with a Copper Pan, toggled by `panning`.
 - Mining Helmet: a steel helmet whose lantern casts the Hand Lantern's beam while worn.
-- Fish breeding (port of Let Fish Love Reborn): bait-fed fish lay roe that hatches, for vanilla, Tide, Upgrade Aquatic, Environmental, No Man's Land and Caverns & Chasms fish, toggled by `fishBreeding`.
+- Fish breeding (port of Let Fish Love Reborn): bait-fed fish lay roe that hatches, for vanilla, Tide, Upgrade Aquatic,
+  Environmental, No Man's Land and Caverns & Chasms fish, toggled by `fishBreeding`.
 - Tide's End fish breathe, swim and stay submerged in Dimensional Tears.
 - Toggle Worn Light keybind (H) for a worn Mining Helmet or a Hand Lantern in the Curios belt slot.
 - Optional `plainChatFormat`: chat shows as "Name: message" with a grey message.
 - Optional `curiosInventorySlots`: Curios charm and belt slots shown in the inventory above the offhand slot.
-- Charms, toggled by `charms`: Skyward Flask, Lucky Horseshoe, Swiftfoot Anklet, Life Charm and Thorns Charm, craftable and found in structure chests.
+- Charms, toggled by `charms`: Skyward Flask, Lucky Horseshoe, Swiftfoot Anklet, Life Charm and Thorns Charm, craftable
+  and found in structure chests.
 - `spicedcider:ticks_in_charm_slots` item tag for items that tick while worn in a Curios slot.
-- Ammo Pouch with Supplementaries, toggled by `ammoPouch`: a quiver-style pouch for Musket ammo that can be worn on the belt.
+- Ammo Pouch with Supplementaries, toggled by `ammoPouch`: a quiver-style pouch for Musket ammo that can be worn on the
+  belt.
 - Optional `inventoryTabs`: tabs above the inventory for advancements, the Field Guide and Map Atlases.
 - Optional `bookshelvesDropThemselves`: bookshelves and chiseled bookshelves drop themselves instead of Books.
 - Hand Lanterns can be worn in the Curios belt slot and light from there.
@@ -44,6 +47,9 @@
 - Tide fishing lines can be dyed, and some names give the cast line pride flag colours.
 - Dyed Tide fishing lines show their colour on the item icon.
 - Cut Lead, Cut Lead Stairs and Cut Lead Slab.
+- `controllerSupport` client option: when off, Controlify never detects controllers.
+- Luminous boats show in the creative tab.
+- Twisted Boat with Furnace and Large Twisted Boat with Boatload.
 
 ### Changed
 
@@ -62,7 +68,8 @@
 - `moveRecipeBookButton` centers the recipe book button under the crafting grid instead of beside it.
 - Creaking Heart fog also comes from deactivated hearts (greyscale filter only comes from awake ones).
 - Water caustics animate at 10 fps.
-- Moonlight's wind now comes from Cider's wind, so Supplementaries flags and buntings and Reconnectible Chains buntings follow it; Amendments pendulums and Supplementaries particles keep Cider's own wind handling.
+- Moonlight's wind now comes from Cider's wind, so Supplementaries flags and buntings and Reconnectible Chains buntings
+  follow it.
 - Thermal Calcite generates much less densely around sulfur pools.
 - The Nether heat haze is no longer scaled by the Distortion Effects setting.
 
@@ -82,7 +89,8 @@
 - Tide fishing falling back to junk when the chosen catch rolled nothing.
 - Musket inventory icon rendering darker than other items.
 - Crucibles seated on a fire pit not targetable through their lower half.
-- Fog inside honey, chocolate, molten metals and other modded fluids being overridden by No Man's Land, Cirrus and distant-terrain fog.
+- Fog inside honey, chocolate, molten metals and other modded fluids being overridden by No Man's Land, Cirrus and
+  distant-terrain fog.
 - Using one Cartographer's Quill from a stack turning the whole stack into a single map.
 - Musket, bows, crossbows and the Crude Bow not using ammo from a worn Reliable Backpack.
 - Musket briefly switching to its unloaded pose for a frame just after loading.
@@ -100,6 +108,8 @@
 - Block changes in loaded but non-ticking chunks never reaching players on servers with ServerCore and C2ME.
 - Crash on startup with Reconnectible Chains 2.7.0.
 - Copper, Netherite and Steel horse armor not being enchantable.
+- Luminous Boats with Furnace and Large Luminous Boats spawning as oak boats, with Boatload 6.1.3.
+- No Man's Land mob patterns and antlers showing the wrong variant with Mixed Litter 1.2.3.
 
 ### Removed
 
@@ -107,3 +117,4 @@
 - Sporals and the Sporal Speed and Sporal Strength effects.
 - Rich Gravel and its `richGravel` option.
 - The Soulbound enchantment.
+- Boatload's recipe viewer fix, now fixed in Boatload.

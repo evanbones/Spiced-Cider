@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public class VariantUtilResolveCacheMixin {
 
     @WrapOperation(
-            method = {"resolveTexture", "findAction"},
+            method = {"resolveTexture", "findAction", "resolvedActions"},
             at = @At(value = "INVOKE",
                     target = "Ldev/tazer/mixed_litter/actions/VariantActionType;resolve(Lcom/google/gson/JsonObject;Lcom/google/gson/JsonObject;Lcom/google/gson/JsonObject;)Ldev/tazer/mixed_litter/actions/VariantActionType;")
     )

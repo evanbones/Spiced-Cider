@@ -5,8 +5,10 @@ import com.evandev.spicedcider.client.windfx.foliage.FoliageProfile;
 import com.evandev.spicedcider.client.windfx.foliage.FoliageProfiles;
 import com.evandev.spicedcider.client.windfx.foliage.FoliageVertexData;
 import com.evandev.spicedcider.wind.client.ClientWind;
+import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue;
+import it.unimi.dsi.fastutil.longs.LongIterator;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -22,8 +24,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Iterator;
@@ -37,7 +41,7 @@ public final class WindFxExposure {
     public static final float INTERACTIVE = 0.82F;
     public static final float OCCLUDING = 0.02F;
     public static final float SOLID = 0.24F;
-    public static final long LIFETIME_MS = 3000L;
+    public static final long LIFETIME_MS = 30000L;
     public static final int TICK_BUDGET = 384;
     public static final int WARM_BUDGET = 4096;
     public static final long WARM_MS = 3000L;
@@ -81,6 +85,8 @@ public final class WindFxExposure {
     private static final Long2ObjectOpenHashMap<LongOpenHashSet> BY_CHUNK = new Long2ObjectOpenHashMap<>();
     private static final LongOpenHashSet CHANGED = new LongOpenHashSet();
     private static final LongOpenHashSet DIRTY = new LongOpenHashSet();
+    private static final LongOpenHashSet STALE = new LongOpenHashSet();
+    private static final Long2IntOpenHashMap SWEPT = new Long2IntOpenHashMap();
     private static final LongArrayFIFOQueue EXPIRY_KEYS = new LongArrayFIFOQueue();
     private static final LongArrayFIFOQueue EXPIRY_TIMES = new LongArrayFIFOQueue();
     private static int keptBucket = -1;
@@ -140,10 +146,25 @@ public final class WindFxExposure {
 
     public static float compute(BlockAndTintGetter level, int ox, int oy, int oz, float dirX, float dirZ, int radius) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        Level chunked = level instanceof Level l ? l : null;
         return ShelterRays.shelter(new ShelterRays.Probe() {
+            private ChunkAccess chunk;
+            private int chunkX = Integer.MIN_VALUE;
+            private int chunkZ = Integer.MIN_VALUE;
+
             @Override
             public float transmission(int x, int y, int z) {
-                return WindFxExposure.transmission(level, cursor.set(x, y, z));
+                cursor.set(x, y, z);
+                if (chunked == null) return WindFxExposure.transmission(level, cursor);
+                int cx = x >> 4;
+                int cz = z >> 4;
+                if (cx != chunkX || cz != chunkZ) {
+                    chunkX = cx;
+                    chunkZ = cz;
+                    chunk = chunked.getChunk(cx, cz, ChunkStatus.FULL, false);
+                }
+                if (chunk == null) return MISS;
+                return WindFxExposure.transmission(level, cursor, chunk.getBlockState(cursor));
             }
 
             @Override
@@ -160,7 +181,10 @@ public final class WindFxExposure {
     }
 
     public static float transmission(BlockAndTintGetter level, BlockPos pos) {
-        BlockState state = level.getBlockState(pos);
+        return transmission(level, pos, level.getBlockState(pos));
+    }
+
+    public static float transmission(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         if (state.isAir() || state.getCollisionShape(level, pos).isEmpty()) return 1.0F;
         FoliageProfile profile = FoliageProfiles.get(state);
         if (profile != null) {
@@ -176,6 +200,36 @@ public final class WindFxExposure {
         } else {
             clearRequested = true;
         }
+    }
+
+    public static void onBlockChanged(BlockPos pos) {
+        if (CELLS.isEmpty() || range < 0 || !Minecraft.getInstance().isSameThread()) return;
+        int reach = range + 2;
+        int minX = pos.getX() - reach;
+        int maxX = pos.getX() + reach;
+        int minZ = pos.getZ() - reach;
+        int maxZ = pos.getZ() + reach;
+        int top = pos.getY() + 2;
+        int bottom = pos.getY() - 2;
+        SWEPT.remove(SectionPos.asLong(pos));
+        for (int chunkX = minX >> 4; chunkX <= maxX >> 4; chunkX++) {
+            for (int chunkZ = minZ >> 4; chunkZ <= maxZ >> 4; chunkZ++) {
+                LongOpenHashSet keys = BY_CHUNK.get(ChunkPos.asLong(chunkX, chunkZ));
+                if (keys == null) continue;
+                keys.forEach(key -> {
+                    int bx = (int) (key >> 39) << 1;
+                    int bz = (int) (key << 25 >> 39) << 1;
+                    int by = (int) (key << 50 >> 54) << 1;
+                    if (bx + 1 >= minX && bx <= maxX && bz + 1 >= minZ && bz <= maxZ && by <= top && (by + 1 >= bottom || sameColumn(bx, bz, pos))) {
+                        STALE.add(key);
+                    }
+                });
+            }
+        }
+    }
+
+    private static boolean sameColumn(int bx, int bz, BlockPos pos) {
+        return Math.abs(bx - pos.getX()) <= 1 && Math.abs(bz - pos.getZ()) <= 1;
     }
 
     public static void onChunkUnloaded(ChunkPos chunk) {
@@ -226,6 +280,8 @@ public final class WindFxExposure {
         BY_CHUNK.clear();
         CHANGED.clear();
         DIRTY.clear();
+        STALE.clear();
+        SWEPT.clear();
         EXPIRY_KEYS.clear();
         EXPIRY_TIMES.clear();
         keptBucket = -1;
@@ -288,6 +344,22 @@ public final class WindFxExposure {
     }
 
     private static int refresh(ClientLevel level, int r, long now, float liveX, float liveZ, int liveBucket, int budget) {
+        if (!STALE.isEmpty()) {
+            LongIterator stale = STALE.iterator();
+            while (budget > 0 && stale.hasNext() && System.nanoTime() < deadline) {
+                long key = stale.nextLong();
+                stale.remove();
+                Cell cell = CELLS.get(key);
+                if (cell == null) continue;
+                if (!loaded(level, key)) {
+                    CELLS.remove(key);
+                    unindex(key);
+                    continue;
+                }
+                reevaluate(level, key, cell, r, now, liveX, liveZ, liveBucket);
+                budget--;
+            }
+        }
         for (int seen = 0; budget > 0 && seen < REFRESH_INSPECT && !EXPIRY_KEYS.isEmpty() && System.nanoTime() < deadline; seen++) {
             long stamped = EXPIRY_TIMES.firstLong();
             if (now - stamped < LIFETIME_MS) break;
@@ -300,17 +372,21 @@ public final class WindFxExposure {
                 unindex(key);
                 continue;
             }
-            if ((key & 0xF) == liveBucket) {
-                cell.dirX = liveX;
-                cell.dirZ = liveZ;
-            }
-            float before = cell.value;
-            cell.value = evaluate(level, key, r, cell.dirX, cell.dirZ);
-            stamp(key, cell, now);
-            if (cell.meshed && differs(before, cell.value)) dirty(key);
+            reevaluate(level, key, cell, r, now, liveX, liveZ, liveBucket);
             budget--;
         }
         return budget;
+    }
+
+    private static void reevaluate(ClientLevel level, long key, Cell cell, int r, long now, float liveX, float liveZ, int liveBucket) {
+        if ((key & 0xF) == liveBucket) {
+            cell.dirX = liveX;
+            cell.dirZ = liveZ;
+        }
+        float before = cell.value;
+        cell.value = evaluate(level, key, r, cell.dirX, cell.dirZ);
+        stamp(key, cell, now);
+        if (cell.meshed && differs(before, cell.value)) dirty(key);
     }
 
     private static void stamp(long key, Cell cell, long now) {
@@ -335,6 +411,9 @@ public final class WindFxExposure {
     private static void dropUnloaded() {
         Long chunk;
         while ((chunk = UNLOADED.poll()) != null) {
+            int chunkX = ChunkPos.getX(chunk);
+            int chunkZ = ChunkPos.getZ(chunk);
+            SWEPT.keySet().removeIf((long section) -> SectionPos.x(section) == chunkX && SectionPos.z(section) == chunkZ);
             LongOpenHashSet keys = BY_CHUNK.remove((long) chunk);
             if (keys != null) keys.forEach(key -> CELLS.remove(key));
         }
@@ -434,9 +513,13 @@ public final class WindFxExposure {
             for (int i = 0; i < sections.length && budget > 0 && System.nanoTime() < deadline; i++) {
                 LevelChunkSection section = sections[i];
                 if (section.hasOnlyAir() || !section.maybeHas(WindFxExposure::wanted)) continue;
+                int sectionY = level.getSectionYFromSectionIndex(i);
+                long sectionKey = SectionPos.asLong(chunkX, sectionY, chunkZ);
+                if (SWEPT.get(sectionKey) == bucket + 1) continue;
                 scanned++;
-                int baseY = SectionPos.sectionToBlockCoord(level.getSectionYFromSectionIndex(i));
-                for (int index = 0; index < 4096 && budget > 0; index++) {
+                int baseY = SectionPos.sectionToBlockCoord(sectionY);
+                int index = 0;
+                for (; index < 4096 && budget > 0; index++) {
                     int lx = index & 15;
                     int lz = (index >> 4) & 15;
                     int ly = index >> 8;
@@ -454,6 +537,7 @@ public final class WindFxExposure {
                     stamp(key, cell, now);
                     budget--;
                 }
+                if (index == 4096) SWEPT.put(sectionKey, bucket + 1);
             }
             if (budget > 0 && System.nanoTime() < deadline) sweepIndex++;
         }

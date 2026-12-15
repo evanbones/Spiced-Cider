@@ -2,6 +2,9 @@ package com.evandev.spicedcider.mixin;
 
 import com.bawnorton.mixinsquared.api.MixinCanceller;
 import net.neoforged.fml.loading.LoadingModList;
+import net.neoforged.fml.loading.moddiscovery.ModFileInfo;
+import org.apache.maven.artifact.versioning.ArtifactVersion;
+import org.apache.maven.artifact.versioning.DefaultArtifactVersion;
 
 import java.util.List;
 import java.util.Set;
@@ -46,6 +49,25 @@ public class SpicedCiderMixinCanceller implements MixinCanceller {
             return LoadingModList.get().getModFileById("music_tweaks") != null;
         }
 
+        if ("neoforge.fun.qu_an.minecraft.asyncparticles.client.mixin.compat.particlerain_create.MixinParticleSpawner".equals(mixinClassName)) {
+            return versionAtMost("asyncparticles", "21.1.5.1-alpha.1") && versionAtLeast("particlerain", "4.0.5");
+        }
+
         return false;
+    }
+
+    private static ArtifactVersion version(String modId) {
+        ModFileInfo file = LoadingModList.get().getModFileById(modId);
+        return file == null ? null : file.getMods().getFirst().getVersion();
+    }
+
+    private static boolean versionAtMost(String modId, String max) {
+        ArtifactVersion version = version(modId);
+        return version != null && version.compareTo(new DefaultArtifactVersion(max)) <= 0;
+    }
+
+    private static boolean versionAtLeast(String modId, String min) {
+        ArtifactVersion version = version(modId);
+        return version != null && version.compareTo(new DefaultArtifactVersion(min)) >= 0;
     }
 }

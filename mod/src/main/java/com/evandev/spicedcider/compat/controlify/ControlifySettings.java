@@ -45,8 +45,10 @@ public final class ControlifySettings {
         Controlify.instance().config().saveIfDirty();
     }
 
-    public static Entry settingsCategory(SettingsScreen screen) {
+    public static Entry settingsCategory(SettingsScreen screen, Entry support) {
         List<Entry> list = new ArrayList<>();
+        list.add(support);
+        if (Controlify.instance().getControllerManager().isEmpty()) return category(screen, "controller", list);
         list.add(new ButtonEntry(Component.translatable("spicedcider.options.controller.setup"), () -> Minecraft.getInstance().setScreen(new ControlifySettingsScreen(screen))));
         ControllerEntity controller = Controlify.instance().getCurrentController().orElse(null);
         if (controller == null) {
