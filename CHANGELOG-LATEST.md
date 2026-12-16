@@ -53,6 +53,7 @@
 - Bows can be repaired with Copper Ingots.
 - You can open your inventory while in bed.
 - The EMI favorites panel scrolls with the mouse wheel.
+- Slices of Coconut Cake and Sponge Cake, cut with a Knife or on a Cutting Board.
 
 ### Changed
 
@@ -136,6 +137,9 @@
 - Pike spawn more frequently.
 - More plants can be composted.
 - The Map Atlas description explains how zoom and map scale work.
+- Eating from a placed cake or pie now gives the same food and effects as one of its slices.
+- Margherita, Mushroom and Veggie Pizza slices now give Regeneration, Comfort and Haste.
+- Melon, Orange, Lemon, Plum, Hoary and Mince Pie slices now each give a short bonus effect.
 
 ### Fixed
 
@@ -216,6 +220,12 @@
 - Canvas signs showing a second, vanilla-sized sign inside them.
 - Some compostable plants being missing from the Composting page in EMI.
 - Lava flickering in the Sluicing page in EMI, which now shows a stone sluice for lava.
+- Cakes and some pies not showing their food value per slice.
+- Some foods listing Nourishment twice.
+- Cleansed effects not being indented in tea, Maple Mead and Honey Bottle tooltips.
+- Coconut Milk listing its effect twice.
+- Large Poultry and Roast Large Poultry not showing their food value per serving.
+- Bountiful Stew, Crusted Beef and Leek Stew listing stray attribute bonuses at the top of their tooltips.
 
 ### Removed
 

@@ -37,9 +37,9 @@ public class PieSlices {
     private static final Map<ResourceLocation, DeferredItem<Item>> SLICES = new LinkedHashMap<>();
 
     static {
-        for (String pie : new String[]{"melon", "orange", "lemon", "plum", "hoary", "mince"}) {
-            SLICES.put(ResourceLocation.fromNamespaceAndPath(BountifulFaresCompat.MOD_ID, pie + "_pie"),
-                    ITEMS.register(pie + "_pie_slice", () -> new Item(new Item.Properties()
+        for (String whole : new String[]{"melon_pie", "orange_pie", "lemon_pie", "plum_pie", "hoary_pie", "mince_pie", "coconut_cake", "sponge_cake"}) {
+            SLICES.put(ResourceLocation.fromNamespaceAndPath(BountifulFaresCompat.MOD_ID, whole),
+                    ITEMS.register(whole + "_slice", () -> new Item(new Item.Properties()
                             .food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).fast().build()))));
         }
     }

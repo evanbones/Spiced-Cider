@@ -18,11 +18,12 @@ public class BuiltInFoodEffectsTierMixin {
     @ModifyReturnValue(method = "of", at = @At("RETURN"))
     private static List<FoodEffect> spicedcider$dropTierBonuses(List<FoodEffect> effects, @Local(argsOnly = true) ItemStack stack) {
         if (FoodTiers.activeTier(stack).isEmpty()) return effects;
-        return effects.stream().filter(effect -> !FoodTiers.replacesBonus(stack, effect.effect().getEffect())).toList();
+        return effects.stream().filter(effect -> !FoodTiers.replacesBonus(stack, effect.effect().getEffect())
+                && !FoodTiers.replacesNourishment(stack, effect.effect().getEffect())).toList();
     }
 
     @ModifyReturnValue(method = "isKept", at = @At("RETURN"))
     private static boolean spicedcider$keepOnlyTierBonus(boolean kept, @Local(argsOnly = true) ItemStack stack, @Local(argsOnly = true) MobEffectInstance effect) {
-        return kept && !FoodTiers.replacesBonus(stack, effect.getEffect());
+        return kept && !FoodTiers.replacesBonus(stack, effect.getEffect()) && !FoodTiers.replacesNourishment(stack, effect.getEffect());
     }
 }

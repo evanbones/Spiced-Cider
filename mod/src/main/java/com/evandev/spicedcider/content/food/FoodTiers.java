@@ -56,6 +56,7 @@ public final class FoodTiers {
 
     private static final Path FILE = FMLPaths.CONFIGDIR.get().resolve("spicedcider/food_tiers.json");
     private static final String NONE = "none";
+    private static final ResourceLocation FD_NOURISHMENT = ResourceLocation.fromNamespaceAndPath("farmersdelight", "nourishment");
     private static FoodTiers instance;
 
     private final List<Tier> tiers = new ArrayList<>();
@@ -97,6 +98,12 @@ public final class FoodTiers {
 
     public static boolean replacesBonus(ItemStack stack, Holder<MobEffect> effect) {
         return effect.value().getCategory() == MobEffectCategory.BENEFICIAL && activeTier(stack).isPresent() && get().classified(effect);
+    }
+
+    public static boolean replacesNourishment(ItemStack stack, Holder<MobEffect> effect) {
+        ResourceLocation id = effect.unwrapKey().map(ResourceKey::location).orElse(null);
+        if (id == null || !(id.equals(FD_NOURISHMENT) || id.equals(get().nourishment))) return false;
+        return activeTier(stack).filter(tier -> !tier.keepHealth()).isPresent();
     }
 
     public boolean classified(Holder<MobEffect> effect) {

@@ -93,11 +93,11 @@ public final class FoodIngredientCounts {
         return false;
     }
 
-    private record Source(RecipeManager recipes, HolderLookup.Provider registries) {
+    record Source(RecipeManager recipes, HolderLookup.Provider registries) {
     }
 
     @Nullable
-    private static Source source() {
+    static Source source() {
         var server = ServerLifecycleHooks.getCurrentServer();
         if (server != null && server.isSameThread()) return new Source(server.getRecipeManager(), server.registryAccess());
         if (FMLEnvironment.dist.isClient()) {

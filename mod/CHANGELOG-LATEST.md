@@ -56,6 +56,7 @@
 - Opening the inventory from the bed screen.
 - EMI sidebar subpanels such as favorites scroll with the mouse wheel.
 - Compost values for brambles, bushes, Mint Seeds and the Luminous Fungus Colony.
+- Slice of Coconut Cake and Slice of Sponge Cake for Bountiful Fares cakes, with Cutting Board and knife cutting.
 
 ### Changed
 
@@ -81,6 +82,8 @@
 - Render Scale can go down to 10%.
 - EMI loot displays show drops limited to a dimension.
 - The EMI sluicing category now uses a stone sluice for hot fluids like Lava.
+- Bites of placed cakes and pies with a Cutting Board slice recipe now use the slice's food and effects.
+- Tiered foods no longer also apply Farmer's Delight Nourishment on top of their tier's Nourishment.
 
 ### Fixed
 
@@ -137,6 +140,10 @@
 - Farmers Delight canvas signs looking weird with Amendments' pixel consistent signs.
 - Items compostable only through the NeoForge data map missing from the EMI Composting category.
 - Z-fighting fluid in the EMI Sluicing scene.
+- Cakes and Bountiful Fares pies not showing their food per slice in Modest Meals tooltips.
+- Bountiful Fares Coconut Milk listing its effect clearing twice.
+- Autumnity turkey blocks not showing their food per serving, with bites now using the Cutting Board result.
+- Foods listing effect attribute modifiers without a header.
 
 ### Removed
 

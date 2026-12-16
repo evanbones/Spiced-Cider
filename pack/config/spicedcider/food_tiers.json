@@ -123,7 +123,18 @@
     "nomansland:pear_juice": "minecraft:speed",
     "farmersdelight:apple_cider": "minecraft:speed",
     "culturaldelights:cola": "spicedcider:invigorated",
-    "spicedcider:cloud_meringue": "minecraft:slow_falling"
+    "spicedcider:cloud_meringue": "minecraft:slow_falling",
+    "spicedcider:margherita_pizza_slice": "minecraft:regeneration",
+    "spicedcider:mushroom_pizza_slice": "spicedcider:comfort",
+    "spicedcider:veggie_pizza_slice": "minecraft:haste",
+    "spicedcider:coconut_cake_slice": "minecraft:speed",
+    "spicedcider:sponge_cake_slice": "minecraft:jump_boost",
+    "spicedcider:melon_pie_slice": "minecraft:speed",
+    "spicedcider:orange_pie_slice": "minecraft:haste",
+    "spicedcider:lemon_pie_slice": "minecraft:speed",
+    "spicedcider:plum_pie_slice": "minecraft:regeneration",
+    "spicedcider:hoary_pie_slice": "minecraft:resistance",
+    "spicedcider:mince_pie_slice": "minecraft:strength"
   },
   "eat_on_the_move_seconds": 1.0,
   "health_by_item": {
@@ -175,6 +186,8 @@
     "spicedcider:plum_pie_slice": 3,
     "spicedcider:hoary_pie_slice": 3,
     "spicedcider:mince_pie_slice": 3,
+    "spicedcider:coconut_cake_slice": 3,
+    "spicedcider:sponge_cake_slice": 3,
     "culturaldelights:butterscotch_cinnamon_pie": 12,
     "nomansdelight:pesto_pizza": 12,
     "farmersdelight:apple_pie": 12,
@@ -187,7 +200,9 @@
     "neapolitan:strawberry_cake": 21,
     "neapolitan:banana_cake": 21,
     "neapolitan:mint_cake": 21,
-    "nomansland:fruit_cake": 21
+    "nomansland:fruit_cake": 21,
+    "bountifulfares:coconut_cake": 21,
+    "bountifulfares:sponge_cake": 21
   },
   "cooldowns": {
     "minecraft:golden_apple": 100,
