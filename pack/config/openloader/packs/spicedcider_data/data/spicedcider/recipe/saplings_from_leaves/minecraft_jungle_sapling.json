@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "saplings_from_leaves",
+  "ingredients": [
+    {
+      "item": "minecraft:jungle_leaves"
+    },
+    {
+      "tag": "c:rods/wooden"
+    }
+  ],
+  "result": {
+    "id": "minecraft:jungle_sapling",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "another_furniture"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "everycomp"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodworks"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "group": "logs",
+  "ingredient": [
+    {
+      "item": "minecraft:pale_oak_log"
+    },
+    {
+      "item": "minecraft:stripped_pale_oak_log"
+    }
+  ],
+  "result": {
+    "id": "everycomp:af/minecraft/pale_oak_table",
+    "count": 2
+  }
+}

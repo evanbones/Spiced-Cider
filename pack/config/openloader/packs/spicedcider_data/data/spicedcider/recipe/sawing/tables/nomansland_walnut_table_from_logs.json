@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "another_furniture"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "everycomp"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodworks"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "group": "logs",
+  "ingredient": [
+    {
+      "item": "bountifulfares:walnut_log"
+    },
+    {
+      "item": "bountifulfares:stripped_walnut_log"
+    }
+  ],
+  "result": {
+    "id": "everycomp:af/nomansland/walnut_table",
+    "count": 2
+  }
+}

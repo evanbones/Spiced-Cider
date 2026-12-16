@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "saplings_from_leaves",
+  "ingredients": [
+    {
+      "item": "nomansland:red_maple_leaves"
+    },
+    {
+      "tag": "c:rods/wooden"
+    }
+  ],
+  "result": {
+    "id": "nomansland:red_maple_sapling",
+    "count": 1
+  }
+}

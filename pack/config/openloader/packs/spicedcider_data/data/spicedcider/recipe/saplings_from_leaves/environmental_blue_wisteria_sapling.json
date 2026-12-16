@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "environmental"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "saplings_from_leaves",
+  "ingredients": [
+    {
+      "item": "environmental:blue_wisteria_leaves"
+    },
+    {
+      "tag": "c:rods/wooden"
+    }
+  ],
+  "result": {
+    "id": "environmental:blue_wisteria_sapling",
+    "count": 1
+  }
+}

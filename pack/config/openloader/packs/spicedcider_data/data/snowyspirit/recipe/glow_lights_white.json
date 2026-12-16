@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "glow_lights",
+  "category": "misc",
+  "result": {
+    "id": "snowyspirit:glow_lights_white",
+    "count": 4
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "tag": "c:dyes/white"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "tag": "c:strings"
+    }
+  ]
+}

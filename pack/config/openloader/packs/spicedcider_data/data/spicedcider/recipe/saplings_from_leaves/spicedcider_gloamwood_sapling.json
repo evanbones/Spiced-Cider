@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "saplings_from_leaves",
+  "ingredients": [
+    [
+      {
+        "item": "minecraft:azalea_leaves"
+      },
+      {
+        "item": "minecraft:flowering_azalea_leaves"
+      }
+    ],
+    {
+      "tag": "c:rods/wooden"
+    }
+  ],
+  "result": {
+    "id": "spicedcider:gloamwood_sapling",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "abundant_atmosphere"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "saplings_from_leaves",
+  "ingredients": [
+    {
+      "item": "abundant_atmosphere:ashroot_leaves"
+    },
+    {
+      "tag": "c:rods/wooden"
+    }
+  ],
+  "result": {
+    "id": "abundant_atmosphere:ashroot_sapling",
+    "count": 1
+  }
+}

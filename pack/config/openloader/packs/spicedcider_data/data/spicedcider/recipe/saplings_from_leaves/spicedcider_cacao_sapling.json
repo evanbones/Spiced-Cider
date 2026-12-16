@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "saplings_from_leaves",
+  "ingredients": [
+    [
+      {
+        "item": "spicedcider:cacao_leaves"
+      },
+      {
+        "item": "spicedcider:flowering_cacao_leaves"
+      }
+    ],
+    {
+      "tag": "c:rods/wooden"
+    }
+  ],
+  "result": {
+    "id": "spicedcider:cacao_sapling",
+    "count": 1
+  }
+}

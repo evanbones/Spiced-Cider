@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "saplings_from_leaves",
+  "ingredients": [
+    [
+      {
+        "item": "spicedcider:flowering_pear_leaves"
+      },
+      {
+        "item": "spicedcider:pear_leaves"
+      }
+    ],
+    {
+      "tag": "c:rods/wooden"
+    }
+  ],
+  "result": {
+    "id": "spicedcider:pear_sapling",
+    "count": 1
+  }
+}
