@@ -1,6 +1,9 @@
 package com.evandev.spicedcider.content.casting;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.compat.offgrid.OffgridCrucibles;
+import net.minecraft.server.level.ServerLevel;
+import net.neoforged.fml.ModList;
 import com.evandev.spicedcider.registry.ModBlockEntities;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -67,12 +70,27 @@ public class CrucibleBlock extends BaseEntityBlock {
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        return seat(defaultBlockState(), context.getLevel().getBlockState(context.getClickedPos().below()));
+        return seat(defaultBlockState(), seatBelow(context.getLevel(), context.getClickedPos()));
     }
 
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        return direction == Direction.DOWN ? seat(state, neighbor) : state;
+        return direction == Direction.DOWN ? seat(state, isSeat(neighbor) ? neighbor : seatBelow(level, pos)) : state;
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!oldState.is(this) && level instanceof ServerLevel serverLevel && ModList.get().isLoaded("offgrid")) {
+            OffgridCrucibles.alignToSeat(serverLevel, pos);
+        }
+    }
+
+    public static BlockState seatBelow(BlockGetter level, BlockPos pos) {
+        BlockState below = level.getBlockState(pos.below());
+        if (isSeat(below) || !ModList.get().isLoaded("offgrid")) return below;
+        BlockState overlay = OffgridCrucibles.overlaySeat(level, pos.below());
+        return overlay == null ? below : overlay;
     }
 
     public static boolean isSeat(BlockState below) {

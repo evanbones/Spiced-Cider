@@ -52,6 +52,10 @@
 - Twisted Boat with Furnace and Large Twisted Boat with Boatload.
 - Optional `noCushionHopping`: seated players can't hop onto another Vanilla Backport cushion.
 - Optional `brightGlowLights`: Snowy Spirit glow lights give light level 10.
+- Optional `concretePowderItemsHarden`: dropped Concrete Powder turns into Concrete in water, with EMI support.
+- Opening the inventory from the bed screen.
+- EMI sidebar subpanels such as favorites scroll with the mouse wheel.
+- Compost values for brambles, bushes, Mint Seeds and the Luminous Fungus Colony.
 
 ### Changed
 
@@ -76,6 +80,7 @@
 - The Nether heat haze is no longer scaled by the Distortion Effects setting.
 - Render Scale can go down to 10%.
 - EMI loot displays show drops limited to a dimension.
+- The EMI sluicing category now uses a stone sluice for hot fluids like Lava.
 
 ### Fixed
 
@@ -124,6 +129,14 @@
 - Slime Time slimy boots not preventing fall damage in shallow water with Break My Fall.
 - Emptying stacked buckets into a busy Smeltery desyncing or losing buckets on servers.
 - Hand Lantern beams of culled entities (Entity Culling) flickering.
+- Sign hitboxes not matching Amendments pixel-consistent sign models.
+- Shift-clicking from a worn Reliable Backpack into menus like Quark's Feeding Troughs.
+- The hat layer missing from player heads in the tab list and Chat Heads when the player is out of range (vanilla bug).
+- Thermal steam particles hiding water behind them.
+- Crucibles on Offgrid campfires not working properly.
+- Farmers Delight canvas signs looking weird with Amendments' pixel consistent signs.
+- Items compostable only through the NeoForge data map missing from the EMI Composting category.
+- Z-fighting fluid in the EMI Sluicing scene.
 
 ### Removed
 

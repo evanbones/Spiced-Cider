@@ -11,7 +11,10 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -54,8 +57,8 @@ public class SluicingEmiRecipe extends LootEmiRecipe {
         long time = EmiScenes.millis();
         Fluid fluid = fluids.get((int) (time / 2000 % fluids.size())).getKeyOfType(Fluid.class);
         EmiScenes.beginIso(graphics, SCENE_W / 2f, SCENE_H / 2f + 3, 17);
-        EmiScenes.block(graphics, sluiceState(), 0, -0.5f, 0);
-        if (fluid != null) EmiScenes.fluid(graphics, fluid, 0.5f, 0.5f + 0.75f);
+        EmiScenes.block(graphics, sluiceState(fluid), 0, -0.5f, 0);
+        if (fluid != null) EmiScenes.fluid(graphics, fluid, 0.51f, 0.5f + 0.75f, 0.01f);
         if (item != null && !item.getEmiStacks().isEmpty()) {
             List<EmiStack> stacks = item.getEmiStacks();
             ItemStack stack = stacks.get((int) (time / 2000 % stacks.size())).getItemStack();
@@ -67,10 +70,15 @@ public class SluicingEmiRecipe extends LootEmiRecipe {
         EmiScenes.endIso(graphics);
     }
 
-    private BlockState sluiceState() {
-        BlockState state = sluice.defaultBlockState();
+    private BlockState sluiceState(@Nullable Fluid fluid) {
+        Block block = sluice;
+        if (fluid != null && (fluid.is(FluidTags.LAVA) || fluid.getFluidType().getTemperature() >= 1000)) {
+            Block stone = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("spelunkery", "stone_sluice"));
+            if (stone != Blocks.AIR) block = stone;
+        }
+        BlockState state = block.defaultBlockState();
         for (String name : List.of("north", "south")) {
-            Property<?> property = sluice.getStateDefinition().getProperty(name);
+            Property<?> property = block.getStateDefinition().getProperty(name);
             if (property instanceof BooleanProperty bool) state = state.setValue(bool, true);
         }
         return state;

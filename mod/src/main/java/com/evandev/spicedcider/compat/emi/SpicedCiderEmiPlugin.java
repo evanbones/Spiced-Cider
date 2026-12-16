@@ -62,6 +62,10 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
         }
         CastingEmiRecipes.register(registry);
         StoneGenerationEmiRecipes.register(registry);
+        DataMapCompostingEmiRecipes.register(registry);
+        if (SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.features.get("concretePowderItemsHarden"), false)) {
+            ConcretePowderEmiRecipes.register(registry);
+        }
         if (ModList.get().isLoaded("modestmining")) {
             JavelinRepairEmiRecipes.register(registry);
         }

@@ -6,6 +6,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.InBedChatScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -51,7 +52,13 @@ public abstract class InBedChatScreenTipsMixin extends ChatScreen {
 
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void spicedcider$openChat(int keyCode, int scanCode, int modifiers, CallbackInfoReturnable<Boolean> cir) {
-        if (!SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.bedScreenTips, false)) return;
+        boolean tips = SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.bedScreenTips, false);
+        if (this.minecraft.player != null && this.minecraft.options.keyInventory.matches(keyCode, scanCode) && (tips || this.input.getValue().isEmpty())) {
+            this.minecraft.tell(() -> this.minecraft.setScreen(new InventoryScreen(this.minecraft.player)));
+            cir.setReturnValue(true);
+            return;
+        }
+        if (!tips) return;
         String initial = this.minecraft.options.keyChat.matches(keyCode, scanCode) ? ""
                 : this.minecraft.options.keyCommand.matches(keyCode, scanCode) ? "/" : null;
         if (initial == null) return;

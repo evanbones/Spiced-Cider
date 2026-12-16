@@ -1,6 +1,8 @@
 package com.evandev.spicedcider.content.casting;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.compat.offgrid.OffgridCrucibles;
+import net.neoforged.fml.ModList;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -45,7 +47,14 @@ public enum CastingHeat implements StringRepresentable {
     }
 
     public static CastingHeat below(Level level, BlockPos pos) {
-        BlockState state = level.getBlockState(pos.below());
+        CastingHeat heat = of(level.getBlockState(pos.below()));
+        if (heat == NONE && ModList.get().isLoaded("offgrid")) {
+            return OffgridCrucibles.overlayHeat(level, pos.below());
+        }
+        return heat;
+    }
+
+    public static CastingHeat of(BlockState state) {
         if (state.hasProperty(BlockStateProperties.LIT) && !state.getValue(BlockStateProperties.LIT)) {
             return NONE;
         }

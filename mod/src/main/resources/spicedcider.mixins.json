@@ -466,6 +466,10 @@
     "minecraft.SimpleBlockFeatureMushroomMixin"
   ],
   "client": [
+    "amendments.ClientConfigsCanvasSignMixin",
+    "persistentmining.MultiPlayerGameModeCrackHoldMixin",
+    "chatheads.ChatHeadsHatMixin",
+    "minecraft.client.PlayerTabOverlayHatMixin",
     "minecraft.client.GuiGraphicsSharpenedBarMixin",
     "minecraft.client.SkeletonModelBowDrawMixin",
     "minecraft.client.SkeletonModelHeldWeaponMixin",
@@ -521,6 +525,9 @@
     "create.DoubleItemIconSoulCampfireMixin",
     "supplementaries.client.SignPostRendererCanvasMixin",
     "emi.client.EmiTopEffectsTabRoomMixin",
+    "emi.client.EmiScreenManagerSubpanelScrollMixin",
+    "emi.client.EmiScreenSpaceScrollMixin",
+    "emi.client.EmiSidebarPanelSubpanelScrollMixin",
     "tide.client.TideFishingLineColorMixin",
     "create.client.ToolboxBlockEntityAccessor",
     "create.client.ToolboxInventoryAccessor",

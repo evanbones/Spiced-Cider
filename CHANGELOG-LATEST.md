@@ -45,6 +45,14 @@
 - A GUI to control armor stands.
 - Frogs can be tamed with Slime Balls.
 - Sun and White Eyes paintings.
+- Partly-mined blocks keeps their progress for a bit.
+- Tables can be made on the Sawmill.
+- Saplings can be crafted from their leaves and a stick.
+- Charred Logs can be milled into Charcoal.
+- Concrete Powder dropped into water turns into Concrete.
+- Bows can be repaired with Copper Ingots.
+- You can open your inventory while in bed.
+- The EMI favorites panel scrolls with the mouse wheel.
 
 ### Changed
 
@@ -124,6 +132,10 @@
 - Dye Bottles stack to 16.
 - Ceramic Mugs are made from 2 stacked Ceramic Tiles and craft 2.
 - Shift-clicking hotbar items in the creative inventory no longer deletes them.
+- Glow Lights are cheaper to craft, and Prismatic Glow Lights use a Prismarine Crystal instead of a Diamond.
+- Pike spawn more frequently.
+- More plants can be composted.
+- The Map Atlas description explains how zoom and map scale work.
 
 ### Fixed
 
@@ -193,6 +205,17 @@
 - Slime Boots not preventing fall damage when landing in shallow water.
 - Emptying stacked Lava Buckets into a busy Smeltery losing buckets on servers.
 - Other players' Hand Lantern beams flickering while they're out of view.
+- Sign hitboxes not matching their model.
+- Stuffed Pumpkin having two recipes.
+- Different Dyed Bundles showing in EMI.
+- Shift-clicking items from a worn backpack into a Feeding Trough not working.
+- Players' outer skin layer missing from their head in chat and the player list when they are far away.
+- Inaccurate Glow Lights description.
+- Hot spring steam hiding the water beneath it.
+- Crucibles on a campfire on a slab sinking into the campfire and not melting.
+- Canvas signs showing a second, vanilla-sized sign inside them.
+- Some compostable plants being missing from the Composting page in EMI.
+- Lava flickering in the Sluicing page in EMI, which now shows a stone sluice for lava.
 
 ### Removed
 

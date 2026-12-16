@@ -41,9 +41,11 @@ public final class WornBackpackSlots {
     }
 
     public static boolean isWorkstation(AbstractContainerMenu menu) {
-        if (((AbstractContainerMenuAccessor) menu).spicedcider$getMenuType() == null) return false;
-        MenuType<?> type = menu.getType();
-        ResourceLocation id = BuiltInRegistries.MENU.getKey(type);
+        MenuType<?> declared = ((AbstractContainerMenuAccessor) menu).spicedcider$getMenuType();
+        if (declared == null) return false;
+        ResourceLocation declaredId = BuiltInRegistries.MENU.getKey(declared);
+        if (declaredId != null && WORKSTATION_MENUS.contains(declaredId)) return true;
+        ResourceLocation id = BuiltInRegistries.MENU.getKey(menu.getType());
         return id != null && WORKSTATION_MENUS.contains(id);
     }
 

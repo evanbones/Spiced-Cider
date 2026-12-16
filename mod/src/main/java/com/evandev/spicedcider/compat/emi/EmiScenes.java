@@ -78,6 +78,12 @@ public class EmiScenes {
     }
 
     public static void fluid(GuiGraphics graphics, Fluid fluid, float y0, float y1) {
+        fluid(graphics, fluid, y0, y1, 0.0F);
+    }
+
+    public static void fluid(GuiGraphics graphics, Fluid fluid, float y0, float y1, float inset) {
+        float a0 = inset;
+        float a1 = 1.0F - inset;
         IClientFluidTypeExtensions extensions = IClientFluidTypeExtensions.of(fluid);
         TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(extensions.getStillTexture());
         int tint = extensions.getTintColor();
@@ -92,11 +98,11 @@ public class EmiScenes {
         float v0 = sprite.getV0();
         float v1 = sprite.getV1();
         float vSide = sprite.getV(y1 - y0);
-        quad(buffer, matrix, r, g, b, a, new float[][]{{0, y1, 0}, {0, y1, 1}, {1, y1, 1}, {1, y1, 0}}, u0, v0, u1, v1, 0, 1, 0);
-        quad(buffer, matrix, r, g, b, a, new float[][]{{0, y1, 1}, {0, y0, 1}, {1, y0, 1}, {1, y1, 1}}, u0, v0, u1, vSide, 0, 0, 1);
-        quad(buffer, matrix, r, g, b, a, new float[][]{{1, y1, 1}, {1, y0, 1}, {1, y0, 0}, {1, y1, 0}}, u0, v0, u1, vSide, 1, 0, 0);
-        quad(buffer, matrix, r, g, b, a, new float[][]{{1, y1, 0}, {1, y0, 0}, {0, y0, 0}, {0, y1, 0}}, u0, v0, u1, vSide, 0, 0, -1);
-        quad(buffer, matrix, r, g, b, a, new float[][]{{0, y1, 0}, {0, y0, 0}, {0, y0, 1}, {0, y1, 1}}, u0, v0, u1, vSide, -1, 0, 0);
+        quad(buffer, matrix, r, g, b, a, new float[][]{{a0, y1, a0}, {a0, y1, a1}, {a1, y1, a1}, {a1, y1, a0}}, u0, v0, u1, v1, 0, 1, 0);
+        quad(buffer, matrix, r, g, b, a, new float[][]{{a0, y1, a1}, {a0, y0, a1}, {a1, y0, a1}, {a1, y1, a1}}, u0, v0, u1, vSide, 0, 0, 1);
+        quad(buffer, matrix, r, g, b, a, new float[][]{{a1, y1, a1}, {a1, y0, a1}, {a1, y0, a0}, {a1, y1, a0}}, u0, v0, u1, vSide, 1, 0, 0);
+        quad(buffer, matrix, r, g, b, a, new float[][]{{a1, y1, a0}, {a1, y0, a0}, {a0, y0, a0}, {a0, y1, a0}}, u0, v0, u1, vSide, 0, 0, -1);
+        quad(buffer, matrix, r, g, b, a, new float[][]{{a0, y1, a0}, {a0, y0, a0}, {a0, y0, a1}, {a0, y1, a1}}, u0, v0, u1, vSide, -1, 0, 0);
     }
 
     private static void quad(VertexConsumer buffer, PoseStack.Pose matrix, int r, int g, int b, int a, float[][] corners,

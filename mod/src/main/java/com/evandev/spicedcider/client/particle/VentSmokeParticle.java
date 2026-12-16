@@ -36,7 +36,7 @@ public class VentSmokeParticle extends TextureSheetParticle {
 
         @Override
         public boolean isTranslucent() {
-            return false;
+            return true;
         }
 
         @Override

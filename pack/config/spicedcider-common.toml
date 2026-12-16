@@ -187,6 +187,8 @@
 	bookshelvesDropThemselves = true
 	#Steaming Thermal Calcite generates around sulfur pools and spring pools; when off, plain Calcite generates instead. Only affects new chunks.
 	thermalCalcite = true
+	#Dropped Concrete Powder turns into Concrete when it lands in water.
+	concretePowderItemsHarden = true
 
 	[features.gameplay]
 		#Beds don't explode outside the Overworld. They show a message and wake nearby villagers instead.
