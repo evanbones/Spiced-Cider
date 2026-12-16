@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.mixin.minecraft;
 
+import com.evandev.spicedcider.compat.amendments.PixelSigns;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.core.BlockPos;
@@ -34,18 +35,20 @@ public class StandingSignModelShapeMixin {
     private static final double spicedcider$BOARD_TOP = 52.0D / 3.0D;
 
     @Unique
-    private static final VoxelShape[] spicedcider$SHAPES = spicedcider$buildShapes();
+    private static final VoxelShape[] spicedcider$SHAPES = spicedcider$buildShapes(spicedcider$POST_HALF, spicedcider$POST_TOP, spicedcider$BOARD_HALF_DEPTH, spicedcider$BOARD_TOP);
+    @Unique
+    private static final VoxelShape[] spicedcider$PIXEL_SHAPES = spicedcider$buildShapes(1.0D, 7.0D, 1.0D, 16.0D);
 
     @Unique
-    private static VoxelShape[] spicedcider$buildShapes() {
+    private static VoxelShape[] spicedcider$buildShapes(double postHalf, double postTop, double boardHalfDepth, double boardTop) {
         VoxelShape[] shapes = new VoxelShape[spicedcider$ROTATIONS];
         for (int rotation = 0; rotation < spicedcider$ROTATIONS; rotation++) {
             double angle = Math.toRadians(rotation * (360.0D / spicedcider$ROTATIONS));
             double cos = Math.abs(Math.cos(angle));
             double sin = Math.abs(Math.sin(angle));
             shapes[rotation] = Shapes.or(
-                    spicedcider$spun(spicedcider$POST_HALF, spicedcider$POST_HALF, cos, sin, 0.0D, spicedcider$POST_TOP),
-                    spicedcider$spun(spicedcider$BOARD_HALF_WIDTH, spicedcider$BOARD_HALF_DEPTH, cos, sin, spicedcider$POST_TOP, spicedcider$BOARD_TOP));
+                    spicedcider$spun(postHalf, postHalf, cos, sin, 0.0D, postTop),
+                    spicedcider$spun(spicedcider$BOARD_HALF_WIDTH, boardHalfDepth, cos, sin, postTop, boardTop));
         }
         return shapes;
     }
@@ -64,6 +67,6 @@ public class StandingSignModelShapeMixin {
         if (!SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.accurateSignHitboxes, true) || !(state.getBlock() instanceof StandingSignBlock) || !state.hasProperty(BlockStateProperties.ROTATION_16)) {
             return original;
         }
-        return spicedcider$SHAPES[state.getValue(BlockStateProperties.ROTATION_16)];
+        return (PixelSigns.isPixelConsistent(state) ? spicedcider$PIXEL_SHAPES : spicedcider$SHAPES)[state.getValue(BlockStateProperties.ROTATION_16)];
     }
 }

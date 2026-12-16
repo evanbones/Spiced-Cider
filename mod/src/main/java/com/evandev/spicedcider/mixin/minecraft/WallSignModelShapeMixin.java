@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.mixin.minecraft;
 
+import com.evandev.spicedcider.compat.amendments.PixelSigns;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.core.BlockPos;
@@ -30,25 +31,27 @@ public class WallSignModelShapeMixin {
     private static final double spicedcider$BLOCK = 16.0D;
 
     @Unique
-    private static final Map<Direction, VoxelShape> spicedcider$SHAPES = spicedcider$buildShapes();
+    private static final Map<Direction, VoxelShape> spicedcider$SHAPES = spicedcider$buildShapes(spicedcider$THICKNESS, spicedcider$BOTTOM, spicedcider$TOP);
+    @Unique
+    private static final Map<Direction, VoxelShape> spicedcider$PIXEL_SHAPES = spicedcider$buildShapes(2.0D, 4.0D, 13.0D);
 
     @Unique
-    private static Map<Direction, VoxelShape> spicedcider$buildShapes() {
+    private static Map<Direction, VoxelShape> spicedcider$buildShapes(double thickness, double bottom, double top) {
         Map<Direction, VoxelShape> shapes = new EnumMap<>(Direction.class);
         for (Direction facing : Direction.Plane.HORIZONTAL) {
-            shapes.put(facing, spicedcider$plateBehind(facing));
+            shapes.put(facing, spicedcider$plateBehind(facing, thickness, bottom, top));
         }
         return shapes;
     }
 
     @Unique
-    private static VoxelShape spicedcider$plateBehind(Direction facing) {
+    private static VoxelShape spicedcider$plateBehind(Direction facing, double thickness, double bottom, double top) {
         Direction wall = facing.getOpposite();
-        double minX = wall.getStepX() > 0 ? spicedcider$BLOCK - spicedcider$THICKNESS : 0.0D;
-        double maxX = wall.getStepX() < 0 ? spicedcider$THICKNESS : spicedcider$BLOCK;
-        double minZ = wall.getStepZ() > 0 ? spicedcider$BLOCK - spicedcider$THICKNESS : 0.0D;
-        double maxZ = wall.getStepZ() < 0 ? spicedcider$THICKNESS : spicedcider$BLOCK;
-        return Block.box(minX, spicedcider$BOTTOM, minZ, maxX, spicedcider$TOP, maxZ);
+        double minX = wall.getStepX() > 0 ? spicedcider$BLOCK - thickness : 0.0D;
+        double maxX = wall.getStepX() < 0 ? thickness : spicedcider$BLOCK;
+        double minZ = wall.getStepZ() > 0 ? spicedcider$BLOCK - thickness : 0.0D;
+        double maxZ = wall.getStepZ() < 0 ? thickness : spicedcider$BLOCK;
+        return Block.box(minX, bottom, minZ, maxX, top, maxZ);
     }
 
     @ModifyReturnValue(method = "getShape", at = @At("RETURN"))
@@ -56,7 +59,7 @@ public class WallSignModelShapeMixin {
         if (!SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.accurateSignHitboxes, true) || !state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
             return original;
         }
-        VoxelShape shape = spicedcider$SHAPES.get(state.getValue(BlockStateProperties.HORIZONTAL_FACING));
+        VoxelShape shape = (PixelSigns.isPixelConsistent(state) ? spicedcider$PIXEL_SHAPES : spicedcider$SHAPES).get(state.getValue(BlockStateProperties.HORIZONTAL_FACING));
         return shape == null ? original : shape;
     }
 }
