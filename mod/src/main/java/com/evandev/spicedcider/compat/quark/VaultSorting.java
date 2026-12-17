@@ -1,26 +1,46 @@
 package com.evandev.spicedcider.compat.quark;
 
 import com.evandev.spicedcider.content.vault.VaultMenu;
+import com.mojang.logging.LogUtils;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;
+import org.slf4j.Logger;
 import org.violetmoon.quark.base.handler.SortingHandler;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class VaultSorting {
+    private static final Logger LOGGER = LogUtils.getLogger();
+
     public static void sort(Player player, VaultMenu menu) {
         IItemHandler handler = menu.handler();
         List<ItemStack> stacks = new ArrayList<>();
+        int total = 0;
+        for (int slot = 0; slot < handler.getSlots(); slot++) {
+            ItemStack stack = handler.getStackInSlot(slot);
+            if (stack.isEmpty()) continue;
+            total += stack.getCount();
+            merge(stacks, stack.copy(), handler.getSlotLimit(slot));
+        }
+        try {
+            SortingHandler.sortStackList(stacks);
+        } catch (RuntimeException e) {
+            return;
+        }
+
+        int extracted = 0;
         for (int slot = 0; slot < handler.getSlots(); slot++) {
             while (!handler.getStackInSlot(slot).isEmpty()) {
                 ItemStack taken = handler.extractItem(slot, handler.getStackInSlot(slot).getCount(), false);
                 if (taken.isEmpty()) break;
-                merge(stacks, taken, handler.getSlotLimit(slot));
+                extracted += taken.getCount();
             }
         }
-        SortingHandler.sortStackList(stacks);
+        if (extracted != total) {
+            LOGGER.warn("Vault sort extracted {} items but expected {}", extracted, total);
+        }
         int slot = 0;
         for (ItemStack stack : stacks) {
             ItemStack remaining = stack;

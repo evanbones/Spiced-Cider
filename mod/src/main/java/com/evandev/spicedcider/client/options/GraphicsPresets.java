@@ -85,6 +85,8 @@ public final class GraphicsPresets {
         option(knobs, sodium, "sodium:quality.entity_shadows", o.entityShadows(), false, DEFAULT, DEFAULT, DEFAULT);
         option(knobs, sodium, "sodium:quality.mipmap_levels", o.mipmapLevels(), 0, ANY, ANY, DEFAULT);
         if (sodium) {
+            sodiumOnly(knobs, "sodium:quality.leaves", "FAST", "FAST", "DEFAULT", DEFAULT);
+            sodiumOnly(knobs, "sodium:quality.weather", "FAST", "FAST", "DEFAULT", DEFAULT);
             sodiumOnly(knobs, "voxy:enabled", false, false, true, DEFAULT);
             sodiumOnly(knobs, "voxy:render_distance", ANY, ANY, 16, DEFAULT);
         }

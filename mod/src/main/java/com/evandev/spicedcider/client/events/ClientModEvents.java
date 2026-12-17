@@ -31,6 +31,7 @@ import com.evandev.spicedcider.compat.particular.SubmergedCascades;
 import com.evandev.spicedcider.compat.quark.client.QuarkEmiSearchSync;
 import com.evandev.spicedcider.compat.quark.client.QuiverUsageTicker;
 import com.evandev.spicedcider.compat.supplementaries.AmmoPouchClient;
+import com.evandev.spicedcider.compat.supplementaries.AmmoPouchLayer;
 import com.evandev.spicedcider.compat.supplementaries.CanvasWaySignsClient;
 import com.evandev.spicedcider.compat.supplementaries.SelectableContainerScrolling;
 import com.evandev.spicedcider.compat.voxy.VoxyGpuSupport;
@@ -379,6 +380,11 @@ public class ClientModEvents {
     }
 
     @SubscribeEvent
+    public static void addPlayerLayers(EntityRenderersEvent.AddLayers event) {
+        if (ModList.get().isLoaded("supplementaries")) AmmoPouchLayer.addLayers(event);
+    }
+
+    @SubscribeEvent
     public static void registerItemDecorations(RegisterItemDecorationsEvent event) {
         if (ModList.get().isLoaded("supplementaries")) AmmoPouchClient.registerDecorations(event);
     }
@@ -398,6 +404,7 @@ public class ClientModEvents {
         if (ModList.get().isLoaded("supplementaries")) {
             SelectableContainerScrolling.register();
             AmmoPouchClient.register();
+            AmmoPouchLayer.registerClient();
         }
         if (ModList.get().isLoaded("quark") && ModList.get().isLoaded("supplementaries")) {
             QuiverUsageTicker.register();

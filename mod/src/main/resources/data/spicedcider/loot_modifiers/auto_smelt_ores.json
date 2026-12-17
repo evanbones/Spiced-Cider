@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spicedcider:feature",
+      "feature": "autoSmelting"
+    }
+  ],
+  "type": "spicedcider:auto_smelt",
+  "conditions": [],
+  "tools": "spicedcider:ore_smelting_tools",
+  "only_blocks": "c:ores",
+  "only_items": "c:raw_materials"
+}

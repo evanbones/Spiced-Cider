@@ -184,6 +184,13 @@
 - The gamemode switcher and armor stand menu show Bronze gear instead of Iron.
 - Clicking Slime Balls together in the inventory merges them.
 - Updated the Cave-In Averted description and the spider jockey photo advancement icon.
+- Changed the Charred Log sound.
+- Tweaked Avocado Toast recipe to be cheaper.
+- Mobs are neutral on Easy until you hit them, except Wardens, the Wither, Piglins, and Creepies.
+- Zebra herds are smaller (4-8) but more common.
+- There's only one Hoe now (except for me 🔥) which is unbreakable and forged from Iron.
+- Netherite Pickaxes and Hammers smelt ores.
+- The Hammer Time advancement mentions the Flint Mallet.
 
 ### Fixed
 
@@ -282,6 +289,13 @@
 - Mushrooms generating in deserts.
 - Dirt Bricks hammer into Dirt on the Workstone.
 - Curries and Dirt Stew are now grouped with soups and stews.
+- The rain tint no longer vanishes while scoping with a Monocle.
+- Field Guide scan overlay sways with wind-blown plants and leaves.
+- Sorting an Item Vault with packages in it could lose its contents (sorry @wildbryar :<).
+- Flowering fruit leaves looking see-through on Fast graphics.
+- Silt being almost black on maps.
+- Sand showing almost white on maps.
+- Graphics presets also set leaves and weather quality.
 
 ### Removed
 
@@ -289,3 +303,4 @@
 - Fine Wood Walls (replaced with Fine Wood Palisades).
 - Rich Gravel.
 - Fast Paintings.
+- Every hoe except the iron one, now just called Hoe.

@@ -61,7 +61,6 @@
       "minecraft:iron_shovel",
       "minecraft:iron_pickaxe",
       "minecraft:iron_axe",
-      "minecraft:iron_hoe",
       "minecraft:iron_sword",
       "minecraft:iron_helmet",
       "minecraft:iron_chestplate",
@@ -419,5 +418,14 @@
       "minecraft:cauldron"
     ],
     "replace_with": "create:basin"
+  },
+  {
+    "action": "remove",
+    "items": [
+      "minecraft:golden_hoe",
+      "minecraft:diamond_hoe",
+      "minecraft:netherite_hoe",
+      "minecraft:copper_hoe"
+    ]
   }
 ]

@@ -245,8 +245,8 @@ geodes, which also turn up in dungeon and Nether chests. With Tide, worms work a
 
 **Smelting Netherite Tools** *(off by default)*
 
-Netherite pickaxes, shovels, axes, hoes and hammers drop the smelted form of what they mine. Ores, raw metals, logs and
-crops are left alone, and Silk Touch turns it off.
+Netherite pickaxes, shovels, axes, hoes and hammers drop the smelted form of what they mine. Pickaxes and hammers also
+smelt raw metals from ores, one ingot per raw metal; logs and crops are left alone, and Silk Touch turns it off.
 
 **Geysers**
 

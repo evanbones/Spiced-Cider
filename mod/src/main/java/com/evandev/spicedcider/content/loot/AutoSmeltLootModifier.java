@@ -34,14 +34,21 @@ public class AutoSmeltLootModifier extends LootModifier {
                     .and(TagKey.codec(Registries.ITEM).fieldOf("tools").forGetter(m -> m.tools))
                     .and(TagKey.codec(Registries.ITEM).optionalFieldOf("exempt_items").forGetter(m -> m.exemptItems))
                     .and(TagKey.codec(Registries.BLOCK).optionalFieldOf("exempt_blocks").forGetter(m -> m.exemptBlocks))
+                    .and(TagKey.codec(Registries.BLOCK).optionalFieldOf("only_blocks").forGetter(m -> m.onlyBlocks))
+                    .and(TagKey.codec(Registries.ITEM).optionalFieldOf("only_items").forGetter(m -> m.onlyItems))
                     .apply(instance, AutoSmeltLootModifier::new));
 
     private final TagKey<Item> tools;
     private final Optional<TagKey<Item>> exemptItems;
     private final Optional<TagKey<Block>> exemptBlocks;
+    private final Optional<TagKey<Block>> onlyBlocks;
+    private final Optional<TagKey<Item>> onlyItems;
 
-    public AutoSmeltLootModifier(LootItemCondition[] conditions, TagKey<Item> tools, Optional<TagKey<Item>> exemptItems, Optional<TagKey<Block>> exemptBlocks) {
+    public AutoSmeltLootModifier(LootItemCondition[] conditions, TagKey<Item> tools, Optional<TagKey<Item>> exemptItems, Optional<TagKey<Block>> exemptBlocks,
+                                 Optional<TagKey<Block>> onlyBlocks, Optional<TagKey<Item>> onlyItems) {
         super(conditions);
+        this.onlyBlocks = onlyBlocks;
+        this.onlyItems = onlyItems;
         this.tools = tools;
         this.exemptItems = exemptItems;
         this.exemptBlocks = exemptBlocks;
@@ -53,6 +60,7 @@ public class AutoSmeltLootModifier extends LootModifier {
         ItemStack tool = context.getParamOrNull(LootContextParams.TOOL);
         if (state == null || tool == null || tool.isEmpty() || !tool.is(tools)) return generatedLoot;
         if (exemptBlocks.isPresent() && state.is(exemptBlocks.get())) return generatedLoot;
+        if (onlyBlocks.isPresent() && !state.is(onlyBlocks.get())) return generatedLoot;
         ServerLevel level = context.getLevel();
         if (EnchantmentHelper.getItemEnchantmentLevel(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH), tool) > 0) {
             return generatedLoot;
@@ -87,6 +95,7 @@ public class AutoSmeltLootModifier extends LootModifier {
 
     private ItemStack smelt(ServerLevel level, ItemStack stack) {
         if (stack.isEmpty() || exemptItems.isPresent() && stack.is(exemptItems.get())) return stack;
+        if (onlyItems.isPresent() && !stack.is(onlyItems.get())) return stack;
         SingleRecipeInput input = new SingleRecipeInput(stack.copyWithCount(1));
         return level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, input, level)
                 .map(holder -> holder.value().assemble(input, level.registryAccess()))

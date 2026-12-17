@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:wither",
+    "minecraft:enderman",
+    "minecraft:warden",
+    "minecraft:piglin",
+    "minecraft:piglin_brute",
+    {
+      "id": "piglinproliferation:piglin_alchemist",
+      "required": false
+    },
+    {
+      "id": "tolerable_creepers:creepie",
+      "required": false
+    }
+  ]
+}

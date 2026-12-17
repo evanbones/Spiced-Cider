@@ -11,6 +11,9 @@ import com.evandev.spicedcider.compat.create.rollerdoor.RollerDoorContraptions;
 import com.evandev.spicedcider.compat.spelunkery.SpringWaterAsWater;
 import com.evandev.spicedcider.compat.supplementaries.AmmoPouchRegistration;
 import com.evandev.spicedcider.compat.supplementaries.AmmoPouches;
+import com.evandev.spicedcider.compat.supplementaries.AmmoPouchVisibility;
+import com.evandev.spicedcider.compat.supplementaries.AmmoPouchLayer;
+import com.evandev.spicedcider.networking.AmmoPouchShownPayload;
 import com.evandev.spicedcider.compat.supplementaries.JarFluidHandler;
 import com.evandev.spicedcider.compat.supplementaries.KeyLocks;
 import com.evandev.spicedcider.compat.upgradeaquatic.client.ThrasherStruggleHud;
@@ -248,6 +251,7 @@ public class SpicedCider {
         if (ModList.get().isLoaded("supplementaries")) {
             AmmoPouchRegistration.register(modEventBus);
             AmmoPouches.register();
+            AmmoPouchVisibility.register();
         }
         modEventBus.addListener(DrawerEvents::registerCapabilities);
         NeoForge.EVENT_BUS.addListener(DrawerEvents::onLeftClickBlock);
@@ -646,6 +650,11 @@ public class SpicedCider {
                 GravePositionsPayload.TYPE,
                 GravePositionsPayload.CODEC,
                 (payload, context) -> context.enqueueWork(() -> ClientGraves.receive(payload.positions()))
+        );
+        registrar.playToClient(
+                AmmoPouchShownPayload.TYPE,
+                AmmoPouchShownPayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> AmmoPouchLayer.receive(payload))
         );
         registrar.playToClient(
                 StuckArrowsPayload.TYPE,

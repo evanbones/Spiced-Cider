@@ -1,6 +1,15 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "spicedcider:item/ammo_pouch"
-  }
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "minecraft:item/generated",
+    "textures": {
+      "layer0": "spicedcider:item/ammo_pouch"
+    }
+  },
+  "perspectives": {
+    "head": {
+      "parent": "spicedcider:item/ammo_pouch_worn"
+    }
+  },
+  "gui_light": "front"
 }

@@ -4,7 +4,10 @@ import com.evandev.spicedcider.client.windfx.WindFx;
 import com.evandev.spicedcider.client.windfx.foliage.FoliageProfile;
 import com.evandev.spicedcider.client.windfx.foliage.FoliageShapes;
 import com.evandev.spicedcider.client.windfx.foliage.FoliageVertexData;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -55,7 +58,7 @@ public final class FoliageQuads {
             return new Params(SNOW, 0, 1, false, 1.0F, 1.0F, 0.0F, weight, 1.0F, 0.0F, false, false);
         }
         if (profile.leaves()) {
-            if (data.exposure() <= 0.0F) return null;
+            if (data.exposure() <= 0.0F || ItemBlockRenderTypes.getChunkRenderType(Blocks.OAK_LEAVES.defaultBlockState()) == RenderType.solid()) return null;
             return new Params(LEAF, 0, 1, false, 1.0F, 1.0F, 0.0F, data.exposure() * profile.swayStrength(), 1.0F, 0.0F, false, false);
         }
         FoliageShapes.Segment segment = data.segment();
