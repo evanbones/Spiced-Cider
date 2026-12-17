@@ -1,6 +1,6 @@
 package com.evandev.spicedcider.mixin.strawgolem;
 
-import com.evandev.spicedcider.content.handler.LumberjackGolemEvents;
+import com.evandev.spicedcider.content.handler.LumberjackDwarfEvents;
 import com.evandev.spicedcider.content.handler.StrawGolemEvents;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.core.BlockPos;
@@ -17,12 +17,12 @@ public class CarvedPumpkinBlockMixin {
 
     @ModifyReturnValue(method = "canSpawnGolem", at = @At("RETURN"))
     private boolean spicedcider$canSpawnStrawGolem(boolean original, LevelReader level, BlockPos pos) {
-        return original || StrawGolemEvents.basePattern().find(level, pos) != null || LumberjackGolemEvents.isBody(level, pos.below());
+        return original || StrawGolemEvents.basePattern().find(level, pos) != null || LumberjackDwarfEvents.isBody(level, pos.below());
     }
 
     @Inject(method = "trySpawnGolem", at = @At("HEAD"), cancellable = true)
     private void spicedcider$trySpawnStrawGolem(Level level, BlockPos pos, CallbackInfo ci) {
-        if (StrawGolemEvents.trySpawn(level, pos) || LumberjackGolemEvents.trySpawn(level, pos)) {
+        if (StrawGolemEvents.trySpawn(level, pos) || LumberjackDwarfEvents.trySpawn(level, pos)) {
             ci.cancel();
         }
     }
