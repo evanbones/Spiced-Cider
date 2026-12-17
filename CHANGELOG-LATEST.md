@@ -191,6 +191,7 @@
 - There's only one Hoe now (except for me 🔥) which is unbreakable and forged from Iron.
 - Netherite Pickaxes and Hammers smelt ores.
 - The Hammer Time advancement mentions the Flint Mallet.
+- Retextured Glue Brush.
 
 ### Fixed
 
