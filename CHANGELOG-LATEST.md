@@ -167,6 +167,7 @@
 - Railings are a shape of their matching fence.
 - Metal Braces and Cross Braces are shapes of the Metal Frame and show as 3D blocks in the inventory.
 - Heavy Keys can lock drawers.
+- Tweaked the lead Fluid Tank, pipe, pump, valve, spout and hose textures.
 
 ### Fixed
 
