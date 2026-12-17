@@ -13,6 +13,10 @@
 	customWindowTitle = true
 	#Format string for the OS window title. %v will be replaced with the current Minecraft version.
 	windowTitleFormat = "Minecraft - Spiced Cider %v"
+	#The gamemode switcher and the armor stand equipment tab show Bronze gear instead of Iron. Requires Modest Mining.
+	bronzeMenuIcons = true
+	#Armor Stands no longer explain how to open their configuration screen in their tooltip. Requires Armor Statues.
+	hideArmorStandHint = true
 	#Restore classic style loading/progress screen when loading worlds, saving worlds, or changing dimensions.
 	oldProgressScreen = true
 	#Replace the vanilla Options screen with Spiced Cider's single settings screen (sidebar pages, curated options). Keybinds the screen hides are unbound.

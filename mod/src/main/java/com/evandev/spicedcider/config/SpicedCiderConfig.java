@@ -221,7 +221,6 @@ public class SpicedCiderConfig {
         public static final Set<String> FEATURES_OFF_BY_DEFAULT = Set.of("oreStoneDrops", "wraiths", "wildfires", "autoSmelting", "stuckArrows", "bottleCraftingRemainder", "persistentWildCats", "mobsKeepSpawnedGear", "bookshelvesDropThemselves", "concretePowderItemsHarden");
 
         public final ModConfigSpec.BooleanValue oldWisteriaTrees;
-        public final ModConfigSpec.BooleanValue slimeTimeDisableItemMerging;
         public final ModConfigSpec.BooleanValue easyAnvilsFreeRepairs;
         public final ModConfigSpec.BooleanValue revealThreateningMonsters;
         public final ModConfigSpec.BooleanValue fireRingNoPotions;
@@ -233,6 +232,8 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue incrementalMiningVanillaSpeed;
         public final ModConfigSpec.BooleanValue dustBunnySpawners;
         public final ModConfigSpec.BooleanValue tapRedstone;
+        public final ModConfigSpec.BooleanValue tapsPlaceClosed;
+        public final ModConfigSpec.BooleanValue gliderClutch;
         public final ModConfigSpec.BooleanValue tapFaucetFluids;
         public final ModConfigSpec.BooleanValue pineconesOnTrees;
         public final ModConfigSpec.BooleanValue copperGolemNoChest;
@@ -394,11 +395,6 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.oldWisteriaTrees")
                     .define("oldWisteriaTrees", false);
 
-            slimeTimeDisableItemMerging = builder
-                    .comment(tooltip("slimeTimeDisableItemMerging"))
-                    .translation("option.spicedcider.slimeTimeDisableItemMerging")
-                    .define("slimeTimeDisableItemMerging", false);
-
             easyAnvilsFreeRepairs = builder
                     .comment(tooltip("easyAnvilsFreeRepairs"))
                     .translation("option.spicedcider.easyAnvilsFreeRepairs")
@@ -449,6 +445,16 @@ public class SpicedCiderConfig {
                     .comment(tooltip("tapRedstone"))
                     .translation("option.spicedcider.tapRedstone")
                     .define("tapRedstone", false);
+
+            tapsPlaceClosed = builder
+                    .comment(tooltip("tapsPlaceClosed"))
+                    .translation("option.spicedcider.tapsPlaceClosed")
+                    .define("tapsPlaceClosed", false);
+
+            gliderClutch = builder
+                    .comment(tooltip("gliderClutch"))
+                    .translation("option.spicedcider.gliderClutch")
+                    .define("gliderClutch", false);
 
             tapFaucetFluids = builder
                     .comment(tooltip("tapFaucetFluids"))
@@ -1266,6 +1272,8 @@ public class SpicedCiderConfig {
 
         public final ModConfigSpec.BooleanValue customWindowTitle;
         public final ModConfigSpec.ConfigValue<String> windowTitleFormat;
+        public final ModConfigSpec.BooleanValue bronzeMenuIcons;
+        public final ModConfigSpec.BooleanValue hideArmorStandHint;
         public final ModConfigSpec.BooleanValue oldProgressScreen;
         public final ModConfigSpec.BooleanValue customOptionsScreen;
         public final ModConfigSpec.BooleanValue firstLaunchScreen;
@@ -1531,6 +1539,16 @@ public class SpicedCiderConfig {
                     .comment(tooltip("windowTitleFormat"))
                     .translation("option.spicedcider.windowTitleFormat")
                     .define("windowTitleFormat", "Minecraft - Spiced Cider %v");
+
+            bronzeMenuIcons = builder
+                    .comment(tooltip("bronzeMenuIcons"))
+                    .translation("option.spicedcider.bronzeMenuIcons")
+                    .define("bronzeMenuIcons", false);
+
+            hideArmorStandHint = builder
+                    .comment(tooltip("hideArmorStandHint"))
+                    .translation("option.spicedcider.hideArmorStandHint")
+                    .define("hideArmorStandHint", false);
 
             oldProgressScreen = builder
                     .comment(tooltip("oldProgressScreen"))

@@ -8,6 +8,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.MushroomBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.SimpleBlockFeature;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -25,6 +26,7 @@ public abstract class SimpleBlockFeatureMushroomMixin {
         }
         BlockPos below = pos.below();
         BlockState ground = level.getBlockState(below);
-        return ground.is(BlockTags.MUSHROOM_GROW_BLOCK) || ground.isSolidRender(level, below);
+        return ground.is(BlockTags.MUSHROOM_GROW_BLOCK)
+                || ground.isSolidRender(level, below) && pos.getY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
     }
 }

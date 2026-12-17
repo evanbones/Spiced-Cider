@@ -2,6 +2,7 @@ package com.evandev.spicedcider.registry;
 
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.compat.architectspalette.ArchitectsPaletteCompat;
+import com.evandev.spicedcider.compat.blockbox.FineWoodPalisades;
 import com.evandev.spicedcider.compat.bountifulfares.BountifulFaresCompat;
 import com.evandev.spicedcider.compat.chimes.RedBambooChimes;
 import com.evandev.spicedcider.compat.farmersdelight.FarmersDelightCompat;
@@ -25,8 +26,6 @@ import com.evandev.spicedcider.content.block.SideFruitBlock;
 import com.evandev.spicedcider.content.block.sluice.SluiceGrateBlock;
 import com.evandev.spicedcider.content.drawer.DrawerDistributorBlock;
 import com.evandev.spicedcider.content.drawer.ItemDrawerBlock;
-import vectorwing.blockbox.common.block.PalisadeBlock;
-import vectorwing.blockbox.common.block.SpikedPalisadeBlock;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.world.level.material.Fluid;
@@ -156,12 +155,12 @@ public class ModBlocks {
 
     @Nullable
     public static final DeferredBlock<Block> SPIKED_FINE_WOOD_PALISADE = FINE_WOOD_PALISADES
-            ? BLOCKS.register("spiked_fine_wood_palisade", () -> new SpikedPalisadeBlock(fineWoodPalisade()))
+            ? BLOCKS.register("spiked_fine_wood_palisade", () -> FineWoodPalisades.spiked(fineWoodPalisade()))
             : null;
 
     @Nullable
     public static final DeferredBlock<Block> FINE_WOOD_PALISADE = FINE_WOOD_PALISADES
-            ? BLOCKS.register("fine_wood_palisade", () -> new PalisadeBlock(null, SPIKED_FINE_WOOD_PALISADE, fineWoodPalisade()))
+            ? BLOCKS.register("fine_wood_palisade", () -> FineWoodPalisades.plain(SPIKED_FINE_WOOD_PALISADE, fineWoodPalisade()))
             : null;
 
     @Nullable

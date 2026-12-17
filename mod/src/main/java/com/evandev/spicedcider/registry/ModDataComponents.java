@@ -84,4 +84,9 @@ public class ModDataComponents {
             "lit",
             builder -> builder.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL)
     );
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> COOKIE_SHAPE = DATA_COMPONENTS.registerComponentType(
+            "cookie_shape",
+            builder -> builder.persistent(Codec.intRange(0, 3)).networkSynchronized(ByteBufCodecs.VAR_INT)
+    );
 }

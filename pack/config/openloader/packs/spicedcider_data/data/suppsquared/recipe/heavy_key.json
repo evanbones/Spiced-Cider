@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "key"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " 0 ",
+    " 1 ",
+    " 1 "
+  ],
+  "key": {
+    "0": {
+      "tag": "c:ingots/lead"
+    },
+    "1": {
+      "tag": "c:nuggets/lead"
+    }
+  },
+  "result": {
+    "id": "suppsquared:heavy_key",
+    "count": 1
+  }
+}

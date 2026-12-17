@@ -1,0 +1,229 @@
+{
+  "textures": {
+    "3": "spicedcider:block/catwalk/iron_catwalk_rail",
+    "particle": "spicedcider:block/catwalk/iron_catwalk_rail"
+  },
+  "elements": [
+    {
+      "name": "rail",
+      "from": [
+        0,
+        12,
+        2
+      ],
+      "to": [
+        2,
+        14,
+        14
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          1,
+          30,
+          8
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ],
+          "rotation": 90,
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            14,
+            3,
+            2,
+            4
+          ],
+          "rotation": 90,
+          "texture": "#3"
+        }
+      }
+    },
+    {
+      "name": "rail",
+      "from": [
+        0,
+        0,
+        11
+      ],
+      "to": [
+        2,
+        12,
+        13
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          1,
+          23,
+          12
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            4,
+            3,
+            16
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            5,
+            4,
+            3,
+            16
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            5,
+            4,
+            3,
+            16
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            5,
+            4,
+            3,
+            16
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            5,
+            5
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            5,
+            5
+          ],
+          "rotation": 180,
+          "texture": "#3"
+        }
+      }
+    },
+    {
+      "name": "rail",
+      "from": [
+        0,
+        0,
+        3
+      ],
+      "to": [
+        2,
+        12,
+        5
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          1,
+          23,
+          4
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            4,
+            12,
+            16
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            14,
+            4,
+            12,
+            16
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            14,
+            4,
+            12,
+            16
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            14,
+            4,
+            12,
+            16
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            5,
+            5
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            5,
+            5
+          ],
+          "rotation": 180,
+          "texture": "#3"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

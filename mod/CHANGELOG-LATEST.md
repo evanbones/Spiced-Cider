@@ -72,6 +72,13 @@
 - Framed Fluid Pipes with Supplementaries: use a Timber or Metal Frame, Brace or Cross Brace on a Create Fluid Pipe to
   frame it, then fill the frame with a block to hide the pipe.
 - Fine Wood Palisade and Spiked Fine Wood Palisade with Supplementaries and BlockBox.
+- Colored adobe bricks, stairs, slabs and walls with Modest Masonry.
+- Vertical Fine Wood Slab with Supplementaries and Clutter No More.
+- Optional `tapsPlaceClosed`: No Man's Land taps are placed closed.
+- Optional `gliderClutch`: with Modest Meals, Jump or switching back to the glider reopens a Reliable Glider once after running out of stamina.
+- Optional `hideArmorStandHint` client setting: hides Armor Statues' usage hint on Armor Stands.
+- Optional `bronzeMenuIcons` client setting: Bronze gear icons in the gamemode switcher and armor stand menu.
+- Snowy Spirit Gingerbread Cookies properly store their shape.
 
 ### Changed
 
@@ -102,6 +109,7 @@
 - Glider wind only pushes along a tailwind and never slows the glider.
 - Beam placement ignores non-occluding blocks such as glass, panes, leaves and ladders.
 - `skeletonHorsesBurn` no longer wears down horse armor.
+- Supplementaries Safes no longer list their contents as tooltip text.
 
 ### Fixed
 
@@ -166,6 +174,12 @@
 - Basin casting letting taps drain a cast in progress.
 - Sprint flickering on and off while eating quick foods with Vanilla Backport.
 - Iron Golems snapping upright when they stop walking instead of settling.
+- Unbreakable tools losing durability as crafting remainders.
+- Catwalk railing corners z-fighting.
+- Quark's reacharound indicator showing over the Clutter No More shape wheel.
+- Armor Statues tabs overlapping EMI panels.
+- Worldgen mushrooms placing in the open with Embers & Icicles.
+- Gingerbread Cookies changing shape when moved.
 
 ### Removed
 
@@ -175,3 +189,4 @@
 - Rich Gravel and its `richGravel` option.
 - The Soulbound enchantment.
 - Boatload's recipe viewer fix, now fixed in Boatload.
+- `slimeTimeDisableItemMerging` option.

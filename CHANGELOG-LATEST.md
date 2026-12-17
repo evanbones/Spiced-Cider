@@ -43,7 +43,7 @@
 - Twisted Boat with Furnace and Large Twisted Boat.
 - Controller Support can be switched off in Settings > Controls.
 - A GUI to control armor stands.
-- Frogs can be tamed with Slime Balls.
+- Frogs can be tamed with Grubs.
 - Sun and White Eyes paintings.
 - Partly-mined blocks keeps their progress for a bit.
 - Tables can be made on the Sawmill.
@@ -69,6 +69,10 @@
 - Fluid Pipes can be framed with a Timber or Metal Frame, Brace or Cross Brace, and the frame filled with a block to
   hide the pipe.
 - Fine Wood Palisades and Spiked Fine Wood Palisades.
+- Colored Adobe Bricks with stairs, slabs and walls.
+- Vertical Fine Wood Slab.
+- Nozzles.
+- Glider clutch: after running out of stamina mid-glide, press Jump or switch back to the glider to reopen it once.
 
 ### Changed
 
@@ -168,6 +172,18 @@
 - Metal Braces and Cross Braces are shapes of the Metal Frame and show as 3D blocks in the inventory.
 - Heavy Keys can lock drawers.
 - Tweaked the lead Fluid Tank, pipe, pump, valve, spout and hose textures.
+- Changed hat stand item texture.
+- Crossbows are made and repaired with Bronze instead of Steel.
+- Changed Heavy Key recipe.
+- Rocky Dirt is made with Pebbles instead of Cobblestone.
+- Grinding in a Mortar no longer costs stamina.
+- Items can no longer be trashed by clicking them onto a Lava Bucket.
+- Taps are closed by default when placed.
+- Retextured the Red Mushroom Block to match Red Mushrooms.
+- Retextured the bundle preview tooltip.
+- The gamemode switcher and armor stand menu show Bronze gear instead of Iron.
+- Clicking Slime Balls together in the inventory merges them.
+- Updated the Cave-In Averted description and the spider jockey photo advancement icon.
 
 ### Fixed
 
@@ -258,6 +274,14 @@
 - Taps draining a Basin while it casts.
 - Shutters having no description.
 - Iron Golems snapping upright when they stop walking instead of settling.
+- Unbreaking tools wearing down in crafting recipes, like posts.
+- Spicy Curry having three recipes.
+- Railing corners flickering.
+- Gingerbread Cookies changing shape when moved or crafted.
+- The reacharound placement indicator showing over the shape wheel.
+- Mushrooms generating in deserts.
+- Dirt Bricks hammer into Dirt on the Workstone.
+- Curries and Dirt Stew are now grouped with soups and stews.
 
 ### Removed
 

@@ -165,14 +165,6 @@
   {
     "action": "replace_input",
     "filter": {
-      "id": "suppsquared:heavy_key"
-    },
-    "target": "minecraft:netherite_scrap",
-    "replacement": "#c:ingots/lead"
-  },
-  {
-    "action": "replace_input",
-    "filter": {
       "id": "nomansland:wood/pine/cutting/pine_trapdoor"
     },
     "target": "nomansland:pine_hanging_sign",

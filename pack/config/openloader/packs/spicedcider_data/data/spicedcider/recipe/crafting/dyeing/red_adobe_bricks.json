@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "dyed_adobe_bricks",
+  "key": {
+    "#": {
+      "item": "minecraft:red_dye"
+    },
+    "X": {
+      "item": "modestmasonry:adobe_bricks"
+    }
+  },
+  "pattern": [
+    "XXX",
+    "X#X",
+    "XXX"
+  ],
+  "result": {
+    "count": 8,
+    "id": "spicedcider:red_adobe_bricks"
+  }
+}

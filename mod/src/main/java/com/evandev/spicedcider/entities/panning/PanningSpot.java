@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.entities.panning;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.client.panning.PanningSpotVisibility;
 import com.evandev.spicedcider.content.item.PanItem;
 import com.evandev.spicedcider.registry.ModCriteria;
 import com.evandev.spicedcider.registry.ModParticleTypes;
@@ -72,6 +73,7 @@ public class PanningSpot extends Entity {
             }
             return;
         }
+        if (!PanningSpotVisibility.visible()) return;
         float fade = Math.max(0.1F, Math.min(1.0F, (float) (LIFETIME - this.age()) / FADE_TICKS));
         if (this.random.nextFloat() < SPARKLE_CHANCE * fade) {
             level.addParticle(ModParticleTypes.PANNING_SPARKLE.get(), this.getX() + (this.random.nextDouble() - 0.5) * 0.9, this.getY() + 0.02,
@@ -102,7 +104,7 @@ public class PanningSpot extends Entity {
 
     @Override
     public boolean isPickable() {
-        return true;
+        return !this.level().isClientSide() || PanningSpotVisibility.visible();
     }
 
     @Override

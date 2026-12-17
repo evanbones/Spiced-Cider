@@ -289,6 +289,7 @@ public class SpicedCiderConfigScreen {
         group(groups, List.of("nomansland"),
                 toggle("carvingWheel", client.carvingWheel),
                 toggle("tapRedstone", common.tapRedstone),
+                toggle("tapsPlaceClosed", common.tapsPlaceClosed),
                 toggle("witchStewBasin", common.witchStewBasin),
                 toggle("noBorderStripBiomes", startup.noBorderStripBiomes));
         group(groups, List.of("piglinproliferation"),
@@ -309,8 +310,6 @@ public class SpicedCiderConfigScreen {
                 toggle("matchChainLightColors", client.matchChainLightColors));
         group(groups, List.of("remi"),
                 toggle("remiRightSideTabs", client.remiRightSideTabs));
-        group(groups, List.of("slime_time"),
-                toggle("slimeTimeDisableItemMerging", common.slimeTimeDisableItemMerging));
         group(groups, List.of("tide"),
                 toggle("tideSpawnEggs", startup.tideSpawnEggs));
         group(groups, List.of("vanillabackport"),
@@ -344,7 +343,8 @@ public class SpicedCiderConfigScreen {
         group(groups, List.of("immersiveoverlays", "map_atlases"),
                 toggle("minimapMovesOverlays", client.minimapMovesOverlays));
         group(groups, List.of("modestmining"),
-                intSlider("forgeMinimumCookTime", common.forgeMinimumCookTime, 0, 600, 20));
+                intSlider("forgeMinimumCookTime", common.forgeMinimumCookTime, 0, 600, 20),
+                toggle("bronzeMenuIcons", client.bronzeMenuIcons));
         group(groups, List.of("modest_meals", "farmersdelight"),
                 intSlider("nourishmentDurationPercent", common.nourishmentDurationPercent, 5, 100, 5));
         group(groups, List.of("quark", "create"),
@@ -353,8 +353,12 @@ public class SpicedCiderConfigScreen {
                 toggle("blockBoxSeatMobs", common.blockBoxSeatMobs));
         group(groups, List.of("voicechat"),
                 toggle("voiceChatHideSingleplayerHud", client.voiceChatHideSingleplayerHud));
+        group(groups, List.of("armorstatues"),
+                toggle("hideArmorStandHint", client.hideArmorStandHint));
         group(groups, List.of("reliable_gliders"),
                 toggle("windGliders", common.windGliders));
+        group(groups, List.of("reliable_gliders", "modest_meals"),
+                toggle("gliderClutch", common.gliderClutch));
         group(groups, List.of("spelunkery", "emi"),
                 toggle("roughGemsOnGrindstone", client.roughGemsOnGrindstone));
         group(groups, List.of("snowyspirit"),

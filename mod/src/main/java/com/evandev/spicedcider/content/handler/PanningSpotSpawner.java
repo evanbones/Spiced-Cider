@@ -2,9 +2,11 @@ package com.evandev.spicedcider.content.handler;
 
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
+import com.evandev.spicedcider.content.item.PanItem;
 import com.evandev.spicedcider.entities.panning.PanningSpot;
 import com.evandev.spicedcider.registry.ModEntityTypes;
 import com.evandev.spicedcider.registry.ModTags;
+import com.evandev.spicedcider.util.CarriedItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -38,7 +40,7 @@ public class PanningSpotSpawner {
         RandomSource random = level.random;
         Set<Long> visited = new HashSet<>();
         for (ServerPlayer player : level.players()) {
-            if (player.isSpectator()) continue;
+            if (player.isSpectator() || !CarriedItems.has(player, stack -> stack.getItem() instanceof PanItem)) continue;
             AABB area = player.getBoundingBox().inflate(NEARBY_RADIUS, level.getHeight(), NEARBY_RADIUS);
             if (level.getEntitiesOfClass(PanningSpot.class, area).size() >= MAX_NEARBY) continue;
             ChunkPos center = player.chunkPosition();

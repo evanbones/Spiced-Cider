@@ -5514,6 +5514,1190 @@
   "tool": "pickaxe"
  },
  {
+  "id": "spicedcider:white_adobe_bricks",
+  "kind": "CUBE",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:white_bricks",
+  "parent": null,
+  "side": "spicedcider:block/white_adobe_bricks",
+  "top": "spicedcider:block/white_adobe_bricks",
+  "bottom": "spicedcider:block/white_adobe_bricks",
+  "craft": "TILES",
+  "craftFrom": "modestmasonry:white_bricks",
+  "cut": [],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:white_adobe_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:white_bricks",
+  "parent": "spicedcider:white_adobe_bricks",
+  "side": "spicedcider:block/white_adobe_bricks",
+  "top": "spicedcider:block/white_adobe_bricks",
+  "bottom": "spicedcider:block/white_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:white_adobe_bricks",
+  "cut": [
+   "spicedcider:white_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:white_adobe_brick_slab",
+  "kind": "SLAB",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:white_bricks",
+  "parent": "spicedcider:white_adobe_bricks",
+  "side": "spicedcider:block/white_adobe_bricks",
+  "top": "spicedcider:block/white_adobe_bricks",
+  "bottom": "spicedcider:block/white_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:white_adobe_bricks",
+  "cut": [
+   "spicedcider:white_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:white_adobe_brick_wall",
+  "kind": "WALL",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:white_bricks",
+  "parent": "spicedcider:white_adobe_bricks",
+  "side": "spicedcider:block/white_adobe_bricks",
+  "top": "spicedcider:block/white_adobe_bricks",
+  "bottom": "spicedcider:block/white_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:white_adobe_bricks",
+  "cut": [
+   "spicedcider:white_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_gray_adobe_bricks",
+  "kind": "CUBE",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:light_gray_bricks",
+  "parent": null,
+  "side": "spicedcider:block/light_gray_adobe_bricks",
+  "top": "spicedcider:block/light_gray_adobe_bricks",
+  "bottom": "spicedcider:block/light_gray_adobe_bricks",
+  "craft": "TILES",
+  "craftFrom": "modestmasonry:light_gray_bricks",
+  "cut": [],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_gray_adobe_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:light_gray_bricks",
+  "parent": "spicedcider:light_gray_adobe_bricks",
+  "side": "spicedcider:block/light_gray_adobe_bricks",
+  "top": "spicedcider:block/light_gray_adobe_bricks",
+  "bottom": "spicedcider:block/light_gray_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_gray_adobe_bricks",
+  "cut": [
+   "spicedcider:light_gray_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_gray_adobe_brick_slab",
+  "kind": "SLAB",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:light_gray_bricks",
+  "parent": "spicedcider:light_gray_adobe_bricks",
+  "side": "spicedcider:block/light_gray_adobe_bricks",
+  "top": "spicedcider:block/light_gray_adobe_bricks",
+  "bottom": "spicedcider:block/light_gray_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_gray_adobe_bricks",
+  "cut": [
+   "spicedcider:light_gray_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_gray_adobe_brick_wall",
+  "kind": "WALL",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:light_gray_bricks",
+  "parent": "spicedcider:light_gray_adobe_bricks",
+  "side": "spicedcider:block/light_gray_adobe_bricks",
+  "top": "spicedcider:block/light_gray_adobe_bricks",
+  "bottom": "spicedcider:block/light_gray_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_gray_adobe_bricks",
+  "cut": [
+   "spicedcider:light_gray_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:gray_adobe_bricks",
+  "kind": "CUBE",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:gray_bricks",
+  "parent": null,
+  "side": "spicedcider:block/gray_adobe_bricks",
+  "top": "spicedcider:block/gray_adobe_bricks",
+  "bottom": "spicedcider:block/gray_adobe_bricks",
+  "craft": "TILES",
+  "craftFrom": "modestmasonry:gray_bricks",
+  "cut": [],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:gray_adobe_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:gray_bricks",
+  "parent": "spicedcider:gray_adobe_bricks",
+  "side": "spicedcider:block/gray_adobe_bricks",
+  "top": "spicedcider:block/gray_adobe_bricks",
+  "bottom": "spicedcider:block/gray_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:gray_adobe_bricks",
+  "cut": [
+   "spicedcider:gray_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:gray_adobe_brick_slab",
+  "kind": "SLAB",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:gray_bricks",
+  "parent": "spicedcider:gray_adobe_bricks",
+  "side": "spicedcider:block/gray_adobe_bricks",
+  "top": "spicedcider:block/gray_adobe_bricks",
+  "bottom": "spicedcider:block/gray_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:gray_adobe_bricks",
+  "cut": [
+   "spicedcider:gray_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:gray_adobe_brick_wall",
+  "kind": "WALL",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:gray_bricks",
+  "parent": "spicedcider:gray_adobe_bricks",
+  "side": "spicedcider:block/gray_adobe_bricks",
+  "top": "spicedcider:block/gray_adobe_bricks",
+  "bottom": "spicedcider:block/gray_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:gray_adobe_bricks",
+  "cut": [
+   "spicedcider:gray_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:black_adobe_bricks",
+  "kind": "CUBE",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:black_bricks",
+  "parent": null,
+  "side": "spicedcider:block/black_adobe_bricks",
+  "top": "spicedcider:block/black_adobe_bricks",
+  "bottom": "spicedcider:block/black_adobe_bricks",
+  "craft": "TILES",
+  "craftFrom": "modestmasonry:black_bricks",
+  "cut": [],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:black_adobe_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:black_bricks",
+  "parent": "spicedcider:black_adobe_bricks",
+  "side": "spicedcider:block/black_adobe_bricks",
+  "top": "spicedcider:block/black_adobe_bricks",
+  "bottom": "spicedcider:block/black_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:black_adobe_bricks",
+  "cut": [
+   "spicedcider:black_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:black_adobe_brick_slab",
+  "kind": "SLAB",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:black_bricks",
+  "parent": "spicedcider:black_adobe_bricks",
+  "side": "spicedcider:block/black_adobe_bricks",
+  "top": "spicedcider:block/black_adobe_bricks",
+  "bottom": "spicedcider:block/black_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:black_adobe_bricks",
+  "cut": [
+   "spicedcider:black_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:black_adobe_brick_wall",
+  "kind": "WALL",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:black_bricks",
+  "parent": "spicedcider:black_adobe_bricks",
+  "side": "spicedcider:block/black_adobe_bricks",
+  "top": "spicedcider:block/black_adobe_bricks",
+  "bottom": "spicedcider:block/black_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:black_adobe_bricks",
+  "cut": [
+   "spicedcider:black_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:brown_adobe_bricks",
+  "kind": "CUBE",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:brown_bricks",
+  "parent": null,
+  "side": "spicedcider:block/brown_adobe_bricks",
+  "top": "spicedcider:block/brown_adobe_bricks",
+  "bottom": "spicedcider:block/brown_adobe_bricks",
+  "craft": "TILES",
+  "craftFrom": "modestmasonry:brown_bricks",
+  "cut": [],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:brown_adobe_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:brown_bricks",
+  "parent": "spicedcider:brown_adobe_bricks",
+  "side": "spicedcider:block/brown_adobe_bricks",
+  "top": "spicedcider:block/brown_adobe_bricks",
+  "bottom": "spicedcider:block/brown_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:brown_adobe_bricks",
+  "cut": [
+   "spicedcider:brown_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:brown_adobe_brick_slab",
+  "kind": "SLAB",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:brown_bricks",
+  "parent": "spicedcider:brown_adobe_bricks",
+  "side": "spicedcider:block/brown_adobe_bricks",
+  "top": "spicedcider:block/brown_adobe_bricks",
+  "bottom": "spicedcider:block/brown_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:brown_adobe_bricks",
+  "cut": [
+   "spicedcider:brown_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:brown_adobe_brick_wall",
+  "kind": "WALL",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:brown_bricks",
+  "parent": "spicedcider:brown_adobe_bricks",
+  "side": "spicedcider:block/brown_adobe_bricks",
+  "top": "spicedcider:block/brown_adobe_bricks",
+  "bottom": "spicedcider:block/brown_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:brown_adobe_bricks",
+  "cut": [
+   "spicedcider:brown_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:red_adobe_bricks",
+  "kind": "CUBE",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:red_bricks",
+  "parent": null,
+  "side": "spicedcider:block/red_adobe_bricks",
+  "top": "spicedcider:block/red_adobe_bricks",
+  "bottom": "spicedcider:block/red_adobe_bricks",
+  "craft": "TILES",
+  "craftFrom": "modestmasonry:red_bricks",
+  "cut": [],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:red_adobe_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:red_bricks",
+  "parent": "spicedcider:red_adobe_bricks",
+  "side": "spicedcider:block/red_adobe_bricks",
+  "top": "spicedcider:block/red_adobe_bricks",
+  "bottom": "spicedcider:block/red_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:red_adobe_bricks",
+  "cut": [
+   "spicedcider:red_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:red_adobe_brick_slab",
+  "kind": "SLAB",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:red_bricks",
+  "parent": "spicedcider:red_adobe_bricks",
+  "side": "spicedcider:block/red_adobe_bricks",
+  "top": "spicedcider:block/red_adobe_bricks",
+  "bottom": "spicedcider:block/red_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:red_adobe_bricks",
+  "cut": [
+   "spicedcider:red_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:red_adobe_brick_wall",
+  "kind": "WALL",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:red_bricks",
+  "parent": "spicedcider:red_adobe_bricks",
+  "side": "spicedcider:block/red_adobe_bricks",
+  "top": "spicedcider:block/red_adobe_bricks",
+  "bottom": "spicedcider:block/red_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:red_adobe_bricks",
+  "cut": [
+   "spicedcider:red_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:orange_adobe_bricks",
+  "kind": "CUBE",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:orange_bricks",
+  "parent": null,
+  "side": "spicedcider:block/orange_adobe_bricks",
+  "top": "spicedcider:block/orange_adobe_bricks",
+  "bottom": "spicedcider:block/orange_adobe_bricks",
+  "craft": "TILES",
+  "craftFrom": "modestmasonry:orange_bricks",
+  "cut": [],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:orange_adobe_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:orange_bricks",
+  "parent": "spicedcider:orange_adobe_bricks",
+  "side": "spicedcider:block/orange_adobe_bricks",
+  "top": "spicedcider:block/orange_adobe_bricks",
+  "bottom": "spicedcider:block/orange_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:orange_adobe_bricks",
+  "cut": [
+   "spicedcider:orange_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:orange_adobe_brick_slab",
+  "kind": "SLAB",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:orange_bricks",
+  "parent": "spicedcider:orange_adobe_bricks",
+  "side": "spicedcider:block/orange_adobe_bricks",
+  "top": "spicedcider:block/orange_adobe_bricks",
+  "bottom": "spicedcider:block/orange_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:orange_adobe_bricks",
+  "cut": [
+   "spicedcider:orange_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:orange_adobe_brick_wall",
+  "kind": "WALL",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:orange_bricks",
+  "parent": "spicedcider:orange_adobe_bricks",
+  "side": "spicedcider:block/orange_adobe_bricks",
+  "top": "spicedcider:block/orange_adobe_bricks",
+  "bottom": "spicedcider:block/orange_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:orange_adobe_bricks",
+  "cut": [
+   "spicedcider:orange_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:yellow_adobe_bricks",
+  "kind": "CUBE",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:yellow_bricks",
+  "parent": null,
+  "side": "spicedcider:block/yellow_adobe_bricks",
+  "top": "spicedcider:block/yellow_adobe_bricks",
+  "bottom": "spicedcider:block/yellow_adobe_bricks",
+  "craft": "TILES",
+  "craftFrom": "modestmasonry:yellow_bricks",
+  "cut": [],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:yellow_adobe_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:yellow_bricks",
+  "parent": "spicedcider:yellow_adobe_bricks",
+  "side": "spicedcider:block/yellow_adobe_bricks",
+  "top": "spicedcider:block/yellow_adobe_bricks",
+  "bottom": "spicedcider:block/yellow_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:yellow_adobe_bricks",
+  "cut": [
+   "spicedcider:yellow_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:yellow_adobe_brick_slab",
+  "kind": "SLAB",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:yellow_bricks",
+  "parent": "spicedcider:yellow_adobe_bricks",
+  "side": "spicedcider:block/yellow_adobe_bricks",
+  "top": "spicedcider:block/yellow_adobe_bricks",
+  "bottom": "spicedcider:block/yellow_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:yellow_adobe_bricks",
+  "cut": [
+   "spicedcider:yellow_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:yellow_adobe_brick_wall",
+  "kind": "WALL",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:yellow_bricks",
+  "parent": "spicedcider:yellow_adobe_bricks",
+  "side": "spicedcider:block/yellow_adobe_bricks",
+  "top": "spicedcider:block/yellow_adobe_bricks",
+  "bottom": "spicedcider:block/yellow_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:yellow_adobe_bricks",
+  "cut": [
+   "spicedcider:yellow_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:lime_adobe_bricks",
+  "kind": "CUBE",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:lime_bricks",
+  "parent": null,
+  "side": "spicedcider:block/lime_adobe_bricks",
+  "top": "spicedcider:block/lime_adobe_bricks",
+  "bottom": "spicedcider:block/lime_adobe_bricks",
+  "craft": "TILES",
+  "craftFrom": "modestmasonry:lime_bricks",
+  "cut": [],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:lime_adobe_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:lime_bricks",
+  "parent": "spicedcider:lime_adobe_bricks",
+  "side": "spicedcider:block/lime_adobe_bricks",
+  "top": "spicedcider:block/lime_adobe_bricks",
+  "bottom": "spicedcider:block/lime_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:lime_adobe_bricks",
+  "cut": [
+   "spicedcider:lime_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:lime_adobe_brick_slab",
+  "kind": "SLAB",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:lime_bricks",
+  "parent": "spicedcider:lime_adobe_bricks",
+  "side": "spicedcider:block/lime_adobe_bricks",
+  "top": "spicedcider:block/lime_adobe_bricks",
+  "bottom": "spicedcider:block/lime_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:lime_adobe_bricks",
+  "cut": [
+   "spicedcider:lime_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:lime_adobe_brick_wall",
+  "kind": "WALL",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:lime_bricks",
+  "parent": "spicedcider:lime_adobe_bricks",
+  "side": "spicedcider:block/lime_adobe_bricks",
+  "top": "spicedcider:block/lime_adobe_bricks",
+  "bottom": "spicedcider:block/lime_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:lime_adobe_bricks",
+  "cut": [
+   "spicedcider:lime_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:green_adobe_bricks",
+  "kind": "CUBE",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:green_bricks",
+  "parent": null,
+  "side": "spicedcider:block/green_adobe_bricks",
+  "top": "spicedcider:block/green_adobe_bricks",
+  "bottom": "spicedcider:block/green_adobe_bricks",
+  "craft": "TILES",
+  "craftFrom": "modestmasonry:green_bricks",
+  "cut": [],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:green_adobe_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:green_bricks",
+  "parent": "spicedcider:green_adobe_bricks",
+  "side": "spicedcider:block/green_adobe_bricks",
+  "top": "spicedcider:block/green_adobe_bricks",
+  "bottom": "spicedcider:block/green_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:green_adobe_bricks",
+  "cut": [
+   "spicedcider:green_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:green_adobe_brick_slab",
+  "kind": "SLAB",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:green_bricks",
+  "parent": "spicedcider:green_adobe_bricks",
+  "side": "spicedcider:block/green_adobe_bricks",
+  "top": "spicedcider:block/green_adobe_bricks",
+  "bottom": "spicedcider:block/green_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:green_adobe_bricks",
+  "cut": [
+   "spicedcider:green_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:green_adobe_brick_wall",
+  "kind": "WALL",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:green_bricks",
+  "parent": "spicedcider:green_adobe_bricks",
+  "side": "spicedcider:block/green_adobe_bricks",
+  "top": "spicedcider:block/green_adobe_bricks",
+  "bottom": "spicedcider:block/green_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:green_adobe_bricks",
+  "cut": [
+   "spicedcider:green_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:cyan_adobe_bricks",
+  "kind": "CUBE",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:cyan_bricks",
+  "parent": null,
+  "side": "spicedcider:block/cyan_adobe_bricks",
+  "top": "spicedcider:block/cyan_adobe_bricks",
+  "bottom": "spicedcider:block/cyan_adobe_bricks",
+  "craft": "TILES",
+  "craftFrom": "modestmasonry:cyan_bricks",
+  "cut": [],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:cyan_adobe_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:cyan_bricks",
+  "parent": "spicedcider:cyan_adobe_bricks",
+  "side": "spicedcider:block/cyan_adobe_bricks",
+  "top": "spicedcider:block/cyan_adobe_bricks",
+  "bottom": "spicedcider:block/cyan_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:cyan_adobe_bricks",
+  "cut": [
+   "spicedcider:cyan_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:cyan_adobe_brick_slab",
+  "kind": "SLAB",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:cyan_bricks",
+  "parent": "spicedcider:cyan_adobe_bricks",
+  "side": "spicedcider:block/cyan_adobe_bricks",
+  "top": "spicedcider:block/cyan_adobe_bricks",
+  "bottom": "spicedcider:block/cyan_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:cyan_adobe_bricks",
+  "cut": [
+   "spicedcider:cyan_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:cyan_adobe_brick_wall",
+  "kind": "WALL",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:cyan_bricks",
+  "parent": "spicedcider:cyan_adobe_bricks",
+  "side": "spicedcider:block/cyan_adobe_bricks",
+  "top": "spicedcider:block/cyan_adobe_bricks",
+  "bottom": "spicedcider:block/cyan_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:cyan_adobe_bricks",
+  "cut": [
+   "spicedcider:cyan_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_blue_adobe_bricks",
+  "kind": "CUBE",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:light_blue_bricks",
+  "parent": null,
+  "side": "spicedcider:block/light_blue_adobe_bricks",
+  "top": "spicedcider:block/light_blue_adobe_bricks",
+  "bottom": "spicedcider:block/light_blue_adobe_bricks",
+  "craft": "TILES",
+  "craftFrom": "modestmasonry:light_blue_bricks",
+  "cut": [],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_blue_adobe_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:light_blue_bricks",
+  "parent": "spicedcider:light_blue_adobe_bricks",
+  "side": "spicedcider:block/light_blue_adobe_bricks",
+  "top": "spicedcider:block/light_blue_adobe_bricks",
+  "bottom": "spicedcider:block/light_blue_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_blue_adobe_bricks",
+  "cut": [
+   "spicedcider:light_blue_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_blue_adobe_brick_slab",
+  "kind": "SLAB",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:light_blue_bricks",
+  "parent": "spicedcider:light_blue_adobe_bricks",
+  "side": "spicedcider:block/light_blue_adobe_bricks",
+  "top": "spicedcider:block/light_blue_adobe_bricks",
+  "bottom": "spicedcider:block/light_blue_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_blue_adobe_bricks",
+  "cut": [
+   "spicedcider:light_blue_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_blue_adobe_brick_wall",
+  "kind": "WALL",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:light_blue_bricks",
+  "parent": "spicedcider:light_blue_adobe_bricks",
+  "side": "spicedcider:block/light_blue_adobe_bricks",
+  "top": "spicedcider:block/light_blue_adobe_bricks",
+  "bottom": "spicedcider:block/light_blue_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_blue_adobe_bricks",
+  "cut": [
+   "spicedcider:light_blue_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:blue_adobe_bricks",
+  "kind": "CUBE",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:blue_bricks",
+  "parent": null,
+  "side": "spicedcider:block/blue_adobe_bricks",
+  "top": "spicedcider:block/blue_adobe_bricks",
+  "bottom": "spicedcider:block/blue_adobe_bricks",
+  "craft": "TILES",
+  "craftFrom": "modestmasonry:blue_bricks",
+  "cut": [],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:blue_adobe_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:blue_bricks",
+  "parent": "spicedcider:blue_adobe_bricks",
+  "side": "spicedcider:block/blue_adobe_bricks",
+  "top": "spicedcider:block/blue_adobe_bricks",
+  "bottom": "spicedcider:block/blue_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:blue_adobe_bricks",
+  "cut": [
+   "spicedcider:blue_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:blue_adobe_brick_slab",
+  "kind": "SLAB",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:blue_bricks",
+  "parent": "spicedcider:blue_adobe_bricks",
+  "side": "spicedcider:block/blue_adobe_bricks",
+  "top": "spicedcider:block/blue_adobe_bricks",
+  "bottom": "spicedcider:block/blue_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:blue_adobe_bricks",
+  "cut": [
+   "spicedcider:blue_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:blue_adobe_brick_wall",
+  "kind": "WALL",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:blue_bricks",
+  "parent": "spicedcider:blue_adobe_bricks",
+  "side": "spicedcider:block/blue_adobe_bricks",
+  "top": "spicedcider:block/blue_adobe_bricks",
+  "bottom": "spicedcider:block/blue_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:blue_adobe_bricks",
+  "cut": [
+   "spicedcider:blue_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:purple_adobe_bricks",
+  "kind": "CUBE",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:purple_bricks",
+  "parent": null,
+  "side": "spicedcider:block/purple_adobe_bricks",
+  "top": "spicedcider:block/purple_adobe_bricks",
+  "bottom": "spicedcider:block/purple_adobe_bricks",
+  "craft": "TILES",
+  "craftFrom": "modestmasonry:purple_bricks",
+  "cut": [],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:purple_adobe_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:purple_bricks",
+  "parent": "spicedcider:purple_adobe_bricks",
+  "side": "spicedcider:block/purple_adobe_bricks",
+  "top": "spicedcider:block/purple_adobe_bricks",
+  "bottom": "spicedcider:block/purple_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:purple_adobe_bricks",
+  "cut": [
+   "spicedcider:purple_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:purple_adobe_brick_slab",
+  "kind": "SLAB",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:purple_bricks",
+  "parent": "spicedcider:purple_adobe_bricks",
+  "side": "spicedcider:block/purple_adobe_bricks",
+  "top": "spicedcider:block/purple_adobe_bricks",
+  "bottom": "spicedcider:block/purple_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:purple_adobe_bricks",
+  "cut": [
+   "spicedcider:purple_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:purple_adobe_brick_wall",
+  "kind": "WALL",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:purple_bricks",
+  "parent": "spicedcider:purple_adobe_bricks",
+  "side": "spicedcider:block/purple_adobe_bricks",
+  "top": "spicedcider:block/purple_adobe_bricks",
+  "bottom": "spicedcider:block/purple_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:purple_adobe_bricks",
+  "cut": [
+   "spicedcider:purple_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:magenta_adobe_bricks",
+  "kind": "CUBE",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:magenta_bricks",
+  "parent": null,
+  "side": "spicedcider:block/magenta_adobe_bricks",
+  "top": "spicedcider:block/magenta_adobe_bricks",
+  "bottom": "spicedcider:block/magenta_adobe_bricks",
+  "craft": "TILES",
+  "craftFrom": "modestmasonry:magenta_bricks",
+  "cut": [],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:magenta_adobe_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:magenta_bricks",
+  "parent": "spicedcider:magenta_adobe_bricks",
+  "side": "spicedcider:block/magenta_adobe_bricks",
+  "top": "spicedcider:block/magenta_adobe_bricks",
+  "bottom": "spicedcider:block/magenta_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:magenta_adobe_bricks",
+  "cut": [
+   "spicedcider:magenta_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:magenta_adobe_brick_slab",
+  "kind": "SLAB",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:magenta_bricks",
+  "parent": "spicedcider:magenta_adobe_bricks",
+  "side": "spicedcider:block/magenta_adobe_bricks",
+  "top": "spicedcider:block/magenta_adobe_bricks",
+  "bottom": "spicedcider:block/magenta_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:magenta_adobe_bricks",
+  "cut": [
+   "spicedcider:magenta_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:magenta_adobe_brick_wall",
+  "kind": "WALL",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:magenta_bricks",
+  "parent": "spicedcider:magenta_adobe_bricks",
+  "side": "spicedcider:block/magenta_adobe_bricks",
+  "top": "spicedcider:block/magenta_adobe_bricks",
+  "bottom": "spicedcider:block/magenta_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:magenta_adobe_bricks",
+  "cut": [
+   "spicedcider:magenta_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:pink_adobe_bricks",
+  "kind": "CUBE",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:pink_bricks",
+  "parent": null,
+  "side": "spicedcider:block/pink_adobe_bricks",
+  "top": "spicedcider:block/pink_adobe_bricks",
+  "bottom": "spicedcider:block/pink_adobe_bricks",
+  "craft": "TILES",
+  "craftFrom": "modestmasonry:pink_bricks",
+  "cut": [],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:pink_adobe_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:pink_bricks",
+  "parent": "spicedcider:pink_adobe_bricks",
+  "side": "spicedcider:block/pink_adobe_bricks",
+  "top": "spicedcider:block/pink_adobe_bricks",
+  "bottom": "spicedcider:block/pink_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:pink_adobe_bricks",
+  "cut": [
+   "spicedcider:pink_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:pink_adobe_brick_slab",
+  "kind": "SLAB",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:pink_bricks",
+  "parent": "spicedcider:pink_adobe_bricks",
+  "side": "spicedcider:block/pink_adobe_bricks",
+  "top": "spicedcider:block/pink_adobe_bricks",
+  "bottom": "spicedcider:block/pink_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:pink_adobe_bricks",
+  "cut": [
+   "spicedcider:pink_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:pink_adobe_brick_wall",
+  "kind": "WALL",
+  "mod": "modestmasonry",
+  "properties": "modestmasonry:pink_bricks",
+  "parent": "spicedcider:pink_adobe_bricks",
+  "side": "spicedcider:block/pink_adobe_bricks",
+  "top": "spicedcider:block/pink_adobe_bricks",
+  "bottom": "spicedcider:block/pink_adobe_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:pink_adobe_bricks",
+  "cut": [
+   "spicedcider:pink_adobe_bricks"
+  ],
+  "requires": [
+   "modestmasonry"
+  ],
+  "tool": "pickaxe"
+ },
+ {
   "id": "spicedcider:molten_nether_brick_stairs",
   "kind": "STAIRS",
   "mod": "architects_palette",

@@ -13,6 +13,7 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.Bounds;
 import dev.emi.emi.registry.EmiRecipes;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.fml.ModList;
@@ -24,6 +25,8 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
     private static final Set<String> DUPLICATE_INFO_NAMESPACES = Set.of("mynethersdelight", "exposure");
     private static final ResourceLocation WOODWORKS_SAWING = ResourceLocation.fromNamespaceAndPath("woodworks", "sawing");
     private static final ResourceLocation CREATE_MIXING = ResourceLocation.fromNamespaceAndPath("create", "mixing");
+    private static final String STATUE_MENUS = "fuzs.statuemenus.";
+    private static final int STATUE_TAB_WIDTH = 32;
     private static final ResourceLocation MORTAR = ResourceLocation.fromNamespaceAndPath("manual_labour", "mortar");
 
     @Override
@@ -33,6 +36,9 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
                 if (child instanceof InventoryTabButton tab && tab.active) {
                     consumer.accept(new Bounds(tab.getX(), tab.getY(), tab.getWidth(), tab.getHeight()));
                 }
+            }
+            if (screen instanceof AbstractContainerScreen<?> container && screen.getClass().getName().startsWith(STATUE_MENUS)) {
+                consumer.accept(new Bounds(container.getGuiLeft() - STATUE_TAB_WIDTH, container.getGuiTop(), STATUE_TAB_WIDTH, container.getYSize()));
             }
         });
         if (ModList.get().isLoaded("slime_time")) {

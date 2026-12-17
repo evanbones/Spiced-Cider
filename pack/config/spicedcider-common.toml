@@ -1,6 +1,4 @@
 [compat]
-	#Disables Slime Time's feature where clicking slimeballs together in inventory merges them. Requires Slime Time.
-	slimeTimeDisableItemMerging = true
 	#Use Environmental's old 1.19 wisteria tree leaf generation instead of the current sparse/patchy one. Requires Environmental (obviously).
 	oldWisteriaTrees = true
 	#Anvil repairs and renames cost no experience. Requires Easy Anvils.
@@ -21,6 +19,10 @@
 	dustBunnySpawners = true
 	#A change in redstone power opens or closes a tap. Requires No Man's Land.
 	tapRedstone = true
+	#Taps are closed when placed and must be opened by hand. Requires No Man's Land.
+	tapsPlaceClosed = true
+	#After running out of stamina mid-glide, press Jump or switch back to the glider while falling to reopen it once for a short, steep descent that breaks the fall. Requires Reliable Gliders and Modest Meals.
+	gliderClutch = true
 	#Taps work on everything a faucet does, like jars, beehives and basins. Requires No Man's Land and Supplementaries.
 	tapFaucetFluids = true
 	#Trees with pinecone-growing logs generate with pinecones. Requires Environmental. Only affects newly generated terrain.
@@ -173,7 +175,7 @@
 	deadTrees = true
 	#Lumberjack Dwarves can be built from a log and a carved pumpkin.
 	lumberjackDwarves = true
-	#Glimmering spots appear in shallow water and can be sifted with a Pan, which can be crafted. Takes effect after /reload.
+	#Glimmering spots appear in shallow water near players carrying a Pan, and can be sifted with it. Takes effect after /reload.
 	panning = true
 	#Fish fed with bait breed and lay roe on the surface, which hatches into new fish.
 	fishBreeding = true
