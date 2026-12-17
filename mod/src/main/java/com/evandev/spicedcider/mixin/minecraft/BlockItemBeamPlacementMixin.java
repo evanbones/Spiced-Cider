@@ -14,6 +14,7 @@ public class BlockItemBeamPlacementMixin {
     @ModifyReturnValue(method = "canPlace", at = @At("RETURN"))
     private boolean spicedcider$rejectBeamOverlap(boolean original, BlockPlaceContext context, BlockState state) {
         if (!original) return false;
+        if (!state.canOcclude()) return true;
         return !BeamCollisionIndex.obstructsPlacement(context.getLevel(), context.getClickedPos(), state.getShape(context.getLevel(), context.getClickedPos()));
     }
 }

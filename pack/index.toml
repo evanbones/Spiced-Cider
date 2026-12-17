@@ -446,7 +446,7 @@ hash = "e3aa3a11e5d15c0d489070b1eb8222443da03e4a70f1c0ed057b01f5b5078aba"
 
 [[files]]
 file = "config/drippyloadingscreen/early_loading_startup_profile.properties"
-hash = "4f12edd607c3a49931fd57b6ec400380937e4a46dbfe8bdd592287712710579d"
+hash = "8c6356ea3e7f21937042b100d52b0f9f92abb00c9ff6e932345c4af34b9b1dcd"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -3917,6 +3917,14 @@ file = "config/openloader/packs/spicedcider_data/data/clutternomore/shape_map/lo
 hash = "0e1cf2e6574b39df76f4577e3e7361b169caae9a19802e62193e6de2161a1040"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/clutternomore/shape_map/metal_frames.json"
+hash = "d7e6dabb25d8544453dc699a33c2e8b804dcd4e1b6953fb919c830e6e8a57e9a"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/clutternomore/shape_map/railings.json"
+hash = "ce8d8c06936b4e8a6ad11e25802a1488bab112d3a45d99e89ade8d5f80c0438c"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/clutternomore/shape_map/remove_quark_vertical_slabs.json"
 hash = "cd53f804264a419946baf60e3d25546306dd60aca6ed12d924c612140a28c49b"
 
@@ -4857,6 +4865,10 @@ file = "config/openloader/packs/spicedcider_data/data/easyshulkerboxes/item_cont
 hash = "4fb7cbacc7847ff3e9065063a53e0e543c0e096eed51756ccb8ae42867a4bf1c"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/easyshulkerboxes/item_contents_provider/safe.json"
+hash = "923c191ef4cffea544857d4380b79173b73c924f5752eff962edc64f67780785"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/embers_and_icicles/recipe/chiseled_packed_ice.json"
 hash = "085c9edd8f5d114c52074bbab43ec64eee872066a129889ffabb52192f2227d1"
 
@@ -4886,7 +4898,7 @@ hash = "83ec72368c1ab8444a5a63762f4be280b5aee0678cd4b5b64d7bd95454497547"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/emi_discovery/tags/item/requires_advancement/spicedcider/creative_items.json"
-hash = "a7f46dabaf0df9e107bbdebbaee293e60c3a5490d04c9458a0ad8acac1cfddf6"
+hash = "e88966f14568fb15967d56f12e69305fd16bae347f99278e24bf22e3a316e2fa"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/emi_discovery/tags/item/requires_advancement/spicedcider/nether/enter_nether.json"
@@ -7261,8 +7273,8 @@ file = "config/openloader/packs/spicedcider_data/data/modestmagic/recipe/summoni
 hash = "03dfaeb47c40e46b294f23f59a115bc185986362c639db2ef40f88813e523b0a"
 
 [[files]]
-file = "config/openloader/packs/spicedcider_data/data/modestmagic/recipe/summoning/lumberjack_golem.json"
-hash = "000bf81e6e940eb085e8af6c41057c11107e596fc531e6b860207ee0f090ab7a"
+file = "config/openloader/packs/spicedcider_data/data/modestmagic/recipe/summoning/lumberjack_dwarf.json"
+hash = "1c32bfe965cc0077d7efe05508d4553aa8ce8935fd36fabddaea30c84cb53fff"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/modestmagic/recipe/summoning/pathfinder.json"
@@ -8738,7 +8750,7 @@ hash = "5c5a859781f709ebf364e2db4592ceed1831141bf1648c06d4c1d9f11ce37c96"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/shutterup/tags/item/shutters.json"
-hash = "3290d8eeba79f5fb2ede19dc830968198347d35be990c58268b63e6176679310"
+hash = "7650f04038c3918520201a3b8044029ed6e42b306d1b3e1dce82584e3f7668a4"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/slime_time/recipe/slime_sling.json"
@@ -17225,108 +17237,216 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/
 hash = "0c9fae35807585c38515e3bf83a9adf67c9e354f6c513b069982b986350ced85"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/abundant_atmosphere_ashroot_shutter_from_logs.json"
+hash = "86a9e503907fc075d4128ac6eb4da1d7d9cfd3e965a6b9441dfc8ef6d72b0895"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/abundant_atmosphere_ashroot_shutter_from_planks.json"
 hash = "9496e999f73183965d317e58035faeb690bae697d61e6a7ba87e2dd3fcfa7081"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/abundant_atmosphere_gourdrot_shutter_from_logs.json"
+hash = "523679f6396db37f278b82b2c45c1a3679835545451d432e21dc791a72eda6d6"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/abundant_atmosphere_gourdrot_shutter_from_planks.json"
 hash = "98387bedef01b78ada4ed8a455ea2ba919def6333d6a2fde5311d3ba00cf6dd0"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/abundant_atmosphere_red_bamboo_shutter_from_logs.json"
+hash = "39eb39a2928681d0c545e2fb9b822fc839c1364da0affcf42ca9734faae52c07"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/abundant_atmosphere_red_bamboo_shutter_from_planks.json"
 hash = "82598b85c7426d9994845a5453d25cf75f9a9c495b4bef9ed0ab866066c80cc3"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/architects_palette_twisted_shutter_from_logs.json"
+hash = "e7991a25772fb6eac0cf8a25f87177e1dba07bdaa34575e62bdccd584487fe52"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/architects_palette_twisted_shutter_from_planks.json"
 hash = "1f76d4caae576002fe2f4411c4ebd8bda0d16684f27514fd601e7553c5fd711b"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/bountifulfares_hoary_shutter_from_logs.json"
+hash = "cc5e4d25345cc7d11dfd464ec3376da19cf6391b733b578f4ee420bad97cc61c"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/bountifulfares_hoary_shutter_from_planks.json"
 hash = "2c10f478e3745024aad2d8a6c411ab35ab000736c1f82217b90a344699362c06"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/caverns_and_chasms_azalea_shutter_from_logs.json"
+hash = "ff36a45cac14fe7981c054b29037265660114107805342b2aa457e3413eb46af"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/caverns_and_chasms_azalea_shutter_from_planks.json"
 hash = "17cf90e3e0bdeb7df2292b36b6ebe6421c0efa9dff4ab3bbf6699e2a4dc0da9e"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/culturaldelights_beanstalk_shutter_from_logs.json"
+hash = "e951159c2e760389ca6801fcc7de52f6bc8f0908af0ca366c34cc537ee0e45c4"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/culturaldelights_beanstalk_shutter_from_planks.json"
 hash = "9db541d2fdfdb9133a43f60e81688d1d51eead567d9194aad4622feca1b42671"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/environmental_wisteria_shutter_from_logs.json"
+hash = "8db93a2b7424f598e028b5c42c497f24d7012e15f651a77d57add0457823544b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/environmental_wisteria_shutter_from_planks.json"
 hash = "ddbb7a1717af7029731d126084866fdce3dfb0679e0a2d31b17c509117edde86"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/infernalexp_luminous_shutter_from_logs.json"
+hash = "eb093e532ff33b631295a62f0d93179c45e38468fc5ba469cdef20bdcfdaecb4"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/infernalexp_luminous_shutter_from_planks.json"
 hash = "9886ada442358c9167bbb624552d12077112457e706cbaa1ef301f161dbf5672"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_acacia_shutter_from_logs.json"
+hash = "a8a7001a5d78f6aa70fe9339da8ead70eac50cd669d069944c3aa52eba48e8e0"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_acacia_shutter_from_planks.json"
 hash = "17268addf7c1ead9679d0064a2feb0779700cfa9831f81d07a10a8743e8f4015"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_bamboo_shutter_from_logs.json"
+hash = "ec8e87dfcb7ea1635edb24ac07604ea022c8a701ff092e63939f6405da3d6ff4"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_bamboo_shutter_from_planks.json"
 hash = "29b27c6a9897e35b9e9a6c57a7b1fe163a4afbb4ebb5bf90da79149b0d3555e5"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_birch_shutter_from_logs.json"
+hash = "eef2ea571318fac795a7eb762ce2a0391c64c19ee18737acfefc8ebf6737247b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_birch_shutter_from_planks.json"
 hash = "9051e63b0152d8223599cd73fb3cf768730be684a9a2b90182730c3fa160180e"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_cherry_shutter_from_logs.json"
+hash = "18aa0c22dc5cf8ec7e051d36f25e89c4b551f7f24d5fae1b71f81207f9671574"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_cherry_shutter_from_planks.json"
 hash = "3f5ef0b57b241c32eb121dece6066ac2dd59b3092d2131e8389099ccf361ca71"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_crimson_shutter_from_logs.json"
+hash = "0f0aed99db878bdd19913ae664ba79fcf9b16af5667e3c3c7dd150ef245e69ce"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_crimson_shutter_from_planks.json"
 hash = "c0afc5bdd2a8372aca0725903552463e3fbad2f2f8f46d6303a93d5d888502e5"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_dark_oak_shutter_from_logs.json"
+hash = "5d862c07cc4f5e62169a2491c45aced9df350890ea3c5e52d36915413564fbe3"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_dark_oak_shutter_from_planks.json"
 hash = "fe465caeea94b2ea2ad8b5eb9a799c7e42bf3733e7d3e2d3089945a4bf8b8bc0"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_jungle_shutter_from_logs.json"
+hash = "c45d3981100a6f9fccd58733df81aaf7a82136ab2bc28e577eca34c06ba06a6b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_jungle_shutter_from_planks.json"
 hash = "a2dd43835f386e1a7b6d59d5239a7960734a8bafde79b097f751a95286cdf782"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_mangrove_shutter_from_logs.json"
+hash = "b370e2c52b68f0b4169128793c7b1aae8c88d213206132dbdd806a811716304e"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_mangrove_shutter_from_planks.json"
 hash = "ec83d3e55ae558a111676074f9e327633ba14123a0cf6e2716582e0d3ddf7525"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_oak_shutter_from_logs.json"
+hash = "37ced4d5780d0458e09c68f7b404b9e9d9d6589f448b5e675fc77dd36ce398ec"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_oak_shutter_from_planks.json"
 hash = "dbf12b7db8de91a9bf6eea7fb497750a8f800799da90e1116b8622b7e97b2b1e"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_pale_oak_shutter_from_logs.json"
+hash = "1f85690319c416ec6505b61c3d3a9d94111386c988e2ab4ce812e087948c579e"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_pale_oak_shutter_from_planks.json"
 hash = "99e63031dae4d390a3ee1acc9caf5cee24957781a8f41c9dbf2273ae4e683f44"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_spruce_shutter_from_logs.json"
+hash = "73d257e1f110c7686d411173f02ec10d01f864a47810f532de04d5efd932fd85"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_spruce_shutter_from_planks.json"
 hash = "723a7058459b563bb5086c1a032c4b12b352d26f007ad03364c03cff9d8bf907"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_warped_shutter_from_logs.json"
+hash = "9c4aeb9d55ea23adb16aecbb5259fb9aee5b1c28c8aa7573c9dd61e315d0348e"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/minecraft_warped_shutter_from_planks.json"
 hash = "55a1692aae5c192da8885a188e6a8cffb4af3fae016bfe74b1973e6fa275c439"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/mynethersdelight_powdery_shutter_from_logs.json"
+hash = "396958d312b24495f2566fa40e7e280ce016d9f9d8cd8bbaf539451b253631da"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/mynethersdelight_powdery_shutter_from_planks.json"
 hash = "123b973b638d474f1dd3a23f7dc3edbcb19c839e5d760db39c418c855a139ba7"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/nomansland_maple_shutter_from_logs.json"
+hash = "3f2ef8810453fa3d89087d4efbb1ddc7b9ca8a52b7025d4fdbc2477ef9735adf"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/nomansland_maple_shutter_from_planks.json"
 hash = "a5320807f68e48b06aab1ab068cae13ad93a9b50ebfb3ed0aa353c208a31533d"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/nomansland_pine_shutter_from_logs.json"
+hash = "bd31cabf5de0abd9224cdcdf75b0fd9357bca39b056eecfeecbb9d0f2d98e502"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/nomansland_pine_shutter_from_planks.json"
 hash = "0d49c45b37c8ffa5e767123624ea176f69501a9a391f00a1a69d02a1cc959a20"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/nomansland_walnut_shutter_from_logs.json"
+hash = "b8bb705adc1ab72c43bef9070a6799090f68d5bef4180625c003dff02e397353"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/nomansland_walnut_shutter_from_planks.json"
 hash = "a82a6e13d332ad2577f7a7c2b363502804b2fe3ce57d7e527efe1bd0300132e5"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/nomansland_willow_shutter_from_logs.json"
+hash = "1bc7c7070955ba4d1373c92cd1bcd4bef60283f34c9f65f4a9777434c35c6d4a"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/nomansland_willow_shutter_from_planks.json"
 hash = "8e4b0daa95630499ed38a3e3d91871f3a109bb0bcacc53ccee0c244d1c2fa1bf"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/upgrade_aquatic_driftwood_shutter_from_logs.json"
+hash = "99742d1cf7a552084b2befe01ecfda526dca4bbae730c50cba0ee3a1f1b3414e"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sawing/shutters/upgrade_aquatic_driftwood_shutter_from_planks.json"
@@ -18101,8 +18221,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stone_g
 hash = "a60295d0ff686663a3c4167ae7dc92e576a560d16fca23d3b33395123612bdc0"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/adobe_bricks_from_bricks.json"
+hash = "2632a1419294d49a947804ba923eaf857b9e4e323ef8dbd094ee1d3bdb80b650"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/andesite_tiles_from_andesite_bricks.json"
 hash = "9c2fa7fdc187aefceaa09d04258129251989cbd1e7d2fbe9c5643f38081f9fb2"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/ash_adobe_bricks_from_ash_bricks.json"
+hash = "5ce8cea6d8764fcb8a4ab6755f6001398c90296fd2210454d0645153d76197dd"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/ash_bricks_from_ash_adobe_bricks.json"
+hash = "67ef6f9ec0af0769eca663fb5821bdd44d75e9433ea6010b342d6673e9f754ab"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/bars/gold_bars.json"
@@ -18135,6 +18267,10 @@ hash = "1353f4b339aae20874acf96a7b158d484e46468acc597838f9c68df2d4a44378"
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/blackstone_tiles_from_polished_blackstone.json"
 hash = "ddacaa8f27a2dee9d61eebd410e5f068063a646b0a8fb39b5503d543fea3d535"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/bricks_from_adobe_bricks.json"
+hash = "99209e38c9b66c3d98e966482925a5e5ee8c81eab4035e19d2e5f305fff5ff06"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/calcite_pillar_from_polished_calcite.json"
@@ -21866,7 +22002,7 @@ hash = "93da8a4de3152cd1dad56b2945c67accd42aed513b91b717d999d54d63010767"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/supplementaries/recipe/doormat_2.json"
-hash = "67dbd0168d25e8b488687219d3067f87e3af95c04f087610f9795db8b4e38083"
+hash = "ef4a9ae05a54c3c7e8bc620638577da607604dd4a309cc9aa9c817f19230cee1"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/supplementaries/recipe/end_stone_lamp.json"
@@ -23766,7 +23902,7 @@ hash = "b5c93a85a8361715e7b4651808cc7f836582ce18876f1b9c8c37be5a54255e58"
 
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/industry/every_golem.json"
-hash = "4874792bef5a23cea36426dc320db437206f567cc1dafde3a8101659e2079481"
+hash = "70aff9d6892a1d9c0ea0f476a47ec18b40376d3671908bd5f4812c1db991e37a"
 
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/industry/explode_ore.json"
@@ -23935,6 +24071,10 @@ hash = "1181665a8a46cfc9953221b67bc739b97fb796ec2c15ca1588f8be7f1dc4229b"
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/industry/tin_gadget.json"
 hash = "384d576823e70f7d8d9913c6939a5872359aae00b59d1d531fece335e579cf7a"
+
+[[files]]
+file = "config/reliable_advancements_edits/data/spicedcider/advancement/industry/toolbox.json"
+hash = "73ec8d6c2a72b6ef4ea0847bc5d2d9ecca8da849bc53fde19cd89584fc15654f"
 
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/industry/tune_a_fish.json"
@@ -24165,6 +24305,10 @@ file = "config/reliable_advancements_edits/data/spicedcider/advancement/spiced_c
 hash = "92bba68c1679c4cf5f1acc394b61c9146a2fd1af5f9a7957e46dd445a134102d"
 
 [[files]]
+file = "config/reliable_advancements_edits/data/spicedcider/advancement/spiced_cider/bundle.json"
+hash = "2714bf3c7a16a6a7c60dda97db7d284c72716822cd6e5f01a2f667817ee2c138"
+
+[[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/spiced_cider/cast_iron.json"
 hash = "fb3a7b720cdc272ba5fc9b5526b4c4a0846b45a2ec76341e5acfa8b5fa9f33ec"
 
@@ -24297,6 +24441,14 @@ file = "config/reliable_advancements_edits/data/spicedcider/advancement/spiced_c
 hash = "6e88a7d169f387a31c1fe19f8c8360922aead90a5ca32895afff6c2755e869ca"
 
 [[files]]
+file = "config/reliable_advancements_edits/data/spicedcider/advancement/spiced_cider/obsidian_chest.json"
+hash = "58783dd793fa18622125d4870591ed88f0afab642187d2ba2c9161cf255a07dd"
+
+[[files]]
+file = "config/reliable_advancements_edits/data/spicedcider/advancement/spiced_cider/packing_container.json"
+hash = "d24cbbd11e62b1463e1d37819bc7526e3c44d851066bd4dfee0073a33a06e2e1"
+
+[[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/spiced_cider/pearl.json"
 hash = "233c27c50d9a15f515ed52d5efa625f43df6cdc3ae3a7b77abcf6de6b37ecefd"
 
@@ -24315,6 +24467,10 @@ hash = "c85f2a2aa021b84aaaec56ab7e34fb640b1c8605d92b28dc7e1daa0ec2e84091"
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/spiced_cider/rose_gold_pickaxe.json"
 hash = "e47344ac2d918c3ce58f23de6b3921639d4115001ac0af72a1d206129e6759ab"
+
+[[files]]
+file = "config/reliable_advancements_edits/data/spicedcider/advancement/spiced_cider/safe.json"
+hash = "eb0c72c0d76546d6cdce3b3ff6ce6cf413b420eaaa03a207afd3207362907263"
 
 [[files]]
 file = "config/reliable_advancements_edits/data/spicedcider/advancement/spiced_cider/sheet.json"
@@ -24382,11 +24538,11 @@ hash = "400f5879985ffb784f88fdf883faa9178142e85c28c1dddf9a0fc1ec37deb3e2"
 
 [[files]]
 file = "config/reliable_advancements_edits/tabs.json"
-hash = "b042fd0479a171932b641c549cf0eb74e394c357e1f5da14a854457e7dd78a9d"
+hash = "4d38d99d4e39008dde9004d068ded9fdb5247eab5b5dd63d36c2383cda99be1f"
 
 [[files]]
 file = "config/reliable_advancements_layout.json"
-hash = "4f7001c00299204b276488231f7ec196f30346d889b06e6b057126e63cd2a82a"
+hash = "51a38aae7ec474e7ad97b86039babae72266b3d31f241e3461f1778cc15f3f8f"
 
 [[files]]
 file = "config/reliable_backpacks.json"
@@ -24562,7 +24718,7 @@ hash = "516e0922f714dc0ef39a0eaebd090e00df534675434e5cf367f4504897eb71d3"
 
 [[files]]
 file = "config/reliable_remover/aether.json"
-hash = "3a59ff4a95c54f0f74563bc9bb16caf6ab0d1bdca30b9aa3f2c975f4f3b8ba81"
+hash = "3e05f9fbc3750023c5230e6570e896f5b26d545fb1143123d3749596d53ca5dc"
 
 [[files]]
 file = "config/reliable_remover/mods/abnormals_delight.json"
@@ -26198,7 +26354,7 @@ hash = "fe21cc8d00938578f33fd8695ffa092961e46cc257727352262603058f1295a9"
 
 [[files]]
 file = "config/spicedcider-common.toml"
-hash = "2c61eab39d61c2e9807e6ea8188072669403b36ff91e5d446dde5ff8361b5c7b"
+hash = "e90d279b884eabed3f15d61c150c0f89c1219bafac67dae36b896d0302f2639a"
 
 [[files]]
 file = "config/spicedcider-startup.toml"
@@ -27744,7 +27900,7 @@ metafile = true
 
 [[files]]
 file = "mods/spicedcider-5.2.1-dev.jar"
-hash = "759fb0f1773976ca07da50a0b88a921628fbb459108eb8936fe06d787d87c2fe"
+hash = "1f8d1a7aaac09b7121f0c1e5043a1c518046b805c0270bf807a85c2836dc90ac"
 
 [[files]]
 file = "mods/spyglass-improvements.pw.toml"
@@ -31238,7 +31394,7 @@ hash = "1b903715cde620f35338046e91229210fe5e25debfd109f2a89bd9faa8807f7c"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/clutternomore/lang/en_us.json"
-hash = "a87bcfe5b3fdb3622fc7937e6d03e106e6d21474c89b7bbe8f4f32654233bebe"
+hash = "0e5fa56d7fdb061def91630abb406b6da701223baa54d90de3594dfa4c3b25b8"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/colored_lights/polytone/colored_lights/campfire.json"
@@ -33282,7 +33438,7 @@ hash = "0148d141da268be24222ad3f5f1fa2a96761847606806a93603ba359b7cba2ea"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/etcetera/lang/en_us.json"
-hash = "c9b9af084157520da4f1025258f4993d670478fd9c79cbecbb01eb2558ce7147"
+hash = "cef7e08d42ecdb3eba4c2617d22e864c4e0a77d037da2cfa7a4e0efe0ce3c57c"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/etcetera/models/item/iridescent_glass_pane.json"
@@ -37397,6 +37553,14 @@ file = "resourcepacks/spicedcider_resources/assets/nomansland/models/block/plant
 hash = "e289740421e34ce08fa5f1088bab5adcbfc80a1fad42ca9c9dbc64bcc40313f1"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/nomansland/models/block/tapping/tap.json"
+hash = "00799b5ba6bf81be9fe65eb737076953cae074462cac8a91f637f720792ccdfd"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/nomansland/models/block/tapping/tap_closed.json"
+hash = "31205d292c07e0ae6e7ba77bd5af9064103e76f916657109aae305578a1c6e12"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/nomansland/models/item/field_mushroom.json"
 hash = "c501fab9b2de4fa9aee33a179011cf51e91eb1adeaeb3345f1bb917f50d63f75"
 
@@ -37606,7 +37770,7 @@ hash = "e29442a24192fa78dc54599793efdda806d964e4e04667357da565a63a091cb2"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/nomansland/textures/block/tap.png"
-hash = "536f470314a2ecb074b6f22b4141edbd639fc282729c89f567e3e3e27b5842c3"
+hash = "5e4bacece3324624fb3565699bf6994f2f0b9921100407d13b637eca0b20f4be"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/nomansland/textures/block/underground/coarse_silt.png"
@@ -38766,7 +38930,7 @@ hash = "d00728b53f86e0570a090b82f7c86782bf35bffd4a00b004b32f41d8e3486c7d"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/shutterup/lang/en_us.json"
-hash = "7e2c73d3f68958c16c04b72fb78e5a8b4ff6348ab845b45d0f48872bb484675b"
+hash = "88c2a79062fa37d99c10cb1b60810631d26def34b30b4dc171aedf4475b5e183"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/shutterup/textures/block/cherry_shutter.png"
@@ -39510,7 +39674,7 @@ hash = "93652c89dc51c324aca8793975a61e771bf16706c73baa784f10ed9062c3a49e"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spelunkery/textures/block/spring_water.png"
-hash = "4f563134e098ee795a44a74671e805afc0c2f311a223ff10c755235cfc272d17"
+hash = "7dd30a63ad71270f48332dd5c29598fbe4587f60f0bfa22b9160bdefb8986daf"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spelunkery/textures/block/spring_water.png.mcmeta"
@@ -39518,7 +39682,7 @@ hash = "d947e6371a5bb46ab733722fac72f7aae2832fc94ecc8a1ab55c3e1471cbf4f4"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spelunkery/textures/block/spring_water_flowing.png"
-hash = "2554613785754af69fe49f0b38143e87c0bfb053d993de0b50f8c9aea994eaa8"
+hash = "c6441ef64043527816b065f4d91c81c6907019c0257951d655c38c02bf60a45a"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spelunkery/textures/block/spring_water_flowing.png.mcmeta"
@@ -39774,7 +39938,7 @@ hash = "71341002dcc43dd8e4b8ac10e4ad84c6901b3b134037379ded7e18200558064a"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/lang/en_us.json"
-hash = "f88b4d173dbadcfc36b4792f9e1949e96f9b999bb1505f3c4cc1cae3f0741e5e"
+hash = "2698a3f7de44e4f69b7c82b12f9c6b6e21b42b76fd18d095e4918f0f4f21bfbd"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/leaf_tints.json"
@@ -45522,7 +45686,7 @@ hash = "3100d2ead42b4460bb19c71fe02b688e2bc6b5577dcad13b503b820bc2698edd"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/supplementaries/lang/en_us.json"
-hash = "c95df29c575d0b184011d0e714fb46ee9417cbdf72330d115627d60d6c1913f5"
+hash = "296f9ec6d546d458dfce2fb35ea68ca3c4bf36edaf7e8febb0858a4a9922fcb5"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/supplementaries/models/block/jar.json"
@@ -46087,6 +46251,18 @@ hash = "4ec41b29aab54b6fb3958a7a91d037fc2868eec9c5901b116a349fcb8ec69658"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/suppsquared/models/block/candle_holders/wall_4_lit.json"
 hash = "cbc494d9e4350caa837191d0911f3fd580a9c1d6ff9fd25e0969d892b5c603b0"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/suppsquared/models/item/metal_brace.json"
+hash = "09015a0d0945b4d1b40f6fa44484d6762bde7cf7b4b4a4e4a70d25c652fe7d47"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/suppsquared/models/item/metal_cross_brace.json"
+hash = "000429129b8021af211de5a4aaa3177d586dbe823aa10b44f878699925d00bec"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/suppsquared/models/item/metal_frame.json"
+hash = "b7960462e30c9713d1dbbe1d53527fc368b73f7072a0a087eb09a3ea46826245"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/suppsquared/textures/block/candle_holder.png"

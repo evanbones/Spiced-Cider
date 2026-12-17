@@ -1,0 +1,32 @@
+{
+  "parent": "spicedcider:spiced_cider/lead",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_chest"
+    },
+    "title": {
+      "text": "Nether Network"
+    },
+    "description": {
+      "text": "Craft an Obsidian Chest and reach the same private stash from any other"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "obsidian_chest": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:ender_chest"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "obsidian_chest"
+    ]
+  ]
+}

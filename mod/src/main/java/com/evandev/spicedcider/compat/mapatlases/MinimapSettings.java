@@ -47,6 +47,17 @@ public final class MinimapSettings {
         ).defaultValue(1.0).tooltip(Component.translatable("spicedcider.options.minimap_scale.tooltip")));
     }
 
+    @Nullable
+    public static Entry rotation() {
+        Object value = value("miniMapRotate");
+        if (value == null) return null;
+        return new SettingEntry(CycleSetting.toggle(
+                Component.translatable("spicedcider.options.minimap_rotation"),
+                () -> !Boolean.FALSE.equals(read(value)),
+                rotate -> write(value, rotate)
+        ).defaultValue(true).tooltip(Component.translatable("spicedcider.options.minimap_rotation.tooltip")));
+    }
+
     private static double nearest(@Nullable Object current) {
         double target = current instanceof Number number ? number.doubleValue() : 1.0;
         double best = SCALES.getFirst();

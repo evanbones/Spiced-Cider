@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "valhelsia_structures"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "bundled_log_slab",
+  "key": {
+    "#": {
+      "item": "spicedcider:bundled_stripped_cherry_posts"
+    }
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "spicedcider:bundled_stripped_cherry_post_slab"
+  }
+}

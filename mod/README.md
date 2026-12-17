@@ -206,7 +206,7 @@ No Man's Land and Caverns & Chasms fish. Toggle with `fishBreeding`. Ported from
 - Straw Golems: build one with a hay bale and a carved pumpkin, and it harvests nearby crops into a container. Adapted
   from Straw Golem Updated
 - Sputters: a barrel and a carved pumpkin make an archer golem. Ported from Nock Enough Arrows
-- Lumberjack Golems: a carved pumpkin on a log makes a golem that looks like that wood. Give it an axe and it fells the
+- Lumberjack Dwarves: a carved pumpkin on a log makes a golem that looks like that wood. Give it an axe and it fells the
   trees around its home, using Treeliable when installed
 
 <img src="https://raw.githubusercontent.com/evanbones/Spiced-Cider/main/mod/images/golems.png" alt="A Straw Golem and a Sputter beside a wheat field" width="640">
@@ -597,6 +597,9 @@ Leaded glass windows are ported from [Medieval Glass](https://www.curseforge.com
 `META-INF/licenses/medievalglass-LICENSE.txt`) and the textures, blockstates and models under its [CC BY 4.0
 license](https://creativecommons.org/licenses/by/4.0/) (included at
 `META-INF/licenses/medievalglass-ASSETS-LICENSE.txt`).
+
+Lumberjack Dwarf sounds are mixed from CC0 recordings on [Freesound](https://freesound.org) by felix.blume,
+peridactyloptrix, kathol, utsuru, kyles, qubodup, j1987 and SecureSubset.
 
 ---
 

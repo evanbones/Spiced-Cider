@@ -264,7 +264,7 @@ public final class BeamCollisionIndex {
         List<AABB> interiorsAt(BlockPos pos) {
             return cache.computeIfAbsent(pos.asLong(), key -> {
                 BlockState state = level.getBlockState(pos);
-                if (state.isAir() || BeamSources.isAnchor(state)) return List.of();
+                if (state.isAir() || !state.canOcclude() || BeamSources.isAnchor(state)) return List.of();
                 VoxelShape shape = state.getCollisionShape(level, pos);
                 if (shape.isEmpty() && !state.canBeReplaced()) shape = state.getShape(level, pos);
                 if (shape.isEmpty()) return List.of();

@@ -43,6 +43,13 @@ public class ModAttachments {
                     .build()
     );
 
+    public static final Supplier<AttachmentType<String>> KEY_LOCK = ATTACHMENT_TYPES.register(
+            "key_lock",
+            () -> AttachmentType.builder(() -> "")
+                    .serialize(Codec.STRING, password -> !password.isEmpty())
+                    .build()
+    );
+
     public static final Supplier<AttachmentType<BasinCastState>> BASIN_CAST = ATTACHMENT_TYPES.register(
             "basin_cast",
             () -> AttachmentType.builder(() -> BasinCastState.EMPTY)

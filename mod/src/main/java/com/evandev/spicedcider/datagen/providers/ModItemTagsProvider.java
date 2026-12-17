@@ -54,6 +54,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "featherlight_hook"))
                 .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "necromium_hook"));
 
+        ModBlockTagsProvider.bundledLogShapes("_stairs").forEach(id -> this.tag(ItemTags.WOODEN_STAIRS).addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, id)));
+        ModBlockTagsProvider.bundledLogShapes("_slab").forEach(id -> this.tag(ItemTags.WOODEN_SLABS).addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, id)));
+
         this.tag(Tags.Items.PUMPKINS_NORMAL).add(ModPaleGardenBlocks.PALE_PUMPKIN_ITEM.get());
         this.tag(Tags.Items.PUMPKINS_CARVED).add(ModPaleGardenBlocks.CARVED_PALE_PUMPKIN_ITEM.get());
         var jackItems = this.tag(Tags.Items.PUMPKINS_JACK_O_LANTERNS);
@@ -61,7 +64,6 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         this.tag(ItemTags.SMALL_FLOWERS).add(ModPaleGardenBlocks.PALE_ROSE_ITEM.get());
         this.tag(ModTags.Items.SULFUR_TORCHES).add(ModFireBlocks.SULFUR_TORCH_ITEM.get());
         this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ladders"))).add(ModItems.BRONZE_LADDER.get());
-        this.tag(ItemTags.WALLS).addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "fine_wood_wall"));
         fireVariants();
         this.tag(ItemTags.SAPLINGS).add(ModItems.GLOAMWOOD_SAPLING.get());
         this.tag(ItemTags.SAPLINGS).add(ModItems.CACAO_SAPLING.get());

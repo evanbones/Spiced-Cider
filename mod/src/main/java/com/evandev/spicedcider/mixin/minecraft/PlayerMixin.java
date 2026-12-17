@@ -18,6 +18,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class PlayerMixin implements IPlayerWithGrapplingHook {
     @Unique
     private static final float FALL_DAMPING = 0.75F;
+    @Unique
+    private static final double MAX_LOWER_SQR = 256.0;
+    @Unique
+    private static final double LOWER_SPEED = 0.7;
 
     @Unique
     @Nullable
@@ -39,21 +43,12 @@ public class PlayerMixin implements IPlayerWithGrapplingHook {
             Vec3 ropeDirection = rope.normalize().reverse();
             double distanceSqr = rope.lengthSqr();
 
-            if (!hasHookedEntity) {
-                // Don't pull player down
-                if (hookPos.y < playerPos.y()) {
-                    return;
-                }
-
-                // Don't pull player if they're standing on the ground
-                if (player.onGround()) {
-                    return;
-                }
+            if (!hasHookedEntity && player.onGround()) {
+                return;
             }
 
-            // Climb up side of blocks
             double travelVectorLengthSqr = travelVector.lengthSqr();
-            if (travelVectorLengthSqr > 0.01) {
+            if (travelVectorLengthSqr > 0.01 && !player.isCrouching() && hookPos.y > playerPos.y()) {
                 Vec3 vec3 = travelVector.normalize();
                 float yRotSin = Mth.sin(player.getYRot() * ((float) Math.PI / 180F));
                 float yRotCos = Mth.cos(player.getYRot() * ((float) Math.PI / 180F));
@@ -68,10 +63,23 @@ public class PlayerMixin implements IPlayerWithGrapplingHook {
                 }
             }
 
+            if (hookPos.y < playerPos.y() + 0.5) {
+                return;
+            }
+
+            boolean swinging = !hasHookedEntity && !hook.isSticky();
+            if (swinging) {
+                if (player.isCrouching()) {
+                    hook.setShouldPull(false);
+                } else if (((LivingEntityJumpingAccessor) player).spicedcider$isJumping()) {
+                    hook.setShouldPull(true);
+                }
+            }
+
             Vec3 velocity = player.getDeltaMovement();
             double targetLength = 1.5F;
             double maxPull = 0.15;
-            double stiffness = 0.01D;
+            double stiffness = 0.02D;
 
             if (hasHookedEntity) {
                 Entity entity = hook.getHookedIn();
@@ -90,12 +98,17 @@ public class PlayerMixin implements IPlayerWithGrapplingHook {
 
                 player.setDeltaMovement(tangentialMovement);
 
-                // Pull towards hook
-                double pullDistance = Math.max(distanceSqr - targetLengthSqr, 0);
-                double pull = Math.min(pullDistance * stiffness, maxPull);
-                Vec3 pullVector = ropeDirection.reverse().scale(pull);
-
-                player.setDeltaMovement(player.getDeltaMovement().add(pullVector));
+                if (swinging && player.isCrouching() && distanceSqr < MAX_LOWER_SQR) {
+                    player.setDeltaMovement(player.getDeltaMovement().add(radialMovement.scale(LOWER_SPEED)));
+                }
+                if (swinging && !hook.shouldPull() && !player.horizontalCollision) {
+                    player.setDeltaMovement(player.getDeltaMovement().multiply(1.08, 1.01, 1.08));
+                }
+                if (!swinging || hook.shouldPull()) {
+                    double pullDistance = Math.max(distanceSqr - targetLengthSqr, 0);
+                    double pull = Math.min(pullDistance * stiffness, maxPull);
+                    player.setDeltaMovement(player.getDeltaMovement().add(ropeDirection.reverse().scale(pull)));
+                }
 
                 player.hasImpulse = true;
                 if (!hasHookedEntity && !player.level().isClientSide) {

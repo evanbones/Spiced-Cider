@@ -1,5 +1,10 @@
 package com.evandev.spicedcider.compat.create.deco.client;
 
+import com.evandev.spicedcider.compat.create.framedpipe.FramedPipeModel;
+import com.evandev.spicedcider.compat.create.framedpipe.FramedPipes;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.compat.create.deco.ShippingContainerBlock;
 import com.evandev.spicedcider.registry.ModDecoBlocks;
@@ -44,6 +49,12 @@ public class CreateDecoClient {
             BEHAVIOURS.put(id(color.getName() + "_shipping_container"), new ContainerCT(color));
         }
         modBus.addListener(CreateDecoClient::wrapModels);
+        modBus.addListener(CreateDecoClient::clientSetup);
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void clientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> FramedPipes.BLOCKS.forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutout())));
     }
 
     private static void wrapModels(ModelEvent.ModifyBakingResult event) {
@@ -57,6 +68,13 @@ public class CreateDecoClient {
                 if (model != null && !(model instanceof CTModel)) {
                     models.put(location, new CTModel(model, behaviour));
                 }
+            }
+        });
+        FramedPipes.BLOCKS.forEach(block -> {
+            for (BlockState state : block.get().getStateDefinition().getPossibleStates()) {
+                ModelResourceLocation location = BlockModelShaper.stateToModelLocation(state);
+                BakedModel model = models.get(location);
+                if (model != null && !(model instanceof FramedPipeModel)) models.put(location, new FramedPipeModel(model));
             }
         });
     }

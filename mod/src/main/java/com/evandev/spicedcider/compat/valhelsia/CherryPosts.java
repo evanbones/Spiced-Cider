@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.compat.valhelsia;
 
 import com.evandev.spicedcider.content.block.BundledLogBlock;
+import com.evandev.spicedcider.registry.BundledLogShapes;
 import com.evandev.spicedcider.registry.ModBlocks;
 import com.evandev.spicedcider.registry.ModItems;
 import com.stal111.valhelsia_structures.common.block.CutPostBlock;
@@ -35,9 +36,12 @@ public class CherryPosts {
                 () -> new CutPostBlock(BlockBehaviour.Properties.ofLegacyCopy(Blocks.STRIPPED_CHERRY_LOG).mapColor(MapColor.TERRACOTTA_PINK).noOcclusion())));
         DeferredBlock<BundledLogBlock> bundledStripped = ModBlocks.BLOCKS.register("bundled_stripped_cherry_posts",
                 () -> new BundledLogBlock(null, BlockBehaviour.Properties.ofLegacyCopy(Blocks.STRIPPED_CHERRY_LOG)));
-        add(ModBlocks.BLOCKS.register("bundled_cherry_posts",
-                () -> new BundledLogBlock(bundledStripped, BlockBehaviour.Properties.ofLegacyCopy(Blocks.CHERRY_LOG))));
+        DeferredBlock<BundledLogBlock> bundled = ModBlocks.BLOCKS.register("bundled_cherry_posts",
+                () -> new BundledLogBlock(bundledStripped, BlockBehaviour.Properties.ofLegacyCopy(Blocks.CHERRY_LOG)));
+        add(bundled);
+        ITEMS.addAll(BundledLogShapes.register("bundled_cherry_posts", bundled));
         add(bundledStripped);
+        ITEMS.addAll(BundledLogShapes.register("bundled_stripped_cherry_posts", bundledStripped));
     }
 
     private static void add(DeferredBlock<? extends Block> block) {

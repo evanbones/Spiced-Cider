@@ -1,0 +1,32 @@
+{
+  "parent": "spicedcider:spiced_cider/lead",
+  "display": {
+    "icon": {
+      "id": "supplementaries:safe"
+    },
+    "title": {
+      "text": "Safe and Sound"
+    },
+    "description": {
+      "text": "Craft a Safe, which holds a chest's worth of items and can be picked up without spilling them"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "safe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "supplementaries:safe"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "safe"
+    ]
+  ]
+}

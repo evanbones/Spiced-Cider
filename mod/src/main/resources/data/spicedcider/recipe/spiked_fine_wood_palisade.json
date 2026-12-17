@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "supplementaries"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "blockbox"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "bb_spiked_palisades",
+  "ingredients": [
+    {
+      "item": "spicedcider:fine_wood_palisade"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "spicedcider:spiked_fine_wood_palisade"
+  }
+}

@@ -92,6 +92,13 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${ mod_id }]]
+modId = "clutternomore"
+type = "optional"
+versionRange = "*"
+ordering = "BEFORE"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
 modId = "everycomp"
 type = "optional"
 versionRange = "*"

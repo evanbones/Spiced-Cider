@@ -1,6 +1,9 @@
 package com.evandev.spicedcider.mixin.tide;
 
 import com.evandev.spicedcider.compat.tide.TideHookEffects;
+import com.evandev.spicedcider.content.handler.FishingMagnet;
+import net.minecraft.server.level.ServerLevel;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.li64.tide.data.TideFishingManager;
 import com.li64.tide.data.fishing.CatchResult;
 import com.li64.tide.data.fishing.FishingContext;
@@ -39,6 +42,16 @@ public class TideFishingHookMixin {
         if (perfectCatch && this.catchType == TideFishingHook.CatchType.FISH) {
             TideHookEffects.rewardPerfectCatch((TideFishingHook) (Object) this);
         }
+    }
+
+    @Inject(method = "retrieve(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;)I", at = @At("HEAD"))
+    private void spicedcider$magnetStart(ItemStack rod, ServerLevel level, Player player, CallbackInfoReturnable<Integer> cir) {
+        FishingMagnet.begin(player);
+    }
+
+    @Inject(method = "retrieve(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;)I", at = @At("RETURN"))
+    private void spicedcider$magnetEnd(ItemStack rod, ServerLevel level, Player player, CallbackInfoReturnable<Integer> cir) {
+        FishingMagnet.end();
     }
 
     @ModifyVariable(method = "<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/Level;IIFLnet/minecraft/world/item/ItemStack;)V", at = @At("HEAD"), argsOnly = true, ordinal = 1)

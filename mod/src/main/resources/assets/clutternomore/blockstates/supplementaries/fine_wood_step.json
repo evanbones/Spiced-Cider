@@ -1,0 +1,61 @@
+{
+  "variants": {
+    "facing=north,type=bottom": {
+      "model": "clutternomore:block/supplementaries/fine_wood_step",
+      "uvlock": true
+    },
+    "facing=north,type=top": {
+      "model": "clutternomore:block/supplementaries/fine_wood_step_top",
+      "uvlock": true
+    },
+    "facing=north,type=double": {
+      "model": "clutternomore:block/supplementaries/fine_wood_step_double",
+      "uvlock": true
+    },
+    "facing=east,type=bottom": {
+      "model": "clutternomore:block/supplementaries/fine_wood_step",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,type=top": {
+      "model": "clutternomore:block/supplementaries/fine_wood_step_top",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,type=double": {
+      "model": "clutternomore:block/supplementaries/fine_wood_step_double",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south,type=bottom": {
+      "model": "clutternomore:block/supplementaries/fine_wood_step",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,type=top": {
+      "model": "clutternomore:block/supplementaries/fine_wood_step_top",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,type=double": {
+      "model": "clutternomore:block/supplementaries/fine_wood_step_double",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west,type=bottom": {
+      "model": "clutternomore:block/supplementaries/fine_wood_step",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,type=top": {
+      "model": "clutternomore:block/supplementaries/fine_wood_step_top",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,type=double": {
+      "model": "clutternomore:block/supplementaries/fine_wood_step_double",
+      "y": 270,
+      "uvlock": true
+    }
+  }
+}

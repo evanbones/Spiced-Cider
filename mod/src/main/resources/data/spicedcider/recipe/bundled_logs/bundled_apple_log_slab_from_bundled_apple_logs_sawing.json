@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bountifulfares"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodworks"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "spicedcider:bundled_apple_logs"
+  },
+  "result": {
+    "count": 2,
+    "id": "spicedcider:bundled_apple_log_slab"
+  }
+}

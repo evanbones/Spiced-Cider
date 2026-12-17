@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "shutterup"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "everycomp"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "upgrade_aquatic"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodworks"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "shutterup:shutterup/upgrade_aquatic/driftwood_shutter"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": [
+    {
+      "item": "upgrade_aquatic:driftwood_log"
+    },
+    {
+      "item": "upgrade_aquatic:stripped_driftwood_log"
+    }
+  ],
+  "result": {
+    "id": "shutterup:shutterup/upgrade_aquatic/driftwood_shutter",
+    "count": 4
+  }
+}

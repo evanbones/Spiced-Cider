@@ -25,6 +25,8 @@ import com.evandev.spicedcider.content.block.SideFruitBlock;
 import com.evandev.spicedcider.content.block.sluice.SluiceGrateBlock;
 import com.evandev.spicedcider.content.drawer.DrawerDistributorBlock;
 import com.evandev.spicedcider.content.drawer.ItemDrawerBlock;
+import vectorwing.blockbox.common.block.PalisadeBlock;
+import vectorwing.blockbox.common.block.SpikedPalisadeBlock;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.world.level.material.Fluid;
@@ -32,7 +34,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import com.evandev.spicedcider.content.block.PrismarineClusterBlock;
 import com.evandev.spicedcider.content.block.TallUnderwaterBrambleBlock;
 import com.evandev.spicedcider.content.block.TemporaryCobwebBlock;
-import com.evandev.spicedcider.content.block.FineWoodWallBlock;
 import com.evandev.spicedcider.content.block.MetalLadderBlock;
 import com.evandev.spicedcider.content.block.TanningRackBlock;
 import com.evandev.spicedcider.content.block.GraveBlock;
@@ -151,10 +152,16 @@ public class ModBlocks {
     public static final DeferredBlock<Block> BRONZE_LADDER = BLOCKS.register("bronze_ladder",
             () -> new MetalLadderBlock(BlockBehaviour.Properties.of().forceSolidOff().strength(0.8F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY)));
 
+    private static final boolean FINE_WOOD_PALISADES = ModList.get().isLoaded("supplementaries") && ModList.get().isLoaded("blockbox");
+
     @Nullable
-    public static final DeferredBlock<Block> FINE_WOOD_WALL = ModList.get().isLoaded("supplementaries")
-            ? BLOCKS.register("fine_wood_wall", () -> new FineWoodWallBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()))
+    public static final DeferredBlock<Block> SPIKED_FINE_WOOD_PALISADE = FINE_WOOD_PALISADES
+            ? BLOCKS.register("spiked_fine_wood_palisade", () -> new SpikedPalisadeBlock(fineWoodPalisade()))
+            : null;
+
+    @Nullable
+    public static final DeferredBlock<Block> FINE_WOOD_PALISADE = FINE_WOOD_PALISADES
+            ? BLOCKS.register("fine_wood_palisade", () -> new PalisadeBlock(null, SPIKED_FINE_WOOD_PALISADE, fineWoodPalisade()))
             : null;
 
     @Nullable
@@ -221,6 +228,9 @@ public class ModBlocks {
 
     static {
         BLOCKS.addAlias(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "rich_gravel"), ResourceLocation.withDefaultNamespace("gravel"));
+        if (FINE_WOOD_PALISADE != null) {
+            BLOCKS.addAlias(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "fine_wood_wall"), FINE_WOOD_PALISADE.getId());
+        }
         if (PUFFBALL_MUSHROOM_CRATE != null) {
             BLOCKS.addAlias(ResourceLocation.fromNamespaceAndPath("abundantdelight", "puffball_mushroom_crate"), PUFFBALL_MUSHROOM_CRATE.getId());
         }
@@ -436,6 +446,10 @@ public class ModBlocks {
         return BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE).mapColor(MapColor.COLOR_BLACK).sound(ModSounds.DRIED_SILT);
     }
 
+
+    private static BlockBehaviour.Properties fineWoodPalisade() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion().ignitedByLava();
+    }
     private static Fluid fluid(String namespace, String path) {
         return BuiltInRegistries.FLUID.get(ResourceLocation.fromNamespaceAndPath(namespace, path));
     }

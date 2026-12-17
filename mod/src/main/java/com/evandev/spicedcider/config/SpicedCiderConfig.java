@@ -184,7 +184,7 @@ public class SpicedCiderConfig {
                 "pocketJukebox",
                 "grapplingHooks",
                 "strawGolems",
-                "lumberjackGolems",
+                "lumberjackDwarves",
                 "sputters",
                 "wraiths",
                 "wildfires",
@@ -330,6 +330,10 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue witherSkeletonHatchets;
         public final ModConfigSpec.BooleanValue skeletonHorsesBurn;
         public final ModConfigSpec.BooleanValue darkForestEvokers;
+        public final ModConfigSpec.BooleanValue magneticFishing;
+        public final ModConfigSpec.BooleanValue saplingsReplant;
+        public final ModConfigSpec.BooleanValue wrenchConnections;
+        public final ModConfigSpec.BooleanValue keyLockContainers;
         public final ModConfigSpec.BooleanValue tentRespawnChoice;
         public final ModConfigSpec.BooleanValue tentRugs;
         public final ModConfigSpec.BooleanValue itemVaultInterface;
@@ -912,6 +916,26 @@ public class SpicedCiderConfig {
                     .comment(tooltip("darkForestEvokers"))
                     .translation("option.spicedcider.darkForestEvokers")
                     .define("darkForestEvokers", false);
+
+            magneticFishing = builder
+                    .comment(tooltip("magneticFishing"))
+                    .translation("option.spicedcider.magneticFishing")
+                    .define("magneticFishing", false);
+
+            saplingsReplant = builder
+                    .comment(tooltip("saplingsReplant"))
+                    .translation("option.spicedcider.saplingsReplant")
+                    .define("saplingsReplant", false);
+
+            wrenchConnections = builder
+                    .comment(tooltip("wrenchConnections"))
+                    .translation("option.spicedcider.wrenchConnections")
+                    .define("wrenchConnections", false);
+
+            keyLockContainers = builder
+                    .comment(tooltip("keyLockContainers"))
+                    .translation("option.spicedcider.keyLockContainers")
+                    .define("keyLockContainers", false);
 
             tentRespawnChoice = builder
                     .comment(tooltip("tentRespawnChoice"))

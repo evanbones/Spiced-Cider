@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "shutterup"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "everycomp"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "caverns_and_chasms"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodworks"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "shutterup:shutterup/caverns_and_chasms/azalea_shutter"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": [
+    {
+      "item": "caverns_and_chasms:azalea_log"
+    },
+    {
+      "item": "caverns_and_chasms:stripped_azalea_log"
+    }
+  ],
+  "result": {
+    "id": "shutterup:shutterup/caverns_and_chasms/azalea_shutter",
+    "count": 4
+  }
+}

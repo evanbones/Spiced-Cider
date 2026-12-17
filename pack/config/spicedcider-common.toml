@@ -171,8 +171,8 @@
 	bananaTrees = true
 	#With Upgrade Aquatic, a few bare dead trees with jutting branches stand in deserts. Needs a world restart and only affects new chunks.
 	deadTrees = true
-	#Lumberjack Golems can be built from a log and a carved pumpkin.
-	lumberjackGolems = true
+	#Lumberjack Dwarves can be built from a log and a carved pumpkin.
+	lumberjackDwarves = true
 	#Glimmering spots appear in shallow water and can be sifted with a Pan, which can be crafted. Takes effect after /reload.
 	panning = true
 	#Fish fed with bait breed and lay roe on the surface, which hatches into new fish.
@@ -271,7 +271,7 @@
 		bowFatigue = true
 		#Arrows shot by skeletons deal 70% damage.
 		skeletonArrowNerf = false
-		#Skeleton horses catch fire in sunlight unless they wear horse armor. Horse armor with durability wears down in the sun instead.
+		#Skeleton horses catch fire in sunlight unless they wear horse armor.
 		skeletonHorsesBurn = true
 		#At night, Evokers come for players on the surface of Dark Forests every few minutes, outside the normal monster cap.
 		darkForestEvokers = true
@@ -327,6 +327,14 @@
 		musketSkeletons = true
 		#Wither skeletons spawn holding a Flint Hatchet instead of a stone sword or axe.
 		witherSkeletonHatchets = true
+		#Items you fish up fly straight to you.
+		magneticFishing = true
+		#Saplings falling from leaves sometimes plant themselves where they land.
+		saplingsReplant = true
+		#The Builder's Wrench connects and disconnects the sides of fences, walls, panes and bars. Requires Supplementaries.
+		wrenchConnections = true
+		#Supplementaries Keys can lock chests and Create Item Vaults. Players without the key can't open them; automation still works. Requires Supplementaries.
+		keyLockContainers = true
 
 	[features.voidWater]
 		#Fluids at the bottom of the world spill into the void as fading trails you can swim in. Takes effect when a world is next loaded.

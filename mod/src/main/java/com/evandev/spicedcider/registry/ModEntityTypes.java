@@ -13,7 +13,7 @@ import com.evandev.spicedcider.entities.dungeonsmobs.Wraith;
 import com.evandev.spicedcider.entities.dungeonsmobs.WraithFireball;
 import com.evandev.spicedcider.entities.leadweight.LeadWeightEntity;
 import com.evandev.spicedcider.entities.panning.PanningSpot;
-import com.evandev.spicedcider.entities.lumberjackgolem.LumberjackGolem;
+import com.evandev.spicedcider.entities.lumberjackdwarf.LumberjackDwarf;
 import com.evandev.spicedcider.entities.projectiles.GrapplingHookEntity;
 import com.evandev.spicedcider.entities.projectiles.ThrownGooseEgg;
 import com.evandev.spicedcider.entities.sputter.SputterEntity;
@@ -89,13 +89,13 @@ public class ModEntityTypes {
             0xC9A93A, 0xA4512B
     );
 
-    public static final DeferredHolder<EntityType<?>, EntityType<LumberjackGolem>> LUMBERJACK_GOLEM = registerEntity("lumberjack_golem", () ->
-            EntityType.Builder.<LumberjackGolem>of(LumberjackGolem::new, MobCategory.MISC)
-                    .sized(0.85F, 1.5F)
-                    .eyeHeight(1.2F)
+    public static final DeferredHolder<EntityType<?>, EntityType<LumberjackDwarf>> LUMBERJACK_DWARF = registerEntity("lumberjack_dwarf", () ->
+            EntityType.Builder.<LumberjackDwarf>of(LumberjackDwarf::new, MobCategory.MISC)
+                    .sized(0.9F, 2.0F)
+                    .eyeHeight(1.55F)
                     .clientTrackingRange(8)
-                    .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "lumberjack_golem").toString()),
-            0x6B5231, 0xB8945F
+                    .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "lumberjack_dwarf").toString()),
+            0x3E2C1F, 0xA6D83A
     );
 
     public static final DeferredHolder<EntityType<?>, EntityType<MusketBallEntity>> MUSKET_BALL = registerEntityWithoutEgg("musket_ball", () ->

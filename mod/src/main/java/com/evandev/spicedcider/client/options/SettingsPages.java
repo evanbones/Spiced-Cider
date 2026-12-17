@@ -113,7 +113,7 @@ public final class SettingsPages {
                 ModList.get().isLoaded("item_descriptions") ? ItemDescriptionsSettings.mode() : null,
                 ModList.get().isLoaded("vanillabackport") ? locatorBarStyle() : null));
         if (ModList.get().isLoaded("map_atlases")) {
-            add(entries, category(screen, "minimap", MinimapSettings.position(), MinimapSettings.scale()));
+            add(entries, category(screen, "minimap", MinimapSettings.position(), MinimapSettings.scale(), MinimapSettings.rotation()));
         }
         if (ModList.get().isLoaded("emi")) {
             add(entries, category(screen, "recipe_viewer", EmiSidebarSettings.left(), EmiSidebarSettings.right()));

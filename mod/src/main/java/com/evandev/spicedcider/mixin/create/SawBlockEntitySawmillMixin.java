@@ -3,10 +3,15 @@ package com.evandev.spicedcider.mixin.create;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.moulberry.mixinconstraints.annotations.IfModLoaded;
 import com.simibubi.create.content.kinetics.saw.SawBlockEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -18,6 +23,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.List;
 import java.util.function.Predicate;
 
 @IfModLoaded("create")
@@ -26,6 +32,8 @@ public class SawBlockEntitySawmillMixin {
 
     @Unique
     private static final ResourceLocation SPICEDCIDER$SAWING = ResourceLocation.fromNamespaceAndPath("woodworks", "sawing");
+    @Unique
+    private static final ResourceLocation SPICEDCIDER$TREE_BARK = ResourceLocation.fromNamespaceAndPath("farmersdelight", "tree_bark");
 
     @Unique
     private static boolean spicedcider$isSawing(Object recipe) {
@@ -48,5 +56,25 @@ public class SawBlockEntitySawmillMixin {
     @WrapOperation(method = "applyRecipe", at = @At(value = "CONSTANT", args = "classValue=net/minecraft/world/item/crafting/StonecutterRecipe"))
     private boolean spicedcider$sawmillResults(Object recipe, Operation<Boolean> original) {
         return original.call(recipe) || spicedcider$isSawing(recipe);
+    }
+
+    @WrapOperation(method = "applyRecipe", at = @At(value = "INVOKE", target = "Ljava/util/List;add(Ljava/lang/Object;)Z"))
+    private boolean spicedcider$strippingBark(List<Object> results, Object result, Operation<Boolean> original, @Local Recipe<?> recipe) {
+        boolean added = original.call(results, result);
+        if (result instanceof ItemStack stack && spicedcider$isStripping(recipe, stack)) {
+            Item bark = BuiltInRegistries.ITEM.get(SPICEDCIDER$TREE_BARK);
+            if (bark != Items.AIR) original.call(results, new ItemStack(bark));
+        }
+        return added;
+    }
+
+    @Unique
+    private static boolean spicedcider$isStripping(Recipe<?> recipe, ItemStack result) {
+        if (!spicedcider$isSawing(recipe) || !result.is(ItemTags.LOGS) || recipe.getIngredients().isEmpty()) return false;
+        if (!BuiltInRegistries.ITEM.getKey(result.getItem()).getPath().contains("stripped")) return false;
+        for (ItemStack input : recipe.getIngredients().getFirst().getItems()) {
+            if (input.is(ItemTags.LOGS) && !BuiltInRegistries.ITEM.getKey(input.getItem()).getPath().contains("stripped")) return true;
+        }
+        return false;
     }
 }

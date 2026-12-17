@@ -1,0 +1,32 @@
+{
+  "parent": "spicedcider:spiced_cider/tin",
+  "display": {
+    "icon": {
+      "id": "caverns_and_chasms:packing_container"
+    },
+    "title": {
+      "text": "Can It"
+    },
+    "description": {
+      "text": "Craft a Packing Container and squeeze 16 stacks of one item into a single slot"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "packing_container": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "caverns_and_chasms:packing_container"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "packing_container"
+    ]
+  ]
+}

@@ -3,6 +3,7 @@ package com.evandev.spicedcider.compat.iteminteractions;
 import com.evandev.spicedcider.SpicedCider;
 import fuzs.iteminteractions.api.v1.provider.ItemContentsProvider;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -14,7 +15,12 @@ public final class ItemInteractionsCompat {
     public static final DeferredHolder<ItemContentsProvider.Type, ItemContentsProvider.Type> PACKING_CONTAINER = TYPES.register("packing_container",
             () -> new ItemContentsProvider.Type(PackingContainerProvider.CODEC));
 
+    public static DeferredHolder<ItemContentsProvider.Type, ItemContentsProvider.Type> SAFE;
+
     public static void register(IEventBus modEventBus) {
+        if (ModList.get().isLoaded("supplementaries")) {
+            SAFE = TYPES.register("safe", () -> new ItemContentsProvider.Type(SafeProvider.CODEC));
+        }
         TYPES.register(modEventBus);
     }
 }

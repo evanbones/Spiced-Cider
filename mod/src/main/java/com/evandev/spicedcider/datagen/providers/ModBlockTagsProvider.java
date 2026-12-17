@@ -52,10 +52,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.FISH_TRAP.get())
                 .add(ModBlocks.DEAD_WOOD_BRANCH.get())
                 .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "puffball_mushroom_crate"))
-                .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "fine_wood_wall"))
                 .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "goose_egg_crate"))
                 .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "stripped_creaking_heart"));
-        this.tag(BlockTags.WALLS).addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "fine_wood_wall"));
 
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.DEPOSIT.get())
@@ -318,7 +316,28 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         }
     }
 
+    public static List<String> bundledLogBases() {
+        List<String> bases = new java.util.ArrayList<>(List.of("bundled_cherry_posts", "bundled_stripped_cherry_posts"));
+        for (BundledLogs.Wood wood : BundledLogs.WOODS) {
+            bases.add("bundled_" + wood.name() + "_logs");
+            if (wood.hasStripped()) bases.add("bundled_stripped_" + wood.name() + "_logs");
+        }
+        return bases;
+    }
+
+    public static List<String> bundledLogShapes(String suffix) {
+        return bundledLogBases().stream().map(base -> base.substring(0, base.length() - 1) + suffix).toList();
+    }
+
     private void bundledLogs() {
+        for (String stairs : bundledLogShapes("_stairs")) {
+            this.tag(BlockTags.MINEABLE_WITH_AXE).addOptional(ResourceLocation.fromNamespaceAndPath("spicedcider", stairs));
+            this.tag(BlockTags.WOODEN_STAIRS).addOptional(ResourceLocation.fromNamespaceAndPath("spicedcider", stairs));
+        }
+        for (String slab : bundledLogShapes("_slab")) {
+            this.tag(BlockTags.MINEABLE_WITH_AXE).addOptional(ResourceLocation.fromNamespaceAndPath("spicedcider", slab));
+            this.tag(BlockTags.WOODEN_SLABS).addOptional(ResourceLocation.fromNamespaceAndPath("spicedcider", slab));
+        }
         for (String post : List.of("cherry_post", "stripped_cherry_post", "cut_cherry_post", "cut_stripped_cherry_post",
                 "bundled_cherry_posts", "bundled_stripped_cherry_posts")) {
             this.tag(BlockTags.MINEABLE_WITH_AXE).addOptional(ResourceLocation.fromNamespaceAndPath("spicedcider", post));

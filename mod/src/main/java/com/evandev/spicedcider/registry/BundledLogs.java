@@ -54,9 +54,11 @@ public class BundledLogs {
                     () -> new BundledLogBlock(target, properties(wood.bark())));
             BLOCKS.add(bark);
             ITEMS.add(ModItems.ITEMS.registerSimpleBlockItem(bark));
+            ITEMS.addAll(BundledLogShapes.register("bundled_" + wood.name() + "_logs", bark));
             if (wood.hasStripped()) {
                 BLOCKS.add(stripped.get(wood.name()));
                 ITEMS.add(ModItems.ITEMS.registerSimpleBlockItem(stripped.get(wood.name())));
+                ITEMS.addAll(BundledLogShapes.register("bundled_stripped_" + wood.name() + "_logs", stripped.get(wood.name())));
             }
         }
     }

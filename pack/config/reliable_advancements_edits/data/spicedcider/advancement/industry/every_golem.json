@@ -28,13 +28,13 @@
         ]
       }
     },
-    "lumberjack_golem": {
+    "lumberjack_dwarf": {
       "trigger": "minecraft:summoned_entity",
       "conditions": {
         "entity": [
           {
             "predicate": {
-              "type": "spicedcider:lumberjack_golem"
+              "type": "spicedcider:lumberjack_dwarf"
             },
             "entity": "this",
             "condition": "minecraft:entity_properties"
@@ -136,7 +136,7 @@
       "sputter"
     ],
     [
-      "lumberjack_golem"
+      "lumberjack_dwarf"
     ],
     [
       "pinecone_golem"

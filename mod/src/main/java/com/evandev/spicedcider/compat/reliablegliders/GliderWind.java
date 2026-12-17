@@ -14,8 +14,14 @@ public final class GliderWind {
                 || player.getAbilities().flying || !GlidingState.wasGliding(player)) return;
         float strength = ClientWind.exposedStrength(player.getX(), player.getY() + 1.0, player.getZ());
         if (strength < 0.02F) return;
-        double acceleration = Math.min(MAX_ACCELERATION, strength * ACCELERATION_PER_STRENGTH);
         Vec3 motion = player.getDeltaMovement();
-        player.setDeltaMovement(motion.x + ClientWind.directionX() * acceleration, motion.y, motion.z + ClientWind.directionZ() * acceleration);
+        double speed = Math.sqrt(motion.x * motion.x + motion.z * motion.z);
+        if (speed < 1.0E-3) return;
+        double headX = motion.x / speed;
+        double headZ = motion.z / speed;
+        double tailwind = ClientWind.directionX() * headX + ClientWind.directionZ() * headZ;
+        if (tailwind <= 0) return;
+        double acceleration = Math.min(MAX_ACCELERATION, strength * ACCELERATION_PER_STRENGTH) * tailwind;
+        player.setDeltaMovement(motion.x + headX * acceleration, motion.y, motion.z + headZ * acceleration);
     }
 }

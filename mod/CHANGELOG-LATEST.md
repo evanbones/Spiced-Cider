@@ -9,7 +9,7 @@
 - Optional `health_by_item` in `food_tiers.json` sets the value of single foods.
 - Optional `mobsKeepSpawnedGear`: mobs never drop the gear they spawned with, only items they picked up.
 - Every Ponder scene has its own toggle in the config.
-- Lumberjack Golem: a carved pumpkin on a log; give it an axe and it fells nearby trees, and it looks like its log.
+- Lumberjack Dwarf: a carved pumpkin on a log; give it an axe and it fells nearby trees, and it looks like its log.
 - Optional `forgottenMuskets`: Quark's Forgotten spawn with a Musket instead of a bow.
 - `forgottenSword` option to pick the sword Quark's Forgotten carry.
 - Waxed Citrine Stairs, Slab and Wall with Infernal Expansion.
@@ -57,6 +57,21 @@
 - EMI sidebar subpanels such as favorites scroll with the mouse wheel.
 - Compost values for brambles, bushes, Mint Seeds and the Luminous Fungus Colony.
 - Slice of Coconut Cake and Slice of Sponge Cake for Bountiful Fares cakes, with Cutting Board and knife cutting.
+- Optional `magneticFishing`: fished-up items fly to the player, for vanilla and Tide fishing.
+- Optional `saplingsReplant`: saplings dropped by leaves have a 1% chance to plant themselves where they land.
+- Optional `wrenchConnections`: the Supplementaries Builder's Wrench toggles fence, wall, pane and bar connections.
+- Optional `keyLockContainers`: Supplementaries keys lock chests and Create Item Vaults against opening by hand.
+- `spicedcider:safe` Item Interactions provider: Supplementaries Safes open from the inventory when unlocked or with the
+  key.
+- `spicedcider:vehicle_unloading` crafting recipe: vehicles with a Farmer's Delight salvaging recipe can be emptied in
+  the crafting grid.
+- Stairs and slabs for every bundled log and bundled post, including Every Compat woods.
+- Map Atlases minimap rotation setting.
+- Grappling hooks: sneak while swinging to slide down the line, jump to pull back in.
+- Mechanical Saws give Farmer's Delight Tree Bark when sawing a log into a stripped log.
+- Framed Fluid Pipes with Supplementaries: use a Timber or Metal Frame, Brace or Cross Brace on a Create Fluid Pipe to
+  frame it, then fill the frame with a block to hide the pipe.
+- Fine Wood Palisade and Spiked Fine Wood Palisade with Supplementaries and BlockBox.
 
 ### Changed
 
@@ -84,10 +99,14 @@
 - The EMI sluicing category now uses a stone sluice for hot fluids like Lava.
 - Bites of placed cakes and pies with a Cutting Board slice recipe now use the slice's food and effects.
 - Tiered foods no longer also apply Farmer's Delight Nourishment on top of their tier's Nourishment.
+- Glider wind only pushes along a tailwind and never slows the glider.
+- Beam placement ignores non-occluding blocks such as glass, panes, leaves and ladders.
+- `skeletonHorsesBurn` no longer wears down horse armor.
 
 ### Fixed
 
 - Crash with Big Water on Sodium older than 0.8.14.
+- Clutter No More steps of Supplementaries Fine Wood Stairs using the grain texture on every face.
 - Status effect icons overlapping Immersive Overlays widgets when no minimap is shown.
 - Explorer maps from Cartographer's Quills pick their item icon from the target structure.
 - Explorer maps from Cartographer's Quills are named after their target structure.
@@ -144,10 +163,14 @@
 - Bountiful Fares Coconut Milk listing its effect clearing twice.
 - Autumnity turkey blocks not showing their food per serving, with bites now using the Cutting Board result.
 - Foods listing effect attribute modifiers without a header.
+- Basin casting letting taps drain a cast in progress.
+- Sprint flickering on and off while eating quick foods with Vanilla Backport.
+- Iron Golems snapping upright when they stop walking instead of settling.
 
 ### Removed
 
 - Copper, Rose Gold, Silver and Necromium Javelins.
+- Fine Wood Wall (replaced with Fine Wood Palisades).
 - Sporals and the Sporal Speed and Sporal Strength effects.
 - Rich Gravel and its `richGravel` option.
 - The Soulbound enchantment.

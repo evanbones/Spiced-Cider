@@ -2,6 +2,7 @@ package com.evandev.spicedcider.registry;
 
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.compat.create.deco.CreateDecoBlocks;
+import com.evandev.spicedcider.compat.create.framedpipe.FramedPipes;
 import com.evandev.spicedcider.compat.create.deco.client.CreateDecoClient;
 import com.evandev.spicedcider.content.block.deco.DecalBlock;
 import net.minecraft.resources.ResourceLocation;
@@ -48,6 +49,7 @@ public class ModDecoBlocks {
         }
         if (ModList.get().isLoaded("create")) {
             CreateDecoBlocks.register();
+            if (ModList.get().isLoaded("supplementaries")) FramedPipes.register();
         }
     }
 
@@ -60,6 +62,7 @@ public class ModDecoBlocks {
     public static void commonSetup() {
         if (ModList.get().isLoaded("create")) {
             CreateDecoBlocks.registerMountedStorage();
+            if (ModList.get().isLoaded("supplementaries")) FramedPipes.commonSetup();
         }
     }
 

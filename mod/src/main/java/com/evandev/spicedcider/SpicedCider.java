@@ -12,6 +12,7 @@ import com.evandev.spicedcider.compat.spelunkery.SpringWaterAsWater;
 import com.evandev.spicedcider.compat.supplementaries.AmmoPouchRegistration;
 import com.evandev.spicedcider.compat.supplementaries.AmmoPouches;
 import com.evandev.spicedcider.compat.supplementaries.JarFluidHandler;
+import com.evandev.spicedcider.compat.supplementaries.KeyLocks;
 import com.evandev.spicedcider.compat.upgradeaquatic.client.ThrasherStruggleHud;
 import com.evandev.spicedcider.content.block.lead.LeadWeightItem;
 import com.evandev.spicedcider.content.camp.CampRespawn;
@@ -37,6 +38,7 @@ import com.evandev.spicedcider.networking.DoubleJumpPayload;
 import com.evandev.spicedcider.networking.HungerPayload;
 import com.evandev.spicedcider.networking.PullStuckArrowPayload;
 import com.evandev.spicedcider.networking.QuarkRestockPayload;
+import com.evandev.spicedcider.compat.valhelsia.BundledPostShapes;
 import com.evandev.spicedcider.compat.valhelsia.CherryPosts;
 import com.evandev.spicedcider.compat.vanillabackport.CreakingHeartStripping;
 import com.evandev.spicedcider.compat.vanillabackport.VanillaBackportCompat;
@@ -74,7 +76,7 @@ import com.evandev.spicedcider.content.item.BalloonItem;
 import com.evandev.spicedcider.content.handler.SpawnControlEvents;
 import com.evandev.spicedcider.content.handler.DungeonsMobsEvents;
 import com.evandev.spicedcider.content.handler.SputterEvents;
-import com.evandev.spicedcider.content.handler.LumberjackGolemEvents;
+import com.evandev.spicedcider.content.handler.LumberjackDwarfEvents;
 import com.evandev.spicedcider.content.handler.StrawGolemEvents;
 import com.evandev.spicedcider.namingunconvention.RandomNameGenerator;
 import com.evandev.spicedcider.networking.BasinStirPayload;
@@ -190,7 +192,11 @@ public class SpicedCider {
         ModDecoBlocks.register();
         BurlapCarpets.register();
         BundledLogs.register();
-        if (ModList.get().isLoaded("valhelsia_structures")) CherryPosts.register();
+        if (ModList.get().isLoaded("valhelsia_structures")) {
+            CherryPosts.register();
+            modEventBus.addListener(BundledPostShapes::register);
+            modEventBus.addListener(BundledPostShapes::addPacks);
+        }
         FishRoes.register();
         ModDecoBlocks.registerEvents(modEventBus);
         ModFireBlocks.register();
@@ -232,6 +238,7 @@ public class SpicedCider {
         if (ModList.get().isLoaded("slime_time")) SummonedSlimeColor.register();
         if (ModList.get().isLoaded("sage_brush") && FMLEnvironment.dist.isDedicatedServer()) SageBrushCooldowns.register();
         if (ModList.get().isLoaded("create")) VaultInterface.register();
+        if (ModList.get().isLoaded("supplementaries")) KeyLocks.register();
         if (VanillaBackportCompat.isLoaded()) NeoForge.EVENT_BUS.addListener(CreakingHeartStripping::onToolModification);
         if (ModList.get().isLoaded("treeliable") && ModList.get().isLoaded("modest_meals")) ChopStamina.register();
         modEventBus.addListener(EventPriority.HIGHEST, ChestCapabilities::register);
@@ -258,8 +265,8 @@ public class SpicedCider {
         modEventBus.addListener(SputterEvents::addToCreativeTab);
         modEventBus.addListener(StrawGolemEvents::registerAttributes);
         modEventBus.addListener(StrawGolemEvents::addToCreativeTab);
-        modEventBus.addListener(LumberjackGolemEvents::registerAttributes);
-        modEventBus.addListener(LumberjackGolemEvents::addToCreativeTab);
+        modEventBus.addListener(LumberjackDwarfEvents::registerAttributes);
+        modEventBus.addListener(LumberjackDwarfEvents::addToCreativeTab);
         NeoForge.EVENT_BUS.addListener(this::onTagsUpdated);
 
         LogReconfiguration.run();
@@ -283,6 +290,7 @@ public class SpicedCider {
         event.enqueueWork(BurlapCarpets::commonSetup);
         event.enqueueWork(ModBuildingBlocks::commonSetup);
         event.enqueueWork(BundledLogs::commonSetup);
+        event.enqueueWork(BundledLogShapes::commonSetup);
         if (ModList.get().isLoaded("valhelsia_structures")) event.enqueueWork(CherryPosts::commonSetup);
         event.enqueueWork(ModMoltenMetals::registerInteractions);
         event.enqueueWork(StoneGeneration::registerInteractions);
@@ -430,7 +438,10 @@ public class SpicedCider {
         ModDecoBlocks.addToTabs(event, vis);
         BurlapCarpets.addToTabs(event, vis);
         BundledLogs.addToTabs(event, vis);
-        if (ModList.get().isLoaded("valhelsia_structures")) CherryPosts.addToTabs(event, vis);
+        if (ModList.get().isLoaded("valhelsia_structures")) {
+            CherryPosts.addToTabs(event, vis);
+            BundledPostShapes.addToTabs(event, vis);
+        }
         FishRoes.addToTabs(event, vis);
         if (event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {
             ItemStack previous = new ItemStack(Items.PINK_STAINED_GLASS_PANE);
@@ -514,7 +525,10 @@ public class SpicedCider {
             event.accept(ModItems.POLISHED_GLOWSTONE_PILLAR.get(), vis);
             if (ModItems.BONDED_HIDE != null) event.accept(ModItems.BONDED_HIDE.get(), vis);
             if (ModItems.BONDED_HOGLIN_HIDE != null) event.accept(ModItems.BONDED_HOGLIN_HIDE.get(), vis);
-            if (ModItems.FINE_WOOD_WALL != null) event.accept(ModItems.FINE_WOOD_WALL.get(), vis);
+            if (ModItems.FINE_WOOD_PALISADE != null) {
+                event.accept(ModItems.FINE_WOOD_PALISADE.get(), vis);
+                event.accept(ModItems.SPIKED_FINE_WOOD_PALISADE.get(), vis);
+            }
         }
         if (ModItems.POLISHED_GLOWSTONE_STAIRS != null && event.getTabKey().location().equals(InfernalExpansionCompat.TAB)) {
             ItemStack stairs = new ItemStack(ModItems.POLISHED_GLOWSTONE_STAIRS.get());

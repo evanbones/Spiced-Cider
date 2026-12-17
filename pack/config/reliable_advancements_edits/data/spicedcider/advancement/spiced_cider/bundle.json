@@ -1,0 +1,43 @@
+{
+  "parent": "spicedcider:spiced_cider/tanning",
+  "display": {
+    "icon": {
+      "id": "minecraft:bundle"
+    },
+    "title": {
+      "text": "Tying Up Loose Ends"
+    },
+    "description": {
+      "text": "Craft a Bundle to cram odds and ends together, or a Sack for more slots"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "bundle_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:bundles"
+          }
+        ]
+      }
+    },
+    "bundle_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#supplementaries:sacks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bundle_0",
+      "bundle_1"
+    ]
+  ]
+}

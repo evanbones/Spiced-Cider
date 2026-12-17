@@ -21,15 +21,6 @@ public abstract class SkeletonHorseSunBurnMixin extends AbstractHorse {
     @Inject(method = "aiStep", at = @At("TAIL"))
     private void spicedcider$burnInSun(CallbackInfo ci) {
         if (!this.isAlive() || !SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.skeletonHorsesBurn, false) || !this.isSunBurnTick()) return;
-        ItemStack armor = this.getItemBySlot(EquipmentSlot.BODY);
-        if (armor.isEmpty()) {
-            this.igniteForSeconds(8.0F);
-        } else if (armor.isDamageableItem()) {
-            armor.setDamageValue(armor.getDamageValue() + this.random.nextInt(2));
-            if (armor.getDamageValue() >= armor.getMaxDamage()) {
-                this.onEquippedItemBroken(armor.getItem(), EquipmentSlot.BODY);
-                this.setItemSlot(EquipmentSlot.BODY, ItemStack.EMPTY);
-            }
-        }
+        if (this.getItemBySlot(EquipmentSlot.BODY).isEmpty()) this.igniteForSeconds(8.0F);
     }
 }

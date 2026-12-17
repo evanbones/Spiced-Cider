@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodworks"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "spicedcider:bundled_stripped_pear_logs"
+  },
+  "result": {
+    "count": 1,
+    "id": "spicedcider:bundled_stripped_pear_log_stairs"
+  }
+}

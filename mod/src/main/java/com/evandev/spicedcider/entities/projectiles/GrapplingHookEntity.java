@@ -51,6 +51,7 @@ public class GrapplingHookEntity extends Projectile {
     private BlockPos attachedBlockPos;
     @Nullable
     private Entity hookedIn;
+    private boolean shouldPull = true;
 
     public GrapplingHookEntity(EntityType<? extends GrapplingHookEntity> entityType, Level level) {
         this(entityType, level, ItemStack.EMPTY, false);
@@ -541,6 +542,14 @@ public class GrapplingHookEntity extends Projectile {
 
     public boolean isSticky() {
         return getEntityData().get(DATA_STICKY);
+    }
+
+    public boolean shouldPull() {
+        return this.shouldPull;
+    }
+
+    public void setShouldPull(boolean shouldPull) {
+        this.shouldPull = shouldPull;
     }
 
     @Nullable

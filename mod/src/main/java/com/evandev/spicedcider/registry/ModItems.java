@@ -284,6 +284,9 @@ public class ModItems {
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "diamond_sheet"), ResourceLocation.fromNamespaceAndPath("spicedcider", "diamond_plating"));
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "rich_gravel"), ResourceLocation.withDefaultNamespace("gravel"));
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "copper_pan"), ResourceLocation.fromNamespaceAndPath("spicedcider", "pan"));
+        if (ModBlocks.FINE_WOOD_PALISADE != null) {
+            ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "fine_wood_wall"), ResourceLocation.fromNamespaceAndPath("spicedcider", "fine_wood_palisade"));
+        }
     }
 
     @Nullable
@@ -294,7 +297,8 @@ public class ModItems {
     public static final DeferredItem<Item> GOOSE_EGG = Geese.EGGS
             ? ITEMS.register("goose_egg", () -> new GooseEggItem(new Item.Properties().stacksTo(16))) : null;
     public static final DeferredItem<BlockItem> STRIPPED_CREAKING_HEART = ModBlocks.STRIPPED_CREAKING_HEART != null ? ITEMS.registerSimpleBlockItem(ModBlocks.STRIPPED_CREAKING_HEART) : null;
-    public static final DeferredItem<BlockItem> FINE_WOOD_WALL = ModBlocks.FINE_WOOD_WALL != null ? ITEMS.registerSimpleBlockItem(ModBlocks.FINE_WOOD_WALL) : null;
+    public static final DeferredItem<BlockItem> FINE_WOOD_PALISADE = ModBlocks.FINE_WOOD_PALISADE != null ? ITEMS.registerSimpleBlockItem(ModBlocks.FINE_WOOD_PALISADE) : null;
+    public static final DeferredItem<BlockItem> SPIKED_FINE_WOOD_PALISADE = ModBlocks.SPIKED_FINE_WOOD_PALISADE != null ? ITEMS.registerSimpleBlockItem(ModBlocks.SPIKED_FINE_WOOD_PALISADE) : null;
     @Nullable
     public static final DeferredItem<BlockItem> ORANGE_CRATE = ModBlocks.ORANGE_CRATE != null ? ITEMS.registerSimpleBlockItem(ModBlocks.ORANGE_CRATE) : null;
     @Nullable

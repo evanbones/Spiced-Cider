@@ -12,6 +12,7 @@ import com.evandev.spicedcider.recipe.LabelRecipe;
 import com.evandev.spicedcider.recipe.KeepingShapelessRecipe;
 import com.evandev.spicedcider.recipe.PocketJukeboxDyeRecipe;
 import com.evandev.spicedcider.recipe.RenameRecipe;
+import com.evandev.spicedcider.recipe.VehicleUnloadingRecipe;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -24,6 +25,7 @@ public class ModRecipeSerializers {
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<RenameRecipe>> RENAME_ITEM = RECIPE_SERIALIZERS.register("rename_item", () -> RenameRecipe.SERIALIZER);
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<LabelRecipe>> LABEL_ITEM = RECIPE_SERIALIZERS.register("label_item", () -> LabelRecipe.SERIALIZER);
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<VehicleUnloadingRecipe>> VEHICLE_UNLOADING = RECIPE_SERIALIZERS.register("vehicle_unloading", () -> VehicleUnloadingRecipe.SERIALIZER);
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<KeepingShapelessRecipe>> KEEPING_SHAPELESS = RECIPE_SERIALIZERS.register("crafting_shapeless_keeping", () -> KeepingShapelessRecipe.SERIALIZER);
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<PocketJukeboxDyeRecipe>> POCKET_JUKEBOX_DYE = RECIPE_SERIALIZERS.register("pocket_jukebox_dye", () -> PocketJukeboxDyeRecipe.SERIALIZER);
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<AnvilSmithingRecipe>> ANVIL_SMITHING = RECIPE_SERIALIZERS.register("anvil_smithing", () -> AnvilSmithingRecipe.SERIALIZER);

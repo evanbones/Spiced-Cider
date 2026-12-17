@@ -1,0 +1,32 @@
+{
+  "parent": "spicedcider:industry/bronze_casing",
+  "display": {
+    "icon": {
+      "id": "create:brown_toolbox"
+    },
+    "title": {
+      "text": "Handyman"
+    },
+    "description": {
+      "text": "Craft a Toolbox and grab its tools from nearby with a hotkey"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "toolbox": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#create:toolboxes"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "toolbox"
+    ]
+  ]
+}

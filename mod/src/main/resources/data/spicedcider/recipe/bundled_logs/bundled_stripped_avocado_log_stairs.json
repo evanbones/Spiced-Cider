@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "bundled_log_stairs",
+  "key": {
+    "#": {
+      "item": "spicedcider:bundled_stripped_avocado_logs"
+    }
+  },
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "result": {
+    "count": 4,
+    "id": "spicedcider:bundled_stripped_avocado_log_stairs"
+  }
+}

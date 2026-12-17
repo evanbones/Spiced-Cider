@@ -4,7 +4,7 @@
 - Hunger Bar: food fills it instead of healing, and it turns into health 5 seconds after you were last hurt.
 - With an empty Hunger Bar you still heal, but very slowly.
 - Food tooltips say if a food is an Ingredient, Cooked, Prepared or a Meal; hold Shift for details.
-- Lumberjack Golem: put a Carved Pumpkin on a log, hand it an axe and it chops down the trees around its home.
+- Lumberjack Dwarf: put a Carved Pumpkin on a log, hand it an axe and it chops down the trees around its home.
 - Engineer's Goggles show what a Millstone is milling.
 - Waxed Citrine Stairs, Slabs and Walls.
 - Panning: sift glimmering spots in shallow water with a Copper Pan for raw nuggets, rough shards and other finds by
@@ -54,6 +54,21 @@
 - You can open your inventory while in bed.
 - The EMI favorites panel scrolls with the mouse wheel.
 - Slices of Coconut Cake and Sponge Cake, cut with a Knife or on a Cutting Board.
+- Shutters can be made from logs on the Sawmill.
+- Bricks and Adobe Bricks can be stonecut into each other, and so can Ash Bricks and Ash Adobe Bricks.
+- Chest Boats and Chest, Furnace, Hopper and TNT Minecarts can be emptied in the crafting grid.
+- Keys and Heavy Keys can lock chests and Item Vaults.
+- The Builder's Wrench connects and disconnects the sides of fences, walls, panes and bars.
+- Saplings falling from leaves sometimes plant themselves (very rarely).
+- Advancements for Bundles and Sacks, Packing Containers, Safes, Obsidian Chests and Toolboxes.
+- Safes can be opened from the inventory like Sacks, if they're unlocked or you have the key.
+- Sneak while swinging on a grappling hook to slide down the line, and jump to pull yourself back up.
+- Items you fish up fly straight to you.
+- Bundled Log and Bundled Post Stairs, Slabs, Steps and Vertical Slabs for every wood.
+- Minimap setting to stop it rotating with you.
+- Fluid Pipes can be framed with a Timber or Metal Frame, Brace or Cross Brace, and the frame filled with a block to
+  hide the pipe.
+- Fine Wood Palisades and Spiked Fine Wood Palisades.
 
 ### Changed
 
@@ -138,12 +153,25 @@
 - More plants can be composted.
 - The Map Atlas description explains how zoom and map scale work.
 - Eating from a placed cake or pie now gives the same food and effects as one of its slices.
-- Margherita, Mushroom and Veggie Pizza slices now give Regeneration, Comfort and Haste.
+- Margherita, Mushroom, and Veggie Pizza slices now give Regeneration, Comfort and Haste.
 - Melon, Orange, Lemon, Plum, Hoary and Mince Pie slices now each give a short bonus effect.
+- Wind no longer slows you down while gliding.
+- Beams can be placed through glass, panes, leaves, ladders, trapdoors and other see-through blocks.
+- Horse armor no longer wears down on Skeleton Horses in the sun.
+- Doormats are made from Straw instead of Hemp.
+- Sawing logs into stripped logs on a Mechanical Saw also gives Tree Bark.
+- Remodeled Taps.
+- Retextured Metal Frame item.
+- The Etcetera Frame is now the Bamboo Frame.
+- Spring Water is brighter.
+- Railings are a shape of their matching fence.
+- Metal Braces and Cross Braces are shapes of the Metal Frame and show as 3D blocks in the inventory.
+- Heavy Keys can lock drawers.
 
 ### Fixed
 
 - The Meeting Point sometimes not generating when other structures were nearby.
+- Fine Wood Steps showing wood grain on every face instead of matching other log steps.
 - Bronze Pickaxe description not mentioning that it can mine Obsidian.
 - Status effect icons overlapping the biome and clock widgets.
 - Explorer maps to crypts, dungeons, shrines, ruins, monuments and other modded structures have their own item textures
@@ -226,9 +254,13 @@
 - Coconut Milk listing its effect twice.
 - Large Poultry and Roast Large Poultry not showing their food value per serving.
 - Bountiful Stew, Crusted Beef and Leek Stew listing stray attribute bonuses at the top of their tooltips.
+- Taps draining a Basin while it casts.
+- Shutters having no description.
+- Iron Golems snapping upright when they stop walking instead of settling.
 
 ### Removed
 
 - Every javelin except the Flint Javelin.
+- Fine Wood Walls (replaced with Fine Wood Palisades).
 - Rich Gravel.
 - Fast Paintings.
