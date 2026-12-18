@@ -201,6 +201,8 @@ public class ModItems {
             () -> new BucketItem(ModFluids.RESIN.get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
     public static final DeferredItem<Item> WAX_BUCKET = ITEMS.register("wax_bucket",
             () -> new BucketItem(ModFluids.WAX.get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+    public static final DeferredItem<Item> SOAPY_WATER_BUCKET = ITEMS.register("soapy_water_bucket",
+            () -> new BucketItem(ModFluids.SOAPY_WATER.get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
     public static final DeferredItem<Item> MAPLE_SYRUP_BUCKET = ITEMS.register("maple_syrup_bucket",
             () -> new BucketItem(ModFluids.MAPLE_SYRUP.get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
     public static final DeferredItem<Item> RESIN_OIL_BUCKET = ITEMS.register("resin_oil_bucket",

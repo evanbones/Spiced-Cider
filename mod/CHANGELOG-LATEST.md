@@ -2,14 +2,23 @@
 
 - Small Zebra Herds option: Environmental zebra herds spawn 4-8 instead of 18-24 (off by default).
 - The Ammo Pouch shows as a 3D pouch on the player's leg while carried, opposite the Quiver.
-- Fog and Morning Mist option: occasional foggy weather that settles in low ground, misty mornings after rainy nights, and /weather fog (off by default).
+- Fog and Morning Mist option: occasional foggy weather that settles in low ground, misty mornings after rainy nights,
+  and /weather fog (off by default).
 - Accurate Block Placement compatibility for the Quark Trowel and reacharound placement.
+- Soapy Water fluid and bucket: use Soap on water or a Basin of water, or drop Soap into either, to make it; it washes
+  dye off blocks and trims off armor.
+    - Used Soapy Water turns back into water.
+- Echo Chest compatibility: hides the experience bottle slot and bar and gives the chest deepslate sounds.
+- Mechanical Mixer shown as a workstation for brewing recipes in EMI.
 
 ### Changed
 
 - Charred Log sounds like Caverns & Chasms charcoal.
 - Smelting Netherite Tools: Netherite pickaxes and hammers smelt raw ore drops from ores, one ingot per raw ore.
 - Improved Fog is on by default, and the Medium graphics preset and below turn it off.
+- Feldspar Lanterns give off light level 12.
+- Create Basins hold stacks of up to 256 and wash items thrown into Soapy Water.
+- Removed Field Guide item tooltip.
 
 ### Fixed
 
@@ -21,5 +30,14 @@
 - Graphics presets also set Sodium's leaves and weather quality, so High no longer keeps Fast leaves.
 - EMI structure loot listing structures disabled in Structurify.
 - Particular rainbows showing at full strength through fog and mist.
+- Log errors about loot tables and a recipe for blocks from mods that aren't installed.
+- Shift-clicking crafting results not overflowing into a worn Reliable Backpack.
+- Rope and chain knots not fitting thick posts.
+- Composter worms dropping on the ground instead of into a chute or hopper below.
+- Shutter Up shutters placed in Offgrid overlays not toggling with their neighbours.
+- Standing on soul sand or other short blocks beside lava setting you on fire (vanilla issue).
+- Inline mod icons showing beside item names that match their mod's name.
+- Shutter Up shutters in Offgrid overlays never folding flat when open.
+- Dripstone under flowing lava or water filling containers with a separate flowing fluid which can break Create pipes.
 
 ### Removed

@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.compat.emi;
 
+import com.evandev.spicedcider.compat.supplementaries.SoapyWashingEmi;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiWorldInteractionRecipe;
 import dev.emi.emi.api.stack.EmiStack;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.material.Fluids;
+import net.neoforged.fml.ModList;
 
 public class BasinWashingEmiRecipes {
     private static final String CAULDRON_WASHING = "/world/cauldron_washing/";
@@ -20,6 +22,7 @@ public class BasinWashingEmiRecipes {
         registry.removeRecipes(recipe -> recipe.getId() != null && recipe.getId().getNamespace().equals("emi") && recipe.getId().getPath().startsWith(CAULDRON_WASHING));
         EmiStack basin = EmiStack.of(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", "basin")));
         EmiStack water = EmiStack.of(Fluids.WATER, 250);
+        if (ModList.get().isLoaded("supplementaries")) SoapyWashingEmi.register(registry, basin);
         for (Item item : BuiltInRegistries.ITEM) {
             if (!item.getDefaultInstance().is(ItemTags.DYEABLE)) continue;
             ResourceLocation key = BuiltInRegistries.ITEM.getKey(item);

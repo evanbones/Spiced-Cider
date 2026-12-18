@@ -18,7 +18,10 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.decoration.LeashFenceKnotEntity;
 import net.minecraft.world.item.Item;
+import net.minecraft.core.Direction;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -58,11 +61,37 @@ public class ChainKnotRendererLeadKnotMixin {
             return;
         }
         if (!knot.level().getEntitiesOfClass(LeashFenceKnotEntity.class, new AABB(knot.blockPosition())).isEmpty()) return;
+        float fit = spicedcider$fitScale(knot, state.attachedFace) / state.knotScaleXZ;
         poseStack.pushPose();
-        poseStack.scale(1.0F / state.knotScaleXZ, 1.0F, 1.0F / state.knotScaleXZ);
-        poseStack.translate(0.0F, -0.875F, 0.0F);
+        poseStack.scale(fit, 1.0F, fit);
+        poseStack.translate(0.0F, state.attachedFace.getAxis() == Direction.Axis.Y ? -0.875F : spicedcider$alongPost(poseStack, knot, state.attachedFace.getAxis()), 0.0F);
         poseStack.scale(-1.0F, -1.0F, 1.0F);
         spicedcider$leashKnot.renderToBuffer(poseStack, consumer, light, overlay);
         poseStack.popPose();
+    }
+
+    @Unique
+    private static float spicedcider$alongPost(PoseStack poseStack, ChainKnotEntity knot, Direction.Axis axis) {
+        Vector4f up = poseStack.last().pose().transform(new Vector4f(0.0F, 1.0F, 0.0F, 0.0F));
+        float sign = Math.signum((float) axis.choose(up.x(), up.y(), up.z()));
+        double offset = axis.choose(knot.getX(), knot.getY(), knot.getZ()) - (knot.blockPosition().get(axis) + 0.5);
+        return (float) (-sign * offset) - 0.75F;
+    }
+
+    @Unique
+    private static float spicedcider$fitScale(ChainKnotEntity knot, Direction face) {
+        VoxelShape shape = knot.level().getBlockState(knot.blockPosition()).getShape(knot.level(), knot.blockPosition());
+        if (shape.isEmpty()) return 1.0F;
+        double x = knot.getX() - knot.blockPosition().getX() - face.getStepX() * 0.3;
+        double y = knot.getY() - knot.blockPosition().getY() - face.getStepY() * 0.3;
+        double z = knot.getZ() - knot.blockPosition().getZ() - face.getStepZ() * 0.3;
+        AABB point = new AABB(x - 0.05, y - 0.05, z - 0.05, x + 0.05, y + 0.05, z + 0.05);
+        AABB box = shape.toAabbs().stream().filter(b -> b.intersects(point)).findFirst().orElse(shape.bounds());
+        double size = switch (face.getAxis()) {
+            case Y -> Math.min(box.getXsize(), box.getZsize());
+            case Z -> Math.min(box.getXsize(), box.getYsize());
+            case X -> Math.min(box.getYsize(), box.getZsize());
+        };
+        return (float) Math.max(1.0, Math.min(2.5, (size + 0.0625) / 0.375));
     }
 }

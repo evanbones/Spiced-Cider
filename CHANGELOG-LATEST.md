@@ -76,6 +76,13 @@
 - Foggy weather occasionally, settling in valleys and low ground, plus misty mornings after rainy nights.
 - The Difficulty setting explains what each difficulty does.
 - The Quark Trowel and reacharound placement work with Accurate Block Placement.
+- Echo Chest: collects items dropped nearby, even through walls. Two are crafted from Deepslate, Echo Shards and a Wanderer Pearl.
+- Soapy Water: use Soap on water, drop Soap into water or a Basin of water, or mix them in a Mechanical Mixer. 
+  - Items dropped or used in it lose their dye and armor trims, 256 items per bar of Soap, then it turns back into water.
+- Squashberry Jam is cooked in a Cooking Pot.
+- Ceramic Tiles can be baked from Ceramic Clay in a Kiln.
+- Cobbled Basalt mills into Basalt Sand.
+- Red Bamboo is in the Field Guide.
 
 ### Changed
 
@@ -199,6 +206,17 @@
 - Netherite Pickaxes and Hammers smelt ores.
 - The Hammer Time advancement mentions the Flint Mallet.
 - Retextured Glue Brush.
+- Fences craft 6 instead of 3.
+- Iron ore in Basalt drops Raw Iron Nuggets, and is retextured.
+- The Mob Kabob advancement asks for a lance.
+- Cogwheels are mined with an axe only.
+- Rocky Dirt dug with a shovel drops Dirt and a couple of Pebbles.
+- Feldspar Lanterns are brighter.
+- Wicker Fences craft 6 at a time and group with the other fences.
+- Basins hold stacks of up to 256, and items thrown into a Basin of Soapy Water get washed.
+- Metal tools, armor and other gear no longer smelt into nuggets; mill them to recycle them instead. 
+  - Pet armor, shields, fishing rods, diving gear, and more can now be recycled.
+- The Field Guide no longer has a tooltip.
 
 ### Fixed
 
@@ -308,6 +326,23 @@
 - The Lootr Old Textures resource pack showing in the resource pack list.
 - The bent arrow in EMI's Automated Shaped Crafting recipes looking garbled.
 - Rainbows showing at full strength through fog and mist.
+- The Mechanical Mixer missing from brewing recipes in EMI.
+- The Create Powered Latch looking wrong when off.
+- Shift-clicking crafting results not overflowing into a worn backpack.
+- Rope knots not fitting thick posts.
+- Composter worms dropping on the ground instead of going down a chute.
+- Millstones looking off-center.
+- Flowers having duplicate milling recipes.
+- Shutters on inset blocks not opening together.
+- Standing on soul sand next to lava setting you on fire.
+- Lead Grates stonecutting into extra lead.
+- Outdated loading tip about TMT.
+- Missing sawmill recipes for bamboo, red bamboo and powdery fence gates.
+- Ceratin items showing the mod logo next to their name.
+- Hoary Apple Saplings vanishing when right-click harvested.
+- Create pipes breaking when lava dripped from flowing lava met other lava.
+- Stripped logs warp into Stripped Twisted Logs instead of Stripped Logs.
+- Some huge mushrooms like Field, Pore and Glow Shroom mushrooms not being treechoppable.
 
 ### Removed
 
@@ -317,3 +352,4 @@
 - Fast Paintings.
 - Every hoe except the copper one, now just called Hoe.
 - Steel Shears.
+- Crafting Soap with dyed items to undye them (use Soapy Water instead).

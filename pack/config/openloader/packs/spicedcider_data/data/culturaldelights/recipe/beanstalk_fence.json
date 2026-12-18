@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    }
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "item": "culturaldelights:beanstalk_planks"
+    }
+  },
+  "pattern": [
+    "W#W",
+    "W#W"
+  ],
+  "result": {
+    "id": "culturaldelights:beanstalk_fence",
+    "count": 6
+  },
+  "group": "wooden_fence",
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

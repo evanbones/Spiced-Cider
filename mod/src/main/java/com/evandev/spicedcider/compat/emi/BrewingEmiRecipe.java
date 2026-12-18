@@ -74,6 +74,7 @@ public class BrewingEmiRecipe extends BasicEmiRecipe {
         registry.addCategory(category);
         registry.addWorkstation(category, EmiStack.of(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", "basin"))));
         registry.addWorkstation(category, EmiIngredient.of(SPOONS));
+        registry.addWorkstation(category, EmiStack.of(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", "mechanical_mixer"))));
 
         EmiStack clear = EmiStack.of(PotionContents.createItemStack(Items.POTION, Potions.AWKWARD));
         registry.addRecipe(new BrewingEmiRecipe(category, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "/brewing/clear"),

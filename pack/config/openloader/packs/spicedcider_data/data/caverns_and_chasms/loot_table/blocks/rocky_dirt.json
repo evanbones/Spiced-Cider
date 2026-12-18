@@ -41,7 +41,7 @@
               "name": "minecraft:cobblestone"
             },
             {
-              "type": "minecraft:group",
+              "type": "minecraft:item",
               "conditions": [
                 {
                   "condition": "minecraft:match_tool",
@@ -50,16 +50,7 @@
                   }
                 }
               ],
-              "children": [
-                {
-                  "type": "minecraft:item",
-                  "name": "minecraft:dirt"
-                },
-                {
-                  "type": "minecraft:item",
-                  "name": "nomansland:pebbles"
-                }
-              ]
+              "name": "minecraft:dirt"
             },
             {
               "type": "minecraft:item",
@@ -74,6 +65,52 @@
         }
       ],
       "rolls": 1.0
+    },
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:match_tool",
+          "predicate": {
+            "items": "#minecraft:shovels"
+          }
+        },
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "predicates": {
+                "minecraft:enchantments": [
+                  {
+                    "enchantments": "minecraft:silk_touch",
+                    "levels": {
+                      "min": 1
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "nomansland:pebbles",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1.0,
+                "max": 2.0
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "random_sequence": "caverns_and_chasms:blocks/rocky_dirt"

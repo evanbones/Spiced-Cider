@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bountifulfares"
+    }
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "item": "bountifulfares:hoary_planks"
+    }
+  },
+  "pattern": [
+    "W#W",
+    "W#W"
+  ],
+  "result": {
+    "id": "bountifulfares:hoary_fence",
+    "count": 6
+  },
+  "group": "wooden_fence",
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

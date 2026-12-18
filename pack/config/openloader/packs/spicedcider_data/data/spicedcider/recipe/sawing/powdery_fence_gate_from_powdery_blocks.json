@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodworks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mynethersdelight"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "ingredient": [
+    {
+      "item": "mynethersdelight:powdery_block"
+    },
+    {
+      "item": "mynethersdelight:stripped_powdery_block"
+    }
+  ],
+  "result": {
+    "id": "mynethersdelight:powdery_fence_gate",
+    "count": 1
+  }
+}

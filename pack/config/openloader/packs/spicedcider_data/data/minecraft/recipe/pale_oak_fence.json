@@ -1,0 +1,21 @@
+{
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "item": "minecraft:pale_oak_planks"
+    }
+  },
+  "pattern": [
+    "W#W",
+    "W#W"
+  ],
+  "result": {
+    "id": "minecraft:pale_oak_fence",
+    "count": 6
+  },
+  "group": "wooden_fence",
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

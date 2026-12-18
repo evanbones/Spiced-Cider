@@ -1,9 +1,11 @@
 package com.evandev.spicedcider.mixin.reliablebackpacks;
 
 import com.evandev.spicedcider.compat.reliablebackpacks.WornBackpackContainer;
+import com.evandev.spicedcider.compat.reliablebackpacks.WornBackpackSlots;
 import com.evandev.spicedcider.compat.reliablebackpacks.WornBackpackSlot;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.moulberry.mixinconstraints.annotations.IfModLoaded;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
@@ -93,5 +95,11 @@ public abstract class InventoryMenuBackpackMixin extends RecipeBookMenu<Crafting
 
         slot.onTake(player, stack);
         return copy;
+    }
+
+    @WrapOperation(method = "quickMoveStack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/InventoryMenu;moveItemStackTo(Lnet/minecraft/world/item/ItemStack;IIZ)Z", ordinal = 0))
+    private boolean spicedcider$craftIntoBackpack(InventoryMenu menu, ItemStack stack, int start, int end, boolean reverse, Operation<Boolean> original) {
+        boolean moved = original.call(menu, stack, start, end, reverse);
+        return WornBackpackSlots.overflowIntoBackpack(this, stack, moved, (s, from, to, rev) -> original.call(menu, s, from, to, rev));
     }
 }

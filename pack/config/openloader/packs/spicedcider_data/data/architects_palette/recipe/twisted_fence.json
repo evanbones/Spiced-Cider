@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "architects_palette"
+    }
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "item": "architects_palette:twisted_planks"
+    }
+  },
+  "pattern": [
+    "W#W",
+    "W#W"
+  ],
+  "result": {
+    "id": "architects_palette:twisted_fence",
+    "count": 6
+  },
+  "group": "wooden_fence",
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodworks"
+    }
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:bamboo"
+    },
+    "W": {
+      "item": "minecraft:bamboo_planks"
+    }
+  },
+  "pattern": [
+    "W#W",
+    "W#W"
+  ],
+  "result": {
+    "id": "minecraft:bamboo_fence",
+    "count": 6
+  },
+  "group": "wooden_custom_fence",
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

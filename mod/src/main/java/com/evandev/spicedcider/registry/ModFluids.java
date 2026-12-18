@@ -35,6 +35,16 @@ public class ModFluids {
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> FLOWING_RESIN_OIL = FLUIDS.register("flowing_resin_oil",
             () -> new BaseFlowingFluid.Flowing(ModFluids.resinOilProperties()));
 
+    public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> SOAPY_WATER = FLUIDS.register("soapy_water",
+            () -> new BaseFlowingFluid.Source(ModFluids.soapyWaterProperties()));
+    public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> FLOWING_SOAPY_WATER = FLUIDS.register("flowing_soapy_water",
+            () -> new BaseFlowingFluid.Flowing(ModFluids.soapyWaterProperties()));
+
+    private static BaseFlowingFluid.Properties soapyWaterProperties() {
+        return new BaseFlowingFluid.Properties(ModFluidTypes.SOAPY_WATER, SOAPY_WATER, FLOWING_SOAPY_WATER).slopeFindDistance(4).levelDecreasePerBlock(1).tickRate(5)
+                .bucket(ModItems.SOAPY_WATER_BUCKET).block(ModBlocks.SOAPY_WATER);
+    }
+
     private static BaseFlowingFluid.Properties resinProperties() {
         return new BaseFlowingFluid.Properties(ModFluidTypes.RESIN, RESIN, FLOWING_RESIN).slopeFindDistance(2).levelDecreasePerBlock(2).tickRate(30)
                 .bucket(ModItems.RESIN_BUCKET).block(ModBlocks.RESIN);

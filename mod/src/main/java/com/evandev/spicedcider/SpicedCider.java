@@ -415,6 +415,7 @@ public class SpicedCider {
             event.insertAfter(new ItemStack(ModItems.RESIN_BUCKET.get()), new ItemStack(ModItems.MAPLE_SYRUP_BUCKET.get()), vis);
             event.insertAfter(new ItemStack(ModItems.MAPLE_SYRUP_BUCKET.get()), new ItemStack(ModItems.RESIN_OIL_BUCKET.get()), vis);
             event.insertAfter(new ItemStack(ModItems.RESIN_OIL_BUCKET.get()), new ItemStack(ModItems.WAX_BUCKET.get()), vis);
+            event.insertAfter(new ItemStack(Items.WATER_BUCKET), new ItemStack(ModItems.SOAPY_WATER_BUCKET.get()), vis);
             ItemStack previous = new ItemStack(Items.LAVA_BUCKET);
             for (ModMoltenMetals.Entry entry : ModMoltenMetals.ENTRIES.values()) {
                 ItemStack bucket = new ItemStack(entry.bucket().get());

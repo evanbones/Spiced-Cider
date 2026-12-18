@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tide"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloyed"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "caverns_and_chasms"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "tide:netherite_fishing_rod"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "alloyed:bronze_nugget",
+      "count": 2
+    },
+    {
+      "id": "alloyed:steel_nugget",
+      "count": 2
+    },
+    {
+      "id": "caverns_and_chasms:netherite_nugget",
+      "count": 2
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:string",
+      "chance": 0.5
+    }
+  ]
+}

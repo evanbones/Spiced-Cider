@@ -6,6 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LevelEvent;
+import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.fml.ModList;
@@ -38,7 +39,8 @@ public class DripCatching {
         return true;
     }
 
-    public static void dripstone(ServerLevel level, BlockPos tip, Fluid fluid) {
+    public static void dripstone(ServerLevel level, BlockPos tip, Fluid dripping) {
+        Fluid fluid = dripping instanceof FlowingFluid flowing ? flowing.getSource() : dripping;
         BlockPos target = findCatcher(level, tip);
         if (target == null) return;
         boolean caught;

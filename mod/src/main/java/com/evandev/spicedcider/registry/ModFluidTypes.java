@@ -49,6 +49,14 @@ public class ModFluidTypes {
                     .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
                     .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
 
+    public static final DeferredHolder<FluidType, FluidType> SOAPY_WATER = FLUID_TYPES.register("soapy_water",
+            () -> new FluidType(FluidType.Properties.create()
+                    .canSwim(true)
+                    .canDrown(true)
+                    .canExtinguish(true)
+                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
+
     public static final DeferredHolder<FluidType, FluidType> LATEX = FLUID_TYPES.register("latex",
             () -> new FluidType(FluidType.Properties.create()
                     .density(1100)

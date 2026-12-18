@@ -89,7 +89,7 @@ public class BasinStirring {
             handled = true;
         } else if (event.getFace() != Direction.UP || player.isSecondaryUseActive()) {
             handled = false;
-        } else if (BasinWashing.tryWash(level, basin, player, event.getHand(), held)) {
+        } else if (BasinWashing.tryUse(level, basin, player, event.getHand(), held)) {
             handled = true;
         } else if (insertable(level, held)) {
             handled = true;

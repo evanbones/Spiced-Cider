@@ -26,6 +26,7 @@ public class ClientFluidEvents {
         event.registerFluidType(textured("maple_syrup"), ModFluidTypes.MAPLE_SYRUP.get());
         event.registerFluidType(textured("latex"), ModFluidTypes.LATEX.get());
         event.registerFluidType(textured("wax"), ModFluidTypes.WAX.get());
+        event.registerFluidType(soapyWater(), ModFluidTypes.SOAPY_WATER.get());
         event.registerFluidType(textured(ResourceLocation.fromNamespaceAndPath("nomansland", "block/fluid/resin_oil"),
                 ResourceLocation.fromNamespaceAndPath("nomansland", "block/fluid/flowing_resin_oil")), ModFluidTypes.RESIN_OIL.get());
         ModMoltenMetals.ENTRIES.values().forEach(entry -> event.registerFluidType(molten(entry), entry.type().get()));
@@ -58,6 +59,33 @@ public class ClientFluidEvents {
         event.setRed(((color >> 16) & 0xFF) / 255.0F);
         event.setGreen(((color >> 8) & 0xFF) / 255.0F);
         event.setBlue((color & 0xFF) / 255.0F);
+    }
+
+    private static IClientFluidTypeExtensions soapyWater() {
+        ResourceLocation still = ResourceLocation.withDefaultNamespace("block/water_still");
+        ResourceLocation flowing = ResourceLocation.withDefaultNamespace("block/water_flow");
+        ResourceLocation overlay = ResourceLocation.withDefaultNamespace("block/water_overlay");
+        return new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() {
+                return still;
+            }
+
+            @Override
+            public ResourceLocation getFlowingTexture() {
+                return flowing;
+            }
+
+            @Override
+            public ResourceLocation getOverlayTexture() {
+                return overlay;
+            }
+
+            @Override
+            public int getTintColor() {
+                return 0xFFB9D9EC;
+            }
+        };
     }
 
     private static IClientFluidTypeExtensions textured(String name) {

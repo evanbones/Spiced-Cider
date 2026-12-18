@@ -119,6 +119,14 @@
     }
   ],
   "remove": [
-    "woodworks:sawmill"
+    "woodworks:sawmill",
+    {
+      "id": "create:cogwheel",
+      "required": false
+    },
+    {
+      "id": "create:large_cogwheel",
+      "required": false
+    }
   ]
 }

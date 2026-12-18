@@ -166,6 +166,12 @@ public final class WornBackpackSlots {
                 || first >= 0 && mover.move(stack, first, first + WornBackpackContainer.SIZE, false)));
     }
 
+    public static boolean overflowIntoBackpack(AbstractContainerMenu menu, ItemStack stack, boolean moved, Mover mover) {
+        if (stack.isEmpty() || !isOpen(menu)) return moved;
+        int first = first(menu);
+        return mover.move(stack, first, first + WornBackpackContainer.SIZE, false) || moved;
+    }
+
     private static ItemStack move(AbstractContainerMenu menu, Player player, int index, Predicate<ItemStack> moved) {
         Slot slot = menu.slots.get(index);
         if (!slot.hasItem()) return ItemStack.EMPTY;

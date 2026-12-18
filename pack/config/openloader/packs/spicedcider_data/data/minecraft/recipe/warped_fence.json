@@ -1,0 +1,21 @@
+{
+  "key": {
+    "#": {
+      "tag": "c:rods/wooden"
+    },
+    "W": {
+      "item": "minecraft:warped_planks"
+    }
+  },
+  "pattern": [
+    "W#W",
+    "W#W"
+  ],
+  "result": {
+    "id": "minecraft:warped_fence",
+    "count": 6
+  },
+  "group": "wooden_fence",
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

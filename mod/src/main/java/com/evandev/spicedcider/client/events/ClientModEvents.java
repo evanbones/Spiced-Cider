@@ -121,6 +121,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import com.evandev.spicedcider.compat.controlify.CarvingWheelScreenProcessor;
 import com.evandev.spicedcider.compat.controlify.ControlifySettings;
 import com.evandev.spicedcider.compat.f3backport.LodDebugEntry;
+import com.evandev.spicedcider.registry.ModFluids;
 import com.evandev.spicedcider.registry.ModItems;
 import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.entity.player.Player;
@@ -420,6 +421,8 @@ public class ClientModEvents {
         }
         event.enqueueWork(() -> {
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.TEMPORARY_COBWEB.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModFluids.SOAPY_WATER.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModFluids.FLOWING_SOAPY_WATER.get(), RenderType.translucent());
             Stream.of(ModBlocks.CACAO_SAPLING, ModBlocks.POTTED_CACAO_SAPLING, ModBlocks.CACAO_POD, ModBlocks.PEAR_SAPLING, ModBlocks.POTTED_PEAR_SAPLING,
                     ModBlocks.HANGING_PEAR, ModBlocks.HANGING_AVOCADO, ModBlocks.BANANA_SAPLING, ModBlocks.POTTED_BANANA_SAPLING, ModBlocks.HANGING_BANANA, ModBlocks.BANANA_FROND, ModBlocks.WALL_BANANA_FROND).forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutout()));
             Stream.of(ModPaleGardenBlocks.PALE_ROSE, ModPaleGardenBlocks.PALE_BUSH, ModPaleGardenBlocks.TALL_PALE_BUSH)

@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "infernalexp"
+    }
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "item": "infernalexp:luminous_planks"
+    }
+  },
+  "pattern": [
+    "W#W",
+    "W#W"
+  ],
+  "result": {
+    "id": "infernalexp:luminous_planks_fence",
+    "count": 6
+  },
+  "group": "luminous_planks_fence",
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

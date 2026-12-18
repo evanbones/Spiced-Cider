@@ -116,6 +116,8 @@ public class ModBlocks {
 
     public static final DeferredBlock<LiquidBlock> WAX = BLOCKS.register("wax",
             () -> new LiquidBlock(ModFluids.WAX.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).mapColor(MapColor.COLOR_YELLOW)));
+    public static final DeferredBlock<LiquidBlock> SOAPY_WATER = BLOCKS.register("soapy_water",
+            () -> new LiquidBlock(ModFluids.SOAPY_WATER.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).mapColor(MapColor.SNOW)));
     public static final DeferredBlock<LiquidBlock> LATEX = BLOCKS.register("latex",
             () -> new LiquidBlock(ModFluids.LATEX.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).mapColor(MapColor.COLOR_LIGHT_GRAY)));
 

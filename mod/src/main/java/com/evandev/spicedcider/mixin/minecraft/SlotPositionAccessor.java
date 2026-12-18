@@ -8,6 +8,10 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(Slot.class)
 public interface SlotPositionAccessor {
     @Mutable
+    @Accessor("x")
+    void spicedcider$setSlotX(int x);
+
+    @Mutable
     @Accessor("y")
     void spicedcider$setSlotY(int y);
 }
