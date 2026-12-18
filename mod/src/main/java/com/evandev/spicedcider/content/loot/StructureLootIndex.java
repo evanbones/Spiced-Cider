@@ -24,7 +24,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.tags.BiomeTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.BrushableBlock;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -56,7 +55,6 @@ import java.util.Set;
 import java.util.zip.GZIPInputStream;
 
 public class StructureLootIndex {
-    public static final TagKey<Structure> DISABLED = TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "disabled"));
     public static final ResourceLocation DUNGEON = ResourceLocation.withDefaultNamespace("monster_room");
     public static final ResourceLocation DESERT_WELL = ResourceLocation.withDefaultNamespace("desert_well");
     private static final String POT_FEATURE = "nomansland:pot_patch";
@@ -118,7 +116,7 @@ public class StructureLootIndex {
 
         structures.holders().sorted((a, b) -> a.key().location().compareTo(b.key().location())).forEach(holder -> {
             Structure structure = holder.value();
-            if (!placed.contains(structure) || holder.is(DISABLED) || endOnly(structure.biomes())) return;
+            if (!placed.contains(structure) || DisabledStructures.isDisabled(holder) || endOnly(structure.biomes())) return;
             Set<Source> sources = new LinkedHashSet<>();
             JsonElement json = encode(Structure.DIRECT_CODEC, structure);
             ResourceLocation type = BuiltInRegistries.STRUCTURE_TYPE.getKey(structure.type());

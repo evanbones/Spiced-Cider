@@ -21,13 +21,18 @@ public class EdgeFogShaderInterfaceMixin {
     @Unique
     private GlUniformFloat4v spicedcider$edgeFog;
 
+    @Unique
+    private GlUniformFloat4v spicedcider$groundFog;
+
     @Inject(method = "<init>", at = @At("TAIL"))
     private void spicedcider$bindEdgeFog(ShaderBindingContext context, ChunkShaderOptions options, CallbackInfo ci) {
         this.spicedcider$edgeFog = context.bindUniformOptional(EdgeFogShaders.TERRAIN_UNIFORM, GlUniformFloat4v::new);
+        this.spicedcider$groundFog = context.bindUniformOptional(EdgeFogShaders.TERRAIN_GROUND_UNIFORM, GlUniformFloat4v::new);
     }
 
     @Inject(method = "setupState", at = @At("TAIL"))
     private void spicedcider$uploadEdgeFog(CallbackInfo ci) {
         if (this.spicedcider$edgeFog != null) this.spicedcider$edgeFog.set(VoxyFog.edgeStretch());
+        if (this.spicedcider$groundFog != null) this.spicedcider$groundFog.set(VoxyFog.groundFog());
     }
 }

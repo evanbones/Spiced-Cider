@@ -5,6 +5,7 @@ import com.evandev.spicedcider.compat.picturemode.PictureModeClouds;
 import com.evandev.spicedcider.compat.vista.VistaFeeds;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.weather.VisualWeather;
+import com.evandev.spicedcider.weather.client.GroundFog;
 import com.mojang.blaze3d.shaders.FogShape;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -41,6 +42,9 @@ public final class VoxyFog {
     private static final float DUST_FOG_START = 4.0F;
     private static final float DUST_GLOW = 1.3F;
     private static final float HAZE_LEAD = 0.25F;
+    private static final float GROUND_FOG_TINT = 0.75F;
+    private static final float GROUND_MIST_TINT = 0.35F;
+    private static final float GROUND_FOG_GLOW = 1.1F;
 
     private static boolean pending;
     private static float fogStart;
@@ -54,6 +58,8 @@ public final class VoxyFog {
     private static final float[] edge = {-1.0F, -1.0F, -1.0F, -1.0F};
     private static final float[] edgeStretch = new float[4];
     private static boolean applied;
+    private static double cameraY;
+    private static float seaLevel;
     private static long lastNanos;
     private static WeakReference<ClientLevel> lastLevel = new WeakReference<>(null);
 
@@ -125,6 +131,14 @@ public final class VoxyFog {
             start = Mth.lerp(dust, start, Math.min(start, DUST_FOG_START));
         }
 
+        float inside = GroundFog.cameraDensity();
+        if (inside > 0.0F) {
+            end = Mth.lerp(inside, end, Math.min(end, GroundFog.cameraFogEnd()));
+            start = Mth.lerp(inside, start, Math.min(start, 0.0F));
+        }
+        cameraY = camera.getPosition().y;
+        seaLevel = level.getSeaLevel();
+
         float nearestEdge = EdgeFogShaders.active() ? -1.0F : nearestEdge();
         if (nearestEdge >= 0.0F) {
             float limited = Math.min(end, nearestEdge - EDGE_MARGIN);
@@ -150,8 +164,10 @@ public final class VoxyFog {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onFogColor(ViewportEvent.ComputeFogColor event) {
-        if (dust < 0.01F || !SpicedCiderConfig.CLIENT_SPEC.isLoaded() || !SpicedCiderConfig.CLIENT.voxyFogOverride.get()) return;
+        if (!SpicedCiderConfig.CLIENT_SPEC.isLoaded() || !SpicedCiderConfig.CLIENT.voxyFogOverride.get()) return;
         if (event.getCamera().getFluidInCamera() != FogType.NONE || inFluid(event.getCamera())) return;
+        groundFogColor(event);
+        if (dust < 0.01F) return;
         float red = event.getRed();
         float green = event.getGreen();
         float blue = event.getBlue();
@@ -163,6 +179,25 @@ public final class VoxyFog {
         event.setRed(Mth.lerp(blend, red, tintRed * scale));
         event.setGreen(Mth.lerp(blend, green, tintGreen * scale));
         event.setBlue(Mth.lerp(blend, blue, tintBlue * scale));
+    }
+
+    private static void groundFogColor(ViewportEvent.ComputeFogColor event) {
+        float blend = (1.0F - underground) * Math.max(GroundFog.fog() * GROUND_FOG_TINT, GroundFog.mist() * GROUND_MIST_TINT);
+        if (blend < 0.01F) return;
+        float red = event.getRed();
+        float green = event.getGreen();
+        float blue = event.getBlue();
+        float tintRed = 0.78F;
+        float tintGreen = 0.80F;
+        float tintBlue = 0.82F;
+        float scale = GROUND_FOG_GLOW * luminance(red, green, blue) / luminance(tintRed, tintGreen, tintBlue);
+        event.setRed(Mth.lerp(blend, red, tintRed * scale));
+        event.setGreen(Mth.lerp(blend, green, tintGreen * scale));
+        event.setBlue(Mth.lerp(blend, blue, tintBlue * scale));
+    }
+
+    public static float[] groundFog() {
+        return GroundFog.uniform(applied ? fogStart : 0.0F, applied ? fogEnd : 0.0F, underground, cameraY, seaLevel);
     }
 
     private static float luminance(float red, float green, float blue) {
@@ -267,5 +302,6 @@ public final class VoxyFog {
             updateEdge(seconds);
         }
         lastNanos = now;
+        GroundFog.update(level, camera, partialTick, underground);
     }
 }

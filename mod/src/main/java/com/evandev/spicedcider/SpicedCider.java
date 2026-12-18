@@ -84,6 +84,7 @@ import com.evandev.spicedcider.content.handler.StrawGolemEvents;
 import com.evandev.spicedcider.namingunconvention.RandomNameGenerator;
 import com.evandev.spicedcider.networking.BasinStirPayload;
 import com.evandev.spicedcider.networking.CloudCoverPayload;
+import com.evandev.spicedcider.networking.FogWeatherPayload;
 import com.evandev.spicedcider.networking.LootDisplayPayload;
 import com.evandev.spicedcider.networking.PathfinderQuillsPayload;
 import com.evandev.spicedcider.entities.pathfinder.PathfinderQuillSync;
@@ -109,6 +110,7 @@ import com.evandev.spicedcider.registry.*;
 import com.evandev.spicedcider.util.ItemAbilityItemsCache;
 import com.evandev.spicedcider.voidwater.client.ClientVoidTrails;
 import com.evandev.spicedcider.weather.client.CloudCoverClient;
+import com.evandev.spicedcider.weather.client.GroundFog;
 import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -616,6 +618,11 @@ public class SpicedCider {
                 CloudCoverPayload.TYPE,
                 CloudCoverPayload.CODEC,
                 (payload, context) -> context.enqueueWork(() -> CloudCoverClient.receive(payload.cover(), payload.fast()))
+        );
+        registrar.playToClient(
+                FogWeatherPayload.TYPE,
+                FogWeatherPayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> GroundFog.receive(payload))
         );
         registrar.playToClient(
                 WindPayload.TYPE,

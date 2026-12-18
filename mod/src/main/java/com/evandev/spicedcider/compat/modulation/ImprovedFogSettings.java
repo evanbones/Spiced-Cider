@@ -11,15 +11,15 @@ public final class ImprovedFogSettings {
 
     public static Entry improvedFog() {
         return new SettingEntry(CycleSetting.toggle(Component.translatable("spicedcider.options.improved_fog"), ImprovedFogSettings::enabled, ImprovedFogSettings::setEnabled)
-                .defaultValue(false)
+                .defaultValue(true)
                 .tooltip(Component.translatable("spicedcider.options.improved_fog.tooltip")));
     }
 
-    private static boolean enabled() {
+    public static boolean enabled() {
         return VanillaBugfixesModule.IMPROVED_FOG.on();
     }
 
-    private static void setEnabled(boolean enabled) {
+    public static void setEnabled(boolean enabled) {
         VanillaBugfixesModule.IMPROVED_FOG.setValue(enabled);
         VanillaBugfixesModule.IMPROVED_FOG.onApply();
         ModConfig.save();

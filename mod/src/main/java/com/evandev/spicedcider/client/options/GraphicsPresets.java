@@ -3,6 +3,7 @@ package com.evandev.spicedcider.client.options;
 import com.evandev.better_cloud_shadows.config.ModConfig;
 import com.evandev.spicedcider.client.windfx.WindFx;
 import com.evandev.spicedcider.compat.lambdynlights.DynamicLightsSetting;
+import com.evandev.spicedcider.compat.modulation.ImprovedFogSettings;
 import com.evandev.spicedcider.compat.polytone.GodraysSettings;
 import com.evandev.spicedcider.compat.sodium.SodiumSetting;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
@@ -102,6 +103,9 @@ public final class GraphicsPresets {
         }
         if (ModList.get().isLoaded("polytone")) {
             knobs.add(new Knob(GodraysSettings::enabled, value -> GodraysSettings.setEnabled((Boolean) value), () -> true, new Object[]{false, false, false, DEFAULT}));
+        }
+        if (ModList.get().isLoaded("modulation")) {
+            knobs.add(new Knob(ImprovedFogSettings::enabled, value -> ImprovedFogSettings.setEnabled((Boolean) value), () -> true, new Object[]{false, false, false, DEFAULT}));
         }
         if (ModList.get().isLoaded("lambdynlights") && DynamicLightsSetting.modeName() != null) {
             knobs.add(new Knob(DynamicLightsSetting::modeName, value -> DynamicLightsSetting.setMode((String) value), () -> "FANCY", new Object[]{"OFF", "FAST", DEFAULT, DEFAULT}));

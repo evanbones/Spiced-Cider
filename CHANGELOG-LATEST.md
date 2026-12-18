@@ -73,12 +73,15 @@
 - Vertical Fine Wood Slab.
 - Nozzles.
 - Glider clutch: after running out of stamina mid-glide, press Jump or switch back to the glider to reopen it once.
+- Foggy weather occasionally, settling in valleys and low ground, plus misty mornings after rainy nights.
+- The Difficulty setting explains what each difficulty does.
+- The Quark Trowel and reacharound placement work with Accurate Block Placement.
 
 ### Changed
 
 - Straw Thatch is now Wheat Thatch, made from 4 Wheat.
 - Hand mixing recipes show under Create's Mixing tab instead of a separate Stirring tab.
-- Improved Fog is off by default (caused lag on some graphics cards).
+- Improved Fog is on with the High graphics preset and off on Medium and below.
 - Better food fills more of the Hunger Bar.
     - Ingredients fill 4 apples, cooked food 6, prepared food 8, meals all 10.
 - Holding food previews how far it would fill the Hunger Bar.
@@ -136,7 +139,6 @@
 - Wicker Fences are made with Straw.
 - Name Tags take 1 Cardboard and craft 2.
 - Distortion Effects default to 0%.
-- Improved Fog is off by default and can be switched on in Video settings.
 - Tall Stools are a shape of the regular Stools.
 - Thermal Calcite is much less common in sulfur caves.
 - Block of Lead costs 4 ingots and makes 4, Chiseled Lead is the 9-ingot storage block, and Lead Bulbs are much cheaper.
@@ -186,9 +188,14 @@
 - Updated the Cave-In Averted description and the spider jockey photo advancement icon.
 - Changed the Charred Log sound.
 - Tweaked Avocado Toast recipe to be cheaper.
-- Mobs are neutral on Easy until you hit them, except Wardens, the Wither, Piglins, and Creepies.
+- Mobs are neutral on Easy until you hit them, except Wardens, the Wither, Piglins, Glowsquitos and Creepies.
+- Cages can catch the babies of larger animals like Horses, Llamas, Mooshrooms, Deer and Pandas.
+- Diamonds are a bit more common, and small veins can now show on cave walls.
 - Zebra herds are smaller (4-8) but more common.
-- There's only one Hoe now (except for me 🔥) which is unbreakable and forged from Iron.
+- There's only one Hoe now (except for me 🔥) which is unbreakable and made from Copper.
+- Shears are unbreakable and no longer called Copper Shears.
+- Retextured the Item Stand, Glow Item Stand and Trowel.
+- The Trident's mechanical crafting recipe takes a Prismarite Ingot.
 - Netherite Pickaxes and Hammers smelt ores.
 - The Hammer Time advancement mentions the Flint Mallet.
 - Retextured Glue Brush.
@@ -297,6 +304,10 @@
 - Silt being almost black on maps.
 - Sand showing almost white on maps.
 - Graphics presets also set leaves and weather quality.
+- Structures disabled in Structurify showing their chest loot in EMI.
+- The Lootr Old Textures resource pack showing in the resource pack list.
+- The bent arrow in EMI's Automated Shaped Crafting recipes looking garbled.
+- Rainbows showing at full strength through fog and mist.
 
 ### Removed
 
@@ -304,4 +315,5 @@
 - Fine Wood Walls (replaced with Fine Wood Palisades).
 - Rich Gravel.
 - Fast Paintings.
-- Every hoe except the iron one, now just called Hoe.
+- Every hoe except the copper one, now just called Hoe.
+- Steel Shears.

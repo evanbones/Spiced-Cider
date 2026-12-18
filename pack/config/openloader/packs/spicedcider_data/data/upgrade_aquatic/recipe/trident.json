@@ -14,7 +14,7 @@
   "category": "equipment",
   "pattern": [
     "  TT",
-    "  RT",
+    "  PT",
     " R  ",
     "R   "
   ],
@@ -24,6 +24,9 @@
     },
     "R": {
       "item": "upgrade_aquatic:prismarine_rod"
+    },
+    "P": {
+      "tag": "c:ingots/prismarite"
     }
   },
   "result": {

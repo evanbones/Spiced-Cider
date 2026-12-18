@@ -39,6 +39,7 @@ import com.evandev.spicedcider.client.nether.NetherSettings;
 import com.evandev.spicedcider.compat.voxy.VoxyFogSettings;
 import com.evandev.spicedcider.compat.voxy.VoxyIngest;
 import com.evandev.spicedcider.lodgen.client.LodSettings;
+import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -47,6 +48,7 @@ import net.minecraft.client.Options;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.packs.PackSelectionModel;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.game.ServerboundChangeDifficultyPacket;
 import net.minecraft.network.protocol.game.ServerboundLockDifficultyPacket;
 import net.minecraft.sounds.SoundSource;
@@ -333,7 +335,16 @@ public final class SettingsPages {
                 () -> MC.level.getDifficulty(),
                 value -> MC.getConnection().send(new ServerboundChangeDifficultyPacket(value)),
                 Difficulty::getDisplayName
-        ).active(() -> MC.level != null && !MC.level.getLevelData().isHardcore() && !MC.level.getLevelData().isDifficultyLocked()));
+        ).tooltip(difficultyTooltip()).active(() -> MC.level != null && !MC.level.getLevelData().isHardcore() && !MC.level.getLevelData().isDifficultyLocked()));
+    }
+
+    private static Component difficultyTooltip() {
+        MutableComponent tooltip = Component.empty();
+        for (Difficulty difficulty : Difficulty.values()) {
+            if (difficulty.ordinal() > 0) tooltip.append("\n\n");
+            tooltip.append(difficulty.getDisplayName().copy().withStyle(ChatFormatting.YELLOW)).append(": ").append(difficulty.getInfo());
+        }
+        return tooltip;
     }
 
     @Nullable

@@ -3,6 +3,7 @@ package com.evandev.spicedcider.weather;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.networking.CloudCoverPayload;
+import com.evandev.spicedcider.networking.FogWeatherPayload;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -35,7 +36,9 @@ public class CloudCoverEvents {
     public static void onLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             CloudCover cover = CloudCoverData.get(player.server.overworld()).cover();
+            CloudCoverData data = CloudCoverData.get(player.server.overworld());
             PacketDistributor.sendToPlayer(player, new CloudCoverPayload(cover, false));
+            PacketDistributor.sendToPlayer(player, new FogWeatherPayload(data.foggy(), data.misty(), false));
         }
     }
 
@@ -50,7 +53,22 @@ public class CloudCoverEvents {
                     .then(Commands.argument("duration", TimeArgument.time(1))
                             .executes(context -> set(context.getSource(), cover, IntegerArgumentType.getInteger(context, "duration")))));
         }
+        if (SpicedCiderConfig.feature("fogWeather")) {
+            weather.then(Commands.literal("fog")
+                    .executes(context -> fog(context.getSource(), -1))
+                    .then(Commands.argument("duration", TimeArgument.time(1))
+                            .executes(context -> fog(context.getSource(), IntegerArgumentType.getInteger(context, "duration")))));
+        }
         dispatcher.register(weather);
+    }
+
+    private static int fog(CommandSourceStack source, int time) {
+        ServerLevel overworld = source.getServer().overworld();
+        int fogTime = time == -1 ? overworld.getRandom().nextIntBetweenInclusive(6000, 18000) : time;
+        overworld.setWeatherParameters(fogTime, 0, false, false);
+        CloudCoverData.get(overworld).fog(overworld, fogTime);
+        source.sendSuccess(() -> Component.translatable("commands.weather.set.fog"), true);
+        return fogTime;
     }
 
     private static int set(CommandSourceStack source, CloudCover cover, int time) {

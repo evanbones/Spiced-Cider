@@ -24,6 +24,8 @@ public final class RoxyVoxyRendererReloadCompat {
     private static final long QUIET_INTERVAL_NANOS = 500_000_000L;
     private static final long MAX_DEFER_NANOS = 5_000_000_000L;
     private static final long FAILURE_LOG_INTERVAL_MILLIS = 5000L;
+    private static final int MAX_CONSECUTIVE_FAILURES = 3;
+    private static int consecutiveFailures;
     private static volatile Accessors accessors;
     private static volatile boolean accessorsFailureLogged;
     private static long lastFailureAt;
@@ -207,6 +209,7 @@ public final class RoxyVoxyRendererReloadCompat {
             try {
                 pending.shutdownRenderer.invoke(expectedLevelRenderer);
                 pending.createRenderer.invoke(expectedLevelRenderer);
+                consecutiveFailures = 0;
                 if (quietNanos >= QUIET_INTERVAL_NANOS) {
                     LOGGER.info("Applied deferred Voxy renderer reload after the client render state stabilized");
                 } else {
@@ -214,7 +217,8 @@ public final class RoxyVoxyRendererReloadCompat {
                 }
             } catch (ReflectiveOperationException | RuntimeException | LinkageError exception) {
                 Throwable cause = rootCause(exception);
-                if (isFatal(exception)) {
+                if (isFatal(exception) || ++consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) {
+                    consecutiveFailures = 0;
                     quarantine(pending, cause);
                     return;
                 }

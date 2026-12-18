@@ -158,6 +158,7 @@ public final class CloudCoverClient {
         snap = true;
         awaitingSync = true;
         VisualWeather.setOvercastRain(0.0F);
+        GroundFog.reset();
     }
 
     @SubscribeEvent

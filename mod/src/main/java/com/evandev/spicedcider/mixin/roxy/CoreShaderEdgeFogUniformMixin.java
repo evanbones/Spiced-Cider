@@ -18,11 +18,18 @@ public abstract class CoreShaderEdgeFogUniformMixin {
     @Unique
     private int spicedcider$edgeFogLocation = -2;
 
+    @Unique
+    private int spicedcider$groundFogLocation = -2;
+
     @Inject(method = "apply", at = @At("TAIL"))
     private void spicedcider$edgeFog(CallbackInfo ci) {
         if (this.spicedcider$edgeFogLocation == -2) {
             this.spicedcider$edgeFogLocation = GL20C.glGetUniformLocation(((ShaderInstance) (Object) this).getId(), EdgeFogShaders.CORE_UNIFORM);
         }
         if (this.spicedcider$edgeFogLocation >= 0) EdgeFogShaders.bindCore(this.spicedcider$edgeFogLocation);
+        if (this.spicedcider$groundFogLocation == -2) {
+            this.spicedcider$groundFogLocation = GL20C.glGetUniformLocation(((ShaderInstance) (Object) this).getId(), EdgeFogShaders.CORE_GROUND_UNIFORM);
+        }
+        if (this.spicedcider$groundFogLocation >= 0) EdgeFogShaders.bindCoreGround(this.spicedcider$groundFogLocation);
     }
 }
