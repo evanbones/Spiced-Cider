@@ -218,9 +218,10 @@ public class SpicedCiderConfig {
                 "ammoPouch",
                 "bookshelvesDropThemselves",
                 "concretePowderItemsHarden",
-                "smallZebraHerds");
+                "smallZebraHerds",
+                "flowerClusters");
 
-        public static final Set<String> FEATURES_OFF_BY_DEFAULT = Set.of("oreStoneDrops", "wraiths", "wildfires", "autoSmelting", "stuckArrows", "bottleCraftingRemainder", "persistentWildCats", "mobsKeepSpawnedGear", "bookshelvesDropThemselves", "concretePowderItemsHarden", "smallZebraHerds", "fogWeather");
+        public static final Set<String> FEATURES_OFF_BY_DEFAULT = Set.of("oreStoneDrops", "wraiths", "wildfires", "autoSmelting", "stuckArrows", "bottleCraftingRemainder", "persistentWildCats", "mobsKeepSpawnedGear", "bookshelvesDropThemselves", "concretePowderItemsHarden", "smallZebraHerds", "fogWeather", "flowerClusters");
 
         public final ModConfigSpec.BooleanValue oldWisteriaTrees;
         public final ModConfigSpec.BooleanValue easyAnvilsFreeRepairs;
@@ -1346,6 +1347,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue quarkHideHints;
         public final Map<String, ModConfigSpec.BooleanValue> ponders = new LinkedHashMap<>();
         public final ModConfigSpec.BooleanValue graveLocatorBar;
+        public final ModConfigSpec.BooleanValue toolboxLocatorBar;
         public final ModConfigSpec.BooleanValue quarkAutoRestock;
         public final ModConfigSpec.EnumValue<LocatorBarStyle> locatorBarStyle;
         public final ModConfigSpec.BooleanValue goldenDandelionParticles;
@@ -1466,6 +1468,10 @@ public class SpicedCiderConfig {
                     .comment(tooltip("graveLocatorBar"))
                     .translation("option.spicedcider.graveLocatorBar")
                     .define("graveLocatorBar", false);
+            toolboxLocatorBar = builder
+                    .comment(tooltip("toolboxLocatorBar"))
+                    .translation("option.spicedcider.toolboxLocatorBar")
+                    .define("toolboxLocatorBar", false);
 
             locatorBarStyle = builder
                     .comment(tooltip("locatorBarStyle"))

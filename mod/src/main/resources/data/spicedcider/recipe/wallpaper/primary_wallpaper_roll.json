@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "wallpaper_roll",
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "G": {
+      "tag": "spicedcider:wallpaper_adhesives"
+    },
+    "R": {
+      "tag": "c:dyes/red"
+    },
+    "Y": {
+      "tag": "c:dyes/yellow"
+    },
+    "B": {
+      "tag": "c:dyes/blue"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "RYB",
+    "PGP"
+  ],
+  "result": {
+    "count": 16,
+    "id": "spicedcider:primary_wallpaper_roll"
+  }
+}

@@ -7,6 +7,8 @@ import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.client.music.DeathSoundInstance;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.registry.ModSounds;
+import com.evandev.spicedcider.registry.ModItems;
+import com.evandev.spicedcider.content.block.FirefliesBlock;
 import net.minecraft.client.Minecraft;
 import com.evandev.spicedcider.content.handler.ServerLeakEvents;
 import net.neoforged.api.distmarker.Dist;
@@ -29,6 +31,8 @@ public class ClientGameEvents {
 
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
+        Minecraft client = Minecraft.getInstance();
+        FirefliesBlock.markersVisible = client.player != null && (client.player.getMainHandItem().is(ModItems.FIREFLY) || client.player.getOffhandItem().is(ModItems.FIREFLY));
         if (!SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.customDeathSound, false)) return;
 
         Minecraft mc = Minecraft.getInstance();

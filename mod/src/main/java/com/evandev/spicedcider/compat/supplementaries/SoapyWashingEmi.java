@@ -29,6 +29,19 @@ public class SoapyWashingEmi {
                 .output(soapy)
                 .build());
         EmiStack cost = EmiStack.of(ModFluids.SOAPY_WATER.get(), Washing.soapyCost(64));
+        Washing.CONVERSIONS.forEach((from, to) -> {
+            Item input = BuiltInRegistries.ITEM.getOptional(from).orElse(null);
+            Item output = BuiltInRegistries.ITEM.getOptional(to).orElse(null);
+            if (input == null || output == null) return;
+            int count = Math.min(64, new ItemStack(input).getMaxStackSize());
+            registry.addRecipe(EmiWorldInteractionRecipe.builder()
+                    .id(ResourceLocation.fromNamespaceAndPath("spicedcider", "/world/basin_soapy_washing/" + from.getNamespace() + "/" + from.getPath()))
+                    .leftInput(EmiStack.of(input, count))
+                    .rightInput(basin, true)
+                    .rightInput(EmiStack.of(ModFluids.SOAPY_WATER.get(), Washing.soapyCost(count)), false)
+                    .output(EmiStack.of(output, count))
+                    .build());
+        });
         for (String key : BlocksColorAPI.getItemKeys()) {
             HolderSet<Item> set = BlocksColorAPI.getItemHolderSet(key);
             if (set == null) continue;

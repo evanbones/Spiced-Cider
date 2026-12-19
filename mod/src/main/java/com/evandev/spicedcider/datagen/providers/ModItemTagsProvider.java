@@ -1,5 +1,7 @@
 package com.evandev.spicedcider.datagen.providers;
 
+import com.evandev.spicedcider.compat.nomansland.TrimmedPlankShapes;
+
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.registry.ModBuildingBlocks;
 import com.evandev.spicedcider.registry.ModItems;
@@ -55,6 +57,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "necromium_hook"));
 
         ModBlockTagsProvider.bundledLogShapes("_stairs").forEach(id -> this.tag(ItemTags.WOODEN_STAIRS).addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, id)));
+        for (String wood : TrimmedPlankShapes.WOODS) {
+            this.tag(ItemTags.WOODEN_STAIRS).addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "trimmed_" + wood + "_stairs"));
+            this.tag(ItemTags.WOODEN_SLABS).addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "trimmed_" + wood + "_slab"));
+        }
         ModBlockTagsProvider.bundledLogShapes("_slab").forEach(id -> this.tag(ItemTags.WOODEN_SLABS).addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, id)));
 
         this.tag(Tags.Items.PUMPKINS_NORMAL).add(ModPaleGardenBlocks.PALE_PUMPKIN_ITEM.get());

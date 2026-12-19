@@ -19,7 +19,7 @@ public class RainbowFogMixin {
         return Math.max(original.call(level, partialTick), GroundFog.cameraDensity());
     }
 
-    @ModifyConstant(method = "render", constant = @Constant(floatValue = 0.22F))
+    @ModifyConstant(method = "bow", constant = @Constant(floatValue = 0.22F))
     private static float spicedcider$noInnerGlow(float strength) {
         return 0.0F;
     }

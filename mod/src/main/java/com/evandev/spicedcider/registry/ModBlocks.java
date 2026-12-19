@@ -9,6 +9,7 @@ import com.evandev.spicedcider.compat.farmersdelight.FarmersDelightCompat;
 import com.evandev.spicedcider.compat.infernalexp.InfernalExpansionCompat;
 import com.evandev.spicedcider.compat.nomansland.Geese;
 import com.evandev.spicedcider.compat.supplementaries.PrismarineRods;
+import com.evandev.spicedcider.content.block.FirefliesBlock;
 import com.evandev.spicedcider.content.block.MiningChargeBlock;
 import com.evandev.spicedcider.content.block.PlacedStickBlock;
 import com.evandev.spicedcider.content.block.BranchBlock;
@@ -174,6 +175,11 @@ public class ModBlocks {
     public static final DeferredBlock<Block> TANNING_RACK = BLOCKS.register("tanning_rack",
             () -> new TanningRackBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD)
                     .noOcclusion().forceSolidOff().ignitedByLava().pushReaction(PushReaction.DESTROY)));
+
+    public static final DeferredBlock<Block> FIREFLIES = BLOCKS.register("fireflies",
+            () -> new FirefliesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).noCollission().instabreak().replaceable()
+                    .sound(ModSounds.FIREFLIES).noOcclusion().pushReaction(PushReaction.DESTROY)
+                    .lightLevel(state -> state.getValue(FirefliesBlock.LIT) ? 9 : 0)));
 
     public static final DeferredBlock<Block> MINING_CHARGE = BLOCKS.register("mining_charge",
             () -> new MiningChargeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instabreak()

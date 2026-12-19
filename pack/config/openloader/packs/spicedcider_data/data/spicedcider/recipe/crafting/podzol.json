@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    [
+      {
+        "item": "minecraft:dirt"
+      },
+      {
+        "item": "minecraft:grass_block"
+      }
+    ],
+    {
+      "item": "minecraft:leaf_litter"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:podzol"
+  }
+}

@@ -1,0 +1,647 @@
+{
+  "priority": 1000,
+  "add": {
+    "abundant_atmosphere:trimmed_ashroot_planks": [
+      "everycomp:sc/abundant_atmosphere/trimmed_ashroot_stairs",
+      "everycomp:sc/abundant_atmosphere/trimmed_ashroot_slab",
+      "clutternomore:everycomp/vertical_sc/abundant_atmosphere/trimmed_ashroot_slab",
+      "clutternomore:everycomp/sc/abundant_atmosphere/trimmed_ashroot_step"
+    ],
+    "abundant_atmosphere:trimmed_gourdrot_planks": [
+      "everycomp:sc/abundant_atmosphere/trimmed_gourdrot_stairs",
+      "everycomp:sc/abundant_atmosphere/trimmed_gourdrot_slab",
+      "clutternomore:everycomp/vertical_sc/abundant_atmosphere/trimmed_gourdrot_slab",
+      "clutternomore:everycomp/sc/abundant_atmosphere/trimmed_gourdrot_step"
+    ],
+    "abundant_atmosphere:trimmed_red_bamboo_planks": [
+      "everycomp:sc/abundant_atmosphere/trimmed_red_bamboo_stairs",
+      "everycomp:sc/abundant_atmosphere/trimmed_red_bamboo_slab",
+      "clutternomore:everycomp/vertical_sc/abundant_atmosphere/trimmed_red_bamboo_slab",
+      "clutternomore:everycomp/sc/abundant_atmosphere/trimmed_red_bamboo_step"
+    ],
+    "everycomp:mm/abundant_atmosphere/ashroot_boards": [
+      "everycomp:mm/abundant_atmosphere/ashroot_board_stairs",
+      "everycomp:mm/abundant_atmosphere/ashroot_board_slab",
+      "clutternomore:everycomp/vertical_mm/abundant_atmosphere/ashroot_board_slab",
+      "clutternomore:everycomp/mm/abundant_atmosphere/ashroot_board_step"
+    ],
+    "everycomp:mm/abundant_atmosphere/ashroot_tiles": [
+      "everycomp:mm/abundant_atmosphere/ashroot_tile_stairs",
+      "everycomp:mm/abundant_atmosphere/ashroot_tile_slab",
+      "clutternomore:everycomp/vertical_mm/abundant_atmosphere/ashroot_tile_slab",
+      "clutternomore:everycomp/mm/abundant_atmosphere/ashroot_tile_step"
+    ],
+    "everycomp:mm/abundant_atmosphere/carved_ashroot_planks": [
+      "everycomp:mm/abundant_atmosphere/ashroot_carved_plank_stairs",
+      "everycomp:mm/abundant_atmosphere/ashroot_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/abundant_atmosphere/ashroot_carved_plank_slab",
+      "clutternomore:everycomp/mm/abundant_atmosphere/ashroot_carved_plank_step"
+    ],
+    "everycomp:mm/abundant_atmosphere/carved_gourdrot_planks": [
+      "everycomp:mm/abundant_atmosphere/gourdrot_carved_plank_stairs",
+      "everycomp:mm/abundant_atmosphere/gourdrot_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/abundant_atmosphere/gourdrot_carved_plank_slab",
+      "clutternomore:everycomp/mm/abundant_atmosphere/gourdrot_carved_plank_step"
+    ],
+    "everycomp:mm/abundant_atmosphere/carved_red_bamboo_planks": [
+      "everycomp:mm/abundant_atmosphere/red_bamboo_carved_plank_stairs",
+      "everycomp:mm/abundant_atmosphere/red_bamboo_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/abundant_atmosphere/red_bamboo_carved_plank_slab",
+      "clutternomore:everycomp/mm/abundant_atmosphere/red_bamboo_carved_plank_step"
+    ],
+    "everycomp:mm/abundant_atmosphere/gourdrot_boards": [
+      "everycomp:mm/abundant_atmosphere/gourdrot_board_stairs",
+      "everycomp:mm/abundant_atmosphere/gourdrot_board_slab",
+      "clutternomore:everycomp/vertical_mm/abundant_atmosphere/gourdrot_board_slab",
+      "clutternomore:everycomp/mm/abundant_atmosphere/gourdrot_board_step"
+    ],
+    "everycomp:mm/abundant_atmosphere/gourdrot_tiles": [
+      "everycomp:mm/abundant_atmosphere/gourdrot_tile_stairs",
+      "everycomp:mm/abundant_atmosphere/gourdrot_tile_slab",
+      "clutternomore:everycomp/vertical_mm/abundant_atmosphere/gourdrot_tile_slab",
+      "clutternomore:everycomp/mm/abundant_atmosphere/gourdrot_tile_step"
+    ],
+    "everycomp:mm/abundant_atmosphere/red_bamboo_boards": [
+      "everycomp:mm/abundant_atmosphere/red_bamboo_board_stairs",
+      "everycomp:mm/abundant_atmosphere/red_bamboo_board_slab",
+      "clutternomore:everycomp/vertical_mm/abundant_atmosphere/red_bamboo_board_slab",
+      "clutternomore:everycomp/mm/abundant_atmosphere/red_bamboo_board_step"
+    ],
+    "everycomp:mm/abundant_atmosphere/red_bamboo_tiles": [
+      "everycomp:mm/abundant_atmosphere/red_bamboo_tile_stairs",
+      "everycomp:mm/abundant_atmosphere/red_bamboo_tile_slab",
+      "clutternomore:everycomp/vertical_mm/abundant_atmosphere/red_bamboo_tile_slab",
+      "clutternomore:everycomp/mm/abundant_atmosphere/red_bamboo_tile_step"
+    ],
+    "everycomp:mm/architects_palette/carved_twisted_planks": [
+      "everycomp:mm/architects_palette/twisted_carved_plank_stairs",
+      "everycomp:mm/architects_palette/twisted_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/architects_palette/twisted_carved_plank_slab",
+      "clutternomore:everycomp/mm/architects_palette/twisted_carved_plank_step"
+    ],
+    "everycomp:mm/architects_palette/twisted_tiles": [
+      "everycomp:mm/architects_palette/twisted_tile_stairs",
+      "everycomp:mm/architects_palette/twisted_tile_slab",
+      "clutternomore:everycomp/vertical_mm/architects_palette/twisted_tile_slab",
+      "clutternomore:everycomp/mm/architects_palette/twisted_tile_step"
+    ],
+    "everycomp:mm/bountifulfares/carved_hoary_planks": [
+      "everycomp:mm/bountifulfares/hoary_carved_plank_stairs",
+      "everycomp:mm/bountifulfares/hoary_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/bountifulfares/hoary_carved_plank_slab",
+      "clutternomore:everycomp/mm/bountifulfares/hoary_carved_plank_step"
+    ],
+    "everycomp:mm/bountifulfares/hoary_boards": [
+      "everycomp:mm/bountifulfares/hoary_board_stairs",
+      "everycomp:mm/bountifulfares/hoary_board_slab",
+      "clutternomore:everycomp/vertical_mm/bountifulfares/hoary_board_slab",
+      "clutternomore:everycomp/mm/bountifulfares/hoary_board_step"
+    ],
+    "everycomp:mm/bountifulfares/hoary_tiles": [
+      "everycomp:mm/bountifulfares/hoary_tile_stairs",
+      "everycomp:mm/bountifulfares/hoary_tile_slab",
+      "clutternomore:everycomp/vertical_mm/bountifulfares/hoary_tile_slab",
+      "clutternomore:everycomp/mm/bountifulfares/hoary_tile_step"
+    ],
+    "everycomp:mm/caverns_and_chasms/azalea_boards": [
+      "everycomp:mm/caverns_and_chasms/azalea_board_stairs",
+      "everycomp:mm/caverns_and_chasms/azalea_board_slab",
+      "clutternomore:everycomp/vertical_mm/caverns_and_chasms/azalea_board_slab",
+      "clutternomore:everycomp/mm/caverns_and_chasms/azalea_board_step"
+    ],
+    "everycomp:mm/caverns_and_chasms/azalea_tiles": [
+      "everycomp:mm/caverns_and_chasms/azalea_tile_stairs",
+      "everycomp:mm/caverns_and_chasms/azalea_tile_slab",
+      "clutternomore:everycomp/vertical_mm/caverns_and_chasms/azalea_tile_slab",
+      "clutternomore:everycomp/mm/caverns_and_chasms/azalea_tile_step"
+    ],
+    "everycomp:mm/caverns_and_chasms/carved_azalea_planks": [
+      "everycomp:mm/caverns_and_chasms/azalea_carved_plank_stairs",
+      "everycomp:mm/caverns_and_chasms/azalea_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/caverns_and_chasms/azalea_carved_plank_slab",
+      "clutternomore:everycomp/mm/caverns_and_chasms/azalea_carved_plank_step"
+    ],
+    "everycomp:mm/culturaldelights/beanstalk_boards": [
+      "everycomp:mm/culturaldelights/beanstalk_board_stairs",
+      "everycomp:mm/culturaldelights/beanstalk_board_slab",
+      "clutternomore:everycomp/vertical_mm/culturaldelights/beanstalk_board_slab",
+      "clutternomore:everycomp/mm/culturaldelights/beanstalk_board_step"
+    ],
+    "everycomp:mm/culturaldelights/beanstalk_tiles": [
+      "everycomp:mm/culturaldelights/beanstalk_tile_stairs",
+      "everycomp:mm/culturaldelights/beanstalk_tile_slab",
+      "clutternomore:everycomp/vertical_mm/culturaldelights/beanstalk_tile_slab",
+      "clutternomore:everycomp/mm/culturaldelights/beanstalk_tile_step"
+    ],
+    "everycomp:mm/culturaldelights/carved_beanstalk_planks": [
+      "everycomp:mm/culturaldelights/beanstalk_carved_plank_stairs",
+      "everycomp:mm/culturaldelights/beanstalk_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/culturaldelights/beanstalk_carved_plank_slab",
+      "clutternomore:everycomp/mm/culturaldelights/beanstalk_carved_plank_step"
+    ],
+    "everycomp:mm/environmental/carved_wisteria_planks": [
+      "everycomp:mm/environmental/wisteria_carved_plank_stairs",
+      "everycomp:mm/environmental/wisteria_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/environmental/wisteria_carved_plank_slab",
+      "clutternomore:everycomp/mm/environmental/wisteria_carved_plank_step"
+    ],
+    "everycomp:mm/environmental/wisteria_boards": [
+      "everycomp:mm/environmental/wisteria_board_stairs",
+      "everycomp:mm/environmental/wisteria_board_slab",
+      "clutternomore:everycomp/vertical_mm/environmental/wisteria_board_slab",
+      "clutternomore:everycomp/mm/environmental/wisteria_board_step"
+    ],
+    "everycomp:mm/environmental/wisteria_tiles": [
+      "everycomp:mm/environmental/wisteria_tile_stairs",
+      "everycomp:mm/environmental/wisteria_tile_slab",
+      "clutternomore:everycomp/vertical_mm/environmental/wisteria_tile_slab",
+      "clutternomore:everycomp/mm/environmental/wisteria_tile_step"
+    ],
+    "everycomp:mm/infernalexp/carved_luminous_planks": [
+      "everycomp:mm/infernalexp/luminous_carved_plank_stairs",
+      "everycomp:mm/infernalexp/luminous_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/infernalexp/luminous_carved_plank_slab",
+      "clutternomore:everycomp/mm/infernalexp/luminous_carved_plank_step"
+    ],
+    "everycomp:mm/infernalexp/luminous_boards": [
+      "everycomp:mm/infernalexp/luminous_board_stairs",
+      "everycomp:mm/infernalexp/luminous_board_slab",
+      "clutternomore:everycomp/vertical_mm/infernalexp/luminous_board_slab",
+      "clutternomore:everycomp/mm/infernalexp/luminous_board_step"
+    ],
+    "everycomp:mm/infernalexp/luminous_tiles": [
+      "everycomp:mm/infernalexp/luminous_tile_stairs",
+      "everycomp:mm/infernalexp/luminous_tile_slab",
+      "clutternomore:everycomp/vertical_mm/infernalexp/luminous_tile_slab",
+      "clutternomore:everycomp/mm/infernalexp/luminous_tile_step"
+    ],
+    "everycomp:mm/minecraft/bamboo_boards": [
+      "everycomp:mm/minecraft/bamboo_board_stairs",
+      "everycomp:mm/minecraft/bamboo_board_slab",
+      "clutternomore:everycomp/vertical_mm/minecraft/bamboo_board_slab",
+      "clutternomore:everycomp/mm/minecraft/bamboo_board_step"
+    ],
+    "everycomp:mm/minecraft/bamboo_tiles": [
+      "everycomp:mm/minecraft/bamboo_tile_stairs",
+      "everycomp:mm/minecraft/bamboo_tile_slab",
+      "clutternomore:everycomp/vertical_mm/minecraft/bamboo_tile_slab",
+      "clutternomore:everycomp/mm/minecraft/bamboo_tile_step"
+    ],
+    "everycomp:mm/minecraft/carved_bamboo_planks": [
+      "everycomp:mm/minecraft/bamboo_carved_plank_stairs",
+      "everycomp:mm/minecraft/bamboo_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/minecraft/bamboo_carved_plank_slab",
+      "clutternomore:everycomp/mm/minecraft/bamboo_carved_plank_step"
+    ],
+    "everycomp:mm/minecraft/carved_cherry_planks": [
+      "everycomp:mm/minecraft/cherry_carved_plank_stairs",
+      "everycomp:mm/minecraft/cherry_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/minecraft/cherry_carved_plank_slab",
+      "clutternomore:everycomp/mm/minecraft/cherry_carved_plank_step"
+    ],
+    "everycomp:mm/minecraft/carved_pale_oak_planks": [
+      "everycomp:mm/minecraft/pale_oak_carved_plank_stairs",
+      "everycomp:mm/minecraft/pale_oak_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/minecraft/pale_oak_carved_plank_slab",
+      "clutternomore:everycomp/mm/minecraft/pale_oak_carved_plank_step"
+    ],
+    "everycomp:mm/minecraft/cherry_boards": [
+      "everycomp:mm/minecraft/cherry_board_stairs",
+      "everycomp:mm/minecraft/cherry_board_slab",
+      "clutternomore:everycomp/vertical_mm/minecraft/cherry_board_slab",
+      "clutternomore:everycomp/mm/minecraft/cherry_board_step"
+    ],
+    "everycomp:mm/minecraft/cherry_tiles": [
+      "everycomp:mm/minecraft/cherry_tile_stairs",
+      "everycomp:mm/minecraft/cherry_tile_slab",
+      "clutternomore:everycomp/vertical_mm/minecraft/cherry_tile_slab",
+      "clutternomore:everycomp/mm/minecraft/cherry_tile_step"
+    ],
+    "everycomp:mm/minecraft/pale_oak_boards": [
+      "everycomp:mm/minecraft/pale_oak_board_stairs",
+      "everycomp:mm/minecraft/pale_oak_board_slab",
+      "clutternomore:everycomp/vertical_mm/minecraft/pale_oak_board_slab",
+      "clutternomore:everycomp/mm/minecraft/pale_oak_board_step"
+    ],
+    "everycomp:mm/minecraft/pale_oak_tiles": [
+      "everycomp:mm/minecraft/pale_oak_tile_stairs",
+      "everycomp:mm/minecraft/pale_oak_tile_slab",
+      "clutternomore:everycomp/vertical_mm/minecraft/pale_oak_tile_slab",
+      "clutternomore:everycomp/mm/minecraft/pale_oak_tile_step"
+    ],
+    "everycomp:mm/mynethersdelight/carved_powdery_planks": [
+      "everycomp:mm/mynethersdelight/powdery_carved_plank_stairs",
+      "everycomp:mm/mynethersdelight/powdery_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/mynethersdelight/powdery_carved_plank_slab",
+      "clutternomore:everycomp/mm/mynethersdelight/powdery_carved_plank_step"
+    ],
+    "everycomp:mm/mynethersdelight/powdery_boards": [
+      "everycomp:mm/mynethersdelight/powdery_board_stairs",
+      "everycomp:mm/mynethersdelight/powdery_board_slab",
+      "clutternomore:everycomp/vertical_mm/mynethersdelight/powdery_board_slab",
+      "clutternomore:everycomp/mm/mynethersdelight/powdery_board_step"
+    ],
+    "everycomp:mm/mynethersdelight/powdery_tiles": [
+      "everycomp:mm/mynethersdelight/powdery_tile_stairs",
+      "everycomp:mm/mynethersdelight/powdery_tile_slab",
+      "clutternomore:everycomp/vertical_mm/mynethersdelight/powdery_tile_slab",
+      "clutternomore:everycomp/mm/mynethersdelight/powdery_tile_step"
+    ],
+    "everycomp:mm/nomansland/carved_maple_planks": [
+      "everycomp:mm/nomansland/maple_carved_plank_stairs",
+      "everycomp:mm/nomansland/maple_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/nomansland/maple_carved_plank_slab",
+      "clutternomore:everycomp/mm/nomansland/maple_carved_plank_step"
+    ],
+    "everycomp:mm/nomansland/carved_pine_planks": [
+      "everycomp:mm/nomansland/pine_carved_plank_stairs",
+      "everycomp:mm/nomansland/pine_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/nomansland/pine_carved_plank_slab",
+      "clutternomore:everycomp/mm/nomansland/pine_carved_plank_step"
+    ],
+    "everycomp:mm/nomansland/carved_walnut_planks": [
+      "everycomp:mm/nomansland/walnut_carved_plank_stairs",
+      "everycomp:mm/nomansland/walnut_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/nomansland/walnut_carved_plank_slab",
+      "clutternomore:everycomp/mm/nomansland/walnut_carved_plank_step"
+    ],
+    "everycomp:mm/nomansland/carved_willow_planks": [
+      "everycomp:mm/nomansland/willow_carved_plank_stairs",
+      "everycomp:mm/nomansland/willow_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/nomansland/willow_carved_plank_slab",
+      "clutternomore:everycomp/mm/nomansland/willow_carved_plank_step"
+    ],
+    "everycomp:mm/nomansland/maple_boards": [
+      "everycomp:mm/nomansland/maple_board_stairs",
+      "everycomp:mm/nomansland/maple_board_slab",
+      "clutternomore:everycomp/vertical_mm/nomansland/maple_board_slab",
+      "clutternomore:everycomp/mm/nomansland/maple_board_step"
+    ],
+    "everycomp:mm/nomansland/maple_tiles": [
+      "everycomp:mm/nomansland/maple_tile_stairs",
+      "everycomp:mm/nomansland/maple_tile_slab",
+      "clutternomore:everycomp/vertical_mm/nomansland/maple_tile_slab",
+      "clutternomore:everycomp/mm/nomansland/maple_tile_step"
+    ],
+    "everycomp:mm/nomansland/pine_boards": [
+      "everycomp:mm/nomansland/pine_board_stairs",
+      "everycomp:mm/nomansland/pine_board_slab",
+      "clutternomore:everycomp/vertical_mm/nomansland/pine_board_slab",
+      "clutternomore:everycomp/mm/nomansland/pine_board_step"
+    ],
+    "everycomp:mm/nomansland/pine_tiles": [
+      "everycomp:mm/nomansland/pine_tile_stairs",
+      "everycomp:mm/nomansland/pine_tile_slab",
+      "clutternomore:everycomp/vertical_mm/nomansland/pine_tile_slab",
+      "clutternomore:everycomp/mm/nomansland/pine_tile_step"
+    ],
+    "everycomp:mm/nomansland/walnut_boards": [
+      "everycomp:mm/nomansland/walnut_board_stairs",
+      "everycomp:mm/nomansland/walnut_board_slab",
+      "clutternomore:everycomp/vertical_mm/nomansland/walnut_board_slab",
+      "clutternomore:everycomp/mm/nomansland/walnut_board_step"
+    ],
+    "everycomp:mm/nomansland/walnut_tiles": [
+      "everycomp:mm/nomansland/walnut_tile_stairs",
+      "everycomp:mm/nomansland/walnut_tile_slab",
+      "clutternomore:everycomp/vertical_mm/nomansland/walnut_tile_slab",
+      "clutternomore:everycomp/mm/nomansland/walnut_tile_step"
+    ],
+    "everycomp:mm/nomansland/willow_boards": [
+      "everycomp:mm/nomansland/willow_board_stairs",
+      "everycomp:mm/nomansland/willow_board_slab",
+      "clutternomore:everycomp/vertical_mm/nomansland/willow_board_slab",
+      "clutternomore:everycomp/mm/nomansland/willow_board_step"
+    ],
+    "everycomp:mm/nomansland/willow_tiles": [
+      "everycomp:mm/nomansland/willow_tile_stairs",
+      "everycomp:mm/nomansland/willow_tile_slab",
+      "clutternomore:everycomp/vertical_mm/nomansland/willow_tile_slab",
+      "clutternomore:everycomp/mm/nomansland/willow_tile_step"
+    ],
+    "everycomp:mm/upgrade_aquatic/carved_driftwood_planks": [
+      "everycomp:mm/upgrade_aquatic/driftwood_carved_plank_stairs",
+      "everycomp:mm/upgrade_aquatic/driftwood_carved_plank_slab",
+      "clutternomore:everycomp/vertical_mm/upgrade_aquatic/driftwood_carved_plank_slab",
+      "clutternomore:everycomp/mm/upgrade_aquatic/driftwood_carved_plank_step"
+    ],
+    "everycomp:mm/upgrade_aquatic/driftwood_boards": [
+      "everycomp:mm/upgrade_aquatic/driftwood_board_stairs",
+      "everycomp:mm/upgrade_aquatic/driftwood_board_slab",
+      "clutternomore:everycomp/vertical_mm/upgrade_aquatic/driftwood_board_slab",
+      "clutternomore:everycomp/mm/upgrade_aquatic/driftwood_board_step"
+    ],
+    "everycomp:mm/upgrade_aquatic/driftwood_tiles": [
+      "everycomp:mm/upgrade_aquatic/driftwood_tile_stairs",
+      "everycomp:mm/upgrade_aquatic/driftwood_tile_slab",
+      "clutternomore:everycomp/vertical_mm/upgrade_aquatic/driftwood_tile_slab",
+      "clutternomore:everycomp/mm/upgrade_aquatic/driftwood_tile_step"
+    ],
+    "everycomp:nml/architects_palette/trimmed_twisted_planks": [
+      "everycomp:sc/architects_palette/trimmed_twisted_stairs",
+      "everycomp:sc/architects_palette/trimmed_twisted_slab",
+      "clutternomore:everycomp/vertical_sc/architects_palette/trimmed_twisted_slab",
+      "clutternomore:everycomp/sc/architects_palette/trimmed_twisted_step"
+    ],
+    "everycomp:nml/bountifulfares/trimmed_hoary_planks": [
+      "everycomp:sc/bountifulfares/trimmed_hoary_stairs",
+      "everycomp:sc/bountifulfares/trimmed_hoary_slab",
+      "clutternomore:everycomp/vertical_sc/bountifulfares/trimmed_hoary_slab",
+      "clutternomore:everycomp/sc/bountifulfares/trimmed_hoary_step"
+    ],
+    "everycomp:nml/caverns_and_chasms/trimmed_azalea_planks": [
+      "everycomp:sc/caverns_and_chasms/trimmed_azalea_stairs",
+      "everycomp:sc/caverns_and_chasms/trimmed_azalea_slab",
+      "clutternomore:everycomp/vertical_sc/caverns_and_chasms/trimmed_azalea_slab",
+      "clutternomore:everycomp/sc/caverns_and_chasms/trimmed_azalea_step"
+    ],
+    "everycomp:nml/culturaldelights/trimmed_beanstalk_planks": [
+      "everycomp:sc/culturaldelights/trimmed_beanstalk_stairs",
+      "everycomp:sc/culturaldelights/trimmed_beanstalk_slab",
+      "clutternomore:everycomp/vertical_sc/culturaldelights/trimmed_beanstalk_slab",
+      "clutternomore:everycomp/sc/culturaldelights/trimmed_beanstalk_step"
+    ],
+    "everycomp:nml/environmental/trimmed_wisteria_planks": [
+      "everycomp:sc/environmental/trimmed_wisteria_stairs",
+      "everycomp:sc/environmental/trimmed_wisteria_slab",
+      "clutternomore:everycomp/vertical_sc/environmental/trimmed_wisteria_slab",
+      "clutternomore:everycomp/sc/environmental/trimmed_wisteria_step"
+    ],
+    "everycomp:nml/infernalexp/trimmed_luminous_planks": [
+      "everycomp:sc/infernalexp/trimmed_luminous_stairs",
+      "everycomp:sc/infernalexp/trimmed_luminous_slab",
+      "clutternomore:everycomp/vertical_sc/infernalexp/trimmed_luminous_slab",
+      "clutternomore:everycomp/sc/infernalexp/trimmed_luminous_step"
+    ],
+    "everycomp:nml/minecraft/trimmed_pale_oak_planks": [
+      "everycomp:sc/minecraft/trimmed_pale_oak_stairs",
+      "everycomp:sc/minecraft/trimmed_pale_oak_slab",
+      "clutternomore:everycomp/vertical_sc/minecraft/trimmed_pale_oak_slab",
+      "clutternomore:everycomp/sc/minecraft/trimmed_pale_oak_step"
+    ],
+    "everycomp:nml/mynethersdelight/trimmed_powdery_planks": [
+      "everycomp:sc/mynethersdelight/trimmed_powdery_stairs",
+      "everycomp:sc/mynethersdelight/trimmed_powdery_slab",
+      "clutternomore:everycomp/vertical_sc/mynethersdelight/trimmed_powdery_slab",
+      "clutternomore:everycomp/sc/mynethersdelight/trimmed_powdery_step"
+    ],
+    "everycomp:nml/upgrade_aquatic/trimmed_driftwood_planks": [
+      "everycomp:sc/upgrade_aquatic/trimmed_driftwood_stairs",
+      "everycomp:sc/upgrade_aquatic/trimmed_driftwood_slab",
+      "clutternomore:everycomp/vertical_sc/upgrade_aquatic/trimmed_driftwood_slab",
+      "clutternomore:everycomp/sc/upgrade_aquatic/trimmed_driftwood_step"
+    ],
+    "modestmasonry:acacia_boards": [
+      "modestmasonry:acacia_board_stairs",
+      "modestmasonry:acacia_board_slab",
+      "clutternomore:modestmasonry/vertical_acacia_board_slab",
+      "clutternomore:modestmasonry/acacia_board_step"
+    ],
+    "modestmasonry:acacia_tiles": [
+      "modestmasonry:acacia_tile_stairs",
+      "modestmasonry:acacia_tile_slab",
+      "clutternomore:modestmasonry/vertical_acacia_tile_slab",
+      "clutternomore:modestmasonry/acacia_tile_step"
+    ],
+    "modestmasonry:birch_boards": [
+      "modestmasonry:birch_board_stairs",
+      "modestmasonry:birch_board_slab",
+      "clutternomore:modestmasonry/vertical_birch_board_slab",
+      "clutternomore:modestmasonry/birch_board_step"
+    ],
+    "modestmasonry:birch_tiles": [
+      "modestmasonry:birch_tile_stairs",
+      "modestmasonry:birch_tile_slab",
+      "clutternomore:modestmasonry/vertical_birch_tile_slab",
+      "clutternomore:modestmasonry/birch_tile_step"
+    ],
+    "modestmasonry:carved_acacia_planks": [
+      "modestmasonry:acacia_carved_plank_stairs",
+      "modestmasonry:acacia_carved_plank_slab",
+      "clutternomore:modestmasonry/vertical_acacia_carved_plank_slab",
+      "clutternomore:modestmasonry/acacia_carved_plank_step"
+    ],
+    "modestmasonry:carved_birch_planks": [
+      "modestmasonry:birch_carved_plank_stairs",
+      "modestmasonry:birch_carved_plank_slab",
+      "clutternomore:modestmasonry/vertical_birch_carved_plank_slab",
+      "clutternomore:modestmasonry/birch_carved_plank_step"
+    ],
+    "modestmasonry:carved_crimson_planks": [
+      "modestmasonry:crimson_carved_plank_stairs",
+      "modestmasonry:crimson_carved_plank_slab",
+      "clutternomore:modestmasonry/vertical_crimson_carved_plank_slab",
+      "clutternomore:modestmasonry/crimson_carved_plank_step"
+    ],
+    "modestmasonry:carved_dark_oak_planks": [
+      "modestmasonry:dark_oak_carved_plank_stairs",
+      "modestmasonry:dark_oak_carved_plank_slab",
+      "clutternomore:modestmasonry/vertical_dark_oak_carved_plank_slab",
+      "clutternomore:modestmasonry/dark_oak_carved_plank_step"
+    ],
+    "modestmasonry:carved_jungle_planks": [
+      "modestmasonry:jungle_carved_plank_stairs",
+      "modestmasonry:jungle_carved_plank_slab",
+      "clutternomore:modestmasonry/vertical_jungle_carved_plank_slab",
+      "clutternomore:modestmasonry/jungle_carved_plank_step"
+    ],
+    "modestmasonry:carved_mangrove_planks": [
+      "modestmasonry:mangrove_carved_plank_stairs",
+      "modestmasonry:mangrove_carved_plank_slab",
+      "clutternomore:modestmasonry/vertical_mangrove_carved_plank_slab",
+      "clutternomore:modestmasonry/mangrove_carved_plank_step"
+    ],
+    "modestmasonry:carved_oak_planks": [
+      "modestmasonry:oak_carved_plank_stairs",
+      "modestmasonry:oak_carved_plank_slab",
+      "clutternomore:modestmasonry/vertical_oak_carved_plank_slab",
+      "clutternomore:modestmasonry/oak_carved_plank_step"
+    ],
+    "modestmasonry:carved_spruce_planks": [
+      "modestmasonry:spruce_carved_plank_stairs",
+      "modestmasonry:spruce_carved_plank_slab",
+      "clutternomore:modestmasonry/vertical_spruce_carved_plank_slab",
+      "clutternomore:modestmasonry/spruce_carved_plank_step"
+    ],
+    "modestmasonry:carved_warped_planks": [
+      "modestmasonry:warped_carved_plank_stairs",
+      "modestmasonry:warped_carved_plank_slab",
+      "clutternomore:modestmasonry/vertical_warped_carved_plank_slab",
+      "clutternomore:modestmasonry/warped_carved_plank_step"
+    ],
+    "modestmasonry:crimson_boards": [
+      "modestmasonry:crimson_board_stairs",
+      "modestmasonry:crimson_board_slab",
+      "clutternomore:modestmasonry/vertical_crimson_board_slab",
+      "clutternomore:modestmasonry/crimson_board_step"
+    ],
+    "modestmasonry:crimson_tiles": [
+      "modestmasonry:crimson_tile_stairs",
+      "modestmasonry:crimson_tile_slab",
+      "clutternomore:modestmasonry/vertical_crimson_tile_slab",
+      "clutternomore:modestmasonry/crimson_tile_step"
+    ],
+    "modestmasonry:dark_oak_boards": [
+      "modestmasonry:dark_oak_board_stairs",
+      "modestmasonry:dark_oak_board_slab",
+      "clutternomore:modestmasonry/vertical_dark_oak_board_slab",
+      "clutternomore:modestmasonry/dark_oak_board_step"
+    ],
+    "modestmasonry:dark_oak_tiles": [
+      "modestmasonry:dark_oak_tile_stairs",
+      "modestmasonry:dark_oak_tile_slab",
+      "clutternomore:modestmasonry/vertical_dark_oak_tile_slab",
+      "clutternomore:modestmasonry/dark_oak_tile_step"
+    ],
+    "modestmasonry:jungle_boards": [
+      "modestmasonry:jungle_board_stairs",
+      "modestmasonry:jungle_board_slab",
+      "clutternomore:modestmasonry/vertical_jungle_board_slab",
+      "clutternomore:modestmasonry/jungle_board_step"
+    ],
+    "modestmasonry:jungle_tiles": [
+      "modestmasonry:jungle_tile_stairs",
+      "modestmasonry:jungle_tile_slab",
+      "clutternomore:modestmasonry/vertical_jungle_tile_slab",
+      "clutternomore:modestmasonry/jungle_tile_step"
+    ],
+    "modestmasonry:mangrove_boards": [
+      "modestmasonry:mangrove_board_stairs",
+      "modestmasonry:mangrove_board_slab",
+      "clutternomore:modestmasonry/vertical_mangrove_board_slab",
+      "clutternomore:modestmasonry/mangrove_board_step"
+    ],
+    "modestmasonry:mangrove_tiles": [
+      "modestmasonry:mangrove_tile_stairs",
+      "modestmasonry:mangrove_tile_slab",
+      "clutternomore:modestmasonry/vertical_mangrove_tile_slab",
+      "clutternomore:modestmasonry/mangrove_tile_step"
+    ],
+    "modestmasonry:oak_boards": [
+      "modestmasonry:oak_board_stairs",
+      "modestmasonry:oak_board_slab",
+      "clutternomore:modestmasonry/vertical_oak_board_slab",
+      "clutternomore:modestmasonry/oak_board_step"
+    ],
+    "modestmasonry:oak_tiles": [
+      "modestmasonry:oak_tile_stairs",
+      "modestmasonry:oak_tile_slab",
+      "clutternomore:modestmasonry/vertical_oak_tile_slab",
+      "clutternomore:modestmasonry/oak_tile_step"
+    ],
+    "modestmasonry:spruce_boards": [
+      "modestmasonry:spruce_board_stairs",
+      "modestmasonry:spruce_board_slab",
+      "clutternomore:modestmasonry/vertical_spruce_board_slab",
+      "clutternomore:modestmasonry/spruce_board_step"
+    ],
+    "modestmasonry:spruce_tiles": [
+      "modestmasonry:spruce_tile_stairs",
+      "modestmasonry:spruce_tile_slab",
+      "clutternomore:modestmasonry/vertical_spruce_tile_slab",
+      "clutternomore:modestmasonry/spruce_tile_step"
+    ],
+    "modestmasonry:warped_boards": [
+      "modestmasonry:warped_board_stairs",
+      "modestmasonry:warped_board_slab",
+      "clutternomore:modestmasonry/vertical_warped_board_slab",
+      "clutternomore:modestmasonry/warped_board_step"
+    ],
+    "modestmasonry:warped_tiles": [
+      "modestmasonry:warped_tile_stairs",
+      "modestmasonry:warped_tile_slab",
+      "clutternomore:modestmasonry/vertical_warped_tile_slab",
+      "clutternomore:modestmasonry/warped_tile_step"
+    ],
+    "nomansland:trimmed_acacia_planks": [
+      "spicedcider:trimmed_acacia_stairs",
+      "spicedcider:trimmed_acacia_slab",
+      "clutternomore:spicedcider/vertical_trimmed_acacia_slab",
+      "clutternomore:spicedcider/trimmed_acacia_step"
+    ],
+    "nomansland:trimmed_bamboo_planks": [
+      "spicedcider:trimmed_bamboo_stairs",
+      "spicedcider:trimmed_bamboo_slab",
+      "clutternomore:spicedcider/vertical_trimmed_bamboo_slab",
+      "clutternomore:spicedcider/trimmed_bamboo_step"
+    ],
+    "nomansland:trimmed_birch_planks": [
+      "spicedcider:trimmed_birch_stairs",
+      "spicedcider:trimmed_birch_slab",
+      "clutternomore:spicedcider/vertical_trimmed_birch_slab",
+      "clutternomore:spicedcider/trimmed_birch_step"
+    ],
+    "nomansland:trimmed_cherry_planks": [
+      "spicedcider:trimmed_cherry_stairs",
+      "spicedcider:trimmed_cherry_slab",
+      "clutternomore:spicedcider/vertical_trimmed_cherry_slab",
+      "clutternomore:spicedcider/trimmed_cherry_step"
+    ],
+    "nomansland:trimmed_crimson_planks": [
+      "spicedcider:trimmed_crimson_stairs",
+      "spicedcider:trimmed_crimson_slab",
+      "clutternomore:spicedcider/vertical_trimmed_crimson_slab",
+      "clutternomore:spicedcider/trimmed_crimson_step"
+    ],
+    "nomansland:trimmed_dark_oak_planks": [
+      "spicedcider:trimmed_dark_oak_stairs",
+      "spicedcider:trimmed_dark_oak_slab",
+      "clutternomore:spicedcider/vertical_trimmed_dark_oak_slab",
+      "clutternomore:spicedcider/trimmed_dark_oak_step"
+    ],
+    "nomansland:trimmed_jungle_planks": [
+      "spicedcider:trimmed_jungle_stairs",
+      "spicedcider:trimmed_jungle_slab",
+      "clutternomore:spicedcider/vertical_trimmed_jungle_slab",
+      "clutternomore:spicedcider/trimmed_jungle_step"
+    ],
+    "nomansland:trimmed_mangrove_planks": [
+      "spicedcider:trimmed_mangrove_stairs",
+      "spicedcider:trimmed_mangrove_slab",
+      "clutternomore:spicedcider/vertical_trimmed_mangrove_slab",
+      "clutternomore:spicedcider/trimmed_mangrove_step"
+    ],
+    "nomansland:trimmed_maple_planks": [
+      "everycomp:sc/nomansland/trimmed_maple_stairs",
+      "everycomp:sc/nomansland/trimmed_maple_slab",
+      "clutternomore:everycomp/vertical_sc/nomansland/trimmed_maple_slab",
+      "clutternomore:everycomp/sc/nomansland/trimmed_maple_step"
+    ],
+    "nomansland:trimmed_oak_planks": [
+      "spicedcider:trimmed_oak_stairs",
+      "spicedcider:trimmed_oak_slab",
+      "clutternomore:spicedcider/vertical_trimmed_oak_slab",
+      "clutternomore:spicedcider/trimmed_oak_step"
+    ],
+    "nomansland:trimmed_pine_planks": [
+      "everycomp:sc/nomansland/trimmed_pine_stairs",
+      "everycomp:sc/nomansland/trimmed_pine_slab",
+      "clutternomore:everycomp/vertical_sc/nomansland/trimmed_pine_slab",
+      "clutternomore:everycomp/sc/nomansland/trimmed_pine_step"
+    ],
+    "nomansland:trimmed_spruce_planks": [
+      "spicedcider:trimmed_spruce_stairs",
+      "spicedcider:trimmed_spruce_slab",
+      "clutternomore:spicedcider/vertical_trimmed_spruce_slab",
+      "clutternomore:spicedcider/trimmed_spruce_step"
+    ],
+    "nomansland:trimmed_walnut_planks": [
+      "everycomp:sc/nomansland/trimmed_walnut_stairs",
+      "everycomp:sc/nomansland/trimmed_walnut_slab",
+      "clutternomore:everycomp/vertical_sc/nomansland/trimmed_walnut_slab",
+      "clutternomore:everycomp/sc/nomansland/trimmed_walnut_step"
+    ],
+    "nomansland:trimmed_warped_planks": [
+      "spicedcider:trimmed_warped_stairs",
+      "spicedcider:trimmed_warped_slab",
+      "clutternomore:spicedcider/vertical_trimmed_warped_slab",
+      "clutternomore:spicedcider/trimmed_warped_step"
+    ],
+    "nomansland:trimmed_willow_planks": [
+      "everycomp:sc/nomansland/trimmed_willow_stairs",
+      "everycomp:sc/nomansland/trimmed_willow_slab",
+      "clutternomore:everycomp/vertical_sc/nomansland/trimmed_willow_slab",
+      "clutternomore:everycomp/sc/nomansland/trimmed_willow_step"
+    ]
+  }
+}

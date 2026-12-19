@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.registry;
 
+import com.evandev.spicedcider.content.block.FireflyItem;
 import com.evandev.spicedcider.compat.boatload.LuminousBoats;
 import com.evandev.spicedcider.compat.boatload.TwistedBoats;
 import com.evandev.spicedcider.compat.chimes.RedBambooChimes;
@@ -219,7 +220,7 @@ public class ModItems {
     public static final DeferredItem<Item> MINNOW = ITEMS.register("minnow",
             () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> FIREFLY = ITEMS.register("firefly",
-            () -> new Item(new Item.Properties()));
+            () -> new FireflyItem(ModBlocks.FIREFLIES.get(), new Item.Properties()));
     public static final DeferredItem<Item> MINING_CHARGE = ITEMS.register("mining_charge",
             () -> new BlockItem(ModBlocks.MINING_CHARGE.get(), new Item.Properties()));
     public static final DeferredItem<Item> FISH_TRAP = ITEMS.register("fish_trap",

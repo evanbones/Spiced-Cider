@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "skirting_board",
+  "key": {
+    "#": {
+      "item": "minecraft:diorite"
+    },
+    "C": {
+      "item": "minecraft:clay_ball"
+    }
+  },
+  "pattern": [
+    " C ",
+    "###"
+  ],
+  "result": {
+    "count": 12,
+    "id": "spicedcider:diorite_skirting_board"
+  }
+}

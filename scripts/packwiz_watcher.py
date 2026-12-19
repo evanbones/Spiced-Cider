@@ -123,13 +123,16 @@ def get_packwiz_state(packwiz_dir, ext):
             state.append({
                 'path': f,
                 'filename': f.name,
-                'version_id': None
+                'version_id': None,
+                'project_id': None
             })
         elif f.suffix in ['.toml', '.pw.toml']:
             try:
                 content = f.read_text(encoding='utf-8')
                 filename_match = re.search(r'filename\s*=\s*(["\'])(.*?)\1', content)
                 version_match = re.search(r'version\s*=\s*(["\'])(.*?)\1', content)
+
+                project_match = re.search(r'mod-id\s*=\s*(["\'])(.*?)\1', content)
 
                 filename = filename_match.group(2) if filename_match else None
                 version_id = version_match.group(2) if version_match else None
@@ -138,7 +141,8 @@ def get_packwiz_state(packwiz_dir, ext):
                     state.append({
                         'path': f,
                         'filename': filename,
-                        'version_id': version_id
+                        'version_id': version_id,
+                        'project_id': project_match.group(2) if project_match else None
                     })
             except Exception as e:
                 print(f"Error reading {f}: {e}")
@@ -193,9 +197,42 @@ def fix_side(target, version_id):
             update_index([pw_file['path']])
             print(f"    -> Fixed side in {pw_file['path'].name}")
 
-def sync_loop():
+def import_file(target, filename, entry, file_path):
+    """Adds one Prism file to packwiz. A Modrinth file replaces any .pw.toml of the same project first, so updates never hit packwiz's "already exists" path or leave the old version behind."""
+    if entry['project_id'] and entry['version_id']:
+        for pw_file in get_packwiz_state(target["packwiz_dir"], target["ext"]):
+            if pw_file['project_id'] == entry['project_id'] and pw_file['version_id'] != entry['version_id']:
+                print(f"    Replacing older version: {pw_file['filename']}")
+                os.remove(pw_file['path'])
+                update_index([pw_file['path']])
+        dl_url = f"https://modrinth.com/mod/{entry['project_id']}/version/{entry['version_id']}"
+        print(f"    Found on Modrinth! Importing: {dl_url}")
+        result = subprocess.run(["packwiz", "modrinth", "add", dl_url], cwd=PACK_DIR, shell=True, input="n\n", text=True)
+        if result.returncode != 0:
+            raise RuntimeError(f"packwiz modrinth add failed for {filename} (exit {result.returncode})")
+        fix_side(target, entry['version_id'])
+    else:
+        print(f"    Not found on Modrinth. Adding as local override...")
+        shutil.copy(file_path, target["packwiz_dir"] / filename)
+        update_index([target["packwiz_dir"] / filename])
+
+
+def reconcile(target, prism_files):
+    """One-off catch-up for changes made while the watcher wasn't running: every Prism file whose Modrinth project is in packwiz at another version (or not at all) is imported. Run with --reconcile; never automatic, because unsup's launch sync on another branch also changes Prism."""
+    cache = target["cache"]
+    state = get_packwiz_state(target["packwiz_dir"], target["ext"])
+    pw_filenames = {f['filename'] for f in state}
+    pw_versions = {f['version_id'] for f in state if f['version_id']}
+    for filename, entry in cache.items():
+        if filename in pw_filenames or (entry['version_id'] and entry['version_id'] in pw_versions):
+            continue
+        print(f"\n[~] Prism has {filename}, packwiz doesn't")
+        import_file(target, filename, entry, prism_files[filename])
+
+
+def sync_loop(do_reconcile=False):
     print("Starting sync loop. Watching for changes in Prism Launcher...")
-    
+
     for target in SYNC_TARGETS:
         target["packwiz_dir"].mkdir(parents=True, exist_ok=True)
         if not target["prism_dir"].exists():
@@ -205,46 +242,49 @@ def sync_loop():
     first_run = True
 
     while True:
-        try:
-            for target in SYNC_TARGETS:
+        for target in SYNC_TARGETS:
+            try:
                 if not target["prism_dir"].exists():
                     continue
 
-                # Get files matching the specific extension (.jar or .zip)
                 prism_files = {f.name: f for f in target["prism_dir"].iterdir() if f.is_file() and f.suffix == target["ext"]}
-                
+
                 if first_run:
                     print(f"Found {len(prism_files)} {target['name']} in Prism. Building initial cache...")
-                
-                previous = dict(target["cache"])
+
                 if update_prism_cache(prism_files, target):
                     save_cache()
                 cache = target["cache"]
 
                 if first_run:
+                    target["seen"] = dict(cache)
+                    if do_reconcile:
+                        reconcile(target, prism_files)
                     continue
 
-                removed = {name: entry for name, entry in previous.items() if name not in cache}
-                added = [name for name in cache if name not in previous]
+                seen = target["seen"]
+                removed = {name: entry for name, entry in seen.items() if name not in cache}
+                added = [name for name in cache if name not in seen]
                 if not removed and not added:
                     continue
 
                 prism_versions = {entry['version_id'] for entry in cache.values() if entry['version_id']}
+                prism_projects = {entry['project_id'] for entry in cache.values() if entry['project_id']}
 
-                # DELETIONS: a file that was in Prism on the last poll is gone now
                 for pw_file in get_packwiz_state(target["packwiz_dir"], target["ext"]):
                     pw_filename = pw_file['filename']
                     pw_version = pw_file['version_id']
                     matches_removed = pw_filename in removed or (
                         pw_version and any(entry['version_id'] == pw_version for entry in removed.values()))
                     still_in_prism = pw_filename in cache or (pw_version and pw_version in prism_versions)
-                    if matches_removed and not still_in_prism:
+                    replaced = pw_file['project_id'] and pw_file['project_id'] in prism_projects and any(
+                        cache[name]['project_id'] == pw_file['project_id'] for name in added)
+                    if matches_removed and not still_in_prism and not replaced:
                         print(f"\n[-] Detected removal in Prism: {pw_filename}")
                         os.remove(pw_file['path'])
                         update_index([pw_file['path']])
                         print(f"    -> Removed from Packwiz.")
 
-                # ADDITIONS: a file appeared in Prism since the last poll and packwiz doesn't have it
                 packwiz_state = get_packwiz_state(target["packwiz_dir"], target["ext"])
                 pw_filenames = {f['filename'] for f in packwiz_state}
                 pw_versions = {f['version_id'] for f in packwiz_state if f['version_id']}
@@ -253,31 +293,22 @@ def sync_loop():
                     p_cache = cache[p_filename]
                     if p_filename in pw_filenames:
                         continue
-
                     if p_cache['version_id'] and p_cache['version_id'] in pw_versions:
                         continue
-
                     print(f"\n[+] Detected new item in Prism: {p_filename}")
+                    import_file(target, p_filename, p_cache, prism_files[p_filename])
 
-                    if p_cache['project_id'] and p_cache['version_id']:
-                        dl_url = f"https://modrinth.com/mod/{p_cache['project_id']}/version/{p_cache['version_id']}"
-                        print(f"    Found on Modrinth! Importing: {dl_url}")
-                        subprocess.run(["packwiz", "modrinth", "add", dl_url], cwd=PACK_DIR, shell=True, input="n\n", text=True)
-                        fix_side(target, p_cache['version_id'])
-                    else:
-                        print(f"    Not found on Modrinth. Adding as local override...")
-                        file_path = prism_files[p_filename]
-                        shutil.copy(file_path, target["packwiz_dir"] / p_filename)
-                        update_index([target["packwiz_dir"] / p_filename])
+                target["seen"] = dict(cache)
 
-            if first_run:
-                print("Initial caches built successfully! Now monitoring for live changes...\n")
-                first_run = False
+            except Exception as e:
+                print(f"Error during sync ({target['name']}), will retry: {e}")
 
-        except Exception as e:
-            print(f"Error during sync: {e}")
+        if first_run:
+            print("Initial caches built successfully! Now monitoring for live changes...\n")
+            first_run = False
 
         time.sleep(2)
 
 if __name__ == "__main__":
-    sync_loop()
+    import sys
+    sync_loop("--reconcile" in sys.argv)

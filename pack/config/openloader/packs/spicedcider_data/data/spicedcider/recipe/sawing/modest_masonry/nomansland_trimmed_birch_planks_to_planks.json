@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodworks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "group": "planks",
+  "ingredient": {
+    "item": "nomansland:trimmed_birch_planks"
+  },
+  "result": {
+    "id": "minecraft:birch_planks",
+    "count": 1
+  }
+}

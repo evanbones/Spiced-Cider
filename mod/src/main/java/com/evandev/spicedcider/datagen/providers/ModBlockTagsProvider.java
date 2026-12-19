@@ -1,5 +1,9 @@
 package com.evandev.spicedcider.datagen.providers;
 
+import com.evandev.spicedcider.content.flowers.FlowerClusters;
+import com.evandev.spicedcider.content.wallpaper.Wallpapers;
+import com.evandev.spicedcider.compat.nomansland.TrimmedPlankShapes;
+
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.compat.nirvana.BurlapCarpets;
 import com.evandev.spicedcider.registry.BundledLogs;
@@ -337,6 +341,23 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         for (String slab : bundledLogShapes("_slab")) {
             this.tag(BlockTags.MINEABLE_WITH_AXE).addOptional(ResourceLocation.fromNamespaceAndPath("spicedcider", slab));
             this.tag(BlockTags.WOODEN_SLABS).addOptional(ResourceLocation.fromNamespaceAndPath("spicedcider", slab));
+        }
+        this.tag(BlockTags.MINEABLE_WITH_AXE).add(Wallpapers.WALLPAPER.get());
+        this.tag(Wallpapers.WALLPAPERABLE).addTag(BlockTags.PLANKS);
+        this.tag(FlowerClusters.NO_CLUSTERS)
+                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("farmersdelight", "wild_crops"))
+                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("wilderflowers", "wildflowers"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath("wilderflowers", "clovers"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath("supplementaries", "wild_flax"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath("nirvana", "wild_hemp"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath("nomansland", "clover_patch"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath("nomansland", "rafflesia"));
+        for (String wood : TrimmedPlankShapes.WOODS) {
+            ResourceLocation stairs = ResourceLocation.fromNamespaceAndPath("spicedcider", "trimmed_" + wood + "_stairs");
+            ResourceLocation slab = ResourceLocation.fromNamespaceAndPath("spicedcider", "trimmed_" + wood + "_slab");
+            this.tag(BlockTags.MINEABLE_WITH_AXE).addOptional(stairs).addOptional(slab);
+            this.tag(BlockTags.WOODEN_STAIRS).addOptional(stairs);
+            this.tag(BlockTags.WOODEN_SLABS).addOptional(slab);
         }
         for (String post : List.of("cherry_post", "stripped_cherry_post", "cut_cherry_post", "cut_stripped_cherry_post",
                 "bundled_cherry_posts", "bundled_stripped_cherry_posts")) {

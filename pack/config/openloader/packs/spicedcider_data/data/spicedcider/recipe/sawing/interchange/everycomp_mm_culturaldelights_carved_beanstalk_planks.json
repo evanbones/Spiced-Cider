@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "everycomp"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "modestmasonry"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodworks"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "group": "planks",
+  "ingredient": [
+    {
+      "item": "everycomp:mm/culturaldelights/beanstalk_boards"
+    },
+    {
+      "item": "everycomp:mm/culturaldelights/beanstalk_pillar"
+    },
+    {
+      "item": "everycomp:mm/culturaldelights/beanstalk_tiles"
+    },
+    {
+      "item": "everycomp:mm/culturaldelights/chiseled_beanstalk_planks"
+    },
+    {
+      "item": "everycomp:nml/culturaldelights/trimmed_beanstalk_planks"
+    }
+  ],
+  "result": {
+    "id": "everycomp:mm/culturaldelights/carved_beanstalk_planks",
+    "count": 1
+  }
+}

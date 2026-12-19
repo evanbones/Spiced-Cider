@@ -319,6 +319,15 @@ glowstone bricks, cast iron and tallow blocks, plus extra variants for other mod
 
 <img src="https://raw.githubusercontent.com/evanbones/Spiced-Cider/main/mod/images/building_blocks.png" alt="A selection of the added building blocks" width="640">
 
+**Wallpaper**
+
+Wallpaper rolls in every dye colour, sixteen mixed shades and ten patterned designs. Use a roll on the side of planks to paper
+that face, fit skirting boards along its bottom or top edge, and scrape it off with an axe.
+
+**Flower Clusters** *(off by default)*
+
+Small flowers stack up to four to a block, and wild flowers generate in clusters of one to four.
+
 **Leaded Glass**
 
 Over thirty leaded glass windows in plain, coloured and multicoloured patterns, plus a few picture windows. Matching
@@ -542,6 +551,10 @@ under its MIT license (included at `META-INF/licenses/void_water-LICENSE.txt`).
 Pale pumpkins, pale roses and bushes, tall flower pots, creaking-eye particles, the creaking buff, sulfur fire and the
 golden dandelion tweaks are ported from [InstantFeedback](https://github.com/DrexHD/InstantFeedback) by Drex and
 Cassian, used under its MIT license (included at `META-INF/licenses/instantfeedback-LICENSE.txt`).
+
+Wallpaper is ported from [Wallpapers Continued](https://www.curseforge.com/minecraft/mc-mods/wallpapers-continued) by
+beebear33 (a continuation of Wallpapers by Im_Maker), including its textures and sounds, used under its MIT license
+(included at `META-INF/licenses/wallpapers_continued-LICENSE.txt`).
 
 Sputters are ported from [Nock Enough Arrows](https://www.curseforge.com/minecraft/mc-mods/nock-enough-arrows) by
 itayfeder, used under its MIT license (included at `META-INF/licenses/nock_enough_arrows-LICENSE.txt`).

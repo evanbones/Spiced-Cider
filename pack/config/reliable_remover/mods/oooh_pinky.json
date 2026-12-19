@@ -2,7 +2,16 @@
   {
     "action": "remove",
     "items": [
-      "oooh_pinky:rose_gold_hoe"
+      "oooh_pinky:rose_gold_hoe",
+      "oooh_pinky:rose_gold_spear",
+      "oooh_pinky:rose_gold_nautilus_armor"
     ]
+  },
+  {
+    "action": "remove",
+    "items": [
+      "oooh_pinky:rose_gold_horse_armor"
+    ],
+    "replace_with": "spicedcider:rose_gold_horse_armor"
   }
 ]

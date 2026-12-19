@@ -50,6 +50,9 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
         if (ModList.get().isLoaded("create")) {
             BrewingEmiRecipe.register(registry);
         }
+        if (ModList.get().isLoaded("abundant_atmosphere")) {
+            MossShearingEmiRecipes.register(registry);
+        }
         if (ModList.get().isLoaded("etcetera")) {
             ChiselingEmiRecipes.register(registry);
         }

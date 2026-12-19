@@ -83,6 +83,15 @@
 - Ceramic Tiles can be baked from Ceramic Clay in a Kiln.
 - Cobbled Basalt mills into Basalt Sand.
 - Red Bamboo is in the Field Guide.
+- Wallpaper: rolls in 43 colours and patterns, used on planks, with stone, quartz, prismarine and gold skirting boards.
+- Small flowers stack up to four to a block, and wild flowers grow in clusters of 1-4.
+- Fireflies can be placed as a swarm that glows at night and in the dark.
+- Firefly Jars.
+- Trimmed plank stairs, slabs, steps and vertical slabs for every wood.
+- Podzol can be crafted from dirt or grass and leaf litter.
+- Shift-right-click a Toolbox to pick it up, and placed Toolboxes show on the locator bar.
+- Soapy Water washes sticky pistons, Create sticky pistons, sticky grappling hooks, tipped spikes and arrows, maps, rough glass, sepia globes and blackboards.
+- EMI shows shearing mossy stone, bricks and deepslate for Moss Clumps.
 
 ### Changed
 
@@ -217,6 +226,11 @@
 - Metal tools, armor and other gear no longer smelt into nuggets; mill them to recycle them instead. 
   - Pet armor, shields, fishing rods, diving gear, and more can now be recycled.
 - The Field Guide no longer has a tooltip.
+- Ancient Debris smelts into 2 Ancient Scrap.
+- Diamond Shields are made by smithing a Steel Shield with a diamond plate.
+- Trimmed planks are made in the sawmill and are no longer a shape of planks.
+- Panel, tile and carved plank stairs and slabs.
+- Moss Clump descriptions mention shearing mossy blocks.
 
 ### Fixed
 
@@ -338,11 +352,13 @@
 - Lead Grates stonecutting into extra lead.
 - Outdated loading tip about TMT.
 - Missing sawmill recipes for bamboo, red bamboo and powdery fence gates.
-- Ceratin items showing the mod logo next to their name.
+- Certain items showing the mod logo next to their name.
 - Hoary Apple Saplings vanishing when right-click harvested.
 - Create pipes breaking when lava dripped from flowing lava met other lava.
 - Stripped logs warp into Stripped Twisted Logs instead of Stripped Logs.
 - Some huge mushrooms like Field, Pore and Glow Shroom mushrooms not being treechoppable.
+- Big Water fluids like Spring Water looking squashed in EMI.
+- Duplicate sawmill recipes for planks variants.
 
 ### Removed
 
@@ -353,3 +369,4 @@
 - Every hoe except the copper one, now just called Hoe.
 - Steel Shears.
 - Crafting Soap with dyed items to undye them (use Soapy Water instead).
+- Glazed Jars.

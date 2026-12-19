@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.compat.vanillabackport;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -40,6 +41,14 @@ public final class VanillaBackportCompat {
         if (!isLoaded()) return false;
         VanillaBackportBridge.spawnGeyser(level, x, y, z, waterBlocks);
         return true;
+    }
+
+    public static void spawnFirefly(Level level, double x, double y, double z) {
+        if (isLoaded()) VanillaBackportBridge.spawnFirefly(level, x, y, z);
+    }
+
+    public static void playFireflyIdle(Level level, BlockPos pos) {
+        if (isLoaded()) VanillaBackportBridge.playFireflyIdle(level, pos);
     }
 
     public static Item createLance(Tier tier, ResourceLocation reachId, Item.Properties properties) {

@@ -1,5 +1,7 @@
 package com.evandev.spicedcider.registry;
 
+import com.evandev.spicedcider.content.wallpaper.WallpaperBlockEntity;
+import com.evandev.spicedcider.content.wallpaper.Wallpapers;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.compat.vanillabackport.StrippedCreakingHeartBlockEntity;
 import com.evandev.spicedcider.content.block.entity.GraveBlockEntity;
@@ -27,6 +29,9 @@ public class ModBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TubewormBlockEntity>> TUBEWORM = BLOCK_ENTITIES.register("tubeworm",
             () -> BlockEntityType.Builder.of(TubewormBlockEntity::new, ModBlocks.TUBEWORM.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WallpaperBlockEntity>> WALLPAPER = BLOCK_ENTITIES.register("wallpaper",
+            () -> BlockEntityType.Builder.of(WallpaperBlockEntity::new, Wallpapers.WALLPAPER.get()).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GraveBlockEntity>> GRAVE = BLOCK_ENTITIES.register("grave",
             () -> BlockEntityType.Builder.of(GraveBlockEntity::new, ModBlocks.GRAVE.get()).build(null));

@@ -319,7 +319,8 @@ public class SpicedCiderConfigScreen {
                 toggle("copperGolemNoChest", common.copperGolemNoChest),
                 toggle("noCushionHopping", common.noCushionHopping),
                 toggle("paleOakGrowsGloomwood", common.paleOakGrowsGloomwood),
-                toggle("graveLocatorBar", client.graveLocatorBar));
+                toggle("graveLocatorBar", client.graveLocatorBar),
+                toggle("toolboxLocatorBar", client.toolboxLocatorBar));
         group(groups, List.of("tiny_takeover_backport"),
                 toggle("goldenDandelionTempting", common.goldenDandelionTempting),
                 toggle("goldenDandelionParticles", client.goldenDandelionParticles));

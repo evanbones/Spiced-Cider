@@ -129,6 +129,8 @@
 	emiUrnLootCategory = true
 	#Your graves show on the locator bar as tombstone icons, even in singleplayer. Requires Vanilla Backport.
 	graveLocatorBar = true
+	#Toolboxes you placed show on the locator bar, even in singleplayer. Requires Vanilla Backport.
+	toolboxLocatorBar = true
 	#How other players show in the locator bar. With Dots, holding the player list key shows their heads.
 	#Allowed Values: HEAD, DOT
 	locatorBarStyle = "DOT"

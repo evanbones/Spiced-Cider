@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "wallpaper_roll",
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "G": {
+      "tag": "spicedcider:wallpaper_adhesives"
+    },
+    "D": {
+      "tag": "c:dyes/red"
+    },
+    "Q": {
+      "tag": "c:dyes/brown"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "PDP",
+    "PGQ"
+  ],
+  "result": {
+    "count": 16,
+    "id": "spicedcider:maroon_wallpaper_roll"
+  }
+}

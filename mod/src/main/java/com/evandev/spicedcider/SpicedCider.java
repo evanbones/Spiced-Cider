@@ -54,6 +54,7 @@ import com.evandev.spicedcider.client.mixing.BasinStirClient;
 import com.evandev.spicedcider.compat.voxy.VoxyFog;
 import com.evandev.spicedcider.compat.modernfix.ChannelFluidLazyModelWrapping;
 import com.evandev.spicedcider.compat.modernfix.CrucibleCampfireLazyModelWrapping;
+import com.evandev.spicedcider.compat.modernfix.FlowerClusterLazyModelWrapping;
 import com.evandev.spicedcider.compat.modernfix.HangingFruitLazyModelWrapping;
 import com.evandev.spicedcider.compat.everycompat.BlockBoxEveryCompatAliases;
 import com.evandev.spicedcider.compat.infernalexp.InfernalExpansionCompat;
@@ -75,6 +76,10 @@ import com.evandev.spicedcider.compat.treeliable.ChopStamina;
 import com.evandev.spicedcider.compat.getoverit.LedgeClimbStamina;
 import com.evandev.spicedcider.networking.LedgeClimbPayload;
 import com.evandev.spicedcider.compat.everycompat.ChestCapabilities;
+import com.evandev.spicedcider.compat.everycompat.TrimmedPlankShapesModule;
+import com.evandev.spicedcider.compat.nomansland.TrimmedPlankShapes;
+import com.evandev.spicedcider.compat.supplementaries.FireflyJar;
+import com.evandev.spicedcider.content.wallpaper.Wallpapers;
 import com.evandev.spicedcider.content.item.BalloonItem;
 import com.evandev.spicedcider.content.handler.SpawnControlEvents;
 import com.evandev.spicedcider.content.handler.DungeonsMobsEvents;
@@ -91,7 +96,9 @@ import com.evandev.spicedcider.entities.pathfinder.PathfinderQuillSync;
 import com.evandev.spicedcider.content.loot.LootDisplays;
 import com.evandev.spicedcider.networking.GenerationEdgePayload;
 import com.evandev.spicedcider.networking.GravePositionsPayload;
+import com.evandev.spicedcider.networking.ToolboxPositionsPayload;
 import com.evandev.spicedcider.client.gravestone.ClientGraves;
+import com.evandev.spicedcider.client.toolbox.ClientToolboxes;
 import com.evandev.spicedcider.networking.LodAckPayload;
 import com.evandev.spicedcider.networking.LodChunkPayload;
 import com.evandev.spicedcider.networking.LodHelloPayload;
@@ -179,6 +186,7 @@ public class SpicedCider {
                 HangingFruitLazyModelWrapping.register();
                 CrucibleCampfireLazyModelWrapping.register();
                 ChannelFluidLazyModelWrapping.register();
+                FlowerClusterLazyModelWrapping.register();
             }
             if (ModList.get().isLoaded("dynamiccrosshair")) {
                 DynamicCrosshairCompat.register(modEventBus);
@@ -201,6 +209,12 @@ public class SpicedCider {
             CherryPosts.register();
             modEventBus.addListener(BundledPostShapes::register);
             modEventBus.addListener(BundledPostShapes::addPacks);
+        }
+        Wallpapers.register();
+        if (ModList.get().isLoaded("supplementaries")) FireflyJar.register();
+        if (ModList.get().isLoaded("nomansland")) {
+            TrimmedPlankShapes.register();
+            if (ModList.get().isLoaded("everycomp")) TrimmedPlankShapesModule.register();
         }
         FishRoes.register();
         ModDecoBlocks.registerEvents(modEventBus);
@@ -298,6 +312,7 @@ public class SpicedCider {
         event.enqueueWork(BundledLogs::commonSetup);
         event.enqueueWork(BundledLogShapes::commonSetup);
         if (ModList.get().isLoaded("valhelsia_structures")) event.enqueueWork(CherryPosts::commonSetup);
+        if (ModList.get().isLoaded("nomansland")) event.enqueueWork(TrimmedPlankShapes::commonSetup);
         event.enqueueWork(ModMoltenMetals::registerInteractions);
         event.enqueueWork(StoneGeneration::registerInteractions);
         event.enqueueWork(SpringWaterAsWater::registerInteractions);
@@ -449,6 +464,9 @@ public class SpicedCider {
             CherryPosts.addToTabs(event, vis);
             BundledPostShapes.addToTabs(event, vis);
         }
+        if (ModList.get().isLoaded("nomansland")) TrimmedPlankShapes.addToTabs(event, vis);
+        if (ModList.get().isLoaded("supplementaries")) FireflyJar.addToTabs(event, vis);
+        Wallpapers.addToTabs(event, vis);
         FishRoes.addToTabs(event, vis);
         if (event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {
             ItemStack previous = new ItemStack(Items.PINK_STAINED_GLASS_PANE);
@@ -658,6 +676,11 @@ public class SpicedCider {
                 GravePositionsPayload.TYPE,
                 GravePositionsPayload.CODEC,
                 (payload, context) -> context.enqueueWork(() -> ClientGraves.receive(payload.positions()))
+        );
+        registrar.playToClient(
+                ToolboxPositionsPayload.TYPE,
+                ToolboxPositionsPayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> ClientToolboxes.receive(payload.positions()))
         );
         registrar.playToClient(
                 AmmoPouchShownPayload.TYPE,

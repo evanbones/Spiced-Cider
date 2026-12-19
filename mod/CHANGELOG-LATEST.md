@@ -10,6 +10,12 @@
     - Used Soapy Water turns back into water.
 - Echo Chest compatibility: hides the experience bottle slot and bar and gives the chest deepslate sounds.
 - Mechanical Mixer shown as a workstation for brewing recipes in EMI.
+- Wallpaper and skirting boards, ported from Wallpapers Continued, applied to faces of planks.
+- Flower clusters: small flowers stack up to four to a block and generate in clusters (off by default).
+- Fireflies can be released as a swarm that glows and chirps at night, shown while holding fireflies, and Firefly Jars with Supplementaries.
+- Trimmed plank stairs and slabs for every wood with No Man's Land.
+- Shift-right-click a Create Toolbox to pick it up, and an option to show placed Toolboxes on the locator bar.
+- EMI world interaction recipes for shearing Abundant Atmosphere moss clumps off mossy blocks.
 
 ### Changed
 
@@ -39,5 +45,6 @@
 - Inline mod icons showing beside item names that match their mod's name.
 - Shutter Up shutters in Offgrid overlays never folding flat when open.
 - Dripstone under flowing lava or water filling containers with a separate flowing fluid which can break Create pipes.
+- Big Water fluids drawing squashed in EMI.
 
 ### Removed

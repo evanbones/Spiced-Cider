@@ -62,8 +62,8 @@ public class ClientFluidEvents {
     }
 
     private static IClientFluidTypeExtensions soapyWater() {
-        ResourceLocation still = ResourceLocation.withDefaultNamespace("block/water_still");
-        ResourceLocation flowing = ResourceLocation.withDefaultNamespace("block/water_flow");
+        ResourceLocation still = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "block/fluid/soapy_water_still");
+        ResourceLocation flowing = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "block/fluid/soapy_water_flow");
         ResourceLocation overlay = ResourceLocation.withDefaultNamespace("block/water_overlay");
         return new IClientFluidTypeExtensions() {
             @Override
@@ -81,10 +81,6 @@ public class ClientFluidEvents {
                 return overlay;
             }
 
-            @Override
-            public int getTintColor() {
-                return 0xFFB9D9EC;
-            }
         };
     }
 

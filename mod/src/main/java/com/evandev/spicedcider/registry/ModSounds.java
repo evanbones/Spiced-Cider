@@ -4,6 +4,7 @@ import com.evandev.spicedcider.SpicedCider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.SoundType;
 import net.neoforged.neoforge.common.util.DeferredSoundType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -129,6 +130,14 @@ public class ModSounds {
     public static final SoundType ALGAL_GRAVEL = new DeferredSoundType(1.0F, 1.0F, ALGAL_GRAVEL_BREAK, ALGAL_GRAVEL_STEP, ALGAL_GRAVEL_BREAK, ALGAL_GRAVEL_BREAK, ALGAL_GRAVEL_STEP);
     public static final SoundType ALGAL_SAND = new DeferredSoundType(1.0F, 1.0F, ALGAL_SAND_BREAK, ALGAL_SAND_STEP, ALGAL_SAND_BREAK, ALGAL_SAND_BREAK, ALGAL_SAND_STEP);
     public static final SoundType CHROMARINE = new DeferredSoundType(1.0F, 1.0F, CHROMARINE_BREAK, CHROMARINE_STEP, CHROMARINE_BREAK, CHROMARINE_BREAK, CHROMARINE_STEP);
+    public static final DeferredHolder<SoundEvent, SoundEvent> WALLPAPER_BREAK = block("wallpaper.break");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WALLPAPER_STEP = block("wallpaper.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WALLPAPER_ROLL_APPLY = SOUNDS.register("item.wallpaper_roll.apply",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "item.wallpaper_roll.apply")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SKIRTING_BOARD_PLACE = SOUNDS.register("item.skirting_board.place",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "item.skirting_board.place")));
+    public static final SoundType FIREFLIES = new SoundType(0.4F, 1.6F, SoundEvents.GRASS_BREAK, SoundEvents.EMPTY, SoundEvents.GRASS_PLACE, SoundEvents.GRASS_HIT, SoundEvents.EMPTY);
+    public static final SoundType WALLPAPER = new DeferredSoundType(1.0F, 1.0F, WALLPAPER_BREAK, WALLPAPER_STEP, WALLPAPER_BREAK, WALLPAPER_STEP, WALLPAPER_STEP);
     public static final SoundType SILT = new DeferredSoundType(1.0F, 1.0F, SILT_BREAK, SILT_STEP, SILT_BREAK, SILT_BREAK, SILT_STEP);
     public static final SoundType DRIED_SILT = new DeferredSoundType(1.0F, 1.0F, DRIED_SILT_BREAK, DRIED_SILT_STEP, DRIED_SILT_BREAK, DRIED_SILT_BREAK, DRIED_SILT_STEP);
     public static final SoundType PRISMARINE_CLUSTER = new DeferredSoundType(1.0F, 1.0F, PRISMARINE_CLUSTER_BREAK, SoundType.GLASS::getStepSound, SoundType.GLASS::getPlaceSound, SoundType.GLASS::getHitSound, SoundType.GLASS::getFallSound);

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "wallpaper_roll",
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "G": {
+      "tag": "spicedcider:wallpaper_adhesives"
+    },
+    "D": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "PDP",
+    "PGP"
+  ],
+  "result": {
+    "count": 16,
+    "id": "spicedcider:clouds_wallpaper_roll"
+  }
+}

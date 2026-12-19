@@ -195,6 +195,8 @@
 	concretePowderItemsHarden = true
 	#Fog sometimes rolls in on dry days and settles in low ground, and mist hangs over valleys on some mornings, always after a rainy night. Adds /weather fog. Requires a restart.
 	fogWeather = true
+	#Small flowers stack up to four to a block: use a flower on the same kind to add another. Wild flowers generate in clusters of one to four.
+	flowerClusters = true
 
 	[features.gameplay]
 		#Beds don't explode outside the Overworld. They show a message and wake nearby villagers instead.

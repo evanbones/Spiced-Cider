@@ -1,5 +1,8 @@
 package com.evandev.spicedcider.compat.vanillabackport;
 
+import com.blackgear.vanillabackport.client.registries.ModSoundEvents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundSource;
 import com.blackgear.vanillabackport.client.level.particle.particleoptions.GeyserParticleOptions;
 import com.blackgear.vanillabackport.client.registries.ModParticles;
 import com.blackgear.vanillabackport.common.level.components.UseEffects;
@@ -26,5 +29,13 @@ final class VanillaBackportBridge {
 
     static void spawnGeyser(Level level, double x, double y, double z, int waterBlocks) {
         GeyserTint.run(GeyserTint.CALCITE, () -> level.addParticle(new GeyserParticleOptions(ModParticles.GEYSER.get(), Math.max(1, waterBlocks)), x, y, z, 0.0, 0.0, 0.0));
+    }
+
+    static void spawnFirefly(Level level, double x, double y, double z) {
+        level.addParticle(ModParticles.FIREFLY.get(), x, y, z, 0.0, 0.0, 0.0);
+    }
+
+    static void playFireflyIdle(Level level, BlockPos pos) {
+        level.playLocalSound(pos, ModSoundEvents.FIREFLY_BUSH_IDLE.get(), SoundSource.AMBIENT, 1.0F, 1.0F, false);
     }
 }

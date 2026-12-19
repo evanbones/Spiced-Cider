@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "modestmasonry"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodworks"
+    }
+  ],
+  "type": "woodworks:sawmill",
+  "group": "planks",
+  "ingredient": [
+    {
+      "item": "modestmasonry:birch_pillar"
+    },
+    {
+      "item": "modestmasonry:birch_tiles"
+    },
+    {
+      "item": "modestmasonry:carved_birch_planks"
+    },
+    {
+      "item": "modestmasonry:chiseled_birch_planks"
+    },
+    {
+      "item": "nomansland:trimmed_birch_planks"
+    }
+  ],
+  "result": {
+    "id": "modestmasonry:birch_boards",
+    "count": 1
+  }
+}

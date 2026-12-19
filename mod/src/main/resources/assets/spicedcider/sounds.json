@@ -648,5 +648,46 @@
         "weight": 1
       }
     ]
+  },
+  "block.spicedcider.wallpaper.break": {
+    "sounds": [
+      "spicedcider:block/wallpaper/break1",
+      "spicedcider:block/wallpaper/break2",
+      "spicedcider:block/wallpaper/break3",
+      "spicedcider:block/wallpaper/break4",
+      "spicedcider:block/wallpaper/break5"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.spicedcider.wallpaper.step": {
+    "sounds": [
+      "spicedcider:block/wallpaper/step1",
+      "spicedcider:block/wallpaper/step2",
+      "spicedcider:block/wallpaper/step3",
+      "spicedcider:block/wallpaper/step4",
+      "spicedcider:block/wallpaper/step5",
+      "spicedcider:block/wallpaper/step6"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "item.wallpaper_roll.apply": {
+    "sounds": [
+      "spicedcider:item/wallpaper_roll/wallpapering1",
+      "spicedcider:item/wallpaper_roll/wallpapering2",
+      "spicedcider:item/wallpaper_roll/wallpapering3",
+      "spicedcider:item/wallpaper_roll/wallpapering4",
+      "spicedcider:item/wallpaper_roll/wallpapering5",
+      "spicedcider:item/wallpaper_roll/wallpapering6"
+    ],
+    "subtitle": "subtitles.spicedcider.item.wallpaper_roll.apply"
+  },
+  "item.skirting_board.place": {
+    "sounds": [
+      "spicedcider:item/skirting_board/place1",
+      "spicedcider:item/skirting_board/place2",
+      "spicedcider:item/skirting_board/place3",
+      "spicedcider:item/skirting_board/place4"
+    ],
+    "subtitle": "subtitles.spicedcider.item.skirting_board.place"
   }
 }
