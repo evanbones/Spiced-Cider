@@ -21,7 +21,6 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 
-import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -30,7 +29,7 @@ public class Wallpapers {
     public static final TagKey<Block> WALLPAPERABLE = BlockTags.create(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "wallpaperable"));
     public static final Map<String, DeferredItem<WallpaperRollItem>> ROLLS = new LinkedHashMap<>();
     public static DeferredBlock<WallpaperBlock> WALLPAPER;
-    public static final Map<SkirtingBoard, DeferredItem<SkirtingBoardItem>> SKIRTING_BOARDS = new EnumMap<>(SkirtingBoard.class);
+    public static final Map<SkirtingBoard, DeferredItem<SkirtingBoardItem>> SKIRTING_BOARDS = new LinkedHashMap<>();
 
     static {
         DESIGNS.put("white", MapColor.SNOW);
@@ -83,7 +82,6 @@ public class Wallpapers {
                 .mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(ModSounds.WALLPAPER).ignitedByLava()));
         DESIGNS.keySet().forEach(name -> ROLLS.put(name, ModItems.ITEMS.register(name + "_wallpaper_roll", () -> new WallpaperRollItem(new Item.Properties(), name))));
         for (SkirtingBoard board : SkirtingBoard.values()) {
-            if (board == SkirtingBoard.NONE) continue;
             SKIRTING_BOARDS.put(board, ModItems.ITEMS.register(board.getSerializedName() + "_skirting_board", () -> new SkirtingBoardItem(new Item.Properties(), board)));
         }
     }

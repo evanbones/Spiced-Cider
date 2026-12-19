@@ -1,36 +1,79 @@
 package com.evandev.spicedcider.content.wallpaper;
 
 import net.minecraft.util.StringRepresentable;
+import net.neoforged.fml.ModList;
+import org.jetbrains.annotations.Nullable;
 
-public enum SkirtingBoard implements StringRepresentable {
-    NONE("none"),
-    STONE("stone"),
-    ANDESITE("andesite"),
-    DIORITE("diorite"),
-    GRANITE("granite"),
-    DEEPSLATE("deepslate"),
-    TUFF("tuff"),
-    CALCITE("calcite"),
-    DRIPSTONE("dripstone"),
-    BLACKSTONE("blackstone"),
-    QUARTZ("quartz"),
-    PRISMARINE("prismarine"),
-    DARK_PRISMARINE("dark_prismarine"),
-    GOLD("gold");
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+public final class SkirtingBoard implements StringRepresentable {
+    private static final Map<String, SkirtingBoard> BY_NAME = new LinkedHashMap<>();
+
+    public static final SkirtingBoard NONE = new SkirtingBoard("none", null);
+
+    static {
+        add("stone", null);
+        add("andesite", null);
+        add("diorite", null);
+        add("granite", null);
+        add("deepslate", null);
+        add("tuff", null);
+        add("calcite", null);
+        add("dripstone", null);
+        add("basalt", null);
+        add("blackstone", null);
+        add("netherrack", null);
+        add("sulfur", "vanillabackport");
+        add("jasper", "quark");
+        add("limestone", "quark");
+        add("shale", "quark");
+        add("permafrost", "quark");
+        add("siltstone", "nomansland");
+        add("sugilite", "caverns_and_chasms");
+        add("dimstone", "infernalexp");
+        add("dullstone", "infernalexp");
+        add("quartz", null);
+        add("prismarine", null);
+        add("dark_prismarine", null);
+        add("gold", null);
+    }
 
     private final String name;
+    @Nullable
+    private final String mod;
 
-    SkirtingBoard(String name) {
+    private SkirtingBoard(String name, @Nullable String mod) {
         this.name = name;
+        this.mod = mod;
+    }
+
+    private static void add(String name, @Nullable String mod) {
+        BY_NAME.put(name, new SkirtingBoard(name, mod));
+    }
+
+    public static List<SkirtingBoard> values() {
+        List<SkirtingBoard> boards = new ArrayList<>();
+        for (SkirtingBoard board : BY_NAME.values()) {
+            if (board.mod == null || ModList.get().isLoaded(board.mod)) boards.add(board);
+        }
+        return boards;
     }
 
     public static SkirtingBoard byName(String name) {
-        for (SkirtingBoard board : values()) if (board.name.equals(name)) return board;
-        return NONE;
+        SkirtingBoard board = BY_NAME.get(name);
+        return board == null || (board.mod != null && !ModList.get().isLoaded(board.mod)) ? NONE : board;
     }
 
     @Override
     public String getSerializedName() {
+        return name;
+    }
+
+    @Override
+    public String toString() {
         return name;
     }
 }

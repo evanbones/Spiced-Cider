@@ -10,7 +10,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
+
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 public class VaultScreen extends AbstractContainerScreen<VaultMenu> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "textures/gui/container/item_vault.png");
@@ -21,6 +25,8 @@ public class VaultScreen extends AbstractContainerScreen<VaultMenu> {
     private static final int TRACK_HEIGHT = 108;
     private static final int SCROLLER_HEIGHT = 15;
     private static final int COUNT_RIGHT = ModList.get().isLoaded("quark") ? 128 : 178;
+
+    private static Supplier<Predicate<ItemStack>> search = () -> null;
 
     private boolean scrolling;
     private float scrollOffset;
@@ -33,8 +39,16 @@ public class VaultScreen extends AbstractContainerScreen<VaultMenu> {
         this.inventoryLabelY = this.imageHeight - 94;
     }
 
+    public static void setSearch(Supplier<Predicate<ItemStack>> filter) {
+        search = filter;
+    }
+
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        if (this.menu.filter(search.get())) {
+            this.scrollOffset = this.menu.scrollForRow(this.menu.scrollRow);
+            this.menu.scrollTo(this.scrollOffset);
+        }
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
     }

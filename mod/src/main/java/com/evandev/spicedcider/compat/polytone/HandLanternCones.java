@@ -61,6 +61,7 @@ public final class HandLanternCones {
             if (UPLOADED.remove(program) != Integer.MIN_VALUE) {
                 GLHelper.setProgramUniform(program, HandLanternCone.VERTEX_COUNT, 0);
                 GLHelper.setProgramUniform(program, HandLanternCone.PIXEL_COUNT, 0);
+                GLHelper.setProgramUniform(program, HandLanternCone.AURA_ONLY, 0);
             }
             return;
         }
@@ -72,7 +73,9 @@ public final class HandLanternCones {
         GLHelper.setProgramUniform4fv(program, "CiderConeDir", DIRECTIONS);
         GLHelper.setProgramUniform4fv(program, "CiderConeColor", COLORS);
         boolean pixel = GLHelper.usesUniform(program, HandLanternCone.PIXEL_COUNT);
-        GLHelper.setProgramUniform(program, pixel ? HandLanternCone.PIXEL_COUNT : HandLanternCone.VERTEX_COUNT, count);
+        GLHelper.setProgramUniform(program, HandLanternCone.VERTEX_COUNT, count);
+        GLHelper.setProgramUniform(program, HandLanternCone.PIXEL_COUNT, pixel ? count : 0);
+        GLHelper.setProgramUniform(program, HandLanternCone.AURA_ONLY, pixel ? 1 : 0);
     }
 
     private static void pack(Vec3 camera) {

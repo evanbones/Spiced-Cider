@@ -2,6 +2,7 @@ package com.evandev.spicedcider.registry;
 
 import com.evandev.spicedcider.content.block.FireflyItem;
 import com.evandev.spicedcider.compat.boatload.LuminousBoats;
+import com.evandev.spicedcider.compat.boatload.PowderyBoats;
 import com.evandev.spicedcider.compat.boatload.TwistedBoats;
 import com.evandev.spicedcider.compat.chimes.RedBambooChimes;
 import com.evandev.spicedcider.compat.nomansland.Geese;
@@ -56,6 +57,7 @@ import java.util.Map;
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SpicedCider.MOD_ID);
     public static final List<DeferredItem<Item>> LUMINOUS_BOATS = new ArrayList<>();
+    public static final List<DeferredItem<Item>> POWDERY_BOATS = new ArrayList<>();
     public static final List<DeferredItem<Item>> TWISTED_BOATLOAD_BOATS = new ArrayList<>();
 
     public static final DeferredItem<Item> FIRE_STRIKER = ITEMS.register("fire_striker",
@@ -274,6 +276,9 @@ public class ModItems {
         }
         if (ModList.get().isLoaded("boatload") && ModList.get().isLoaded("blueprint") && ModList.get().isLoaded("infernalexp")) {
             LUMINOUS_BOATS.addAll(LuminousBoats.register(ITEMS));
+        }
+        if (ModList.get().isLoaded("boatload") && ModList.get().isLoaded("blueprint") && ModList.get().isLoaded("mynethersdelight")) {
+            POWDERY_BOATS.addAll(PowderyBoats.register(ITEMS));
         }
     }
 

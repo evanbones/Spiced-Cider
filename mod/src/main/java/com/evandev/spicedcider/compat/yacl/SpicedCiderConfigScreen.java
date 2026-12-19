@@ -263,6 +263,8 @@ public class SpicedCiderConfigScreen {
                 toggle("drinkIntoxication", startup.drinkIntoxication));
         group(groups, List.of("farmersdelight"),
                 toggle("replaceFarmersDelightComfort", startup.replaceFarmersDelightComfort));
+        group(groups, List.of("armorstatues"),
+                toggle("armorStandEmptyHandMenu", common.armorStandEmptyHandMenu));
         group(groups, List.of("easyanvils"),
                 toggle("easyAnvilsFreeRepairs", common.easyAnvilsFreeRepairs));
         group(groups, List.of("emi"),

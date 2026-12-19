@@ -400,6 +400,11 @@ public class SpicedCider {
                     event.insertAfter(luminousAnchor, stack, vis);
                     luminousAnchor = stack;
                 }
+                for (var boat : ModItems.POWDERY_BOATS) {
+                    ItemStack stack = new ItemStack(boat.get());
+                    event.insertAfter(luminousAnchor, stack, vis);
+                    luminousAnchor = stack;
+                }
             }
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {

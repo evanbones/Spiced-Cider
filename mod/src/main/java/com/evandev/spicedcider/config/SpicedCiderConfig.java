@@ -225,6 +225,7 @@ public class SpicedCiderConfig {
 
         public final ModConfigSpec.BooleanValue oldWisteriaTrees;
         public final ModConfigSpec.BooleanValue easyAnvilsFreeRepairs;
+        public final ModConfigSpec.BooleanValue armorStandEmptyHandMenu;
         public final ModConfigSpec.BooleanValue revealThreateningMonsters;
         public final ModConfigSpec.BooleanValue fireRingNoPotions;
         public final ModConfigSpec.BooleanValue witchStewBasin;
@@ -402,6 +403,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("easyAnvilsFreeRepairs"))
                     .translation("option.spicedcider.easyAnvilsFreeRepairs")
                     .define("easyAnvilsFreeRepairs", false);
+
+            armorStandEmptyHandMenu = builder
+                    .comment(tooltip("armorStandEmptyHandMenu"))
+                    .translation("option.spicedcider.armorStandEmptyHandMenu")
+                    .define("armorStandEmptyHandMenu", false);
 
 
             fireRingNoPotions = builder

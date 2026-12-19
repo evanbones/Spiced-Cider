@@ -1,4 +1,13 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/ash"
+      }
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "group": "wallpaper_roll",
@@ -10,7 +19,7 @@
       "tag": "spicedcider:wallpaper_adhesives"
     },
     "D": {
-      "item": "minecraft:lapis_lazuli"
+      "tag": "c:dusts/ash"
     }
   },
   "pattern": [

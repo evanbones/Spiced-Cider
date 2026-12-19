@@ -15,6 +15,9 @@ public final class HandLanternCone {
     public static final double HOTSPOT_END = 0.65;
     public static final double END_FADE = 1.5;
     public static final double PEAK_LEVEL = 15.0;
+    public static final double AURA_LEVEL = 15.0;
+    public static final double AURA_RADIUS = 7.75;
+    private static final double AURA_TINT_RADIUS = 15.0;
 
     private static final String BASE_SIGNATURE = "vec3 polyPointLight(vec3 pos)";
     private static final String RENAMED_SIGNATURE = "vec3 _ciderBasePointLight(vec3 pos)";
@@ -26,6 +29,7 @@ public final class HandLanternCone {
 
     public static final String VERTEX_COUNT = "CiderVertexConeCount";
     public static final String PIXEL_COUNT = "CiderPixelConeCount";
+    public static final String AURA_ONLY = "CiderVertexAuraOnly";
 
     public static volatile boolean pixelCone;
     public static volatile boolean terrainPatched;
@@ -33,6 +37,13 @@ public final class HandLanternCone {
     private static double smooth(double from, double to, double value) {
         double t = Mth.clamp((value - from) / (to - from), 0.0, 1.0);
         return t * t * (3.0 - 2.0 * t);
+    }
+
+    public static double aura(double px, double py, double pz, double[] cone) {
+        double vx = px - cone[0];
+        double vy = py - cone[1];
+        double vz = pz - cone[2];
+        return Math.max(0.0, AURA_LEVEL * (1.0 - Math.sqrt(vx * vx + vy * vy + vz * vz) / AURA_RADIUS));
     }
 
     public static double light(double px, double py, double pz, double[] cone) {
@@ -54,7 +65,7 @@ public final class HandLanternCone {
 
     public static String patchInclude(String name, String source) {
         if (source == null || !name.contains("polytone_point_lights") || !source.contains(BASE_SIGNATURE)) return source;
-        return source.replace(BASE_SIGNATURE, RENAMED_SIGNATURE) + coneFunction(VERTEX_COUNT) + """
+        return source.replace(BASE_SIGNATURE, RENAMED_SIGNATURE) + coneFunction(VERTEX_COUNT, true) + """
 
                 vec3 polyPointLight(vec3 pos) {
                     return max(_ciderBasePointLight(pos), ciderConeLight(pos));
@@ -75,7 +86,7 @@ public final class HandLanternCone {
         String sampler = source.contains("u_LightTex") ? "" : "\nuniform sampler2D u_LightTex;";
         return source
                 .replace(FRAGMENT_DECLARATION, FRAGMENT_DECLARATION + "\nin vec3 v_CiderPos;\nin vec3 v_CiderTint;\nin float v_CiderSky;"
-                        + sampler + coneFunction(PIXEL_COUNT))
+                        + sampler + coneFunction(PIXEL_COUNT, false))
                 .replace(FRAGMENT_BODY, """
                         vec3 ciderBase = color.rgb * v_CiderTint;
                             color *= v_Color;
@@ -91,13 +102,13 @@ public final class HandLanternCone {
                             }""");
     }
 
-    private static String coneFunction(String count) {
+    private static String coneFunction(String count, boolean vertex) {
         return String.format(Locale.ROOT, """
 
                 uniform vec4 CiderConePos[%1$d];
                 uniform vec4 CiderConeDir[%1$d];
                 uniform vec4 CiderConeColor[%1$d];
-                uniform int %11$s;
+                uniform int %11$s;%14$s
 
                 vec3 ciderConeLight(vec3 pos) {
                     vec3 total = vec3(0.0);
@@ -105,6 +116,7 @@ public final class HandLanternCone {
                         vec3 v = pos - CiderConePos[i].xyz;
                         vec3 dir = CiderConeDir[i].xyz;
                         float len = CiderConePos[i].w;
+                        total = max(total, CiderConeColor[i].rgb * max(%12$f * (1.0 - length(v) / %13$f), 0.0));%15$s
                         float along = dot(v, dir);
                         if (along <= 0.0 || along >= len + %6$f) continue;
                         float radius = %3$f + along * %2$f;
@@ -120,6 +132,8 @@ public final class HandLanternCone {
                     return total;
                 }
                 """, MAX_CONES, SPREAD, BASE_RADIUS, SPILL_RIM, RANGE, END_FADE, PEAK_LEVEL,
-                SPILL_LEVEL, HOTSPOT_START, HOTSPOT_END, count);
+                SPILL_LEVEL, HOTSPOT_START, HOTSPOT_END, count, AURA_LEVEL, AURA_TINT_RADIUS,
+                vertex ? "\n                uniform int " + AURA_ONLY + ";" : "",
+                vertex ? "\n                        if (" + AURA_ONLY + " != 0) continue;" : "");
     }
 }

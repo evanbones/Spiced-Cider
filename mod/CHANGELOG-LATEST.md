@@ -16,6 +16,10 @@
 - Trimmed plank stairs and slabs for every wood with No Man's Land.
 - Shift-right-click a Create Toolbox to pick it up, and an option to show placed Toolboxes on the locator bar.
 - EMI world interaction recipes for shearing Abundant Atmosphere moss clumps off mossy blocks.
+- Powdery Rafts, with chest, furnace and wide variants (needs My Nether's Delight and Boatload).
+- Supplementaries cannon boats for Boatload Crimson and Warped boats and the Twisted, Luminous and Powdery boats.
+- A Hand Lantern worn in the Curios belt slot shows on your hip.
+- Option to open the Armor Statues posing screen by using an armor stand with an empty hand, without sneaking.
 
 ### Changed
 
@@ -25,6 +29,8 @@
 - Feldspar Lanterns give off light level 12.
 - Create Basins hold stacks of up to 256 and wash items thrown into Soapy Water.
 - Removed Field Guide item tooltip.
+- Item Vault search (Quark) hides items that do not match instead of greying them out.
+- The Hand Lantern lights up the area around you like a held lantern.
 
 ### Fixed
 
@@ -46,5 +52,11 @@
 - Shutter Up shutters in Offgrid overlays never folding flat when open.
 - Dripstone under flowing lava or water filling containers with a separate flowing fluid which can break Create pipes.
 - Big Water fluids drawing squashed in EMI.
+- Crash creating or loading worlds with Moonlight older than 3.9.0.
+- Straw Golems not harvesting hanging Pears, Avocados and Bananas.
+- Crash on launch with Shutter Up 2.0.
+- Chests on Blueprint rafts sit on the deck instead of sinking into it.
 
 ### Removed
+
+- Golden crit particle texture.

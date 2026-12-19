@@ -259,6 +259,15 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         this.tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("boatload", "large_boats"))).addOptional(largeLuminousBoat)
                 .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "large_twisted_boat"));
         this.tag(ItemTags.NON_FLAMMABLE_WOOD).addOptional(luminousBoat).addOptional(luminousChestBoat).addOptional(luminousFurnaceBoat).addOptional(largeLuminousBoat);
+        ResourceLocation powderyRaft = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "powdery_raft");
+        ResourceLocation powderyChestRaft = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "powdery_chest_raft");
+        ResourceLocation powderyFurnaceRaft = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "powdery_furnace_raft");
+        ResourceLocation widePowderyRaft = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "wide_powdery_raft");
+        this.tag(ItemTags.BOATS).addOptional(powderyRaft);
+        this.tag(ItemTags.CHEST_BOATS).addOptional(powderyChestRaft);
+        this.tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("boatload", "furnace_boats"))).addOptional(powderyFurnaceRaft);
+        this.tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("boatload", "large_boats"))).addOptional(widePowderyRaft);
+        this.tag(ItemTags.NON_FLAMMABLE_WOOD).addOptional(powderyRaft).addOptional(powderyChestRaft).addOptional(powderyFurnaceRaft).addOptional(widePowderyRaft);
         ModItems.BALLOONS.forEach((color, item) -> {
             this.tag(ModTags.Items.BALLOONS).add(item.get());
             this.tag(Tags.Items.DYED).add(item.get());

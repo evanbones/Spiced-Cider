@@ -23,6 +23,8 @@ public class VaultMenu extends AbstractContainerMenu {
     private final int rows;
     private final IItemHandler handler;
     private final Predicate<Player> validity;
+    private final int[] displayPos;
+    private int displayRows;
     public int scrollRow;
 
     public VaultMenu(int id, Inventory inventory, RegistryFriendlyByteBuf buf) {
@@ -35,6 +37,9 @@ public class VaultMenu extends AbstractContainerMenu {
         this.handler = handler;
         this.rows = Mth.positiveCeilDiv(this.vaultSlots, 9);
         this.validity = validity;
+        this.displayPos = new int[this.vaultSlots];
+        for (int i = 0; i < this.vaultSlots; i++) this.displayPos[i] = i;
+        this.displayRows = this.rows;
         for (int i = 0; i < this.vaultSlots; i++) {
             addSlot(new VaultSlot(handler, this, i, SLOT_X + (i % 9) * 18, SLOT_Y + (i / 9) * 18));
         }
@@ -65,7 +70,25 @@ public class VaultMenu extends AbstractContainerMenu {
     }
 
     private int hiddenRows() {
-        return Math.max(0, this.rows - VISIBLE_ROWS);
+        return Math.max(0, this.displayRows - VISIBLE_ROWS);
+    }
+
+    public int displayPos(int index) {
+        return this.displayPos[index];
+    }
+
+    public boolean filter(Predicate<ItemStack> shown) {
+        int next = 0;
+        boolean changed = false;
+        for (int i = 0; i < this.vaultSlots; i++) {
+            int pos = shown == null || shown.test(this.slots.get(i).getItem()) ? next++ : -1;
+            if (this.displayPos[i] != pos) {
+                this.displayPos[i] = pos;
+                changed = true;
+            }
+        }
+        this.displayRows = Mth.positiveCeilDiv(next, 9);
+        return changed;
     }
 
     public boolean canScroll() {
@@ -88,7 +111,9 @@ public class VaultMenu extends AbstractContainerMenu {
         this.scrollRow = rowForScroll(scroll);
         for (int i = 0; i < this.vaultSlots; i++) {
             if (this.slots.get(i) instanceof VaultSlot slot) {
-                ((SlotPositionAccessor) slot).spicedcider$setSlotY(slot.initialY - this.scrollRow * 18);
+                int pos = Math.max(0, this.displayPos[i]);
+                ((SlotPositionAccessor) slot).spicedcider$setSlotX(SLOT_X + (pos % 9) * 18);
+                ((SlotPositionAccessor) slot).spicedcider$setSlotY(SLOT_Y + (pos / 9 - this.scrollRow) * 18);
             }
         }
     }

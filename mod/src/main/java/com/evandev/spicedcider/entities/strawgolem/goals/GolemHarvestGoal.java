@@ -2,6 +2,7 @@ package com.evandev.spicedcider.entities.strawgolem.goals;
 
 import com.evandev.spicedcider.compat.atmospheric.AtmosphericHarvesting;
 import com.evandev.spicedcider.compat.bountifulfares.TeaShrubHarvesting;
+import com.evandev.spicedcider.content.block.HangingFruitBlock;
 import com.evandev.spicedcider.compat.bountifulfares.TrellisHarvesting;
 import com.evandev.spicedcider.entities.strawgolem.StrawGolem;
 import com.evandev.spicedcider.entities.strawgolem.StrawGolemSenses;
@@ -64,20 +65,24 @@ public class GolemHarvestGoal extends GolemMoveToBlockGoal {
     protected void moveMobToBlock() {
         BlockPos stand = standPos(golem.level(), blockPos);
         BlockState target = golem.level().getBlockState(blockPos);
-        int accuracy = standsBeside(target) || (ATMOSPHERIC && AtmosphericHarvesting.handles(target)) ? 1 : 0;
+        int accuracy = standsBeside(target) || hangsOverhead(target) ? 1 : 0;
         mob.getNavigation().moveTo(stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, accuracy, speedModifier);
     }
 
     @Override
     protected BlockPos getMoveToTarget() {
-        if (ATMOSPHERIC && AtmosphericHarvesting.handles(golem.level().getBlockState(blockPos))) {
+        if (hangsOverhead(golem.level().getBlockState(blockPos))) {
             return groundBelow(golem.level(), blockPos);
         }
         return super.getMoveToTarget();
     }
 
+    private static boolean hangsOverhead(BlockState state) {
+        return state.getBlock() instanceof HangingFruitBlock || (ATMOSPHERIC && AtmosphericHarvesting.handles(state));
+    }
+
     private static BlockPos standPos(Level level, BlockPos pos) {
-        if (ATMOSPHERIC && AtmosphericHarvesting.handles(level.getBlockState(pos))) {
+        if (hangsOverhead(level.getBlockState(pos))) {
             return groundBelow(level, pos);
         }
         BlockPos stand = pos;
@@ -179,6 +184,9 @@ public class GolemHarvestGoal extends GolemMoveToBlockGoal {
         }
         if (block instanceof CropBlock crop) {
             return crop.isMaxAge(state);
+        }
+        if (block instanceof HangingFruitBlock) {
+            return state.getValue(HangingFruitBlock.AGE) >= HangingFruitBlock.MAX_AGE;
         }
         if (block instanceof SugarCaneBlock) {
             return level.getBlockState(pos.below()).is(block) && !level.getBlockState(pos.below(2)).is(block);

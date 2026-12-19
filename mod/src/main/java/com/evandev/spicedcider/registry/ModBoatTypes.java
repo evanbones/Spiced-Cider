@@ -15,6 +15,7 @@ import java.util.function.Supplier;
 
 public class ModBoatTypes {
     private static final ResourceLocation LUMINOUS_PLANKS = ResourceLocation.fromNamespaceAndPath("infernalexp", "luminous_planks");
+    private static final ResourceLocation POWDERY_PLANKS = ResourceLocation.fromNamespaceAndPath("mynethersdelight", "powdery_planks");
 
     @SuppressWarnings("unused")
     public static final EnumProxy<Boat.Type> TWISTED = new EnumProxy<>(Boat.Type.class,
@@ -33,4 +34,13 @@ public class ModBoatTypes {
             (Supplier<Item>) () -> ModItems.LUMINOUS_BOATS.isEmpty() ? Items.AIR : ModItems.LUMINOUS_BOATS.get(1).get(),
             (Supplier<Item>) () -> Items.STICK,
             false);
+
+    @SuppressWarnings("unused")
+    public static final EnumProxy<Boat.Type> POWDERY = new EnumProxy<>(Boat.Type.class,
+            (Supplier<Block>) () -> BuiltInRegistries.BLOCK.getOptional(POWDERY_PLANKS).orElse(Blocks.BAMBOO_PLANKS),
+            SpicedCider.MOD_ID + ":powdery",
+            (Supplier<Item>) () -> ModItems.POWDERY_BOATS.isEmpty() ? Items.AIR : ModItems.POWDERY_BOATS.get(0).get(),
+            (Supplier<Item>) () -> ModItems.POWDERY_BOATS.isEmpty() ? Items.AIR : ModItems.POWDERY_BOATS.get(1).get(),
+            (Supplier<Item>) () -> Items.STICK,
+            true);
 }

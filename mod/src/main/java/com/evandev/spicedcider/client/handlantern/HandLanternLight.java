@@ -21,7 +21,7 @@ public class HandLanternLight implements DynamicLightBehavior {
     private static final double LAMP_RISE = 0.25;
     private static final double LAMP_FORWARD = 0.3;
     private static final double BELT_DROP = 0.75;
-    private static final double BELT_FORWARD = 0.25;
+    private static final double BELT_FORWARD = 0.0;
     private static final double[] RINGS = {0.2, 0.4, 0.6, 0.8, 0.95};
     private static final int[] RING_RAYS = {6, 10, 14, 18, 24};
     private static final int HOLD_TICKS = 6;
@@ -88,7 +88,7 @@ public class HandLanternLight implements DynamicLightBehavior {
             this.pixelDrawn = pixel;
             this.published = this.current.clone();
             this.dirty = true;
-        } else if (!pixel && this.movedFrom(this.published)) {
+        } else if (this.movedFrom(this.published, pixel)) {
             this.published = this.current.clone();
             this.dirty = true;
         }
@@ -141,11 +141,12 @@ public class HandLanternLight implements DynamicLightBehavior {
         return mainHand == rightArm ? 1.0 : -1.0;
     }
 
-    private boolean movedFrom(double[] previous) {
+    private boolean movedFrom(double[] previous, boolean positionOnly) {
         for (int i = 0; i < 3; i++) {
             if (Math.abs(this.current[i] - previous[i]) > MOVE_THRESHOLD) return true;
-            if (Math.abs(this.current[i + 3] - previous[i + 3]) > TURN_THRESHOLD) return true;
+            if (!positionOnly && Math.abs(this.current[i + 3] - previous[i + 3]) > TURN_THRESHOLD) return true;
         }
+        if (positionOnly) return false;
         return Math.abs(this.current[6] - previous[6]) > LENGTH_THRESHOLD;
     }
 
@@ -175,8 +176,13 @@ public class HandLanternLight implements DynamicLightBehavior {
 
     @Override
     public double lightAtPos(BlockPos pos, double falloffRatio) {
-        if (this.pixelDrawn) return 0.0;
-        return HandLanternCone.light(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, this.published);
+        double[] cone = this.published;
+        double x = pos.getX() + 0.5;
+        double y = pos.getY() + 0.5;
+        double z = pos.getZ() + 0.5;
+        double aura = HandLanternCone.aura(x, y, z, cone);
+        if (this.pixelDrawn) return aura;
+        return Math.max(aura, HandLanternCone.light(x, y, z, cone));
     }
 
     @Override
@@ -190,8 +196,8 @@ public class HandLanternLight implements DynamicLightBehavior {
             double direction = cone[axis + 3];
             double end = apex + direction * reach;
             double endExtent = endRadius * Math.sqrt(Math.max(0.0, 1.0 - direction * direction));
-            bounds[axis] = Mth.floor(Math.min(apex - HandLanternCone.BASE_RADIUS, end - endExtent));
-            bounds[axis + 3] = Mth.ceil(Math.max(apex + HandLanternCone.BASE_RADIUS, end + endExtent));
+            bounds[axis] = Mth.floor(Math.min(apex - HandLanternCone.AURA_RADIUS, end - endExtent));
+            bounds[axis + 3] = Mth.ceil(Math.max(apex + HandLanternCone.AURA_RADIUS, end + endExtent));
         }
         return new BoundingBox(bounds[0], bounds[1], bounds[2], bounds[3], bounds[4], bounds[5]);
     }

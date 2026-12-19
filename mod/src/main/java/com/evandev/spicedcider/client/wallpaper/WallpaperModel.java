@@ -39,7 +39,6 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 import java.util.ArrayList;
-import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -166,9 +165,8 @@ public class WallpaperModel implements IDynamicBakedModel {
                 }
                 papers.put(design, quads);
             }
-            Map<SkirtingBoard, BakedQuad[][]> boards = new EnumMap<>(SkirtingBoard.class);
+            Map<SkirtingBoard, BakedQuad[][]> boards = new HashMap<>();
             for (SkirtingBoard board : SkirtingBoard.values()) {
-                if (board == SkirtingBoard.NONE) continue;
                 TextureAtlasSprite sprite = sprite(sprites, board.getSerializedName() + "_skirting_board");
                 BakedQuad[][] quads = new BakedQuad[2][4];
                 for (Direction direction : Direction.Plane.HORIZONTAL) {

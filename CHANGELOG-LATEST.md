@@ -12,7 +12,7 @@
 - Mining Helmet: Steel-tier helmet with a lantern that casts the a beam while worn.
 - Fish breeding: feed two fish bait and they lay roe that hatches into more of that fish; every fish has its own roe,
   and cutting fish can drop it.
-- End fish can live in Dimensional Tears.
+- Otherside fish can live in Dimensional Tears.
 - Toggle Worn Light key (H) switches a worn Mining Helmet's light, or a Hand Lantern on your belt.
 - Advancement for forging a Musket.
 - Charm and belt slots in the inventory, just above the offhand.
@@ -36,7 +36,7 @@
 - Gold Rush advancement for panning up your first find.
 - Spiced Cider version on the title screen.
 - Radial wheels for picking from Lunch Baskets, Quivers and Toolboxes.
-- Stripping or shearing Spongekin into a Wet Sponge is shown in EMI.
+- Stripping or shearing Spongekin into a Wet Sponge is shown in the recipe viewer.
 - Hold Left Alt to open the Lunch Basket, Quiver or Toolbox wheel.
 - Fishing lines can be dyed.
 - Cut Lead, Cut Lead Stairs and Cut Lead Slab.
@@ -52,7 +52,7 @@
 - Concrete Powder dropped into water turns into Concrete.
 - Bows can be repaired with Copper Ingots.
 - You can open your inventory while in bed.
-- The EMI favorites panel scrolls with the mouse wheel.
+- The recipe viewer favorites panel scrolls with the mouse wheel.
 - Slices of Coconut Cake and Sponge Cake, cut with a Knife or on a Cutting Board.
 - Shutters can be made from logs on the Sawmill.
 - Bricks and Adobe Bricks can be stonecut into each other, and so can Ash Bricks and Ash Adobe Bricks.
@@ -90,13 +90,19 @@
 - Trimmed plank stairs, slabs, steps and vertical slabs for every wood.
 - Podzol can be crafted from dirt or grass and leaf litter.
 - Shift-right-click a Toolbox to pick it up, and placed Toolboxes show on the locator bar.
-- Soapy Water washes sticky pistons, Create sticky pistons, sticky grappling hooks, tipped spikes and arrows, maps, rough glass, sepia globes and blackboards.
-- EMI shows shearing mossy stone, bricks and deepslate for Moss Clumps.
+- Soapy Water washes sticky pistons, sticky pistons, sticky grappling hooks, tipped spikes and arrows, maps, rough glass, sepia globes and blackboards.
+- The recipe viewer shows shearing mossy stone, bricks, and deepslate for Moss Clumps.
+- Carry On, for picking up chests, barrels, and crates.
+- Remodeled/retextured Horses.
+- Powdery Rafts, with chest, furnace and wide variants.
+- Cannon boats for Crimson, Warped, Twisted and Luminous boats and Powdery Rafts.
+- Stonecutter recipes between Terracotta Bricks, Shingles, and Chiseled Terracotta Bricks.
+- Thatch, Esoterrock and Feldspar stack groups.
 
 ### Changed
 
 - Straw Thatch is now Wheat Thatch, made from 4 Wheat.
-- Hand mixing recipes show under Create's Mixing tab instead of a separate Stirring tab.
+- Hand mixing recipes show under the Mixing tab instead of a separate Stirring tab.
 - Improved Fog is on with the High graphics preset and off on Medium and below.
 - Better food fills more of the Hunger Bar.
     - Ingredients fill 4 apples, cooked food 6, prepared food 8, meals all 10.
@@ -146,7 +152,6 @@
 - Items can belong to more than one stack group, so searches like "pressure plate" group them properly.
 - More stack groups: ladders, planks, panels, logs, stripped logs, wooden pillars, tiles, carved and chiseled planks,
   coral blocks, and raw ore blocks.
-- End stone blocks and Cherry Posts sit in their proper creative tab spots.
 - Water caustics animate at a lower framerate to suit the pixel art.
 - Flags and buntings now turn and flutter with the wind.
 - Golden tools last much longer but mine slower than Valkyrium, with Fortune II and Looting II.
@@ -231,6 +236,12 @@
 - Trimmed planks are made in the sawmill and are no longer a shape of planks.
 - Panel, tile and carved plank stairs and slabs.
 - Moss Clump descriptions mention shearing mossy blocks.
+- Retextured Lava.
+- Searching in an Item Vault hides items that do not match instead of greying them out.
+- The Hand Lantern lights up the area around you like a held lantern.
+- Rose Gold Armor no longer keeps Piglins neutral, and Piglins no longer barter for Rose Gold.
+- Deer drop up to 2 Hide.
+- Retextured Withered Bones.
 
 ### Fixed
 
@@ -238,16 +249,16 @@
 - Fine Wood Steps showing wood grain on every face instead of matching other log steps.
 - Bronze Pickaxe description not mentioning that it can mine Obsidian.
 - Status effect icons overlapping the biome and clock widgets.
-- Explorer maps to crypts, dungeons, shrines, ruins, monuments and other modded structures have their own item textures
+- Explorer maps to crypts, dungeons, shrines, ruins, monuments and other structures have their own item textures
   instead of a question mark.
 - Explorer maps are named after the structure they lead to instead of just "Map".
-- Explorer maps to modded structures show a matching marker on the map instead of a plain X.
+- Explorer maps to new structures show a matching marker on the map instead of a plain X.
 - Ruined Portal explorer maps showing a dark green icon.
 - Rain and snow particles sometimes switching off multithreaded particle ticking.
 - Copper Knives smelting into a Copper Ingot instead of a Nugget.
 - Leads tied to walls snapping after a few seconds.
 - Grappling hooks preventing all fall damage, even when hooked just before landing.
-- Casting a grappling hook from a modded fishing rod not showing the cast rod, and switching other fishing rods in your
+- Casting a grappling hook from certain fishing rods not showing the cast rod, and switching other fishing rods in your
   inventory to the cast look instead.
 - The Ritual Pick, Ancestral Oath Sword, Musket, Skillet, Carrot/Warped Fungus/Feather on a Stick, Glue Brush, Wax
   Brush, Sandpaper, and Chalk dropping on death.
@@ -268,7 +279,7 @@
 - Pine Palisades not matching Pine Logs.
 - Tiles stonecutting back into Terracotta for less clay.
 - Copper, Golden and Silver Pet Armor being uncraftable.
-- Empty recipes and a misaligned arrow on the Cooking Pot's EMI page.
+- Empty recipes and a misaligned arrow on the Cooking Pot's recipe page.
 - Glass and glass panes casting cloud shadows.
 - Packed Dirt Stairs, Slabs and Walls not being mineable with a shovel.
 - Powdery Cane only swaying at the bottom.
@@ -279,7 +290,6 @@
 - Milkable animals ignoring their milking cooldown on servers.
 - Bullet Peppers on top of Powdery Cane swaying out of step with the cane.
 - Doors and other blocks sometimes getting stuck out of sync on servers until another block nearby was changed.
-- Crash on startup with Reconnectible Chains 2.7.0.
 - Straw Golems stopping work when no player was nearby on servers.
 - Copper, Netherite, and Steel horse armor not being enchantable.
 - Luminous Boats with Furnace and Large Luminous Boats turning into oak boats that could burn.
@@ -303,15 +313,15 @@
 - Other players' Hand Lantern beams flickering while they're out of view.
 - Sign hitboxes not matching their model.
 - Stuffed Pumpkin having two recipes.
-- Different Dyed Bundles showing in EMI.
+- Different Dyed Bundles showing in the recipe viewer.
 - Shift-clicking items from a worn backpack into a Feeding Trough not working.
 - Players' outer skin layer missing from their head in chat and the player list when they are far away.
 - Inaccurate Glow Lights description.
 - Hot spring steam hiding the water beneath it.
 - Crucibles on a campfire on a slab sinking into the campfire and not melting.
 - Canvas signs showing a second, vanilla-sized sign inside them.
-- Some compostable plants being missing from the Composting page in EMI.
-- Lava flickering in the Sluicing page in EMI, which now shows a stone sluice for lava.
+- Some compostable plants being missing from the Composting page in the recipe viewer.
+- Lava flickering in the Sluicing page in the recipe viewer, which now shows a stone sluice for lava.
 - Cakes and some pies not showing their food value per slice.
 - Some foods listing Nourishment twice.
 - Cleansed effects not being indented in tea, Maple Mead and Honey Bottle tooltips.
@@ -336,12 +346,11 @@
 - Silt being almost black on maps.
 - Sand showing almost white on maps.
 - Graphics presets also set leaves and weather quality.
-- Structures disabled in Structurify showing their chest loot in EMI.
+- Disabled structures showing their chest loot in the recipe viewer.
 - The Lootr Old Textures resource pack showing in the resource pack list.
-- The bent arrow in EMI's Automated Shaped Crafting recipes looking garbled.
 - Rainbows showing at full strength through fog and mist.
-- The Mechanical Mixer missing from brewing recipes in EMI.
-- The Create Powered Latch looking wrong when off.
+- The Mechanical Mixer missing from brewing recipes in the recipe viewer.
+- The Powered Latch looking wrong when off.
 - Shift-clicking crafting results not overflowing into a worn backpack.
 - Rope knots not fitting thick posts.
 - Composter worms dropping on the ground instead of going down a chute.
@@ -354,11 +363,14 @@
 - Missing sawmill recipes for bamboo, red bamboo and powdery fence gates.
 - Certain items showing the mod logo next to their name.
 - Hoary Apple Saplings vanishing when right-click harvested.
-- Create pipes breaking when lava dripped from flowing lava met other lava.
+- Pipes breaking when lava dripped from flowing lava met other lava.
 - Stripped logs warp into Stripped Twisted Logs instead of Stripped Logs.
 - Some huge mushrooms like Field, Pore and Glow Shroom mushrooms not being treechoppable.
-- Big Water fluids like Spring Water looking squashed in EMI.
+- Big Water fluids like Spring Water looking squashed in the recipe viewer.
 - Duplicate sawmill recipes for planks variants.
+- Camels not dropping Hide.
+- Straw Golems not harvesting hanging Pears, Avocados, and Bananas.
+- Dimstone and Dullstone stack groups renamed to Dim Citrine and Dull Citrine.
 
 ### Removed
 
@@ -370,3 +382,5 @@
 - Steel Shears.
 - Crafting Soap with dyed items to undye them (use Soapy Water instead).
 - Glazed Jars.
+- Mannequins and Statues.
+- Hazard Sign.

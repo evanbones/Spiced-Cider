@@ -186,7 +186,7 @@ def normalize_side(match):
     return f'side = "{"both" if side == "server" else side}"'
 
 def fix_side(target, version_id):
-    """Lowercases side (unsup matches it case-sensitively) and turns "server" into "both" so server-only mods still reach clients (integrated server)."""
+    """Lowercases side and turns "server" into "both" so server-only mods still reach clients (integrated server)."""
     for pw_file in get_packwiz_state(target["packwiz_dir"], target["ext"]):
         if pw_file['version_id'] != version_id or pw_file['path'].suffix != '.toml':
             continue
@@ -198,7 +198,7 @@ def fix_side(target, version_id):
             print(f"    -> Fixed side in {pw_file['path'].name}")
 
 def import_file(target, filename, entry, file_path):
-    """Adds one Prism file to packwiz. A Modrinth file replaces any .pw.toml of the same project first, so updates never hit packwiz's "already exists" path or leave the old version behind."""
+    """Adds one Prism file to packwiz."""
     if entry['project_id'] and entry['version_id']:
         for pw_file in get_packwiz_state(target["packwiz_dir"], target["ext"]):
             if pw_file['project_id'] == entry['project_id'] and pw_file['version_id'] != entry['version_id']:
@@ -218,7 +218,7 @@ def import_file(target, filename, entry, file_path):
 
 
 def reconcile(target, prism_files):
-    """One-off catch-up for changes made while the watcher wasn't running: every Prism file whose Modrinth project is in packwiz at another version (or not at all) is imported. Run with --reconcile; never automatic, because unsup's launch sync on another branch also changes Prism."""
+    """One-off catch-up for changes made while the watcher wasn't running: every Prism file whose Modrinth project is in packwiz at another version (or not at all) is imported. Run with --reconcile"""
     cache = target["cache"]
     state = get_packwiz_state(target["packwiz_dir"], target["ext"])
     pw_filenames = {f['filename'] for f in state}

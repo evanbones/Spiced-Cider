@@ -253,6 +253,14 @@ file = "config/cardinal-components-api.properties"
 hash = "8d3ae8c9240fc60475fbb98a87b7e2e0874703b173a449fb346fb0857ada7bba"
 
 [[files]]
+file = "config/carryon-client.toml"
+hash = "865a366143df5f4d92941058c823ea48deb8445f6444b45e870331b16a444f0f"
+
+[[files]]
+file = "config/carryon-common.toml"
+hash = "b4e65882978fc6273140ac3dd2948b8cd8376a1926041ad9ba5b00941d93854a"
+
+[[files]]
 file = "config/caverns_and_chasms-client.toml"
 hash = "0e460a9a3f85635055dbf2a6ce0cbd02a9b73816013babeebdf95e93691679a2"
 
@@ -414,7 +422,7 @@ hash = "b406070e0bc87961c211c5bb62b2754ed3bdba70cdf6975ecf64aff351b8d68e"
 
 [[files]]
 file = "config/culturaldelights-common.toml"
-hash = "4502bef407cdfb04f45ac1da3516bdc52014420e80fbc44b195ff061332cd953"
+hash = "5dea0aaec0bbcbf73c787bdbf34357a97ccc389eed03d8701926e1e33ae0a7f7"
 
 [[files]]
 file = "config/cupboard.json"
@@ -458,7 +466,7 @@ hash = "e3aa3a11e5d15c0d489070b1eb8222443da03e4a70f1c0ed057b01f5b5078aba"
 
 [[files]]
 file = "config/drippyloadingscreen/early_loading_startup_profile.properties"
-hash = "ce7d9c99f9f478252725b664ba5cfdcf7d82a888edbb1a0cf087d3e29748a49d"
+hash = "21bc1ccfb754bc33b2cd9b8bcbb8ff8bc91527736b12f893f1bd81bd57b6a3c5"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -1258,7 +1266,7 @@ hash = "1ac10e54bb89d881952e8276cd569a32160964d3cc629261cf03e3e51dc523e3"
 
 [[files]]
 file = "config/oooh_pinky-common.toml"
-hash = "4a5b1acb74e9fe7f7ef7a3b36750939375316f5104390237a01563e3f0dca0ef"
+hash = "6790d6ec20fbd8bedda9e65a1ad0444bf63327c1ebf8ecf432e99eb6d2b61d85"
 
 [[files]]
 file = "config/openloader/options.json"
@@ -5006,7 +5014,7 @@ hash = "5d7f4cc880b8445f73dd05925bb16764a500e7045c4e128a6cc528c0d3b5d2d5"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/environmental/loot_table/entities/deer.json"
-hash = "c44ccae65918fad5a901473967bfcda8410adab6f4fcecf53cbdf8ab4a646425"
+hash = "f2e89bc504104c79d9ddad88afa1ddfbfa1ca3957d3bead8dd51fb550945c113"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/environmental/loot_table/entities/duck.json"
@@ -5023,6 +5031,10 @@ hash = "a0e6235f7c79e44f20035ab6f21207e41719514d1583e3841efdd04187909c4a"
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/environmental/loot_table/entities/tapir.json"
 hash = "e26e7579e7384e1260721ca30db258de81384c74f04b6f4ff025e74e0ca54d57"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/environmental/loot_table/entities/yak.json"
+hash = "152d844a2d5f0f9f1a75cdee282a742fad17001efefaf8f32e5e4d896b5fb409"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/environmental/loot_table/entities/zebra.json"
@@ -5891,6 +5903,10 @@ hash = "f8e1f2742e0efc783383f15d891620c6268a7329069496d80d0347028023ef63"
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/chests/village/village_weaponsmith.json"
 hash = "564a6dec3a7aeb5cb50e686e28197ea8af9aba3604b6f503de50fc6a36761094"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/entities/camel.json"
+hash = "4271612b51294f956b01bb166237e4686e948b1979c38e575d14dbe649eb26fc"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/entities/copper_golem.json"
@@ -7810,7 +7826,7 @@ hash = "64762addeee57db45d2d1dbb5fc8e8419cb1c1d58a22960ec1bcdbdde7b41914"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nomansland/loot_table/entities/deer.json"
-hash = "fdc5d4c82cf22cb5744dc54c1e17815311440cbae05cf4cfecacc7e2a3d55663"
+hash = "702a0e5cd520e082fdd502d8dbbd1aabd18ec562a4c9c9b5a8ae5e122bf5ea2b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nomansland/loot_table/entities/goose.json"
@@ -19173,6 +19189,18 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecu
 hash = "10cc08a38ae87ca52f8cdf35553f5f24ecf663d9eef0b72a8ae9e6750c0f34c7"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/black_shingles_from_black_terracotta_bricks.json"
+hash = "434b2b4b9440a0bd13416acdf77904a76352fb87f1025eedfeb23a15b72ba775"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/black_shingles_from_chiseled_black_terracotta_bricks.json"
+hash = "36489fe75ba32d0e3120b0c8e377c5fbf8b0d349b3d9618756feb22d28d4b610"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/black_terracotta_bricks_from_black_shingles.json"
+hash = "7cc8446e26b2be4e9dd0c570d9849c7d5988ee27249db1d7b25f77ea79eb9372"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/blackstone_pillar_from_polished_blackstone.json"
 hash = "1353f4b339aae20874acf96a7b158d484e46468acc597838f9c68df2d4a44378"
 
@@ -19189,6 +19217,18 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecu
 hash = "94b51d146fa5964ddbaa003b06a04b2773e803cad5106112ebfff6fe7677bd73"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/blue_shingles_from_blue_terracotta_bricks.json"
+hash = "0670218f7b4497c0b76cd8d4b8dc1f9975500f84e07cdc93332112985c9b43e8"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/blue_shingles_from_chiseled_blue_terracotta_bricks.json"
+hash = "647d94011e4d86bce2b7298aee3a4660769b03000e0bb0aee0c993df22b0cd76"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/blue_terracotta_bricks_from_blue_shingles.json"
+hash = "dc8d0a80a344c0c4e9e6bbca73870027abc7e3757ee8129089e577afac4ca122"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/bricks_from_adobe_bricks.json"
 hash = "99209e38c9b66c3d98e966482925a5e5ee8c81eab4035e19d2e5f305fff5ff06"
 
@@ -19199,6 +19239,18 @@ hash = "648381e291542bfaf10a4997fde58147c829dafa8ff3814de82a97f03bf1b259"
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/brown_bricks_from_brown_adobe_bricks.json"
 hash = "bcb7804446f950cec9f1a0b9abfdcd72cd1efcbb95b85f6178d9907766424a17"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/brown_shingles_from_brown_terracotta_bricks.json"
+hash = "f45706ddf01a3a447e028f70a5c8f33e938a2a96e5d897a2b9ebacd1c64c8e00"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/brown_shingles_from_chiseled_brown_terracotta_bricks.json"
+hash = "96f59386fdad9e7ba7a8a5eb25a11c6024b09824b568bfdc8515a7638dcbad45"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/brown_terracotta_bricks_from_brown_shingles.json"
+hash = "0fc0f42ff0e0979d24fc6004d6480f1c8ae489feac67f6214cb56f73eeb5bab8"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/calcite_pillar_from_polished_calcite.json"
@@ -19213,8 +19265,24 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecu
 hash = "66c996a5a0621935133e5f2433b812e6897d88450964843f0796c692fb29ca37"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_black_terracotta_bricks_from_black_shingles.json"
+hash = "46966aa7f20dc0ee340181527dc7779fb793f95e73dfa776cbb84233d03d06e4"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_blue_terracotta_bricks_from_blue_shingles.json"
+hash = "71033ccd9ecf6405bfedcfafcd67756c945f76f3459d964294e88e64ccd70197"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_brown_terracotta_bricks_from_brown_shingles.json"
+hash = "4de2a0b50ae3bfd6aaf880f6d2da77e13a02568c84fcf46935296f9e8f08074e"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_calcite_from_polished_calcite.json"
 hash = "c5c72476e4e4aa2b45e41780d0d6dbd518754019610d16b5fcbcaf324c03a66b"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_cyan_terracotta_bricks_from_cyan_shingles.json"
+hash = "f8eb81bf65a768e2420d6821db36d3dfdf56bafe212502edba21073f5304e399"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_diorite_from_diorite_bricks.json"
@@ -19233,6 +19301,14 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecu
 hash = "265288b1f87ba0d0403c86e149e52b23aaba9bb43052279917948ca112baa1f5"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_gray_terracotta_bricks_from_gray_shingles.json"
+hash = "36cf3f938c0e2083a53a9f5c017f51a6b51aeb086e2cd86862a0257003c4765c"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_green_terracotta_bricks_from_green_shingles.json"
+hash = "3766571cbcc338894dc45a930b795b031b1bf68a62bca5da77ffbcb4916ba1e9"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_jasper_bricks_from_jasper_bricks.json"
 hash = "dff145d7cbf475a9b0064b9226781c1943359c7a3d9aa30db80164a1ff650375"
 
@@ -19241,12 +19317,28 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecu
 hash = "2fb6b2f6697fcdaec1f7b3724d28a5c33acecb52ab488c4041097aa16615ad74"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_light_blue_terracotta_bricks_from_light_blue_shingles.json"
+hash = "5fa6a2128f60c838ddf5ac5d46f8a8d680f53607a0cc2b76c78611bc355b1e93"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_light_gray_terracotta_bricks_from_light_gray_shingles.json"
+hash = "9b1fcaacb1adff3c774bb22459b2590fba5d275a1ada2f9a413ac4b40f035409"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_lime_terracotta_bricks_from_lime_shingles.json"
+hash = "e5ce4d9f2d97b0e5bdb5b44ec5ec5f2d6f125def9d5557cde1a2a8204411277c"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_limestone_bricks_from_limestone_bricks.json"
 hash = "e93cd9e37f1ccb6bda74e164c5eac7fa5f74c81ac7e6934c57d3676110dd5390"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_limestone_bricks_from_polished_limestone.json"
 hash = "767232e41e2100923f0f193e7aef64265b2f85e4ce56a42be1b666eb19316bda"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_magenta_terracotta_bricks_from_magenta_shingles.json"
+hash = "272785b5996cbd8c070a75d0bf388cf32adac09ae3b6907f19f64629e21bb0b9"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_mud_bricks_from_smooth_mud.json"
@@ -19273,8 +19365,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecu
 hash = "281d861c4d81ec7660fa6e85dd78a634846fa68226b624537ddab9cf3c325de0"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_orange_terracotta_bricks_from_orange_shingles.json"
+hash = "4a1bb469a239f1d4731be6374463d264db4e205915f32901ada1c69ff4611353"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_pink_terracotta_bricks_from_pink_shingles.json"
+hash = "5c0312dc7df496664314e29286a743fe53f0445c70290d7f0e8badb76704e342"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_polished_blackstone_from_polished_blackstone_bricks.json"
 hash = "891bb75ea3872f2e2c05ae819d7a4d5ddccb1a70efc3f2276f36fbe1ed454fb9"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_purple_terracotta_bricks_from_purple_shingles.json"
+hash = "0c5d7bb3bfb75de6692fff5718f2650acd722dc7bcdb08ab2f86007c46bd4681"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_quartz_block_from_smooth_quartz.json"
@@ -19283,6 +19387,10 @@ hash = "df6d2b92bfa5be5038fccce34c72d762225f04358a9f4e81836627fae2aa92d7"
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_red_sandstone_from_smooth_red_sandstone.json"
 hash = "9132de54480698ef6de3ae333508f782dcb5e21ae00eeeb7b88ba9c2a396b2bd"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_red_terracotta_bricks_from_red_shingles.json"
+hash = "f39770dd6630c8e4368833ef8bd6f4dccfa10968ca4031c6bfa8a97b22f8d102"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_sandstone_from_smooth_sandstone.json"
@@ -19329,8 +19437,20 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecu
 hash = "79a1167babac0625c2e1800644ccfd54e810b87bd393a81a133df5a6af637c23"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_terracotta_bricks_from_shingles.json"
+hash = "0d13b881c1e2c6a612c99dc33f6fff79befe242d6144f657fb923983c35ebf02"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_tooth_bricks_from_tooth_block.json"
 hash = "9eda3067117eaa5cb8865711c2a0a6c88747db5c3e29a8e078d92dc97cb793bd"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_white_terracotta_bricks_from_white_shingles.json"
+hash = "960e1f1ff7e856156208c9cc4a179667265a75fd1361b3113ed08c62d5e025cc"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/chiseled_yellow_terracotta_bricks_from_yellow_shingles.json"
+hash = "b39c4505dfcfb535b42797e530f53213c814a616f6be2c3de547bb25792dd888"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/copper/copper_bars.json"
@@ -19569,6 +19689,18 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecu
 hash = "e5366ccd00b5d52a991ac04bd6e11d787f11db0a77c30e78e06cf350b9359eca"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/cyan_shingles_from_chiseled_cyan_terracotta_bricks.json"
+hash = "db80a49ed9cce765ba954a5f7ba9427a445105d129be3fbc333eda45988c11eb"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/cyan_shingles_from_cyan_terracotta_bricks.json"
+hash = "7d6851338f9e290fea88ab4c28cabf7a92863e632f638152bbb3e629258ac057"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/cyan_terracotta_bricks_from_cyan_shingles.json"
+hash = "864d17376acb9891fff4b2da2b0cf53efc9300e21170b4b1796ca83743cbec05"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/dimstone_pillar_from_polished_dimstone.json"
 hash = "16d0de9c4c48351f1191544cc6ff5622f7398e55d031ca541d8849b05eb70674"
 
@@ -19641,12 +19773,36 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecu
 hash = "6919e129f839879a48a497495539ff7598caa9fdcadb7080fe002ac43f7bb6ff"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/gray_shingles_from_chiseled_gray_terracotta_bricks.json"
+hash = "b2194965bda8fdd270f8acc34683041948b1338609f01f40cddd443dee98ae11"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/gray_shingles_from_gray_terracotta_bricks.json"
+hash = "c56dffe16ead4f9de4c455a30266902e4e4323abcb9b786f047a42d9c9d0284e"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/gray_terracotta_bricks_from_gray_shingles.json"
+hash = "b8e9cb14589f99e40f1e285411dece2e1200f0f6b6b3b3c20c8da671ba212815"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/green_adobe_bricks_from_green_bricks.json"
 hash = "b109a18f6250556c4993a14f59e0ca5174913d460a08d87510e5f94568699c86"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/green_bricks_from_green_adobe_bricks.json"
 hash = "29eb0e760389b6b3042b23ffc5c14119aec2d09976bd58ce72bbcd3843d88f56"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/green_shingles_from_chiseled_green_terracotta_bricks.json"
+hash = "e7727b77fe095c1223d07247f2d7090f84f6602e74d889b0162b0f0e870d896f"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/green_shingles_from_green_terracotta_bricks.json"
+hash = "96c3fe26504f56845ff4bb323502fff122757e10defa32a3bc012df17f6225d7"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/green_terracotta_bricks_from_green_shingles.json"
+hash = "6f3ac9610aa9ce86c574da56c6c88130597d69080d9de8adee91b526fa8b30d5"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/iron_ladder_from_iron_ingot.json"
@@ -19689,6 +19845,18 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecu
 hash = "cc6dffd116e3e7b3781562dcb9e7efadc9cd5733c20834899893b8815f18d345"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/light_blue_shingles_from_chiseled_light_blue_terracotta_bricks.json"
+hash = "6ab2fbada1b792d17783a9d9ea958878ee789bc922931423e4a5d5bb44f0ef0d"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/light_blue_shingles_from_light_blue_terracotta_bricks.json"
+hash = "96a9842a96a33366fc3288d0d8e99e04f235f37f1254ce3042cd8f263e37497b"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/light_blue_terracotta_bricks_from_light_blue_shingles.json"
+hash = "ca96b8a88d1dee18fe532ee18a3bcffd242d56309efa48c9f33063ec5bdc5cec"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/light_gray_adobe_bricks_from_light_gray_bricks.json"
 hash = "8cccb06095f48ca084bd9ea5fc2d77b7eabd1bd024b80b66c337297fd672ec49"
 
@@ -19697,12 +19865,36 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecu
 hash = "5baed09bfdc1dc8fecb62021468224242e3436863fe61aba2c18d80d0e53501f"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/light_gray_shingles_from_chiseled_light_gray_terracotta_bricks.json"
+hash = "6820157818a6c8277a93ff1f2098d9e2acc3601332e4082699cabc8e59cdca09"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/light_gray_shingles_from_light_gray_terracotta_bricks.json"
+hash = "96bbd2dcb04b4555ff6c10f985029f988da65dbd12999c7b016b54a0cb9f0588"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/light_gray_terracotta_bricks_from_light_gray_shingles.json"
+hash = "870aece2db6a5b59535b51c2ea59d1bc235dbe27c75a9b4f1dfb91560379740a"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/lime_adobe_bricks_from_lime_bricks.json"
 hash = "cb12667f0015b5f7182fc2dadc74098e1fa0ffd3fcd899b471247842c6478a68"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/lime_bricks_from_lime_adobe_bricks.json"
 hash = "c4b4c046e6869ff391fd25bc8baea41ad4e94e077ba7eebbf3ea4abfc08d9974"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/lime_shingles_from_chiseled_lime_terracotta_bricks.json"
+hash = "190985b7c5293750a00e8a60286c357b07646c0ed339ab88ddbc4196be6324e8"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/lime_shingles_from_lime_terracotta_bricks.json"
+hash = "21804bdc8e2d80171794e1ba155a48e6efcb036f5d19a62fefc8270a7dffb520"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/lime_terracotta_bricks_from_lime_shingles.json"
+hash = "44fb9cbab6422cd55158eccb892fe37245579d0db100a8eb9e05d45f07a6f3de"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/limestone_pillar_from_polished_limestone.json"
@@ -19723,6 +19915,18 @@ hash = "87b9d0413843510f9bc37e5bf1ba38eef48b74b2efea1dccc85d1eab73dbafbd"
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/magenta_bricks_from_magenta_adobe_bricks.json"
 hash = "9625ce081c3d0c9329551a0836b244823c35ff8348653b8c90d64ce4049f931a"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/magenta_shingles_from_chiseled_magenta_terracotta_bricks.json"
+hash = "9369e6f6f7ddb6fbe3319e0645bb07edbe3de3daf63d44ebf27eddf327abe87e"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/magenta_shingles_from_magenta_terracotta_bricks.json"
+hash = "de5c22bd572e235db36e83dfc200e05c5ed39f187bc161577dc0ca1661560d29"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/magenta_terracotta_bricks_from_magenta_shingles.json"
+hash = "af182cff79225f3c773822464cc9d24e80215ee3183ed0ee1a4724af93d3e01a"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/mud_bricks_from_smooth_mud.json"
@@ -19777,6 +19981,18 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecu
 hash = "3cbe2129bddb706abb854ff9c4b8adf18b287eb52890bb8b11125245e901f3c9"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/orange_shingles_from_chiseled_orange_terracotta_bricks.json"
+hash = "0b182d9bc1dc2c5ff1bc1b3cc33a5b375e1f2ca987a3bd33e97a6f585874059b"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/orange_shingles_from_orange_terracotta_bricks.json"
+hash = "77e3b2f485d3b4fbc284138a03b1122e9a0a2d1f125e2f28463d6db5a61c74d1"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/orange_terracotta_bricks_from_orange_shingles.json"
+hash = "5e859fa907b2405ff4abebc026df96e43ed9bff4dd3235f08b1b6423743c7d57"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/permafrost_bricks_from_polished_permafrost.json"
 hash = "a9e3d6b4e309ef02f7fa405f66e89ddc800718c4d63817e70ddefc9b623f7266"
 
@@ -19799,6 +20015,18 @@ hash = "f49c6f49a8cb1984f64c5e9630d695e113a5c24d863f47ca5d846c246324f9e1"
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/pink_bricks_from_pink_adobe_bricks.json"
 hash = "14d75efc2595f9f4eb84be01c37227a432838f1ac345a41fe6c35a1b2122b4da"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/pink_shingles_from_chiseled_pink_terracotta_bricks.json"
+hash = "752ee437bd2822b0de8daf324968f78d9bb82b9bd91a6e2c3ac0a35d77cb3f0b"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/pink_shingles_from_pink_terracotta_bricks.json"
+hash = "9690d08eb609d143915c08564784191bcaf06d2d12d611656952a7adf8a7a88b"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/pink_terracotta_bricks_from_pink_shingles.json"
+hash = "a0709f25dd6c83f41539ffe12c9c2e02b6677ee27b87db6863c0d62f2418193a"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/polished_dried_deepsilt_from_dried_deepsilt.json"
@@ -19825,6 +20053,18 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecu
 hash = "64d854d039933199a25b752c5a2634760f98bb7a7cb68bcd959484993c5c8dba"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/purple_shingles_from_chiseled_purple_terracotta_bricks.json"
+hash = "7a50f1fb0b902293a24fec4caa1e86fb3beb3e8e00beb316b4686de58e86bebe"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/purple_shingles_from_purple_terracotta_bricks.json"
+hash = "47e42562b4d418fa12a274f3f0e431d401b3ae836d3cc650d74945a97c8d3855"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/purple_terracotta_bricks_from_purple_shingles.json"
+hash = "9a8794216d8be553b4c7170cbefe783afdf3a024ab527b08740c3a728ad5b667"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/quartz_bricks_from_smooth_quartz.json"
 hash = "8a373f93ce51d02d7479e06cc4ef4c86b5eec3d37d147f1625e8c518d4f822cd"
 
@@ -19839,6 +20079,18 @@ hash = "006414ab56d4a3bed64c0ee46747dc2f041f3e28d5fd7f657997a78cf356eda8"
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/red_bricks_from_red_adobe_bricks.json"
 hash = "1ae97df707ca02a0b2b8bd53953988a9ba5b855f7bf265617184cc2bf88d522f"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/red_shingles_from_chiseled_red_terracotta_bricks.json"
+hash = "745d1a7a855fee287e164071db007a25d184d913750d1461c25e7b80338a29df"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/red_shingles_from_red_terracotta_bricks.json"
+hash = "cebb581e7949c53b20cf14780f4bf0261ad653b8e9a667b300aed7299fce2916"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/red_terracotta_bricks_from_red_shingles.json"
+hash = "2a6140b7c72c260d380b0562b18864dc6f493de3235f2859e5e4cfaf3e5df3a0"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/reverse/alloyed_cut_bronze_from_alloyed_bronze_pillar.json"
@@ -21769,6 +22021,14 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecu
 hash = "4558d4b569662b81f956232d8dfc38cea29a455f49c441c21aadc0371a675894"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/shingles_from_chiseled_terracotta_bricks.json"
+hash = "3611515d87a8e7ffb0fb1d4ed702d7531ad15512ccdd339018342e7041e44ee6"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/shingles_from_terracotta_bricks.json"
+hash = "fb6a43db01b53ed55b275b26dc49cacac0a687ba8947690cd94e92c2ef0bfaac"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/siltstone_bricks_from_siltstone.json"
 hash = "a91ea8091d4907adfb2ca5505f350e18ff2696d4056f071f63991a72275b3249"
 
@@ -21853,6 +22113,10 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecu
 hash = "91b3a7156287688e345d0bf231305068a2f56ca5b788fac9d9b070175570efeb"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/terracotta_bricks_from_shingles.json"
+hash = "3d116e508a1632502d46bba2a948053eb172160ccc8891b67eaea5288bd424f8"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/tooth_bricks_from_tooth_block.json"
 hash = "4261eedb966feed08e018df006093beccb60447ba46aeffaf10886f4f08ff6a5"
 
@@ -21889,12 +22153,36 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecu
 hash = "1b319191856035beb745b4932aad91324aaf7eb9c2ac5e863b318d1e3e7aeac0"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/white_shingles_from_chiseled_white_terracotta_bricks.json"
+hash = "eef44a8c748e250208a9f32dfb36e53f0f4386480580d2622c2ddb7dc78e0a6f"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/white_shingles_from_white_terracotta_bricks.json"
+hash = "b89fd255ae22488e805ebb21c11d33a3fb6301a0cf2dbccb21d9630d7d84b5be"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/white_terracotta_bricks_from_white_shingles.json"
+hash = "69a7bca8b992bb98ce57bf15791f8e94ed3481b62ff58f94d94ee3c90cdffa70"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/yellow_adobe_bricks_from_yellow_bricks.json"
 hash = "3871c317ebe1900fb79ff99b38737af4971dbef2443b5d2de4896dcbd8f25994"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/yellow_bricks_from_yellow_adobe_bricks.json"
 hash = "880d75aa32c9f19f212a099ae53fcb202cbee29057ec7827fde8882d947eb0f9"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/yellow_shingles_from_chiseled_yellow_terracotta_bricks.json"
+hash = "b2540672b71cc5452def0284aa06de4516bb551ba52651e4af4f0822901cdd6f"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/yellow_shingles_from_yellow_terracotta_bricks.json"
+hash = "fc158e88bd36ea64c28e3bd602c2dd24fe32158e22d15d78ffd7fbfa4cf5687c"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stonecutting/yellow_terracotta_bricks_from_yellow_shingles.json"
+hash = "93ea5ac8a70171e0e209762bf7999c40e446a7e3b00eeab1167464acf4ca24d9"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sulfur_campfire.json"
@@ -22306,7 +22594,7 @@ hash = "f63babf4ccdd033aa184cbcd98c8e50effd101ed0250ac07ab37ecb016642147"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/entity_type/scavenges_hide.json"
-hash = "e6890be81785aab5a81dd9c040a73c6bd3037ba3efd7fc76e23d864b1aa354f8"
+hash = "f8975c20d9d0dbace0cf35e1c1adf0294af6a5dfbf66eabc48ddb1fcf544731f"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/entity_type/scavenges_small_hide.json"
@@ -23886,7 +24174,7 @@ hash = "2edbf62b60165a7ebbea68d5babc9b1991c73ece3e00c57832d6e99529ed69ef"
 
 [[files]]
 file = "config/recreative/tab_layout.json"
-hash = "c76d70657caf228954154a235a6a91b7a5003906f5449caed120b33e6a27e738"
+hash = "ebb8bfe9a537be16e4b814729623b01ea529b05e43cd4ca615dc131e07f015f9"
 
 [[files]]
 file = "config/recreative/tab_order.json"
@@ -25806,7 +26094,7 @@ hash = "77ff8ef2f0037109165316175ba4bbff54dd09fd0f72ea7af660f18280b68adf"
 
 [[files]]
 file = "config/reliable_remover/mods/architects_palette.json"
-hash = "522dd89dc20751c5c1f0b37fa116d0b86c31095b641e0501c9e90616906a2340"
+hash = "e861168e5f17a457fda14ae0543b0ac363be585442ecac9096ac95df5e91289b"
 
 [[files]]
 file = "config/reliable_remover/mods/arts_and_crafts.json"
@@ -26237,6 +26525,10 @@ file = "config/remi/stack_groups/block_dirt.json"
 hash = "6193ef8decb3d9f14db79fc464b9aa1e95a0a11610beee77b781146cf20e5ada"
 
 [[files]]
+file = "config/remi/stack_groups/block_feldspar.json"
+hash = "e487fe10e01e81899a5f37130ff4078944a98d8c1dcfa9b2ad4d278cc8286628"
+
+[[files]]
 file = "config/remi/stack_groups/block_gold.json"
 hash = "8c544eb5c85fbd8989c90072cd9620dadfdde4d8dfdbad96e9c563e079902629"
 
@@ -26266,7 +26558,7 @@ hash = "46e7427d190e008bdf574f56b48296cc8650c4fc73a1d1f385d30e9cb0ebcece"
 
 [[files]]
 file = "config/remi/stack_groups/block_prismarine.json"
-hash = "00b491fd5018c6a171c18c3a9bf8acd483067594f86b4d198a55f33dcc5890b3"
+hash = "03ddaedaa10840c8da2bbd36d444312151285c1d274f938ed509822cf95e95c3"
 
 [[files]]
 file = "config/remi/stack_groups/block_quartz.json"
@@ -26303,6 +26595,10 @@ hash = "b0f70bc0cbbfffff0769728ecbf16d0f1727464cc4b3217f3dacffcc92aaa28f"
 [[files]]
 file = "config/remi/stack_groups/block_steel.json"
 hash = "7fba58894ea9ae1225e7ea4df2c4f1cc1dc158656610c535a0bacbb0e8d48f85"
+
+[[files]]
+file = "config/remi/stack_groups/block_thatch.json"
+hash = "7c3662675a5cec65e0fd4d8fd95724d50e4eea35798f0947da5862183a609c06"
 
 [[files]]
 file = "config/remi/stack_groups/block_tin.json"
@@ -26938,7 +27234,7 @@ hash = "902e0a0577e1565961ec6253a16b6e915a7aa7a15f5171d58984d5f8a3d4e665"
 
 [[files]]
 file = "config/remi/stack_groups/stone_dimstone.json"
-hash = "cd6d2642148992d371e298cd633a9bcef641cf7b6ca0a861bfd7c4ce4bffaaea"
+hash = "0ef58141bd34d5c239a5bdd4fcc2608f1db9dff5d3f9f823b7c9fc89dbf64250"
 
 [[files]]
 file = "config/remi/stack_groups/stone_diorite.json"
@@ -26950,7 +27246,11 @@ hash = "b648310eab1890705cfd48622072f60481ed1a0ed67fbb2735c76507c14c35bc"
 
 [[files]]
 file = "config/remi/stack_groups/stone_dullstone.json"
-hash = "0ddb837e7659fb85d0841468dfeb3316b258df186dec20222281164ac99251da"
+hash = "5c95fce1a397131bc39fde27431dcbb185cd6370ba7750ee80e91aa35863cba6"
+
+[[files]]
+file = "config/remi/stack_groups/stone_esoterrock.json"
+hash = "ec6e4d81e420c92a366768f911d00f445971385d1dc63f6a88cd2cb4544adbf3"
 
 [[files]]
 file = "config/remi/stack_groups/stone_granite.json"
@@ -27138,7 +27438,7 @@ hash = "4127424f1237d5365af12f063ca66393fbd893045c089a36aa2a676b37bfda3c"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_azalea.json"
-hash = "a148fe12709709f31e36811e9ecc2c27e2a155dfe2d8aa2cec24ac86f1790ae6"
+hash = "a7f309b981562e88b992d3a0ff965b33cfac00c3d2dfe039a3eabb1e59a4664c"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_bamboo.json"
@@ -27158,7 +27458,7 @@ hash = "41e4bb02767da2af254541a47a29c6662e0d0f0d3577c39ce60ad6cddb20db85"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_crimson.json"
-hash = "9ebc4bb0f68265c2ebcf2f9a93eb762c49e88bed7d08cdc7c6529a7beb526f74"
+hash = "961a8998b7ab868ac9fb08fea67882be87b408b3b698d0f4471ea1a7d3700cd0"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_dark_oak.json"
@@ -27182,7 +27482,7 @@ hash = "98b00bb6af24aba04def00a9bd78090ff3a67daff1901b0984e61fe62b4f7880"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_luminous.json"
-hash = "16bfc119c26c5bf6892c9325a8c565cb912dc0ddd933b95db804aa6022dea9d3"
+hash = "0a57378e6b4fac9ae41e6788c4a1626b1806004dd30c54f7a6c6420ca8f09b08"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_mangrove.json"
@@ -27206,7 +27506,7 @@ hash = "35cbdf2aad32b4b9501a34fe38b59d35f16349cab6a272749a2a14435001a23c"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_powdery.json"
-hash = "f07452abfb871daac8f9d454fa3d82ee773c08615a1f0da20cfabe00acdfe527"
+hash = "c880658d10e34cee8978cf052a2161bda8d8a063100a7472df4384b5fd352286"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_red_bamboo.json"
@@ -27218,7 +27518,7 @@ hash = "b5b6c918c6ae167b44266acdf01b0fd46e2f7710b52804230c6352382d2fd5ec"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_twisted.json"
-hash = "01dd90e219cfbad3eb6e455b43c265e6f95b4f7691a70caf90a11abf53ed1bd4"
+hash = "3895413c6278d4d4e51dbf432e6e53f32f123db10d073681db6e72d2f9b65ac6"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_walnut.json"
@@ -27226,7 +27526,7 @@ hash = "cb84b812d9c3debdd3601eccb064f4fa7618f245c4253e6ad0eed5e806e85c73"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_warped.json"
-hash = "0d655898f1d5d8026f0035b8dbb93b0d99d217660f3af498bf48f4e930d989fa"
+hash = "0870652fd81cca977dca98dc6954b3f581c8b1d36a497b4275a331d6b6e4af5d"
 
 [[files]]
 file = "config/remi/stack_groups/wood_type_willow.json"
@@ -27258,7 +27558,7 @@ hash = "1c970fc0cc8a3989889a43fdc6c40c89cabf81ffac2405f92c6abf489a410674"
 
 [[files]]
 file = "config/resourcepackoverrides.json"
-hash = "cd91521cb3eebaca34a0452c66eb51a1bb577ecfa304ad7842397d39285b6e8c"
+hash = "31d47b1624e3ef1d1115a267f0a19774b12225cc90f083792fc9d5cfe658d20c"
 
 [[files]]
 file = "config/roxy-fog.json"
@@ -27382,7 +27682,7 @@ hash = "e26b00784bb6239988759ed1a64551b9f301dc33c5a855d91e976ee4bf40ac8a"
 
 [[files]]
 file = "config/sound_physics_remastered/sound_rates.properties"
-hash = "7b2f6b6c010a392c5a9a647971e6779e0dca88c6f9047e65b06403c721589ffc"
+hash = "516d6ebbf251bf4a7cb2d6d0e458da46ac80abc9f8b27e34019fff930dd0a951"
 
 [[files]]
 file = "config/sound_physics_remastered/soundphysics.properties"
@@ -27438,7 +27738,7 @@ hash = "a72bdd28dc4189c32e058d6274f6d5ebac8ec172a8316724c8c61da2cb51ed23"
 
 [[files]]
 file = "config/spicedcider-common.toml"
-hash = "97800d6cabef486475b26046bd29117ab4cb0665926c24c198482892c657259f"
+hash = "a6ecd4013382126bd5e41c991aff40023229348dc726421120a7f9a6329d0340"
 
 [[files]]
 file = "config/spicedcider-startup.toml"
@@ -27450,11 +27750,11 @@ hash = "1ef1eff17218bb1468c1ea2f666abc81eb88f107c5a91c742dadbb0157f29f4a"
 
 [[files]]
 file = "config/spicedcider/spicedcider_manifest.json"
-hash = "95e506123c740dfa49cd92d38f194ecb55b627011501ad6ef86e0529c2d297b1"
+hash = "f71e016a5381b757eaa8d5bd6752d542bd1330e66f35f36ee69bd847fe803627"
 
 [[files]]
 file = "config/spicedcider/tips.txt"
-hash = "19a13d392a91fd12c64621bb92bb7476910d11a97d4c318799c3ff3729fa37e5"
+hash = "fd15644c6b71516d7c3f2af9d129db12e1a67fdf9054d384d11a81ca16ce800b"
 
 [[files]]
 file = "config/spicedcider/tool_stats.json"
@@ -27742,7 +28042,7 @@ hash = "698838e5bcf3456f9ba3f2894424538f4884de66485cb1a0ea5f7e7d2b99b025"
 
 [[files]]
 file = "config/yosbr/config/lambdynlights.toml"
-hash = "e74f1b5881608d7d4ee98068d67bb5729b1390e0f0181897883af730aea95b7a"
+hash = "9e07401613276086035e909583c0ba7e0a2a5b64a3d38a0ecc6310d0769ba3f7"
 
 [[files]]
 file = "config/yosbr/config/map_atlases-client.toml"
@@ -28020,6 +28320,11 @@ hash = "97c1ad521ac48aaf6c07a54339dc94ba400df670ec5d98f3d81d14bd728586e4"
 metafile = true
 
 [[files]]
+file = "mods/carry-on.pw.toml"
+hash = "838dbcb90c93bab58691e82c95045bd97c3e096e3a2680a00cf063e56ce35ce3"
+metafile = true
+
+[[files]]
 file = "mods/caverns-and-chasms.pw.toml"
 hash = "74fa2f7b282101fdb40ba98e41c58739b83fc20ea28dccb8f2764b9fc1db97ea"
 metafile = true
@@ -28140,7 +28445,7 @@ metafile = true
 
 [[files]]
 file = "mods/cultural-delights.pw.toml"
-hash = "07405961487e4b3d3c094205097b204e4ac18b7205374813201d07a22f6f531c"
+hash = "955992554ebec576235798f82bf53ff8155fea7cce2d18a763d4f5ef78ab9db1"
 metafile = true
 
 [[files]]
@@ -28339,7 +28644,7 @@ metafile = true
 
 [[files]]
 file = "mods/field-guide.pw.toml"
-hash = "4b351662f53b42a9c7a24caf1796bec705fc35bb22acc8f2e492330212e627b3"
+hash = "9a2a230bf9f3bc1aa6f11ce247359375fa1c43610e196a19c90a73218b77f678"
 metafile = true
 
 [[files]]
@@ -28494,12 +28799,7 @@ metafile = true
 
 [[files]]
 file = "mods/lootr.pw.toml"
-hash = "0d3683a8c533e1fb67bf0b1668089a322fc5f594f9610d441657378ab4f64383"
-metafile = true
-
-[[files]]
-file = "mods/mannequins.pw.toml"
-hash = "eec3cb49395a1a9b9b5aa1e7b9c6906933d1cb634e3bdcb3b55ca864e638f104"
+hash = "3007a93d57ed086b0b9edb4e486afd00f35113cb06fda44fea6724afc6074b8c"
 metafile = true
 
 [[files]]
@@ -28934,7 +29234,7 @@ metafile = true
 
 [[files]]
 file = "mods/shutter-up.pw.toml"
-hash = "757a13cace23de45af946a8a93c79dfd07cc0cb34d24babbfb3826bcabb698fa"
+hash = "f61a0549ab0d0d11ec47ed32bb3f8c44323052caa0ac38043789fb8ac10ade20"
 metafile = true
 
 [[files]]
@@ -28969,7 +29269,7 @@ metafile = true
 
 [[files]]
 file = "mods/snowy-spirit.pw.toml"
-hash = "1f27e7a98d0478ab31dbfd68b4716d65865586c8bd26ea289d72463b9e3de39f"
+hash = "1d9ef15e8c3b7286af92705ce6d09d7dea9402cf99978bb6667f27e4dd6a6632"
 metafile = true
 
 [[files]]
@@ -28999,7 +29299,7 @@ metafile = true
 
 [[files]]
 file = "mods/spicedcider-5.2.1-dev.jar"
-hash = "a882fd2241c2ae0b38a1e9bd2be5bc504ce864083d0564da1636befe8b924eca"
+hash = "f5a5031a894bd62602024060e49c2c3d532354048fe8a12daedd2ad5c56d694d"
 
 [[files]]
 file = "mods/spyglass-improvements.pw.toml"
@@ -29352,6 +29652,11 @@ metafile = true
 [[files]]
 file = "resourcepacks/polylight.pw.toml"
 hash = "ff0c78c7994a14981deb7caeb3d7d91527e6e77febe2267f3036727c25eb1260"
+metafile = true
+
+[[files]]
+file = "resourcepacks/prettier-horses.pw.toml"
+hash = "179145b64d1550b9f9bec9b2e9c9529a740ee52cb99f07793dd7ebaff37da592"
 metafile = true
 
 [[files]]
@@ -30100,6 +30405,10 @@ file = "resourcepacks/spicedcider_resources/assets/architects_palette/textures/g
 hash = "eee9aa54f41281f83c960b4ebebecbc4f5edecb3686f7b05cf11adda97619f27"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/architects_palette/textures/item/withered_bone.png"
+hash = "fffce31625f2712554c57404339236515ed8fb6391cbdecfebd6966200476cc3"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/auditory/polytone/sound_events.csv"
 hash = "15ae0aca2e1f322bbd84f5c42742ab61f4b36b47c7fdf9ff80524336676da5d6"
 
@@ -30358,6 +30667,46 @@ hash = "daa387fe52848964b5f41002e9dfa710505ac3b380b958e6f33b8d44a5e3c9e3"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/bigwater/config/spelunkery/spring_water.json"
 hash = "d6aeee5d419088519dc15c5936562b6e17aa444b9ff3f5682e7fb0e1ed33a6e9"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/bigwater/textures/block/lava_flow.png"
+hash = "d8a65f1e37fe944ed3edca48837f768a97be9ad4efdd81bd0ed2cff37d529f74"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/bigwater/textures/block/lava_flow.png.mcmeta"
+hash = "e6b3806b0d2638b597afe056bf354a9222d7c03326b05d01250860963e0aaf5f"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/bigwater/textures/block/lava_flow_n.png"
+hash = "58131d42243c9a80a02805d4576192b7ba4247a4ce453cbbe5812bd876648566"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/bigwater/textures/block/lava_flow_n.png.mcmeta"
+hash = "e6b3806b0d2638b597afe056bf354a9222d7c03326b05d01250860963e0aaf5f"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/bigwater/textures/block/lava_flow_s.png"
+hash = "cd7b183cbf2f77fcc2aac487ffc662a9d9b3d52d2e57eb338ed6de0ff997ee11"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/bigwater/textures/block/lava_still.png"
+hash = "04b75e80cf7bc84516f491986521509c05acc6bad8f41cdc6d933445fa99162a"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/bigwater/textures/block/lava_still.png.mcmeta"
+hash = "e6b3806b0d2638b597afe056bf354a9222d7c03326b05d01250860963e0aaf5f"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/bigwater/textures/block/lava_still_n.png"
+hash = "43ac1ca68fc56ae0221d86e77dacf32e606d437ddb95ce29c0bb4f3eb40b0968"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/bigwater/textures/block/lava_still_n.png.mcmeta"
+hash = "e6b3806b0d2638b597afe056bf354a9222d7c03326b05d01250860963e0aaf5f"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/bigwater/textures/block/lava_still_s.png"
+hash = "cd7b183cbf2f77fcc2aac487ffc662a9d9b3d52d2e57eb338ed6de0ff997ee11"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/blockbox/lang/en_us.json"
@@ -30845,7 +31194,7 @@ hash = "221951d84cd982226fe85a4713f3bb06790ab612749ebf4d6a6edc04ee27cc4d"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/caverns_and_chasms/lang/en_us.json"
-hash = "359603f0abe782f5b156815d951f313c56183abb25b8b5a87a971e1588ac4acf"
+hash = "df81365cdc6f99112a5ea4d744668a32a2036ddb4b4cb39a277ae5792293c113"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/caverns_and_chasms/models/block/deepslate_silver_ore.json"
@@ -35477,7 +35826,7 @@ hash = "a7e80061645c9aebcc79a6c4fa655228b36fb5ae21002e95a7b5e7b21d456dd1"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/item_descriptions/lang/en_us.json"
-hash = "8c81f18ff1e95b227e338ec61ae15d4998963d198bf58f3afe4c29731610a44d"
+hash = "bf1609fe2507c52a9c1dfe637f07e87e1467ba10d762c2c009cca2704e226057"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/iteminteractions/textures/gui/container/inventory_tooltip.png"
@@ -35566,34 +35915,6 @@ hash = "ffbf72fb1ff5f886fdd90a8348ce00a3d8bb8bcb6578f8b11a048cd7af244634"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/lootr/lang/en_us.json"
 hash = "1ddb7d4fd0876e4e734df84f6de8b313e51f0e8946128d020b08ab0d84bf223f"
-
-[[files]]
-file = "resourcepacks/spicedcider_resources/assets/mannequins/lang/en_us.json"
-hash = "56ff22775723154960220ab3447efe18783176edf998281f2f729871aefd928a"
-
-[[files]]
-file = "resourcepacks/spicedcider_resources/assets/mannequins/textures/gui/container/mannequin.png"
-hash = "42f1b289a5f5770bbfcbaef1d04a87a4a4f34d4667ca8ca9cb96d0fc49e27cb3"
-
-[[files]]
-file = "resourcepacks/spicedcider_resources/assets/mannequins/textures/gui/container/statue.png"
-hash = "9d104e7291d74e7abe83e5b69f229aa70bbc8b557895763c63a663f0c72afef1"
-
-[[files]]
-file = "resourcepacks/spicedcider_resources/assets/mannequins/textures/gui/sprites/container/editor/randomize.png"
-hash = "d3520701a98d5303a9009888a2992b214acc90754b1b04b00aec19d1498e850e"
-
-[[files]]
-file = "resourcepacks/spicedcider_resources/assets/mannequins/textures/gui/sprites/container/editor/reset.png"
-hash = "682fa374f578d29eea4546e3477dc0c3fdfbb295b0e2fef78dc50ada7276f364"
-
-[[files]]
-file = "resourcepacks/spicedcider_resources/assets/mannequins/textures/gui/sprites/widget/scrollbar.png"
-hash = "f01eac12df9c5f726cab45d8bd857e03414b8a6e7c1c29890f02fcc2803e8a7d"
-
-[[files]]
-file = "resourcepacks/spicedcider_resources/assets/mannequins/textures/gui/sprites/widget/scrollbar_disabled.png"
-hash = "75dbf7e95ae9c2c2ea61911a6ac803d95018ebee2b6046395a61dc53ca62c8e0"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/manual_labour/lang/en_us.json"
@@ -35998,6 +36319,10 @@ hash = "17005b551cf7b2d64b4c5dd6cfa64e7555f6d09489dc9ea492ea5f2757ddd2db"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/optifine/cem/zombie_baby.jem"
 hash = "58726e2529db251a398445bc9e35bfc7c8f8c97a8de82f3052a5fa1e1a69a2dc"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/minecraft/particles/crit.json"
+hash = "84b755b8ead3b75e01c2dbcc41d363cef7699f6fc5b183790d1c55f8779415f1"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/resourcefullib/highlights/sign_shape_0.json"
@@ -36502,6 +36827,46 @@ hash = "fef75600f5880e28b8add4f5c660a79bb789e4674d96acc164c7e62b2098cba2"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/block/lantern.png.mcmeta"
 hash = "47d0745c207d83797ce2657a2899560ac06dcfa332bc25e24aee850d76b1d705"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/block/lava_flow.png"
+hash = "0a9ae167741921000f4409b8ff6e3aa56ad24a34cadbec5a52a9a2c5aec2af1e"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/block/lava_flow.png.mcmeta"
+hash = "7057824c10146052021f2ca9cdf1a43038efe995e4a077279595c3b06791c439"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/block/lava_flow_n.png"
+hash = "92e50f3dcd9ef1e0c341700528b96bdaa2bb19e0ab5990781d125bf2964f34cd"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/block/lava_flow_n.png.mcmeta"
+hash = "7057824c10146052021f2ca9cdf1a43038efe995e4a077279595c3b06791c439"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/block/lava_flow_s.png"
+hash = "c8c61881daf210c685fc29fc2f91e40ee42077d0f4636e725510d511b8424401"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/block/lava_still.png"
+hash = "7d0fae9d97da29c3f7b54757159f72598aa8f254d9cae590bc8e370db0220150"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/block/lava_still.png.mcmeta"
+hash = "7057824c10146052021f2ca9cdf1a43038efe995e4a077279595c3b06791c439"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/block/lava_still_n.png"
+hash = "f41836cd3bb31a47b45c80486e48ad28cdfb48527296d2111d06da6a359172ef"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/block/lava_still_n.png.mcmeta"
+hash = "7057824c10146052021f2ca9cdf1a43038efe995e4a077279595c3b06791c439"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/block/lava_still_s.png"
+hash = "59aa0e2a936a901d7e3d4f3cd7a9165663dd4f1bfab5c1175f0943092cc0dc85"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/block/lily_of_the_valley.png"
@@ -38114,6 +38479,14 @@ hash = "6a1ccfb0da8e51f4bebb3e70a2f1492413a2bce5ec1447c140156d5767bc5065"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/models/armor/turtle_layer_1.png"
 hash = "763c8a3b66e24a62c7d677a581c7abf2ea8a6af3a1d60dd73b48af442c46079f"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/particle/golden_crit.png"
+hash = "c0445519d292e09ac9e373e805000d8de7305e3b79ea86e2c0559363d731016c"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/particle/golden_crit.png.mcmeta"
+hash = "e9b8025fde1b09b0a4d2a38427b04f98f28a593045be6d177eb2b29164c872b0"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/particle/sulfur_cube_goo.png"
@@ -41097,7 +41470,7 @@ hash = "71341002dcc43dd8e4b8ac10e4ad84c6901b3b134037379ded7e18200558064a"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/lang/en_us.json"
-hash = "a8701e085571e474bed03d6bb648634a316aa1cdec27011be669e20b2bf0b54d"
+hash = "5ef98953b70f2759bcc493c2026ae1cc55bbb9f9bbc454c55749194657543b78"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/leaf_tints.json"
@@ -46358,6 +46731,10 @@ hash = "7ad1d185e12ca678f5cee69f98ef908304763c9e4e5d57c530582c4ee3c2835a"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/particle/sulfur_fire_flame_6.png"
 hash = "53dae9aa11013608de0a2da572dbda49d6f7846ed065232feb72a7e9d2c547a8"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/statuemenus/lang/en_us.json"
+hash = "305201d13cb2de9c07ddcf943807e0dc1bd51c4421ec17032083e8964aa9e3ec"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/statuemenus/textures/gui/container/statue/background.png"

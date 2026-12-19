@@ -23,6 +23,7 @@ import com.evandev.spicedcider.client.renderer.pathfinder.PathfinderRenderer;
 import com.evandev.spicedcider.client.screen.FishTrapScreen;
 import com.evandev.spicedcider.client.screen.SmelteryScreen;
 import com.evandev.spicedcider.client.screen.VaultScreen;
+import com.evandev.spicedcider.compat.curios.client.HandLanternCurioRenderer;
 import com.evandev.spicedcider.client.tooltip.RepairTooltip;
 import com.evandev.spicedcider.client.tooltip.RepairTooltipRenderer;
 import com.evandev.spicedcider.compat.firevariants.FireVariantCompat;
@@ -400,6 +401,7 @@ public class ClientModEvents {
             LodDebugEntry.register();
         }
         PonderCompat.register();
+        if (ModList.get().isLoaded("curios")) event.enqueueWork(HandLanternCurioRenderer::register);
         if (ModList.get().isLoaded("voxy")) event.enqueueWork(VoxyGpuSupport::check);
         if (ModList.get().isLoaded("moonlight")) MoonlightWind.register();
         if (ModList.get().isLoaded("supplementaries")) {

@@ -10,9 +10,9 @@ import dev.tazer.offgrid.world.OverlayShapes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
@@ -89,7 +89,7 @@ public abstract class ShutterOverlayPropagationMixin extends Block implements Sh
     }
 
     @ModifyReturnValue(method = "calculateBlockedState", at = @At("RETURN"))
-    private BlockState spicedcider$overlayLeavesRest(BlockState result, BlockState state, LevelAccessor level, BlockPos pos) {
+    private BlockState spicedcider$overlayLeavesRest(BlockState result, BlockState state, BlockGetter level, BlockPos pos) {
         OverlayContext.Frame frame = OverlayContext.current();
         if (frame == null || !frame.getHost().equals(pos)) return result;
         Property<?> left = result.getBlock().getStateDefinition().getProperty("blocked_left");
@@ -105,7 +105,7 @@ public abstract class ShutterOverlayPropagationMixin extends Block implements Sh
     }
 
     @Unique
-    private static boolean spicedcider$leafBlocked(LevelAccessor level, AABB plate, Direction side, Overlay self) {
+    private static boolean spicedcider$leafBlocked(BlockGetter level, AABB plate, Direction side, Overlay self) {
         double reach = 6.0 / 16.0;
         Direction.Axis axis = side.getAxis();
         boolean positive = side.getAxisDirection() == Direction.AxisDirection.POSITIVE;

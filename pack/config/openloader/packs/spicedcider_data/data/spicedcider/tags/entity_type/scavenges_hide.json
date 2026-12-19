@@ -10,6 +10,7 @@
     "minecraft:goat",
     "minecraft:wolf",
     "minecraft:polar_bear",
+    "minecraft:camel",
     {
       "id": "buzzier_bees:grizzly_bear",
       "required": false
@@ -52,6 +53,10 @@
     },
     {
       "id": "quark:foxhound",
+      "required": false
+    },
+    {
+      "id": "environmental:yak",
       "required": false
     }
   ]

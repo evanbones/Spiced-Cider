@@ -1,4 +1,6 @@
 #If you have other mods loaded, you might want to make rose gold not that easy to get (for example, Create).
 easyCrafting = true
 #By default, you can use Rose Gold Ingots to barter with Piglins.
-roseGoldBartering = true
+roseGoldBartering = false
+#By default, wearing Rose Gold Armor keeps Piglins neutral, just like Gold Armor.
+piglinNeutralArmor = false
