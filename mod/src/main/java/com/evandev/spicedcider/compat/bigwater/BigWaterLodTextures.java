@@ -3,6 +3,7 @@ package com.evandev.spicedcider.compat.bigwater;
 import bigwater.BigWater;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.Nullable;
@@ -19,7 +20,7 @@ public final class BigWaterLodTextures {
 
         TextureAtlasSprite still = replacement(sprites[0]);
         TextureAtlasSprite flow = replacement(sprites[1]);
-        float scale = BigWater.getTextureScale(BuiltInRegistries.FLUID.getKey(fluid.getType()).toString()).getB();
+        float scale = fluid.is(FluidTags.LAVA) ? 1.0F : BigWater.getTextureScale(BuiltInRegistries.FLUID.getKey(fluid.getType()).toString()).getB();
         if (still == sprites[0] && flow == sprites[1] && scale == 1.0F) return sprites;
 
         TextureAtlasSprite[] replaced = sprites.clone();

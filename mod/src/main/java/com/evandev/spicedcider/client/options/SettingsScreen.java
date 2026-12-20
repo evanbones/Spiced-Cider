@@ -149,6 +149,35 @@ public class SettingsScreen extends Screen {
         sink.accept(width / 2, height - 14, 10);
     }
 
+    @Nullable
+    public int[] revealSnap(double cursorX, double cursorY, boolean down) {
+        if (cursorX < pageX() - 4 || cursorY < top() || cursorY >= bottom()) return null;
+        layoutEntries();
+        int[] best = new int[3];
+        boolean[] found = new boolean[1];
+        SnapSink sink = (x, y, range) -> {
+            double dy = down ? y - cursorY : cursorY - y;
+            if (dy <= 1) return;
+            double bestDy = down ? best[1] - cursorY : cursorY - best[1];
+            if (!found[0] || dy < bestDy - 1 || (Math.abs(dy - bestDy) <= 1 && Math.abs(x - cursorX) < Math.abs(best[0] - cursorX))) {
+                best[0] = x;
+                best[1] = y;
+                best[2] = range;
+                found[0] = true;
+            }
+        };
+        for (Entry entry : entries) entry.collectSnapPoints(sink);
+        if (!found[0]) return null;
+        if (best[1] >= top() && best[1] < bottom()) return best;
+        int margin = 12;
+        double shift = down ? best[1] - (bottom() - margin) : best[1] - (top() + margin);
+        double before = scroll;
+        scroll += shift;
+        layoutEntries();
+        best[1] -= (int) scroll - (int) before;
+        return best[1] >= top() && best[1] < bottom() ? best : null;
+    }
+
     private int top() {
         return TOP;
     }

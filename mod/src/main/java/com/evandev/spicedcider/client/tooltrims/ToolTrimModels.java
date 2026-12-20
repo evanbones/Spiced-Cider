@@ -15,6 +15,8 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import com.evandev.spicedcider.client.resource.BrokenToolModelSwap;
+import com.evandev.spicedcider.compat.modernfix.ToolTrimLazyModelWrapping;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.BlockModelRotation;
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -37,6 +39,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
@@ -52,6 +55,8 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.HashSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
@@ -62,6 +67,7 @@ public class ToolTrimModels {
     private static final Map<String, List<BakedQuad>> CACHE = new ConcurrentHashMap<>();
     private static final String MODEFITE_COMPOSITE = "timmychips.modefiteitemdefinitions.bakedmodels.CompositeItemModel";
     private static final Map<String, Boolean> COLLIDES = new ConcurrentHashMap<>();
+    private static volatile Set<ResourceLocation> lazyItems;
 
     @SubscribeEvent
     public static void registerSpriteSource(RegisterSpriteSourceTypesEvent event) {
@@ -74,14 +80,31 @@ public class ToolTrimModels {
         CACHE.clear();
         COLLIDES.clear();
         Map<ModelResourceLocation, BakedModel> models = event.getModels();
+        boolean lazy = ModList.get().isLoaded("modernfix") && ToolTrimLazyModelWrapping.bakesLazily(event.getModelBakery());
         for (Item item : BuiltInRegistries.ITEM) {
             if (!ToolTrims.candidate(item) && !(item instanceof ArmorItem)) continue;
             ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
+            if (lazy && !BrokenToolModelSwap.swaps(id)) continue;
             ModelResourceLocation location = ModelResourceLocation.inventory(id);
             BakedModel model = models.get(location);
             if (model == null || model.isCustomRenderer()) continue;
             models.put(location, new Trimmable(model));
         }
+    }
+
+    public static BakedModel wrapLazily(ModelResourceLocation location, BakedModel baked) {
+        if (baked instanceof Trimmable || !ModelResourceLocation.INVENTORY_VARIANT.equals(location.variant())) return baked;
+        Set<ResourceLocation> items = lazyItems;
+        if (items == null) {
+            items = new HashSet<>();
+            for (Item item : BuiltInRegistries.ITEM) {
+                if (!ToolTrims.candidate(item) && !(item instanceof ArmorItem)) continue;
+                ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
+                if (!BrokenToolModelSwap.swaps(id)) items.add(id);
+            }
+            lazyItems = items;
+        }
+        return items.contains(location.id()) && !baked.isCustomRenderer() ? new Trimmable(baked) : baked;
     }
 
     private static boolean collides(Holder<TrimMaterial> material) {

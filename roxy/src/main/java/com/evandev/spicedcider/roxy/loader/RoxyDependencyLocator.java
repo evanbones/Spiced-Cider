@@ -14,12 +14,16 @@ import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.nio.file.attribute.BasicFileAttributes;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.HexFormat;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.stream.Stream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
@@ -36,6 +40,7 @@ public final class RoxyDependencyLocator implements IDependencyLocator {
     private static final String FABRIC_COMMAND_STUBS = "META-INF/jars/roxy-fabric-command-stubs.jar";
     private static final String CANDIDATE_LOCATOR_SERVICE = "META-INF/services/net.neoforged.neoforgespi.locating.IModFileCandidateLocator";
     private static final String MACOS_NATIVE_PATH_PROPERTY = "roxy.macos.nativePath";
+    private static final Path TEMP_DIR = Path.of(System.getProperty("java.io.tmpdir", "")).toAbsolutePath();
     private static final List<String> MACOS_ARM64_NATIVE_JARS = List.of(
             "roxy-lwjgl-lmdb-natives-macos-arm64.jar",
             "roxy-lwjgl-zstd-natives-macos-arm64.jar",
@@ -57,12 +62,10 @@ public final class RoxyDependencyLocator implements IDependencyLocator {
             RoxyLocator.readdSelf(pipeline);
             RoxyBundle.activate();
         }
-        boolean forgifiedFabricLoader = containsForgifiedFabricLoader(loadedMods);
-        boolean fabricCommandApi = containsFabricCommandApi(loadedMods);
-        if (voxyLoaded) addOwnStubs(!forgifiedFabricLoader, !fabricCommandApi, pipeline);
-        boolean c2meOpenCl = containsC2meOpenCl(loadedMods);
-        for (IModFile mod : loadedMods) {
-            Path path = mod.getFilePath();
+        Scan scan = cachedScan(loadedMods);
+        if (voxyLoaded) addOwnStubs(!scan.forgifiedFabricLoader(), !scan.fabricCommandApi(), pipeline);
+        for (Map.Entry<Integer, List<String>> entry : scan.jars().entrySet()) {
+            Path path = loadedMods.get(entry.getKey()).getFilePath();
             if (path == null) {
                 continue;
             }
@@ -70,20 +73,8 @@ public final class RoxyDependencyLocator implements IDependencyLocator {
                 if (source == null) {
                     continue;
                 }
-                JsonArray jars = readJarsArray(source);
-                if (jars == null) {
-                    continue;
-                }
-                for (JsonElement entry : jars) {
-                    if (!entry.isJsonObject()) {
-                        continue;
-                    }
-                    JsonElement file = entry.getAsJsonObject().get("file");
-                    if (file == null || !file.isJsonPrimitive()) {
-                        continue;
-                    }
-                    String fileName = file.getAsString();
-                    if (isCurrentPlatformJar(fileName) && !isProvidedLibrary(fileName, c2meOpenCl)) {
+                for (String fileName : entry.getValue()) {
+                    if (isCurrentPlatformJar(fileName) && !isProvidedLibrary(fileName, scan.c2meOpenCl())) {
                         addLibrary(source, relocatedPath(fileName), pipeline);
                     }
                 }
@@ -243,74 +234,38 @@ public final class RoxyDependencyLocator implements IDependencyLocator {
                 && (architecture.equals("aarch64") || architecture.equals("arm64"));
     }
 
-    private static boolean containsForgifiedFabricLoader(List<IModFile> loadedMods) {
-        for (IModFile mod : loadedMods) {
-            Path path = mod.getFilePath();
-            if (path != null) {
-                String fileName = path.getFileName().toString().toLowerCase(Locale.ROOT);
-                if (fileName.startsWith("forgified-fabric-loader-")) {
-                    return true;
-                }
-            }
+    private record Scan(boolean forgifiedFabricLoader, boolean fabricCommandApi, boolean c2meOpenCl, Map<Integer, List<String>> jars) {
+    }
+
+    private static Scan cachedScan(List<IModFile> loadedMods) {
+        String key = fingerprint(loadedMods);
+        Path file = RoxyCache.dir().resolve("scan.txt");
+        Scan cached = key == null ? null : readScan(file, key, loadedMods.size());
+        if (cached != null) {
+            return cached;
         }
+        Scan scan = scan(loadedMods);
+        if (key != null) {
+            writeScan(file, key, scan);
+        }
+        return scan;
+    }
+
+    private static Scan scan(List<IModFile> loadedMods) {
+        boolean[] found = new boolean[3];
         for (IModFile mod : loadedMods) {
             Path path = mod.getFilePath();
             if (path == null) {
                 continue;
             }
-            try (Source source = Source.open(path)) {
-                if (source != null && source.anyEntry(RoxyDependencyLocator::isForgifiedFabricLoaderEntry)) {
-                    return true;
-                }
-            } catch (IOException | RuntimeException ignored) {
-            }
+            String fileName = path.getFileName().toString().toLowerCase(Locale.ROOT);
+            found[0] |= fileName.startsWith("forgified-fabric-loader-");
+            found[1] |= fileName.startsWith("forgified-fabric-api-") || fileName.startsWith("fabric-command-api-v2-");
+            found[2] |= fileName.contains("c2me") && fileName.contains("accel-opencl");
         }
-        return false;
-    }
-
-    private static boolean containsFabricCommandApi(List<IModFile> loadedMods) {
-        for (IModFile mod : loadedMods) {
-            Path path = mod.getFilePath();
-            if (path != null) {
-                String fileName = path.getFileName().toString().toLowerCase(Locale.ROOT);
-                if (fileName.startsWith("forgified-fabric-api-") || fileName.startsWith("fabric-command-api-v2-")) {
-                    return true;
-                }
-            }
-        }
-        for (IModFile mod : loadedMods) {
-            Path path = mod.getFilePath();
-            if (path == null) {
-                continue;
-            }
-            try (Source source = Source.open(path)) {
-                if (source != null && source.anyEntry(RoxyDependencyLocator::isFabricCommandApiEntry)) {
-                    return true;
-                }
-            } catch (IOException | RuntimeException ignored) {
-            }
-        }
-        return false;
-    }
-
-    private static boolean isFabricCommandApiEntry(String name) {
-        return name.endsWith(".jar") && name.startsWith("META-INF/")
-                && (name.contains("/forgified-fabric-api-") || name.contains("/fabric-command-api-v2-"));
-    }
-
-    private static boolean containsC2meOpenCl(List<IModFile> loadedMods) {
-        for (IModFile mod : loadedMods) {
-            Path path = mod.getFilePath();
-            if (path == null) {
-                continue;
-            }
-            String name = path.getFileName().toString().toLowerCase(Locale.ROOT);
-            if (name.contains("c2me") && name.contains("accel-opencl")) {
-                return true;
-            }
-        }
-        for (IModFile mod : loadedMods) {
-            Path path = mod.getFilePath();
+        Map<Integer, List<String>> jars = new LinkedHashMap<>();
+        for (int index = 0; index < loadedMods.size(); index++) {
+            Path path = loadedMods.get(index).getFilePath();
             if (path == null) {
                 continue;
             }
@@ -318,14 +273,145 @@ public final class RoxyDependencyLocator implements IDependencyLocator {
                 if (source == null) {
                     continue;
                 }
-                byte[] services = source.read(CANDIDATE_LOCATOR_SERVICE);
-                if (services != null && new String(services, StandardCharsets.UTF_8).contains("c2me.opts.accel.opencl")) {
-                    return true;
+                if (!found[0] || !found[1]) {
+                    scanEntries(source, found);
+                }
+                if (!found[2]) {
+                    found[2] = hasC2meOpenClService(source);
+                }
+                List<String> files = jarFiles(source);
+                if (!files.isEmpty()) {
+                    jars.put(index, files);
                 }
             } catch (IOException | RuntimeException ignored) {
             }
         }
-        return false;
+        return new Scan(found[0], found[1], found[2], jars);
+    }
+
+    private static void scanEntries(Source source, boolean[] found) {
+        try {
+            source.anyEntry(name -> {
+                found[0] |= isForgifiedFabricLoaderEntry(name);
+                found[1] |= isFabricCommandApiEntry(name);
+                return found[0] && found[1];
+            });
+        } catch (IOException | RuntimeException ignored) {
+        }
+    }
+
+    private static boolean hasC2meOpenClService(Source source) {
+        try {
+            byte[] services = source.read(CANDIDATE_LOCATOR_SERVICE);
+            return services != null && new String(services, StandardCharsets.UTF_8).contains("c2me.opts.accel.opencl");
+        } catch (IOException | RuntimeException ignored) {
+            return false;
+        }
+    }
+
+    private static List<String> jarFiles(Source source) {
+        List<String> files = new ArrayList<>();
+        try {
+            JsonArray jars = readJarsArray(source);
+            if (jars == null) {
+                return files;
+            }
+            for (JsonElement entry : jars) {
+                if (!entry.isJsonObject()) {
+                    continue;
+                }
+                JsonElement file = entry.getAsJsonObject().get("file");
+                if (file != null && file.isJsonPrimitive()) {
+                    files.add(file.getAsString());
+                }
+            }
+        } catch (IOException | RuntimeException ignored) {
+        }
+        return files;
+    }
+
+    private static String fingerprint(List<IModFile> loadedMods) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            for (Path path : RoxyLocator.ownModPaths()) {
+                digest.update(describe(path).getBytes(StandardCharsets.UTF_8));
+            }
+            for (IModFile mod : loadedMods) {
+                Path path = mod.getFilePath();
+                digest.update((path == null ? "-" : describe(path)).getBytes(StandardCharsets.UTF_8));
+            }
+            return HexFormat.of().formatHex(digest.digest());
+        } catch (IOException | NoSuchAlgorithmException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    private static String describe(Path path) throws IOException {
+        if (path.getFileSystem() != FileSystems.getDefault()) {
+            return "nested|" + path + "\n";
+        }
+        if (path.toAbsolutePath().startsWith(TEMP_DIR)) {
+            return "temp|" + path.getFileName().toString().replaceAll("\\d{6,}", "#") + "\n";
+        }
+        BasicFileAttributes attributes = Files.readAttributes(path, BasicFileAttributes.class);
+        return path + "|" + attributes.size() + "|" + attributes.lastModifiedTime().toMillis() + "\n";
+    }
+
+    private static Scan readScan(Path file, String key, int modCount) {
+        try {
+            if (!Files.isRegularFile(file)) {
+                return null;
+            }
+            List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
+            if (lines.size() < 2 || !lines.get(0).equals(key) || lines.get(1).length() != 3) {
+                return null;
+            }
+            Map<Integer, List<String>> jars = new LinkedHashMap<>();
+            for (String line : lines.subList(2, lines.size())) {
+                int tab = line.indexOf('\t');
+                if (tab <= 0) {
+                    return null;
+                }
+                int index = Integer.parseInt(line.substring(0, tab));
+                if (index < 0 || index >= modCount) {
+                    return null;
+                }
+                jars.computeIfAbsent(index, ignored -> new ArrayList<>()).add(line.substring(tab + 1));
+            }
+            String flags = lines.get(1);
+            return new Scan(flags.charAt(0) == '1', flags.charAt(1) == '1', flags.charAt(2) == '1', jars);
+        } catch (IOException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    private static void writeScan(Path file, String key, Scan scan) {
+        StringBuilder out = new StringBuilder(key).append('\n');
+        out.append(scan.forgifiedFabricLoader() ? '1' : '0').append(scan.fabricCommandApi() ? '1' : '0').append(scan.c2meOpenCl() ? '1' : '0').append('\n');
+        for (Map.Entry<Integer, List<String>> entry : scan.jars().entrySet()) {
+            for (String fileName : entry.getValue()) {
+                if (fileName.indexOf('\n') >= 0 || fileName.indexOf('\r') >= 0) {
+                    return;
+                }
+                out.append(entry.getKey()).append('\t').append(fileName).append('\n');
+            }
+        }
+        try {
+            Files.createDirectories(file.getParent());
+            Path partial = Files.createTempFile(file.getParent(), "partial-", ".txt");
+            Files.writeString(partial, out, StandardCharsets.UTF_8);
+            try {
+                Files.move(partial, file, StandardCopyOption.REPLACE_EXISTING);
+            } catch (IOException e) {
+                RoxyCache.deleteQuietly(partial);
+            }
+        } catch (IOException | RuntimeException ignored) {
+        }
+    }
+
+    private static boolean isFabricCommandApiEntry(String name) {
+        return name.endsWith(".jar") && name.startsWith("META-INF/")
+                && (name.contains("/forgified-fabric-api-") || name.contains("/fabric-command-api-v2-"));
     }
 
     private static boolean isForgifiedFabricLoaderEntry(String name) {

@@ -15,8 +15,8 @@ public abstract class VistaMirrorReflectionDistanceMixin {
     @ModifyArg(
             method = "renderReflection",
             at = @At(value = "INVOKE",
-                    target = "Lnet/mehvahdjukaar/vista/client/renderer/VistaLevelRenderer;render(Lnet/mehvahdjukaar/vista/client/textures/perspective/PerspectiveTexture;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/mehvahdjukaar/vista/client/renderer/SceneCameraSetup;FZLorg/joml/Matrix4f;Lnet/minecraft/world/phys/Vec3;Ljava/lang/Integer;)V"),
-            index = 7
+                    target = "Lnet/mehvahdjukaar/vista/client/renderer/VistaLevelRenderer;render(Lnet/mehvahdjukaar/vista/client/textures/perspective/PerspectiveTexture;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/mehvahdjukaar/vista/client/renderer/SceneCameraSetup;FLorg/joml/Matrix4f;Lnet/minecraft/world/phys/Vec3;Ljava/lang/Integer;)Z"),
+            index = 6
     )
     private Integer spicedcider$boundReflectionDistance(Integer original) {
         if (!SpicedCiderConfig.CLIENT.vistaMirrorPerfFixes.get()) {

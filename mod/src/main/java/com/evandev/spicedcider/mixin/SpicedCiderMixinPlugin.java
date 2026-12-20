@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.mixin;
 
 import com.evandev.spicedcider.config.LogReconfiguration;
+import com.evandev.spicedcider.util.MixinClassNodeWarmup;
 import com.moulberry.mixinconstraints.ConstraintsMixinPlugin;
 import net.neoforged.fml.loading.FMLEnvironment;
 
@@ -10,6 +11,7 @@ public class SpicedCiderMixinPlugin extends ConstraintsMixinPlugin {
     @Override
     public void onLoad(String mixinPackage) {
         super.onLoad(mixinPackage);
+        MixinClassNodeWarmup.install();
         LogReconfiguration.run();
     }
 

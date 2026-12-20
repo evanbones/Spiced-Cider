@@ -92,6 +92,10 @@ public class BrokenToolModelSwap {
         }
     }
 
+    public static boolean swaps(ResourceLocation itemId) {
+        return BROKEN_MODELS.containsKey(itemId);
+    }
+
     @SubscribeEvent
     public static void registerBrokenModels(ModelEvent.RegisterAdditional event) {
         for (ResourceLocation brokenModelId : BROKEN_MODELS.values()) {

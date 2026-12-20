@@ -12,7 +12,7 @@ import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.moulberry.mixinconstraints.annotations.IfModLoaded;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
-import net.mehvahdjukaar.vista.client.renderer.VistaLevelRenderer;
+import net.mehvahdjukaar.vista.api.VistaClientApi;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -46,7 +46,7 @@ public abstract class CloudShadowVistaFeedMixin {
 
     @Unique
     private static boolean spicedcider$inFeed() {
-        return VistaLevelRenderer.isRenderingLiveFeed() && SpicedCiderConfig.CLIENT.vistaMirrorPerfFixes.get();
+        return VistaClientApi.isRenderingVistaPass() && SpicedCiderConfig.CLIENT.vistaMirrorPerfFixes.get();
     }
 
     @WrapMethod(method = "render")

@@ -22,6 +22,10 @@ public class BundledModLocator implements IModFileCandidateLocator {
 
     @Override
     public void findCandidates(ILaunchContext context, IDiscoveryPipeline pipeline) {
+        try {
+            MixinOpcodeNames.install();
+        } catch (Throwable ignored) {
+        }
         Path bundled = locateRoot().resolve("META-INF/jarjar");
         try (Stream<Path> jars = Files.list(bundled)) {
             jars.filter(path -> path.getFileName().toString().endsWith(BUNDLED_SUFFIX))

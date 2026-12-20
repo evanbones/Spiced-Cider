@@ -98,6 +98,8 @@
 - Cannon boats for Crimson, Warped, Twisted and Luminous boats and Powdery Rafts.
 - Stonecutter recipes between Terracotta Bricks, Shingles, and Chiseled Terracotta Bricks.
 - Thatch, Esoterrock and Feldspar stack groups.
+- Advancements in the controller radial menu, in place of Player List.
+- Controller support for the Advancements screen.
 
 ### Changed
 
@@ -237,11 +239,14 @@
 - Panel, tile and carved plank stairs and slabs.
 - Moss Clump descriptions mention shearing mossy blocks.
 - Retextured Lava.
-- Searching in an Item Vault hides items that do not match instead of greying them out.
+- Retextured Lava Buckets and Lava Lamps to match the new lava.
+- Searching in an Item Vault hides items that don't match instead of greying them out.
 - The Hand Lantern lights up the area around you like a held lantern.
 - Rose Gold Armor no longer keeps Piglins neutral, and Piglins no longer barter for Rose Gold.
 - Deer drop up to 2 Hide.
 - Retextured Withered Bones.
+- The controller radial menu greys out the Field Guide and Minimap when you don't have one.
+- The controller keyboard for recipe viewer search opens beside the results instead of covering them.
 
 ### Fixed
 
@@ -371,6 +376,9 @@
 - Camels not dropping Hide.
 - Straw Golems not harvesting hanging Pears, Avocados, and Bananas.
 - Dimstone and Dullstone stack groups renamed to Dim Citrine and Dull Citrine.
+- Scrolling Settings with the D-pad jumping back to the top instead of scrolling down.
+- Pause menu controller hints only switching to A on Save & Quit.
+- Controller button icons missing from a controller's icon set showing as the wrong symbol.
 
 ### Removed
 
@@ -384,3 +392,4 @@
 - Glazed Jars.
 - Mannequins and Statues.
 - Hazard Sign.
+- Cut of Cod, Cut of Salmon, Cod Scales, and Salmon Scales.

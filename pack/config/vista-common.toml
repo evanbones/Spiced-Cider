@@ -5,8 +5,9 @@
 	max_connected_size = 8
 	#Makes connected tvs just have a square aspect ratio. If you set to false cassettes will be stretched and will look worse as a result
 	square_aspect_ratio = true
-	#Whether TVs and projectors should consume Forge energy
-	consume_energy = false
+	#Whether Vista devices need power. AUTO enables this only when Vista Aeron is on
+	#Allowed Values: AUTO, ON, OFF
+	consume_energy = "AUTO"
 	#Energy consumption rate per tick when TV is powered and has a cassette.
 	# Default: 20
 	# Range: 1 ~ 10000

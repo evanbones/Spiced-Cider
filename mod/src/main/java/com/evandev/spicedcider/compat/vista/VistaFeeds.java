@@ -3,7 +3,7 @@ package com.evandev.spicedcider.compat.vista;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.mojang.blaze3d.shaders.FogShape;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.mehvahdjukaar.vista.client.renderer.VistaLevelRenderer;
+import net.mehvahdjukaar.vista.api.VistaClientApi;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.FogRenderer;
 import net.neoforged.fml.ModList;
@@ -16,7 +16,7 @@ public final class VistaFeeds {
     }
 
     private static boolean renderingFeed() {
-        return VistaLevelRenderer.isRenderingLiveFeed();
+        return VistaClientApi.isRenderingVistaPass();
     }
 
     public static boolean mirrorFogActive() {

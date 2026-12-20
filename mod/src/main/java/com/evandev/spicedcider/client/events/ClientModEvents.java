@@ -119,6 +119,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import com.evandev.spicedcider.compat.controlify.AdvancementsScreenProcessor;
 import com.evandev.spicedcider.compat.controlify.CarvingWheelScreenProcessor;
 import com.evandev.spicedcider.compat.controlify.ControlifySettings;
 import com.evandev.spicedcider.compat.f3backport.LodDebugEntry;
@@ -396,6 +397,7 @@ public class ClientModEvents {
         if (ModList.get().isLoaded("controlify")) {
             ControlifySettings.register();
             if (ModList.get().isLoaded("nomansland")) CarvingWheelScreenProcessor.register();
+            if (ModList.get().isLoaded("reliable_advancements")) AdvancementsScreenProcessor.register();
         }
         if (ModList.get().isLoaded("f3backport")) {
             LodDebugEntry.register();

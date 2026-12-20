@@ -20,6 +20,7 @@
 - Supplementaries cannon boats for Boatload Crimson and Warped boats and the Twisted, Luminous and Powdery boats.
 - A Hand Lantern worn in the Curios belt slot shows on your hip.
 - Option to open the Armor Statues posing screen by using an armor stand with an empty hand, without sneaking.
+- Controller support for the Reliable Advancements screen.
 
 ### Changed
 
@@ -31,6 +32,10 @@
 - Removed Field Guide item tooltip.
 - Item Vault search (Quark) hides items that do not match instead of greying them out.
 - The Hand Lantern lights up the area around you like a held lantern.
+- The Controlify radial menu greys out the Field Guide and Map Atlases minimap when they can't open.
+- The Controlify keyboard for EMI search opens beside the search results instead of over them.
+- Faster startup times.
+- Vista compatibility updated for Vista 7.
 
 ### Fixed
 
@@ -56,7 +61,11 @@
 - Straw Golems not harvesting hanging Pears, Avocados and Bananas.
 - Crash on launch with Shutter Up 2.0.
 - Chests on Blueprint rafts sit on the deck instead of sinking into it.
+- D-pad navigation in the Settings screen wrapping to the top instead of scrolling the list.
+- Controlify pause menu hints only switching to the confirm button on Save & Quit.
+- Startup error with Every Compat 2.11.65+.
 
 ### Removed
 
 - Golden crit particle texture.
+- Server cooldown fix for Sage Brush mob brushing, now fixed in Sage Brush.

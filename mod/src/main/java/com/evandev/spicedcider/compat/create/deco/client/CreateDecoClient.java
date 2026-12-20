@@ -2,6 +2,8 @@ package com.evandev.spicedcider.compat.create.deco.client;
 
 import com.evandev.spicedcider.compat.create.framedpipe.FramedPipeModel;
 import com.evandev.spicedcider.compat.create.framedpipe.FramedPipes;
+import com.evandev.spicedcider.compat.modernfix.CreateDecoLazyModelWrapping;
+import net.neoforged.fml.ModList;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -34,10 +36,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 public class CreateDecoClient {
     private static final Map<ResourceLocation, ConnectedTextureBehaviour> BEHAVIOURS = new HashMap<>();
+    private static volatile Map<ModelResourceLocation, ConnectedTextureBehaviour> lazyBehaviours;
+    private static volatile Set<ModelResourceLocation> lazyPipes;
 
     public static void register(IEventBus modBus) {
         for (String metal : ModDecoBlocks.CATWALK_METALS) {
@@ -49,6 +55,7 @@ public class CreateDecoClient {
             BEHAVIOURS.put(id(color.getName() + "_shipping_container"), new ContainerCT(color));
         }
         modBus.addListener(CreateDecoClient::wrapModels);
+        if (ModList.get().isLoaded("modernfix")) CreateDecoLazyModelWrapping.register();
         modBus.addListener(CreateDecoClient::clientSetup);
     }
 
@@ -57,7 +64,34 @@ public class CreateDecoClient {
         event.enqueueWork(() -> FramedPipes.BLOCKS.forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutout())));
     }
 
+    public static BakedModel wrapLazily(ModelResourceLocation location, BakedModel baked) {
+        Map<ModelResourceLocation, ConnectedTextureBehaviour> behaviours = lazyBehaviours;
+        if (behaviours == null) {
+            behaviours = new HashMap<>();
+            Set<ModelResourceLocation> pipes = new HashSet<>();
+            for (Map.Entry<ResourceLocation, ConnectedTextureBehaviour> entry : BEHAVIOURS.entrySet()) {
+                Block block = BuiltInRegistries.BLOCK.get(entry.getKey());
+                if (block == Blocks.AIR) continue;
+                for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+                    behaviours.put(BlockModelShaper.stateToModelLocation(state), entry.getValue());
+                }
+            }
+            for (var block : FramedPipes.BLOCKS) {
+                for (BlockState state : block.get().getStateDefinition().getPossibleStates()) {
+                    pipes.add(BlockModelShaper.stateToModelLocation(state));
+                }
+            }
+            lazyPipes = pipes;
+            lazyBehaviours = behaviours;
+        }
+        ConnectedTextureBehaviour behaviour = behaviours.get(location);
+        if (behaviour != null && !(baked instanceof CTModel)) baked = new CTModel(baked, behaviour);
+        if (lazyPipes.contains(location) && !(baked instanceof FramedPipeModel)) baked = new FramedPipeModel(baked);
+        return baked;
+    }
+
     private static void wrapModels(ModelEvent.ModifyBakingResult event) {
+        if (ModList.get().isLoaded("modernfix") && CreateDecoLazyModelWrapping.bakesLazily(event.getModelBakery())) return;
         Map<ModelResourceLocation, BakedModel> models = event.getModels();
         BEHAVIOURS.forEach((id, behaviour) -> {
             Block block = BuiltInRegistries.BLOCK.get(id);

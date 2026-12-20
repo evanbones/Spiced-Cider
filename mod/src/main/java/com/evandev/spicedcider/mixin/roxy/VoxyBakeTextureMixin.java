@@ -3,6 +3,7 @@ package com.evandev.spicedcider.mixin.roxy;
 import com.evandev.spicedcider.compat.polytone.PolytoneLodLight;
 import com.evandev.spicedcider.compat.voxy.VoxyBakeTexels;
 import com.moulberry.mixinconstraints.annotations.IfModLoaded;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.ModList;
@@ -24,7 +25,7 @@ public class VoxyBakeTextureMixin {
 
     @Inject(method = "renderToOutput", at = @At("RETURN"))
     private void spicedcider$adjustBake(BlockState state, long outputBuffer, CallbackInfoReturnable<Integer> cir) {
-        if (spicedcider$BIG_WATER && state.getBlock() instanceof LiquidBlock) {
+        if (spicedcider$BIG_WATER && state.getBlock() instanceof LiquidBlock && !state.getFluidState().is(FluidTags.LAVA)) {
             VoxyBakeTexels.flatten(outputBuffer, spicedcider$FLUID_CONTRAST);
         }
         if (spicedcider$POLYTONE && state.getLightEmission() > 0) {
