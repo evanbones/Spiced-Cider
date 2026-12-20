@@ -2,25 +2,31 @@
 
 ## Overview
 
-Spiced Cider is a carefully curated modpack focused on cohesion, progression, and ambience. It's built
-on the following ideas:
+Spiced Cider is a carefully curated modpack focused on cohesion, progression, and ambience. In short: it should feel
+like one game, not three hundred mods in a trench coat.
 
-- **Cohesion:** Mods don't exist in a vacuum. Hundreds of them have been reworked to feel like one game: duplicate
-  items are merged, textures share one style, and new content ties into what's already there.
+- **Cohesion:** Hundreds of mods reworked to belong together. Duplicate items are merged, textures share one style,
+  and new content adds on to what's already there.
 
-- **Progression:** The early game is longer without being harder. Your first tools come from flint and straw, and
-  tools run from Flint to Copper, Bronze and Steel before you ever touch Diamond. Each tier asks a little more of you,
-  from hammering ingots into sheets on a Workstone to forging your own armor.
+- **Progression:** A longer, but not tedious, early game. You start with flint and straw, pan rivers for
+  nuggets, melt them down in a Crucible and hammer out sheets on a Workstone, working up through Copper, Bronze, and
+  Steel.
 
-- **Ambience:** Reworked terrain that stretches to the horizon, new cave biomes, shifting cloud cover and wind, and a
-  hazier, hotter Nether.
+- **Survival:** Food fills a Hunger Bar that turns back into health once you've caught your breath, and a proper meal
+  fills more of it than a raw apple. Campfires, soups, and a good night's sleep give Comfort.
 
-- **Conveyance:** Things should be discoverable. Items come with notes in EMI, every plant, creature and fish you find
-  is recorded in your Field Guide, and custom advancement tabs point the way through the pack.
+- **Ambience:** Terrain you can see all the way to the horizon, detailed clouds and wind, flowers that grow in bunches, 
+  ambient sounds, new cave biomes, and a hazier, hotter Nether.
 
-- **Choice:** Many options have tradeoffs. A Backpack gives you 27 more slots but takes your chestplate slot. Gliders
-  and ziplines each get you around in their own way, and Enchantment Tablets give niche effects instead of a few
-  must-have enchantments.
+- **Golems:** Helpers you build yourself. Straw Golems collect your harvest, Copper Golems sort your chests, and
+  Lumberjack Dwarves fell trees.
+
+- **Conveyance:** Nothing should need a wiki. Items have notes in EMI, every plant, creature, and fish you find goes
+  into your Field Guide, and custom advancement tabs guide the way.
+
+- **Choice:** Most things come with a tradeoff. A Backpack gives you 27 more slots but takes your chestplate's place.
+  Two Charm slots and a Belt won't fit everything you find. Enchantment Tablets give niche effects you pick yourself
+  instead of a few must-haves.
 
 - **Removed & Replaced:** Villagers, villages and trading are gone. Experience and enchanting tables made way for
   Enchantment Tablets, brewing stands for brewing in a Basin, and the smithing table for the Anvil and Styling Table.
