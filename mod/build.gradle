@@ -69,6 +69,7 @@ repositories {
     exclusive('JourneyMap', 'https://jm.gserv.me/repository/maven-public/', ['mysticdrew'])
     exclusive('Sleeping Town', 'https://repo.sleeping.town/', ['folk.sisby'])
     exclusive('JitPack', 'https://jitpack.io', ['com.github.Chocohead'])
+    exclusive('BlameJared', 'https://maven.blamejared.com/', ['mezz.jei'])
 
     maven {
         name = 'MixinSquared'
@@ -205,6 +206,9 @@ dependencies {
 
     // My Nether's Delight
     compileOnly 'maven.modrinth:O53VhQoZ:SGFJBL5q'
+
+    // JEI
+    compileOnly 'mezz.jei:jei-1.21.1-neoforge-api:19.76.1.484'
 
     // Fuzs
     compileOnly('fuzs.iteminteractions:iteminteractions-neoforge:21.1.4') { transitive = false }

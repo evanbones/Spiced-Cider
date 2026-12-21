@@ -21,6 +21,8 @@
 - A Hand Lantern worn in the Curios belt slot shows on your hip.
 - Option to open the Armor Statues posing screen by using an armor stand with an empty hand, without sneaking.
 - Controller support for the Reliable Advancements screen.
+- Drying Rack recipes can damage or keep their agent instead of consuming it, and several recipes can share an input.
+- JEI support for Drying Rack recipes.
 
 ### Changed
 

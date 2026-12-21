@@ -50,16 +50,18 @@ public class TanningRackBlockEntity extends BlockEntity {
                 .orElse(null);
     }
 
-    public boolean isFull() {
-        DryingRecipe recipe = recipe();
-        return recipe != null && hung.getCount() >= recipe.count();
-    }
-
     public void hang(RecipeHolder<DryingRecipe> holder, ItemStack stack) {
         recipeId = holder.id();
         hung = stack.copyWithCount(1);
         stage = Stage.HUNG;
         changed();
+    }
+
+    public void selectRecipe(RecipeHolder<DryingRecipe> holder) {
+        if (!holder.id().equals(recipeId)) {
+            recipeId = holder.id();
+            changed();
+        }
     }
 
     public void addOne() {
