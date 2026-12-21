@@ -173,7 +173,7 @@ public final class FrostedLeaves {
                     LevelChunkSection section = sections[i];
                     if (section == null || section.hasOnlyAir()) continue;
                     long key = SectionPos.asLong(chunkX, level.getSectionYFromSectionIndex(i), chunkZ);
-                    if (SECTIONS.containsKey(key) || isBare(key, section)) continue;
+                    if (SECTIONS.containsKey(key) || isBare(level, key, section)) continue;
                     visit(level, section, key, null, SAMPLES_PER_SECTION * slices, true);
                 }
             }
@@ -257,15 +257,30 @@ public final class FrostedLeaves {
         }
     }
 
-    private static boolean isBare(long key, LevelChunkSection section) {
+    private static boolean isBare(ClientLevel level, long key, LevelChunkSection section) {
         Bare bare = BARE.get(key);
         if (bare != null && bare.section() == section && ticks - bare.tick() < BARE_RECHECK) return true;
-        if (section.maybeHas(WHITENS)) {
+        if (section.maybeHas(WHITENS) && snowsAnywhere(level, key)) {
             if (bare != null) BARE.remove(key);
             return false;
         }
         BARE.put(key, new Bare(section, ticks));
         return true;
+    }
+
+    private static boolean snowsAnywhere(ClientLevel level, long key) {
+        Arrays.fill(CELLS, UNKNOWN);
+        int baseX = SectionPos.sectionToBlockCoord(SectionPos.x(key));
+        int baseY = SectionPos.sectionToBlockCoord(SectionPos.y(key));
+        int baseZ = SectionPos.sectionToBlockCoord(SectionPos.z(key));
+        for (int y = 12; y >= 0; y -= 4) {
+            for (int z = 0; z < 16; z += 4) {
+                for (int x = 0; x < 16; x += 4) {
+                    if (snowingAt(level, baseX, baseY, baseZ, x, y, z)) return true;
+                }
+            }
+        }
+        return false;
     }
 
     private static boolean isClear(byte[] stages) {

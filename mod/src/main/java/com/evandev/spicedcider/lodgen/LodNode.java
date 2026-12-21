@@ -37,6 +37,10 @@ final class LodNode {
         return !failed && status().isOrAfter(status);
     }
 
+    boolean needsTerrain() {
+        return needCarvers > 0 || needFeatures > 0;
+    }
+
     ChunkStatus required() {
         if (needFeatures > 0) return ChunkStatus.FEATURES;
         if (needCarvers > 0) return ChunkStatus.CARVERS;

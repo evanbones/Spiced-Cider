@@ -318,7 +318,7 @@ final class LodDimension {
         ChunkAccess result = step.apply(context, cache, node.chunk).join();
         LodStats.add(status.getIndex(), System.nanoTime() - start, 1);
         if (result instanceof ProtoChunk proto && proto != node.chunk) node.chunk = proto;
-        if (status == ChunkStatus.CARVERS) ((ChunkAccessLodAccessor) node.chunk).spicedcider$setNoiseChunk(null);
+        if (status.isOrAfter(ChunkStatus.CARVERS) || !node.needsTerrain()) ((ChunkAccessLodAccessor) node.chunk).spicedcider$setNoiseChunk(null);
     }
 
     private GenerationChunkHolder holder(int x, int z) {
@@ -371,6 +371,7 @@ final class LodDimension {
         int generated = 0;
         for (LodNode node : nodes.values()) {
             if (node.status().isOrAfter(ChunkStatus.NOISE)) generated++;
+            if (!node.running && !node.needsTerrain()) ((ChunkAccessLodAccessor) node.chunk).spicedcider$setNoiseChunk(null);
         }
         if (nodes.size() <= MAX_NODES && generated <= MAX_GENERATED) return;
         List<LodNode> idle = new ArrayList<>();

@@ -7,8 +7,10 @@ import org.slf4j.LoggerFactory;
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -39,6 +41,7 @@ public final class RoxyVoxyRenderPatch {
     private static final Map<Object, Long> SERVICE_SEQUENCES = new WeakHashMap<>();
     private static final Map<Object, Long> SERVICE_WORLDS = new WeakHashMap<>();
     private static final Map<Object, Long> TASK_EPOCHS = new WeakHashMap<>();
+    private static final Set<Object> RETIRED_SERVICES = Collections.newSetFromMap(new WeakHashMap<>());
     private static final Map<TaskPositionKey, Long> LATEST_EPOCHS = new HashMap<>();
     private static final Map<TaskPositionKey, Integer> IN_FLIGHT_COUNTS = new HashMap<>();
     private static final ConcurrentMap<PendingTaskKey, Boolean> PENDING_RENDER_TASKS = new ConcurrentHashMap<>();
@@ -168,6 +171,7 @@ public final class RoxyVoxyRenderPatch {
             synchronized (RENDER_LOCK) {
                 Object retiredService = activeRenderGenerationService;
                 if (!clearPendingRenderTasks) rememberRendererTasksLocked(retiredService);
+                if (!clearPendingRenderTasks && retiredService != null) RETIRED_SERVICES.add(retiredService);
                 if (clearPendingRenderTasks) WORLD_GENERATION.incrementAndGet();
                 REPAIR_SEQUENCE.incrementAndGet();
                 STALE_RESULT_COUNT.set(0L);
@@ -227,6 +231,7 @@ public final class RoxyVoxyRenderPatch {
                 RoxyVoxyRequestPatch.registerAsyncNodeManager(nodeManager);
                 RoxyVoxyWorkDrain.bind(nodeManager);
                 synchronized (RENDER_LOCK) {
+                    RETIRED_SERVICES.remove(renderGenerationService);
                     SERVICE_SEQUENCES.put(renderGenerationService, REPAIR_SEQUENCE.get());
                     SERVICE_WORLDS.put(renderGenerationService, WORLD_GENERATION.get());
                     activeRenderGenerationService = renderGenerationService;
@@ -250,6 +255,10 @@ public final class RoxyVoxyRenderPatch {
     ) {
         if (renderGenerationService == null || task == null || !created) return;
         synchronized (RENDER_LOCK) {
+            if (RETIRED_SERVICES.contains(renderGenerationService)) {
+                if (serviceBelongsToCurrentWorldLocked(renderGenerationService)) rememberPendingPositionLocked(position);
+                return;
+            }
             SERVICE_SEQUENCES.putIfAbsent(renderGenerationService, REPAIR_SEQUENCE.get());
             SERVICE_WORLDS.putIfAbsent(renderGenerationService, WORLD_GENERATION.get());
             long epoch = RESULT_EPOCH.incrementAndGet();
