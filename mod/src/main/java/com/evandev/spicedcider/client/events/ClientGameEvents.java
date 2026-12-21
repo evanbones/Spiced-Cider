@@ -1,5 +1,7 @@
 package com.evandev.spicedcider.client.events;
 
+import com.evandev.spicedcider.client.windfx.shader.FoliageShader;
+import com.evandev.spicedcider.compat.sodium.WaterDepthFog;
 import com.evandev.spicedcider.entities.pathfinder.PathfinderQuillSync;
 import com.evandev.spicedcider.client.SceneEntities;
 import com.evandev.spicedcider.content.loot.LootDisplays;
@@ -33,6 +35,7 @@ public class ClientGameEvents {
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft client = Minecraft.getInstance();
         FirefliesBlock.markersVisible = client.player != null && (client.player.getMainHandItem().is(ModItems.FIREFLY) || client.player.getOffhandItem().is(ModItems.FIREFLY));
+        if (FoliageShader.SODIUM) WaterDepthFog.tick();
         if (!SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.customDeathSound, false)) return;
 
         Minecraft mc = Minecraft.getInstance();

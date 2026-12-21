@@ -238,6 +238,8 @@ public final class WaterDepthFog {
                 fragColor = _linearFog(color, v_FragDistance, u_FogColor, u_FogStart, u_FogEnd);""";
 
     private static TextureTarget sceneDepth;
+    private static volatile boolean patch;
+    private static volatile boolean patchComputed;
     private static boolean active;
     private static boolean fogActive;
     private static boolean causticsActive;
@@ -257,13 +259,34 @@ public final class WaterDepthFog {
     private static final float[][] rects = new float[SPRITE_SLOTS][];
 
     public static String patchVertex(String source) {
-        if (source == null || !source.contains(VERTEX_DECLARATION) || !source.contains(VERTEX_END)) return source;
+        if (!patchActive() || source == null || !source.contains(VERTEX_DECLARATION) || !source.contains(VERTEX_END)) return source;
         return source.replace(VERTEX_DECLARATION, VERTEX_HEADER).replace(VERTEX_END, VERTEX_BODY);
     }
 
     public static String patchFragment(String source) {
-        if (source == null || !source.contains(FRAGMENT_DECLARATION) || !source.contains(FRAGMENT_OUTPUT)) return source;
+        if (!patchActive() || source == null || !source.contains(FRAGMENT_DECLARATION) || !source.contains(FRAGMENT_OUTPUT)) return source;
         return source.replace(FRAGMENT_DECLARATION, FRAGMENT_HEADER).replace(FRAGMENT_OUTPUT, FRAGMENT_BODY);
+    }
+
+    private static boolean patchWanted() {
+        return SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.waterDepthFog, false) || SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.waterCaustics, false);
+    }
+
+    private static boolean patchActive() {
+        if (!patchComputed) {
+            patch = patchWanted();
+            patchComputed = true;
+        }
+        return patch;
+    }
+
+    public static void tick() {
+        boolean next = patchWanted();
+        boolean previous = patchActive();
+        patch = next;
+        if (next == previous) return;
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.level != null) minecraft.levelRenderer.allChanged();
     }
 
     public static boolean enabled() {

@@ -65,6 +65,7 @@
 - D-pad navigation in the Settings screen wrapping to the top instead of scrolling the list.
 - Controlify pause menu hints only switching to the confirm button on Save & Quit.
 - Startup error with Every Compat 2.11.65+.
+- Water Depth Fog and Water Caustics still running while both were turned off.
 
 ### Removed
 
