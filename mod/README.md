@@ -403,6 +403,8 @@ Ported from Valcon (thanks, Ivqry!).
 - Your own potion particles are hidden in first person *(off by default)*
 - No armor bar on the HUD *(off by default)*
 - Smithing template tooltips without the "Applies to" lines *(off by default)*
+- Trimmed armor icons show the trim's own pattern *(off by default)*
+- Trimmed tools show their trim on the item *(off by default)*
 - Every horse, donkey and mule has the same configurable speed and jump strength for its kind *(off by default)*
 - Configurable bundle capacity
 - Mobs can sit on Quark stools like Create seats, including as Stock Ticker keepers *(off by default)*

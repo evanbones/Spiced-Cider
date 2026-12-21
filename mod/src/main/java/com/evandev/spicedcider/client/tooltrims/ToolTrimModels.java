@@ -79,10 +79,11 @@ public class ToolTrimModels {
         TINTS.clear();
         CACHE.clear();
         COLLIDES.clear();
+        lazyItems = null;
         Map<ModelResourceLocation, BakedModel> models = event.getModels();
         boolean lazy = ModList.get().isLoaded("modernfix") && ToolTrimLazyModelWrapping.bakesLazily(event.getModelBakery());
         for (Item item : BuiltInRegistries.ITEM) {
-            if (!ToolTrims.candidate(item) && !(item instanceof ArmorItem)) continue;
+            if (!ToolTrims.handles(item)) continue;
             ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
             if (lazy && !BrokenToolModelSwap.swaps(id)) continue;
             ModelResourceLocation location = ModelResourceLocation.inventory(id);
@@ -98,7 +99,7 @@ public class ToolTrimModels {
         if (items == null) {
             items = new HashSet<>();
             for (Item item : BuiltInRegistries.ITEM) {
-                if (!ToolTrims.candidate(item) && !(item instanceof ArmorItem)) continue;
+                if (!ToolTrims.handles(item)) continue;
                 ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
                 if (!BrokenToolModelSwap.swaps(id)) items.add(id);
             }
@@ -165,13 +166,14 @@ public class ToolTrimModels {
         ArmorTrim trim = stack.get(DataComponents.TRIM);
         if (trim == null) return resolved;
         if (stack.getItem() instanceof ArmorItem armor && stack.is(ItemTags.TRIMMABLE_ARMOR)) {
+            if (!ToolTrims.armorIcons()) return resolved;
             BakedModel untrimmed = plain.get();
             BakedModel patterned = armorPatterned(untrimmed, armor, trim);
             if (patterned != null) return patterned;
             if (resolved != untrimmed && !isModefite(resolved) && !collides(trim.material())) return resolved;
             return armorTrimmed(untrimmed, armor, trim);
         }
-        if (!stack.is(TrimStyling.TRIMMABLE_TOOLS)) return resolved;
+        if (!ToolTrims.toolIcons() || !stack.is(TrimStyling.TRIMMABLE_TOOLS)) return resolved;
         return toolTrimmed(resolved, BuiltInRegistries.ITEM.getKey(stack.getItem()), trim);
     }
 

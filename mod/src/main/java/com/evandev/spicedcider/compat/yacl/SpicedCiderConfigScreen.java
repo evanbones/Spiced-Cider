@@ -183,6 +183,8 @@ public class SpicedCiderConfigScreen {
                         .option(toggle("softerBlindnessAndDarkness", client.softerBlindnessAndDarkness))
                         .option(toggle("hideSmithingTemplateTooltips", client.hideSmithingTemplateTooltips))
                         .optionIf(ModList.get().isLoaded("supplementaries"), toggle("hideSackContentsTooltip", client.hideSackContentsTooltip))
+                        .option(toggle("armorTrimPatternIcons", client.armorTrimPatternIcons))
+                        .option(toggle("toolTrimIcons", client.toolTrimIcons))
                         .option(toggle("pictureModeClouds", client.pictureModeClouds))
                         .optionIf(ModList.get().isLoaded("sodium"), toggle("waterDepthFog", client.waterDepthFog))
                         .optionIf(ModList.get().isLoaded("sodium"), toggle("waterCaustics", client.waterCaustics))

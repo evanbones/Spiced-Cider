@@ -36,6 +36,7 @@
 - The Controlify keyboard for EMI search opens beside the search results instead of over them.
 - Faster startup times.
 - Vista compatibility updated for Vista 7.
+- Trim patterns on armor icons and trims on tools are now two options (off by default).
 
 ### Fixed
 

@@ -43,6 +43,9 @@ public class ToolTrimSpriteSource implements SpriteSource {
 
     @Override
     public void run(ResourceManager manager, Output output) {
+        boolean armorIcons = ToolTrims.armorIcons();
+        boolean toolIcons = ToolTrims.toolIcons();
+        if (!armorIcons && !toolIcons) return;
         Map<ResourceLocation, NativeImage> patterns = new LinkedHashMap<>();
         manager.listResources(PATTERN_DIR, location -> location.getPath().endsWith(".png")).forEach((location, resource) -> {
             String name = location.getPath().substring(PATTERN_DIR.length() + 1, location.getPath().length() - 4);
@@ -56,6 +59,7 @@ public class ToolTrimSpriteSource implements SpriteSource {
         for (Item item : BuiltInRegistries.ITEM) {
             boolean armor = item instanceof ArmorItem armorItem && armorItem.getType() != ArmorItem.Type.BODY;
             if (!armor && !ToolTrims.candidate(item)) continue;
+            if (!(armor ? armorIcons : toolIcons)) continue;
             ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(item);
             ResourceLocation texture = layer0(manager, itemId);
             if (texture == null) continue;

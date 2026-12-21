@@ -1312,6 +1312,8 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue softerBlindnessAndDarkness;
         public final ModConfigSpec.BooleanValue hideSmithingTemplateTooltips;
         public final ModConfigSpec.BooleanValue hideSackContentsTooltip;
+        public final ModConfigSpec.BooleanValue armorTrimPatternIcons;
+        public final ModConfigSpec.BooleanValue toolTrimIcons;
 
         public final ModConfigSpec.BooleanValue pictureModeClouds;
         public final ModConfigSpec.BooleanValue waterDepthFog;
@@ -1678,6 +1680,16 @@ public class SpicedCiderConfig {
                     .comment(tooltip("hideSackContentsTooltip"))
                     .translation("option.spicedcider.hideSackContentsTooltip")
                     .define("hideSackContentsTooltip", false);
+
+            armorTrimPatternIcons = builder
+                    .comment(tooltip("armorTrimPatternIcons"))
+                    .translation("option.spicedcider.armorTrimPatternIcons")
+                    .define("armorTrimPatternIcons", false);
+
+            toolTrimIcons = builder
+                    .comment(tooltip("toolTrimIcons"))
+                    .translation("option.spicedcider.toolTrimIcons")
+                    .define("toolTrimIcons", false);
 
             pictureModeClouds = builder
                     .comment(tooltip("pictureModeClouds"))

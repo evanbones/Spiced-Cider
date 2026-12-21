@@ -47,6 +47,10 @@
 	matchChainLightColors = true
 	#Sack tooltips no longer list their contents as text. The contents preview still shows.
 	hideSackContentsTooltip = true
+	#Trimmed armor items show their trim pattern on the icon instead of one shared trim shape for every pattern. Needs a resource reload (F3+T).
+	armorTrimPatternIcons = true
+	#Trimmed tools show their trim pattern on the item. Needs a resource reload (F3+T).
+	toolTrimIcons = true
 	#Dragging your player model in the inventory turns it the other way.
 	invertInventoryModelRotation = false
 	#With Overflowing Bars, the second layer of stamina icons is teal instead of tinted orange.
