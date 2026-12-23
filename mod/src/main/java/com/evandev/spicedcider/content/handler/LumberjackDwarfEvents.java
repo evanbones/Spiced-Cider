@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.content.handler;
 
+import com.evandev.spicedcider.registry.ModTags;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.entities.lumberjackdwarf.LumberjackDwarf;
@@ -44,7 +45,7 @@ public class LumberjackDwarfEvents {
 
     public static boolean trySpawn(Level level, BlockPos pumpkinPos) {
         BlockPos bodyPos = pumpkinPos.below();
-        if (!level.getBlockState(pumpkinPos).is(Blocks.CARVED_PUMPKIN) || !isBody(level, bodyPos)) return false;
+        if (!level.getBlockState(pumpkinPos).is(ModTags.Blocks.GOLEM_HEADS) || !isBody(level, bodyPos)) return false;
         LumberjackDwarf golem = ModEntityTypes.LUMBERJACK_DWARF.get().create(level);
         if (golem == null) return false;
 

@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.content.handler;
 
+import com.evandev.spicedcider.registry.ModTags;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.entities.sputter.SputterEntity;
@@ -64,7 +65,7 @@ public class SputterEvents {
         if (pattern == null) {
             pattern = BlockPatternBuilder.start()
                     .aisle("^", "#")
-                    .where('^', BlockInWorld.hasState(state -> state != null && (state.is(Blocks.CARVED_PUMPKIN) || state.is(Blocks.JACK_O_LANTERN))))
+                    .where('^', BlockInWorld.hasState(state -> state != null && state.is(ModTags.Blocks.GOLEM_HEADS)))
                     .where('#', BlockInWorld.hasState(state -> state != null && state.is(Tags.Blocks.BARRELS)))
                     .build();
         }
