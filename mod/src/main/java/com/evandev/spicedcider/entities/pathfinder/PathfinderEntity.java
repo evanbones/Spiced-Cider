@@ -124,7 +124,7 @@ public class PathfinderEntity extends AbstractVillager {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return this.isTrading() ? SoundEvents.WANDERING_TRADER_TRADE : SoundEvents.WANDERING_TRADER_AMBIENT;
+        return this.isTrading() ? SoundEvents.WANDERING_TRADER_TRADE : null;
     }
 
     @Override
