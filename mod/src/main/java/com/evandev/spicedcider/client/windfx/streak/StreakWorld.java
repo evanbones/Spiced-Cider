@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.client.windfx.streak;
 
+import com.evandev.spicedcider.client.ClientGround;
 import com.evandev.spicedcider.client.windfx.streak.StreakTuning.Path;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
@@ -9,7 +10,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -21,18 +21,18 @@ public final class StreakWorld {
     private static final double[] POINTS = new double[(Path.SEGMENTS + 1) * 3];
 
     static int surface(ClientLevel level, double x, double z) {
-        return level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
+        return ClientGround.height(level, Mth.floor(x), Mth.floor(z));
     }
 
     static boolean openAir(ClientLevel level, double x, double y, double z, double clearance) {
         int bx = Mth.floor(x);
         int bz = Mth.floor(z);
         if (!level.hasChunk(bx >> 4, bz >> 4)) return false;
-        if (y + 0.08 < surface(level, x, z) + clearance) return false;
         int by = Mth.floor(y);
         CURSOR.set(bx, by, bz);
         BlockState state = level.getBlockState(CURSOR);
         if (!state.getFluidState().isEmpty() || level.getBrightness(LightLayer.SKY, CURSOR) < 15) return false;
+        if (y + 0.08 < surface(level, x, z) + clearance) return false;
         return !solidAt(state.getCollisionShape(level, CURSOR), x - bx, y - by, z - bz);
     }
 

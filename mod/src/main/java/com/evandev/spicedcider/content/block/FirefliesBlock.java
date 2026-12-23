@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.content.block;
 
+import com.evandev.spicedcider.client.ClientGround;
 import com.evandev.spicedcider.compat.vanillabackport.VanillaBackportCompat;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -73,7 +74,7 @@ public class FirefliesBlock extends Block {
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (markersVisible) level.addParticle(new BlockParticleOption(ParticleTypes.BLOCK_MARKER, state), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 0.0, 0.0, 0.0);
         if (!state.getValue(LIT)) return;
-        if (random.nextInt(30) == 0 && naturalNight(level) && level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ()) <= pos.getY()) {
+        if (random.nextInt(30) == 0 && naturalNight(level) && ClientGround.height(level, pos.getX(), pos.getZ()) <= pos.getY()) {
             VanillaBackportCompat.playFireflyIdle(level, pos);
         }
         if (random.nextFloat() > 0.45F) return;
