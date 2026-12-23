@@ -51,6 +51,7 @@ float patches(vec3 world) {
 }
 
 vec4 cellA;
+float cellLift;
 
 float density(vec3 rel) {
     vec2 uv = (rel.xz - FieldOrigin) * FieldInvSize;
@@ -62,6 +63,7 @@ float density(vec3 rel) {
     float fade = max(b.b * 32.0, 1.0);
     float layer = smoothstep(top, top - fade, y) * smoothstep(floorY - 6.0, floorY, y);
     if (layer <= 0.0) return 0.0;
+    cellLift = clamp((y - floorY) / max(top - floorY, 1.0), 0.0, 1.0);
     cellA = texture(FieldA, uv);
     float edge = smoothstep(0.0, 0.08, min(min(uv.x, uv.y), min(1.0 - uv.x, 1.0 - uv.y)));
     float amount = cellA.a * 2.0 * layer * edge;
@@ -117,8 +119,7 @@ void main() {
         float sigma = d * Extinction;
         float absorbed = 1.0 - exp(-sigma * stepLen);
         vec3 tint = cellA.rgb;
-        float lift = clamp((rel.y + CameraY - LayerMin) / max(LayerMax - LayerMin, 1.0), 0.0, 1.0);
-        vec3 color = ambient * tint * mix(0.82, 1.08, lift) + glow * tint + vec3(Flash);
+        vec3 color = ambient * tint * mix(0.82, 1.08, cellLift) + glow * max(tint.r, max(tint.g, tint.b)) + vec3(Flash);
         light += transmittance * absorbed * color;
         transmittance *= 1.0 - absorbed;
         if (transmittance < 0.01) break;

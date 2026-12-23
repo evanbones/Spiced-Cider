@@ -51,6 +51,9 @@
 - Prismarite and Valkyrium hammer and horse armor smithing take sheets instead of ingots.
 - Snow Golems keep and drop whichever pumpkin or jack o'lantern they were built with.
 - The video settings preset is a slider, and reset buttons follow the current preset.
+- Move Recipe Book Button makes the button small, places it next to the Quark sort button, and gives it a tooltip.
+- Block tag "harvestable_by_hand": blocks that drop their loot without the right tool.
+- Hid the Farmer's Delight "Placeable when sneaking" tooltip.
 
 ### Fixed
 
@@ -84,6 +87,9 @@
 - Wind streaks rarely appearing near the ground.
 - The Vanilla Backport locator bar ignoring HUD offsets in Creative.
 - Crates and sacks missing the storage block tags.
+- Snow! Real Magic plants ignoring the held tool when broken, so knives and shears did nothing.
+- Brewing ingredient tooltip showing blank on foods that give the same effect.
+- Bountiful Fares "When animals nearby" tooltip not being indented.
 
 ### Removed
 

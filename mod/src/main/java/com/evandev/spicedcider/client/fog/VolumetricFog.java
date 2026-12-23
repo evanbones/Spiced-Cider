@@ -22,6 +22,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.BlockPos;
@@ -31,6 +32,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -59,6 +61,7 @@ public final class VolumetricFog {
     private static final int CELL = 16;
     private static final int POOL_RADIUS = 2;
     private static final int LOD_REFRESH_TICKS = 200;
+    private static final int DEFAULT_FOG_COLOR = 0xC0D8FF;
     private static final float FIELD_MIN_Y = -64.0F;
     private static final float FIELD_RANGE_Y = 448.0F;
     private static final float EXTINCTION = 0.075F;
@@ -97,6 +100,7 @@ public final class VolumetricFog {
     private static final float[] ground = new float[CELLS * CELLS];
     private static final boolean[] known = new boolean[CELLS * CELLS];
     private static final Profile[] profiles = new Profile[CELLS * CELLS];
+    private static final int[] fogColors = new int[CELLS * CELLS];
 
     private record Profile(float weather, float ambient, float thickness, float red, float green, float blue) {
         static final Profile DEFAULT = new Profile(1.0F, 0.0F, 1.0F, 1.0F, 1.0F, 1.0F);
@@ -187,19 +191,24 @@ public final class VolumetricFog {
                     if (lod >= 0) {
                         known[index] = true;
                         ground[index] = lodGround.heights()[lod];
-                        profiles[index] = profile(biomes, lodGround.biomes()[lod]);
+                        Holder<Biome> biome = biome(biomes, lodGround.biomes()[lod]);
+                        profiles[index] = biome == null ? Profile.DEFAULT : profile(biome);
+                        fogColors[index] = biome == null ? DEFAULT_FOG_COLOR : biome.value().getFogColor();
                         continue;
                     }
                     known[index] = false;
                     ground[index] = seaLevel;
                     profiles[index] = Profile.DEFAULT;
+                    fogColors[index] = DEFAULT_FOG_COLOR;
                     continue;
                 }
                 int height = ClientGround.height(chunk, blockX, blockZ);
                 known[index] = height > level.getMinBuildHeight();
                 ground[index] = known[index] ? height : seaLevel;
                 pos.set(blockX, Math.max(height, seaLevel), blockZ);
-                profiles[index] = profile(level.getBiome(pos));
+                Holder<Biome> biome = level.getBiome(pos);
+                profiles[index] = profile(biome);
+                fogColors[index] = biome.value().getFogColor();
             }
         }
         for (int z = 0; z < CELLS; z++) {
@@ -221,10 +230,9 @@ public final class VolumetricFog {
         }
     }
 
-    private static Profile profile(Registry<Biome> biomes, String id) {
+    private static Holder<Biome> biome(Registry<Biome> biomes, String id) {
         ResourceLocation location = id == null ? null : ResourceLocation.tryParse(id);
-        if (location == null) return Profile.DEFAULT;
-        return biomes.getHolder(ResourceKey.create(Registries.BIOME, location)).map(VolumetricFog::profile).orElse(Profile.DEFAULT);
+        return location == null ? null : biomes.getHolder(ResourceKey.create(Registries.BIOME, location)).orElse(null);
     }
 
     private static Profile profile(Holder<Biome> biome) {
@@ -291,7 +299,11 @@ public final class VolumetricFog {
                 } else {
                     density = 0.0F;
                 }
-                a.setPixelRGBA(x, z, abgr(density * 0.5F, profile.blue() / 1.1F, profile.green() / 1.1F, profile.red() / 1.1F));
+                int fogColor = fogColors[index];
+                a.setPixelRGBA(x, z, abgr(density * 0.5F,
+                        profile.blue() / 1.1F * FastColor.ARGB32.blue(fogColor) / 255.0F,
+                        profile.green() / 1.1F * FastColor.ARGB32.green(fogColor) / 255.0F,
+                        profile.red() / 1.1F * FastColor.ARGB32.red(fogColor) / 255.0F));
                 b.setPixelRGBA(x, z, abgr(1.0F, fade / 32.0F, height(floor), height(top)));
             }
         }
@@ -389,7 +401,15 @@ public final class VolumetricFog {
             glow = NIGHT_GLOW * clear * level.getMoonBrightness();
             haze = 0.0F;
         }
-        float[] fogColor = RenderSystem.getShaderFogColor();
+        float rain = level.getRainLevel(partialTick);
+        float storm = 1.0F - level.getThunderLevel(partialTick) * 0.5F;
+        float ambientRed = (daylight * 0.94F + 0.06F) * (1.0F - rain * 0.5F) * storm;
+        float ambientBlue = (daylight * 0.91F + 0.09F) * (1.0F - rain * 0.4F) * storm;
+        if (camera.getEntity() instanceof LivingEntity living && living.hasEffect(MobEffects.NIGHT_VISION)) {
+            float vision = GameRenderer.getNightVisionScale(living, partialTick);
+            ambientRed = Mth.lerp(vision, ambientRed, 1.0F);
+            ambientBlue = Mth.lerp(vision, ambientBlue, 1.0F);
+        }
         float flash = level.getSkyFlashTime() > 0 ? 0.25F : 0.0F;
 
         Matrix4f inverse = new Matrix4f(event.getProjectionMatrix()).mul(event.getModelViewMatrix()).invert();
@@ -424,7 +444,7 @@ public final class VolumetricFog {
         shader.safeGetUniform("MaxDist").set(quality.distance);
         shader.safeGetUniform("Extinction").set(EXTINCTION);
         shader.safeGetUniform("Flash").set(flash);
-        shader.safeGetUniform("AmbientColor").set(fogColor[0], fogColor[1], fogColor[2]);
+        shader.safeGetUniform("AmbientColor").set(ambientRed, ambientRed, ambientBlue);
         shader.safeGetUniform("LayerMin").set(layerMin);
         shader.safeGetUniform("LayerMax").set(layerMax);
         shader.safeGetUniform("FieldHeight").set(FIELD_MIN_Y, FIELD_RANGE_Y);

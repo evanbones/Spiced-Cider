@@ -93,6 +93,10 @@ file = "config/armorstatues-client.toml"
 hash = "beba9b2bec8a2df054d8035dd698aad5587f9832247cfd921724254ad678ecc3"
 
 [[files]]
+file = "config/asphodel_api.toml"
+hash = "a97c7963c8e7e08eeb3704ede67061676c15e4b0f1227642f9ddd43396c29dbe"
+
+[[files]]
 file = "config/asynclocator.toml"
 hash = "6c19539e05905c97a444a612dd2b597001244355cc9a59c25b3079cd4665731a"
 
@@ -134,7 +138,7 @@ hash = "7da5d34927922c48a9cf0281f36e9796ef3a88a873e9a82500666d862f2806c3"
 
 [[files]]
 file = "config/better_cloud_shadows.json"
-hash = "9b59b0c2c44987e3bd9d37b33e9533487e8f4f7688d434abb14a2bfe9735ae89"
+hash = "1e3f705782a39b16437a202b2e972f270790b83ee5e189ac89c599713f5c2fc7"
 
 [[files]]
 file = "config/better_log4j_config.xml"
@@ -466,7 +470,7 @@ hash = "e3aa3a11e5d15c0d489070b1eb8222443da03e4a70f1c0ed057b01f5b5078aba"
 
 [[files]]
 file = "config/drippyloadingscreen/early_loading_startup_profile.properties"
-hash = "a6103f1796a9a5cba6d4f7dfb81ea6f437a319de3da2d48524d00568bfce7572"
+hash = "cba30e010fc753750f84c2c629f1f4a98c2bd7106966300977a57c6b54c1f91a"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -954,7 +958,7 @@ hash = "873f4391487d89d3a316333d6166fa46497cc9aac147a824ddb1498e9239c641"
 
 [[files]]
 file = "config/immersiveoverlays.json"
-hash = "c88c64ed8321022d9fe56be14e730075ba7bd700bffcca954a12ad2c40a35828"
+hash = "049b24bd11cb2d049086b89056072372685253647a5d51db00ab6c018076641d"
 
 [[files]]
 file = "config/infernalexp.json"
@@ -1142,7 +1146,7 @@ hash = "72ca2bcea2a9946a3a54842f14eff6f7b47d8fc96ef497c1b56406643b153fd7"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
-hash = "260c6f150c6d9d7eb5d161e2deecbe940566f419548e3d22a10de4376aa227f4"
+hash = "40b248b18cfb2e5f248162b5f94092d4b7e25f91fe099e38a353512347866692"
 
 [[files]]
 file = "config/modernworldcreation/config.txt"
@@ -1178,7 +1182,7 @@ hash = "dcb6dc39c6e4f32503d6d877b48a74dad7c36759235c5ce1ab41f051d18b0517"
 
 [[files]]
 file = "config/modulation.json"
-hash = "e3b4cf0326c8023806ce030fe767873cb2eb521526765ce034055dea1b067c49"
+hash = "68188fb19d3c6cb9142f9772bd4e6267a7d18572e0a1a51c44c9fc527f373d48"
 
 [[files]]
 file = "config/moonlight-client.toml"
@@ -3398,7 +3402,7 @@ hash = "ad09dfd52bcb7e3bd046ab3dcedf3e613a64c7d096ae9f406e9dffceaaf39d97"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/loot_table/blocks/rocky_dirt.json"
-hash = "d6accf7ac7b435248f6f383144435ba3285deea850d8ee6e4b59dfc31dabee21"
+hash = "12fdd9f4089aa2d93b84a7a4566f197cbefb20ed5c7260d5d13a244a9d333d56"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/caverns_and_chasms/loot_table/blocks/soul_silver_ore.json"
@@ -5710,15 +5714,15 @@ hash = "beca8d9bb45cfcae35ce87805f64d44dfaf7857beaa9f33f9f79b7f219110b53"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/archaelogy/ancient_city.json"
-hash = "0f20d87dc58f0251e1be933817ad537d326c25648af68787972e093de25e6a2b"
+hash = "aa7426dcd759b7bb5cbf5b3720179c6c8843380505f0aa5ea13614d407e2abc1"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/archaelogy/jungle_ruins.json"
-hash = "7f08bc24627316871a44202ae922d890fc56c62f706e957b13b6a85c5cfd6fa9"
+hash = "4254ebafd07cd84124e26bd48f855555dcf80484320590a90a6598999bf15965"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/archaelogy/ruins.json"
-hash = "09f46c16d1b12b749d5d4e1ef1cfe350e4968939753a4964e6aa546b48c1e89b"
+hash = "66ac601edf12d19198496d2fd7e1875771db9a8bfea7f183e3c11bf018a07c2d"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/archaeology/desert_pyramid.json"
@@ -8246,7 +8250,11 @@ hash = "4d455c06fe81906e59fc838bc2d5f5346c219aefbbc0deb5fcc870aeca2530e8"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/archaelogy/crypt.json"
-hash = "af6d5f1dd1a3cd6d10528cd8b22bad0801f58075fb182b7fb094d13b7a7d1ee6"
+hash = "9afc7cd06e928cb386a961804824c5421ac43de6f66578aa20f8aec96adf79f9"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/archaelogy/desert_ruin_inside_temple.json"
+hash = "674cd64da9a1dc41e8b46219570eed37ca17250c4c56fd243e6a6d45f31f0874"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/ancient_city.json"
@@ -22589,6 +22597,10 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/redomesticate/
 hash = "ada756a5043c37ef692a407dd0e73cdabf61dcd97f9ff4c05848b9d422b4a636"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/block/harvestable_by_hand.json"
+hash = "94a72a9938917fe6306c5eb024fee2c41877d46270f3e8d44fc2201c18da2977"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/block/hides_fireflies.json"
 hash = "1f453d0fc3fbcdb36ce64f38bf5d68161510d8c92464104e0adbdbe7b25c798f"
 
@@ -22607,6 +22619,10 @@ hash = "179ccfce4c8493c8f91fb16fa7018d519b50c13a3d9d34a449f8c6ac601f00c4"
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/block/incorrect_for_steel_tool.json"
 hash = "9dae7bd7a0e847790ca4e02940a04a76e02850ad9077227b1bf49b19d7b103ff"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/block/mined_as_obsidian.json"
+hash = "57be406504f1720ddec1b7a3df9f86af8ada79bb2faf470fee260c2da6b510b8"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/block/needs_axe_to_harvest.json"
@@ -22646,7 +22662,7 @@ hash = "84b830b8afcc220f8b53c98824731adddb9e3834607366734d8ece6f2bbff161"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/entity_type/fieldguide_unobtainable.json"
-hash = "f3e70275de7cdc0055ccab11af33942d65e7001eb4912f5c7a806a20774df27a"
+hash = "5d3119c7df32311983d37a87c5f248f4c2eab658421350809ec81266acb448cf"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/entity_type/fish.json"
@@ -25946,7 +25962,7 @@ hash = "86b4f484c10ab9b6d70af5b9030a03c39479ad1887e10e548e99dacf2515cd59"
 
 [[files]]
 file = "config/reliable_advancements_layout.json"
-hash = "8a084dc62cce885b5976acba1266e4d1e13cbe739e0ada45eb944dc4e7129930"
+hash = "208f151332047a5ab1a859af68114f5d651dd392c41fb01d200f85e1fe8186af"
 
 [[files]]
 file = "config/reliable_backpacks.json"
@@ -26042,7 +26058,7 @@ hash = "184047ef275b9a43aff0b7da20cc46d871f89be52624a98956c63d17115c0c1f"
 
 [[files]]
 file = "config/reliable_recipes/gotta_sort_these.json"
-hash = "da7db165cb39f8bc33ba4dc2c62da64a3f79420b48d850d1d7b28b7a483e17a5"
+hash = "92b596e87527195afae739674aa046af2a4a2d4d269dadb3510db5f3f452d518"
 
 [[files]]
 file = "config/reliable_recipes/merged_item_leftovers.json"
@@ -26406,7 +26422,7 @@ hash = "393f59cb7696e8622c2178e5ca0eaeadbd99a2e66c08f8c4de74d5a34a51d5a8"
 
 [[files]]
 file = "config/reliable_remover/otherside.json"
-hash = "9d6eeacd3226ba98a7f5f2859befec96b5ac80495bc3ab8da3c2ae4306c92886"
+hash = "f78f2f42287f8cab0b297ff64d3a682efb58922404973dfc886569e399972fac"
 
 [[files]]
 file = "config/reliable_replacer.json"
@@ -27694,7 +27710,7 @@ hash = "6d42e7f3443246e2102bd1a29cfe6a13c7733ca0d8a45b8a1bc65512d346a406"
 
 [[files]]
 file = "config/sneaky_link-common.toml"
-hash = "64be2021301c4b961dbcd503636deb5e8f8c0cd1f0dfe7d8e4a730e0a28d8b15"
+hash = "aeb39dd74a8041dbc8bd55e988c4896db393baa760cca9c799983c1decf3eae0"
 
 [[files]]
 file = "config/snowrealmagic-client.yaml"
@@ -27798,7 +27814,7 @@ hash = "20054029e0014a38add4a1f49f3709dab64de66cb5457277a774407952e66d88"
 
 [[files]]
 file = "config/spicedcider-client.toml"
-hash = "2d2b8e19bde29d2cbc80ea9cf53904807172d01ab40ef705087d741866495b94"
+hash = "5de81f533096f0cc3e7a493115bfa4b96eef2c4dbaca36f366bdbbf5f43737fe"
 
 [[files]]
 file = "config/spicedcider-common.toml"
@@ -27822,7 +27838,7 @@ hash = "275ad5749a139e2ef51c986070d382e781625df387d0ecce159cd944ba54461c"
 
 [[files]]
 file = "config/spicedcider/tool_stats.json"
-hash = "8176d9ede212a843eb4f2d472d9c29ccf2654afac13671c6726e68e95b602905"
+hash = "aeb039b5d0283b4241c0443a9b51936027f89fae5b12b462b5b1b48f4a21630b"
 
 [[files]]
 file = "config/stacksizetweaks.json5"
@@ -28245,7 +28261,7 @@ metafile = true
 
 [[files]]
 file = "mods/asphodel-api.pw.toml"
-hash = "8431aacbf4f1d0399d7b4c82ae9700501d773daf388ddf2c1ae6b06c8e1b640b"
+hash = "9037d07097047c86ac09662ae6f85d5eb4c6f038b94482a0348e201799d8d1d4"
 metafile = true
 
 [[files]]
@@ -28285,7 +28301,7 @@ metafile = true
 
 [[files]]
 file = "mods/better-biome-blend.pw.toml"
-hash = "a4c595c147f06581211b021f46fa1eb6c6388ddca2647c824036eacc8fd6367a"
+hash = "b6c4ede6d37d8abe981bda159a06ec7bea32e13fcd388b66586d035ecbd94b7a"
 metafile = true
 
 [[files]]
@@ -28385,7 +28401,7 @@ metafile = true
 
 [[files]]
 file = "mods/carry-on.pw.toml"
-hash = "dfbbf8063fa60f0dc88f1665d38f50f8ceef21c5972497c55869e9e0f1c64b9b"
+hash = "047e87498c7b59186788d70211ab2e9951d0bf15231f7929715db3d646850f2b"
 metafile = true
 
 [[files]]
@@ -28778,7 +28794,7 @@ metafile = true
 
 [[files]]
 file = "mods/immersive-overlays.pw.toml"
-hash = "73fc78e74e74573f98ce846139eb3ea66892a9a29d2980074ecea82498ee193a"
+hash = "ed35222205696d7c7f6e6b43d863becc25ee2fffe3662af616979e5db8d7d2dd"
 metafile = true
 
 [[files]]
@@ -28923,7 +28939,7 @@ metafile = true
 
 [[files]]
 file = "mods/modernfix.pw.toml"
-hash = "8eab9f6fec8c18bea930589bb4f2c65406092f503bed2f96c5c1ad7885dfdebc"
+hash = "0fb88137b7610b0400798961bbd9af93a9ec839ad87a90e2cdb17e022ca3e27a"
 metafile = true
 
 [[files]]
@@ -28948,7 +28964,7 @@ metafile = true
 
 [[files]]
 file = "mods/modulation.pw.toml"
-hash = "ee78624ff42d87704e20ff6de734c440d694d361302fbb4794df8a89e91e2db9"
+hash = "4503300afcfc8da69bb3d8a8968fd757dfcf94786e57f37d2fab1e14af6563c7"
 metafile = true
 
 [[files]]
@@ -29018,7 +29034,7 @@ metafile = true
 
 [[files]]
 file = "mods/obe.pw.toml"
-hash = "0196ee5518c70787a826002d03f57622e61a10948bfee65678c0b6fdc6df7fc4"
+hash = "b8c9dee31e12d97c6a726f6c82aa2400be8984b9994c9c13b6577c6c79a5e080"
 metafile = true
 
 [[files]]
@@ -29248,7 +29264,7 @@ metafile = true
 
 [[files]]
 file = "mods/sage-brush.pw.toml"
-hash = "6ee02826e8dd23bdb1ef00e3398dcf781123d2e210a4703ddae2a2c848531b19"
+hash = "3026a27dedeca6af876ff2c207a86e5cfbf3735c4147c9554c2643f2d593c013"
 metafile = true
 
 [[files]]
@@ -29323,7 +29339,7 @@ metafile = true
 
 [[files]]
 file = "mods/sneaky-link.pw.toml"
-hash = "b17d6d3e07595411c8caa8f6e4c1e93d5d2718bf2a2bd054ef1e1fb02361bf9c"
+hash = "ae760cfe8b7ba2e64fcd0c881fdf8aaabd62f59cba90f3abcb9b68bc6abe6681"
 metafile = true
 
 [[files]]
@@ -29363,7 +29379,7 @@ metafile = true
 
 [[files]]
 file = "mods/spicedcider-5.2.1-dev.jar"
-hash = "1d775a7f03e37769c381ff96bb76ab2fd558c2879d09d3dfaffafa890c324194"
+hash = "eba37162dfe6b11fa6278da996289969af39ce331b05d652fea4124d433cafa5"
 
 [[files]]
 file = "mods/spyglass-improvements.pw.toml"
@@ -36393,6 +36409,10 @@ file = "resourcepacks/spicedcider_resources/assets/minecraft/optifine/cem/mineca
 hash = "17005b551cf7b2d64b4c5dd6cfa64e7555f6d09489dc9ea492ea5f2757ddd2db"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/minecraft/optifine/cem/trident.png"
+hash = "fa6a219b043ad8f30557bb293c94acc540730989523659b7a3b724889a211b41"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/optifine/cem/zombie_baby.jem"
 hash = "58726e2529db251a398445bc9e35bfc7c8f8c97a8de82f3052a5fa1e1a69a2dc"
 
@@ -37265,6 +37285,10 @@ file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/entity/sul
 hash = "e60b4b999f7c81047129d266b57d4dcc04b3e512e93cbc15d78aed7d51cad46f"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/entity/trident.png"
+hash = "fa6a219b043ad8f30557bb293c94acc540730989523659b7a3b724889a211b41"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/entity/warden/warden.png"
 hash = "f977458d8dd0f98a2daeb1766e19201a5da7131c70cce07dd5bf3c8ab7e584d8"
 
@@ -37362,7 +37386,7 @@ hash = "f2eca2de5d27d01d21aacef1fa9da864c83847e8d65cd00d6faaf716e5bc5c09"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/gui/container/inventory.png"
-hash = "23b10a7d5429aa1cfb947177b011c72017285afc12df6539f37d0f0dfdd5c825"
+hash = "663cc08d3327f55d98a31ce4db59d28f18ec0ea72df5f074913bc72f14cb2c8d"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/gui/container/loom.png"
@@ -38447,6 +38471,10 @@ hash = "36db7322eb1dcd7b8d9e2d4bb4d4966582e33e828a9d280839180eae1543cfc6"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/item/tipped_arrow_base.png"
 hash = "aec19e529600c02ed1dce475303a95bf2684733df886efd910d4260a8c75355f"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/item/trident.png"
+hash = "9b7f67efb0d51b7f513812726b58dbd645744209e9e56a639f3e03af58116f63"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/minecraft/textures/item/tropical_fish_bucket.png"
@@ -44379,6 +44407,10 @@ hash = "03240ef3ddedf067af68ff4d3a5925d1e8e1ddbbc562780eaa43356c3417d53e"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/polytone/colored_lights/vanilla_backport/resin_clump.json"
 hash = "44492b9d538dec33cbba370aa266c5769a9c63e061f72eff0fa5884385483f3d"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/polytone/gui_modifiers/inventory.json"
+hash = "a04e475b1dd896270ed16ee33e4d44673670e221de2f292ef98ac7f3bec90c7a"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/polytone/sound_events.csv"

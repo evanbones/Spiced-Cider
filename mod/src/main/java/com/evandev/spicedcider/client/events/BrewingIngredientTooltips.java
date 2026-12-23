@@ -61,7 +61,7 @@ public class BrewingIngredientTooltips {
     private static Component effects(Holder<Potion> potion) {
         MutableComponent names = null;
         for (MobEffectInstance effect : potion.value().getEffects()) {
-            Component name = effect.getEffect().value().getDisplayName();
+            Component name = Component.literal(effect.getEffect().value().getDisplayName().getString());
             names = names == null ? name.copy() : names.append(", ").append(name);
         }
         return names == null ? Component.translatable(Potion.getName(Optional.of(potion), "item.minecraft.potion.effect.")) : names;

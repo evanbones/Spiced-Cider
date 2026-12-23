@@ -76,6 +76,7 @@ public class ModTags {
         public static final TagKey<Block> SHAPE_DISTINCT_OVERLAYS = tag("shape_distinct_overlays");
         public static final TagKey<Block> BLAST_RESISTANT_LEAD = tag("blast_resistant_lead");
         public static final TagKey<Block> FAST_POUR_SOURCES = tag("fast_pour_sources");
+        public static final TagKey<Block> HARVESTABLE_BY_HAND = tag("harvestable_by_hand");
         public static final TagKey<Block> NEEDS_AXE_TO_HARVEST = tag("needs_axe_to_harvest");
         public static final TagKey<Block> SWORD_HARVESTABLE = tag("sword_harvestable");
         public static final TagKey<Block> DROPS_BARK_WHEN_STRIPPED = tag("drops_bark_when_stripped");

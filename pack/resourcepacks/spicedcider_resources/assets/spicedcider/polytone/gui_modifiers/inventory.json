@@ -1,0 +1,16 @@
+{
+  "target_type": "menu_class",
+  "target": "InventoryMenu",
+  "title_y_offset": -10000,
+  "slot_modifiers": [
+    {
+      "slots": 0,
+      "x_offset": -6,
+      "y_offset": 7
+    },
+    {
+      "slots": "1->4",
+      "y_offset": 8
+    }
+  ]
+}

@@ -7,7 +7,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
@@ -18,8 +20,10 @@ import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 
 public class SmelteryScreen extends AbstractContainerScreen<SmelteryMenu> {
+    private static final ResourceLocation LARGE_LAVA = ResourceLocation.fromNamespaceAndPath("bigwater", "block/lava_still");
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "textures/gui/container/smeltery.png");
     public static final int FUEL_X = 8;
     public static final int FUEL_Y = 18;
@@ -100,18 +104,29 @@ public class SmelteryScreen extends AbstractContainerScreen<SmelteryMenu> {
             return;
         }
         IClientFluidTypeExtensions extensions = IClientFluidTypeExtensions.of(fluid.getFluid());
-        TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(extensions.getStillTexture(fluid));
+        TextureAtlasSprite sprite = stillSprite(fluid, extensions);
+        int tileWidth = sprite.contents().width();
+        int tileHeight = sprite.contents().height();
         int tint = extensions.getTintColor(fluid);
         float r = FastColor.ARGB32.red(tint) / 255.0F;
         float g = FastColor.ARGB32.green(tint) / 255.0F;
         float b = FastColor.ARGB32.blue(tint) / 255.0F;
         graphics.enableScissor(x, y, x + width, y + height);
-        for (int ty = y + height - 16; ty > y - 16; ty -= 16) {
-            for (int tx = x; tx < x + width; tx += 16) {
-                graphics.blit(tx, ty, 0, 16, 16, sprite, r, g, b, 1.0F);
+        for (int ty = y + height - tileHeight; ty > y - tileHeight; ty -= tileHeight) {
+            for (int tx = x; tx < x + width; tx += tileWidth) {
+                graphics.blit(tx, ty, 0, tileWidth, tileHeight, sprite, r, g, b, 1.0F);
             }
         }
         graphics.disableScissor();
+    }
+
+    private static TextureAtlasSprite stillSprite(FluidStack fluid, IClientFluidTypeExtensions extensions) {
+        Function<ResourceLocation, TextureAtlasSprite> atlas = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
+        if (fluid.is(Fluids.LAVA)) {
+            TextureAtlasSprite large = atlas.apply(LARGE_LAVA);
+            if (!large.contents().name().equals(MissingTextureAtlasSprite.getLocation())) return large;
+        }
+        return atlas.apply(extensions.getStillTexture(fluid));
     }
 
     private boolean inTank(double mouseX, double mouseY) {

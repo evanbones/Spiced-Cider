@@ -25,12 +25,14 @@ public class TooltipCleanupEvents {
             "tooltip.bountifulfares.dyeable",
             "item.chalk.chalk.tooltip.dyeable",
             "tooltip.farmersdelight.placeable",
+            "tooltip.farmersdelight.placeable_sneaking",
             "item.glass_wind_bell.customizable"
     );
 
     private static final Set<String> INDENTED_HEADER_KEYS = Set.of(
             "text.tide.accessory_tooltip.prefix",
-            "tooltip.bountifulfares.when_eaten"
+            "tooltip.bountifulfares.when_eaten",
+            "tooltip.bountifulfares.when_animals_nearby"
     );
 
     private static final String CLEANSES_KEY = "tooltip.bountifulfares.removes";

@@ -109,6 +109,7 @@
 
 ### Changed
 
+- Tweaked the inventory UI: smaller recipe book button, a smaller crafting arrow, a bigger output slot, moved crafting slots, and removed the "Crafting" label.
 - Straw Thatch is now Wheat Thatch, made from 4 Wheat.
 - Hand mixing recipes show under the Mixing tab instead of a separate Stirring tab.
 - Improved Fog is on with the High graphics preset and off on Medium and below.
@@ -273,6 +274,9 @@
 - Snow Golems wear whichever pumpkin or jack o'lantern they were built with.
 - The video settings preset button is now a slider.
 - Reset buttons in the video settings go back to the values of your current preset.
+- Rocky Dirt can be dug by hand, and only shovels are its proper tool.
+- Archaeology gives Rough Diamonds instead of Diamonds.
+- Retextured the Trident.
 
 ### Fixed
 
@@ -411,6 +415,8 @@
 - The locator bar sitting too low in Creative.
 - Worm Crates, fruit crates, and nut sacks (hehe) not counting as storage blocks.
 - Sulfur and Glowlight large pumpkin slices not grouping with the others in the recipe viewer.
+- Snow-covered grass and plants not dropping Straw.
+- Blank "As Potion Ingredient" tooltip on Ice Spikes.
 
 ### Removed
 
@@ -427,3 +433,5 @@
 - Cut of Cod, Cut of Salmon, Cod Scales, and Salmon Scales.
 - Raid Omen and Hero of the Village from the effects in the recipe viewer.
 - Leftover mechanical crafting recipes for Steel gear.
+- Dimensional Tears fish from the Field Guide and recipe viewer (since they're unavailable until the Otherside).
+- "Placeable when sneaking" tooltip from the Skillet.
