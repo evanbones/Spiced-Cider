@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.config;
 
+import com.evandev.spicedcider.client.options.GraphicsPresets;
 import com.evandev.spicedcider.client.windfx.WindFxConfig;
 import com.evandev.spicedcider.content.item.CaveMapHeights;
 import com.evandev.spicedcider.content.item.BreakRemainders;
@@ -1339,6 +1340,8 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.IntValue voxyCaveFogDensity;
         public final ModConfigSpec.IntValue voxyNetherFogDensity;
         public final ModConfigSpec.BooleanValue netherHeatHaze;
+        public final ModConfigSpec.EnumValue<FogQuality> volumetricFog;
+        public final ModConfigSpec.EnumValue<GraphicsPresets.Preset> graphicsPreset;
         public final ModConfigSpec.BooleanValue netherMist;
         public final ModConfigSpec.IntValue netherAmbientTint;
         public final ModConfigSpec.IntValue renderScale;
@@ -1356,6 +1359,8 @@ public class SpicedCiderConfig {
         public final Map<String, ModConfigSpec.BooleanValue> ponders = new LinkedHashMap<>();
         public final ModConfigSpec.BooleanValue graveLocatorBar;
         public final ModConfigSpec.BooleanValue toolboxLocatorBar;
+        public final ModConfigSpec.BooleanValue lodestoneLocatorBar;
+        public final ModConfigSpec.BooleanValue petLocatorBar;
         public final ModConfigSpec.BooleanValue quarkAutoRestock;
         public final ModConfigSpec.EnumValue<LocatorBarStyle> locatorBarStyle;
         public final ModConfigSpec.BooleanValue goldenDandelionParticles;
@@ -1480,6 +1485,14 @@ public class SpicedCiderConfig {
                     .comment(tooltip("toolboxLocatorBar"))
                     .translation("option.spicedcider.toolboxLocatorBar")
                     .define("toolboxLocatorBar", false);
+            lodestoneLocatorBar = builder
+                    .comment(tooltip("lodestoneLocatorBar"))
+                    .translation("option.spicedcider.lodestoneLocatorBar")
+                    .define("lodestoneLocatorBar", false);
+            petLocatorBar = builder
+                    .comment(tooltip("petLocatorBar"))
+                    .translation("option.spicedcider.petLocatorBar")
+                    .define("petLocatorBar", false);
 
             locatorBarStyle = builder
                     .comment(tooltip("locatorBarStyle"))
@@ -1845,6 +1858,15 @@ public class SpicedCiderConfig {
                     .comment(tooltip("netherAmbientTint"))
                     .translation("option.spicedcider.netherAmbientTint")
                     .defineInRange("netherAmbientTint", 60, 0, 100);
+
+            volumetricFog = builder
+                    .comment(tooltip("volumetricFog"))
+                    .translation("option.spicedcider.volumetricFog")
+                    .defineEnum("volumetricFog", FogQuality.HIGH);
+
+            graphicsPreset = builder
+                    .comment("The graphics preset last chosen in the video settings. Reset buttons go back to its values.")
+                    .defineEnum("graphicsPreset", GraphicsPresets.Preset.HIGH);
 
             renderScale = builder
                     .comment(tooltip("renderScale"))

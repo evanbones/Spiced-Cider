@@ -326,6 +326,8 @@ public class ModItems {
     @Nullable
     public static final DeferredItem<BlockItem> PINE_NUT_SACK = ModBlocks.PINE_NUT_SACK != null ? ITEMS.registerSimpleBlockItem(ModBlocks.PINE_NUT_SACK) : null;
     @Nullable
+    public static final DeferredItem<BlockItem> BONE_MEAL_SACK = ModBlocks.BONE_MEAL_SACK != null ? ITEMS.registerSimpleBlockItem(ModBlocks.BONE_MEAL_SACK) : null;
+    @Nullable
     public static final DeferredItem<BlockItem> PUFFBALL_MUSHROOM_CRATE = ModBlocks.PUFFBALL_MUSHROOM_CRATE != null ? ITEMS.registerSimpleBlockItem(ModBlocks.PUFFBALL_MUSHROOM_CRATE) : null;
     @Nullable
     public static final DeferredItem<Item> BEASTLY_TABLET = tablet("beastly");
@@ -504,6 +506,7 @@ public class ModItems {
         ingots.put("necromium", ResourceLocation.fromNamespaceAndPath("caverns_and_chasms", "necromium_ingot"));
         ingots.put("prismarite", ResourceLocation.fromNamespaceAndPath("modestmining", "prismarite_ingot"));
         ingots.put("valkyrium", ResourceLocation.fromNamespaceAndPath("modestmining", "valkyrium_ingot"));
+        ingots.put("adamantite", ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "adamantite_ingot"));
         return ingots;
     }
 

@@ -3,6 +3,7 @@ package com.evandev.spicedcider.compat.create;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.content.brewing.Brewing;
 import com.evandev.spicedcider.networking.BasinStirPayload;
+import com.evandev.spicedcider.util.HasteWork;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.fluids.transfer.GenericItemEmptying;
 import com.simibubi.create.content.fluids.transfer.GenericItemFilling;
@@ -61,11 +62,13 @@ public class BasinStirring {
         final ServerPlayer player;
         final InteractionHand hand;
         int ticks;
+        float speed;
         int grace = GRACE_TICKS;
 
         Hold(ServerPlayer player, InteractionHand hand) {
             this.player = player;
             this.hand = hand;
+            this.speed = HasteWork.speed(player);
         }
     }
 
@@ -108,13 +111,15 @@ public class BasinStirring {
         Key key = new Key(level, pos);
         Hold hold = HOLDS.get(key);
         if (hold != null) {
-            if (hold.grace < GRACE_TICKS - 5) broadcast(level, pos, spoon);
+            float speed = HasteWork.speed(player);
+            if (hold.grace < GRACE_TICKS - 5 || speed != hold.speed) broadcast(level, pos, spoon, speed);
+            hold.speed = speed;
             hold.grace = GRACE_TICKS;
             return;
         }
         if (find(level, basin) == null) return;
         HOLDS.put(key, new Hold(player, hand));
-        broadcast(level, pos, spoon);
+        broadcast(level, pos, spoon, HasteWork.speed(player));
     }
 
     private static boolean insertable(Level level, ItemStack stack) {
@@ -150,19 +155,19 @@ public class BasinStirring {
             if (--hold.grace <= 0 || hold.player.isRemoved() || !hold.player.getItemInHand(hold.hand).is(SPOONS)
                     || !(server.getBlockEntity(pos) instanceof BasinBlockEntity basin)) {
                 iterator.remove();
-                broadcast(server, pos, ItemStack.EMPTY);
+                broadcast(server, pos, ItemStack.EMPTY, 1.0F);
                 continue;
             }
             if (hold.ticks % 10 == 0) {
                 server.sendParticles(ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 4, 0.2, 0.02, 0.2, 0.0);
                 server.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.25F, 1.3F + server.random.nextFloat() * 0.2F);
             }
-            if (++hold.ticks < STIR_TICKS) continue;
+            if (++hold.ticks < HasteWork.scaledTicks(STIR_TICKS, hold.player)) continue;
             hold.ticks = 0;
             Recipe<?> recipe = find(server, basin);
             if (recipe == null || !complete(server, basin, recipe, hold) || find(server, basin) == null) {
                 iterator.remove();
-                broadcast(server, pos, ItemStack.EMPTY);
+                broadcast(server, pos, ItemStack.EMPTY, 1.0F);
             }
         }
     }
@@ -204,7 +209,7 @@ public class BasinStirring {
         return true;
     }
 
-    private static void broadcast(ServerLevel level, BlockPos pos, ItemStack spoon) {
-        PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(pos), new BasinStirPayload(pos, spoon.copy()));
+    private static void broadcast(ServerLevel level, BlockPos pos, ItemStack spoon, float speed) {
+        PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(pos), new BasinStirPayload(pos, spoon.copy(), speed));
     }
 }

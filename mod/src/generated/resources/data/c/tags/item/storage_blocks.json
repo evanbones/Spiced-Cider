@@ -1,9 +1,52 @@
 {
+  "remove": [],
   "values": [
     "spicedcider:cast_iron_block",
     "spicedcider:tallow_block",
+    "spicedcider:worm_crate",
+    "spicedcider:golden_worm_crate",
     {
       "id": "spicedcider:goose_egg_crate",
+      "required": false
+    },
+    {
+      "id": "spicedcider:hoary_apple_crate",
+      "required": false
+    },
+    {
+      "id": "spicedcider:orange_crate",
+      "required": false
+    },
+    {
+      "id": "spicedcider:plum_crate",
+      "required": false
+    },
+    {
+      "id": "spicedcider:elderberry_crate",
+      "required": false
+    },
+    {
+      "id": "spicedcider:puffball_mushroom_crate",
+      "required": false
+    },
+    {
+      "id": "spicedcider:passion_fruit_crate",
+      "required": false
+    },
+    {
+      "id": "spicedcider:pine_nut_sack",
+      "required": false
+    },
+    {
+      "id": "spicedcider:bone_meal_sack",
+      "required": false
+    },
+    {
+      "id": "spicedcider:walnut_sack",
+      "required": false
+    },
+    {
+      "id": "spicedcider:turnip_crate",
       "required": false
     }
   ]

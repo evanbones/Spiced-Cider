@@ -229,6 +229,10 @@ public class ModBlocks {
     @Nullable
     public static final DeferredBlock<Block> PINE_NUT_SACK = nutSack("pine_nut_sack");
     @Nullable
+    public static final DeferredBlock<Block> BONE_MEAL_SACK = ModList.get().isLoaded("quark")
+            ? BLOCKS.register("bone_meal_sack", () -> new Block(sackProperties(MapColor.QUARTZ)))
+            : null;
+    @Nullable
     public static final DeferredBlock<Block> PUFFBALL_MUSHROOM_CRATE = ModList.get().isLoaded("abundant_atmosphere")
             ? BLOCKS.register("puffball_mushroom_crate", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL)))
             : null;
@@ -471,8 +475,12 @@ public class ModBlocks {
     @Nullable
     private static DeferredBlock<Block> nutSack(String name) {
         return ModList.get().isLoaded("nomansland")
-                ? BLOCKS.register(name, () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(0.5F).sound(SoundType.WOOL).ignitedByLava()))
+                ? BLOCKS.register(name, () -> new Block(sackProperties(MapColor.COLOR_BROWN)))
                 : null;
+    }
+
+    private static BlockBehaviour.Properties sackProperties(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(0.5F).sound(SoundType.WOOL).ignitedByLava();
     }
 
     private static DeferredBlock<Block> fruitCrate(String name) {

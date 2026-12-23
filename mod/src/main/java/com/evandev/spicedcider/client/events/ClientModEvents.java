@@ -2,6 +2,7 @@ package com.evandev.spicedcider.client.events;
 
 import com.evandev.spicedcider.client.FirePitColors;
 import com.evandev.spicedcider.client.block.DryingRackClientExtensions;
+import com.evandev.spicedcider.client.fog.VolumetricFog;
 import com.evandev.spicedcider.client.meteor.MeteorRenderer;
 import com.evandev.spicedcider.client.models.dungeonsmobs.WildfireModel;
 import com.evandev.spicedcider.client.models.dungeonsmobs.WraithModel;
@@ -362,6 +363,7 @@ public class ClientModEvents {
     public static void registerShaders(RegisterShadersEvent event) throws IOException {
         NetherFogBanks.registerShader(event);
         PictureModeClouds.registerShader(event);
+        VolumetricFog.registerShader(event);
     }
 
     @SubscribeEvent

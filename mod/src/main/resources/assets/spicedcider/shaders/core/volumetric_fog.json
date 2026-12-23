@@ -1,0 +1,195 @@
+{
+    "vertex": "spicedcider:volumetric_fog",
+    "fragment": "spicedcider:volumetric_fog",
+    "samplers": [
+        {
+            "name": "DepthSampler"
+        },
+        {
+            "name": "FieldA"
+        },
+        {
+            "name": "FieldB"
+        }
+    ],
+    "uniforms": [
+        {
+            "name": "InvViewProjMat",
+            "type": "matrix4x4",
+            "count": 16,
+            "values": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ]
+        },
+        {
+            "name": "NoiseOrigin",
+            "type": "float",
+            "count": 3,
+            "values": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "FieldOrigin",
+            "type": "float",
+            "count": 2,
+            "values": [
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "FieldInvSize",
+            "type": "float",
+            "count": 1,
+            "values": [
+                0.001
+            ]
+        },
+        {
+            "name": "CameraY",
+            "type": "float",
+            "count": 1,
+            "values": [
+                64.0
+            ]
+        },
+        {
+            "name": "SunDir",
+            "type": "float",
+            "count": 3,
+            "values": [
+                0.0,
+                1.0,
+                0.0
+            ]
+        },
+        {
+            "name": "SunColor",
+            "type": "float",
+            "count": 3,
+            "values": [
+                1.0,
+                0.85,
+                0.6
+            ]
+        },
+        {
+            "name": "SunGlow",
+            "type": "float",
+            "count": 1,
+            "values": [
+                1.0
+            ]
+        },
+        {
+            "name": "SunHaze",
+            "type": "float",
+            "count": 1,
+            "values": [
+                0.0
+            ]
+        },
+        {
+            "name": "Wind",
+            "type": "float",
+            "count": 2,
+            "values": [
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "Steps",
+            "type": "float",
+            "count": 1,
+            "values": [
+                24.0
+            ]
+        },
+        {
+            "name": "MaxDist",
+            "type": "float",
+            "count": 1,
+            "values": [
+                256.0
+            ]
+        },
+        {
+            "name": "Extinction",
+            "type": "float",
+            "count": 1,
+            "values": [
+                0.5
+            ]
+        },
+        {
+            "name": "Flash",
+            "type": "float",
+            "count": 1,
+            "values": [
+                0.0
+            ]
+        },
+        {
+            "name": "AmbientColor",
+            "type": "float",
+            "count": 3,
+            "values": [
+                0.7,
+                0.75,
+                0.8
+            ]
+        },
+        {
+            "name": "LayerMin",
+            "type": "float",
+            "count": 1,
+            "values": [
+                0.0
+            ]
+        },
+        {
+            "name": "LayerMax",
+            "type": "float",
+            "count": 1,
+            "values": [
+                128.0
+            ]
+        },
+        {
+            "name": "FieldHeight",
+            "type": "float",
+            "count": 2,
+            "values": [
+                -64.0,
+                448.0
+            ]
+        },
+        {
+            "name": "Time",
+            "type": "float",
+            "count": 1,
+            "values": [
+                0.0
+            ]
+        }
+    ]
+}

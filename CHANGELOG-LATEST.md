@@ -100,6 +100,12 @@
 - Thatch, Esoterrock and Feldspar stack groups.
 - Advancements in the controller radial menu, in place of Player List.
 - Controller support for the Advancements screen.
+- Thermal Calcite can be infused on the Altar.
+- Lodestones show on the locator bar when you carry a compass bound to them.
+- Pets wearing a Collar Tag show on the locator bar.
+- Volumetric Fog setting, from Off to High, set by the graphics presets.
+- Bone Meal Sack, a storage block for Bone Meal.
+- Gunpowder Sack, a storage block for Gunpowder.
 
 ### Changed
 
@@ -218,7 +224,7 @@
 - There's only one Hoe now (except for me 🔥) which is unbreakable and made from Copper.
 - Shears are unbreakable and no longer called Copper Shears.
 - Retextured the Item Stand, Glow Item Stand and Trowel.
-- The Trident's mechanical crafting recipe takes a Prismarite Ingot.
+- The Trident is now the Prismarite Trident and is forged using Prismarite Ingots.
 - Netherite Pickaxes and Hammers smelt ores.
 - The Hammer Time advancement mentions the Flint Mallet.
 - Retextured Glue Brush.
@@ -247,6 +253,26 @@
 - Retextured Withered Bones.
 - The controller radial menu greys out the Field Guide and Minimap when you don't have one.
 - The controller keyboard for recipe viewer search opens beside the results instead of covering them.
+- Smithing upgrades on the anvil use sheets instead of ingots.
+- The Infernite Cleaver is forged from 2 Infernite Ingots instead of an Infernite Sword.
+- Fog and morning mist that pools in valleys.
+- Swamps and jungles get misty at night and dawn.
+- Any carved pumpkin or jack o'lantern, like Carved Pale Pumpkins and Carved Gourdnuts, works as a head for every golem.
+- Haste speeds up grinding in a Mortar and stirring Basins by 50% per level, and the Pestle and Ladle move faster to match.
+- Hemp harvested with a Knife drops Straw.
+- Lunar Tiles are made with a Silver Nugget instead of an Iron Nugget.
+- Infernite Pickaxes break Obsidian three times faster.
+- Pathfinders are quiet unless you're trading with them.
+- The Valkyrium Lance comes with Lunge II, which costs no hunger or durability.
+- Retextured undyed Pocket Jukebox to be bronze.
+- Retextured the Nether Star.
+- Milling Ink Sacs gives Brown Dye instead of Gray Dye.
+- Bone Blocks are crafted from four Bones, and can be crafted back. Grinding one gives 12 Bone Meal.
+- Withered Bone Blocks are crafted from four Withered Bones instead of nine.
+- Blocks of Gunpowder are crafted from four Gunpowder instead of nine.
+- Snow Golems wear whichever pumpkin or jack o'lantern they were built with.
+- The video settings preset button is now a slider.
+- Reset buttons in the video settings go back to the values of your current preset.
 
 ### Fixed
 
@@ -365,6 +391,7 @@
 - Standing on soul sand next to lava setting you on fire.
 - Lead Grates stonecutting into extra lead.
 - Outdated loading tip about TMT.
+- Wind streaks rarely appearing near the ground.
 - Missing sawmill recipes for bamboo, red bamboo and powdery fence gates.
 - Certain items showing the mod logo next to their name.
 - Hoary Apple Saplings vanishing when right-click harvested.
@@ -379,6 +406,11 @@
 - Scrolling Settings with the D-pad jumping back to the top instead of scrolling down.
 - Pause menu controller hints only switching to A on Save & Quit.
 - Controller button icons missing from a controller's icon set showing as the wrong symbol.
+- Items taken off a Cutting Board with an empty hand going straight back on.
+- A held block being placed after opening a door.
+- The locator bar sitting too low in Creative.
+- Worm Crates, fruit crates, and nut sacks (hehe) not counting as storage blocks.
+- Sulfur and Glowlight large pumpkin slices not grouping with the others in the recipe viewer.
 
 ### Removed
 
@@ -393,3 +425,5 @@
 - Mannequins and Statues.
 - Hazard Sign.
 - Cut of Cod, Cut of Salmon, Cod Scales, and Salmon Scales.
+- Raid Omen and Hero of the Village from the effects in the recipe viewer.
+- Leftover mechanical crafting recipes for Steel gear.

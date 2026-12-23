@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.weather.client;
 
+import com.evandev.spicedcider.client.fog.VolumetricFog;
 import com.evandev.spicedcider.networking.FogWeatherPayload;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -59,7 +60,7 @@ public final class GroundFog {
     }
 
     public static float cameraDensity() {
-        return cameraDensity;
+        return VolumetricFog.enabled() ? 0.0F : cameraDensity;
     }
 
     public static void update(ClientLevel level, Camera camera, float partialTick, float underground) {
@@ -91,7 +92,7 @@ public final class GroundFog {
 
     public static float[] uniform(float start, float end, float underground, double cameraY, float seaLevel) {
         float weight = fog + mist;
-        if (weight < 0.001F || end <= start) {
+        if (weight < 0.001F || end <= start || VolumetricFog.enabled()) {
             uniform[0] = 0.0F;
             uniform[1] = 1.0F;
             uniform[2] = 0.0F;
@@ -114,7 +115,7 @@ public final class GroundFog {
         return above <= 0.0F ? 1.0F : (float) Math.exp(-above / falloff);
     }
 
-    private static float dawn(float dayTime) {
+    public static float dawn(float dayTime) {
         float t = dayTime - 22500.0F;
         if (t < 0.0F) t += 24000.0F;
         if (t < 1000.0F) return (float) Mth.smoothstep(t / 1000.0F);

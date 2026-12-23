@@ -1,8 +1,11 @@
 package com.evandev.spicedcider.roxy.bridge;
 
+import org.lwjgl.opengl.GL;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL15C;
 import org.lwjgl.opengl.GL30C;
+import org.lwjgl.opengl.GL42C;
+import org.lwjgl.opengl.GL43C;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -33,7 +36,7 @@ public final class RoxyTextureBridge {
             }
 
             int[] pixels = new int[width * height];
-            readTexture(textureId, width, pixels);
+            readTexture(textureId, width, height, pixels);
 
             Method setSamplerTexture = rasterizer.getClass().getMethod(
                     "setSamplerTexture", int[].class, int.class, int.class
@@ -44,7 +47,7 @@ public final class RoxyTextureBridge {
         }
     }
 
-    private static void readTexture(int textureId, int width, int[] pixels) {
+    private static void readTexture(int textureId, int width, int height, int[] pixels) {
         int framebuffer = GL11.glGetInteger(36006);
         int pixelPackBuffer = GL11.glGetInteger(35053);
         int texture = GL11.glGetInteger(32873);
@@ -53,6 +56,7 @@ public final class RoxyTextureBridge {
         int skipRows = GL11.glGetInteger(3331);
         int skipPixels = GL11.glGetInteger(3332);
         int alignment = GL11.glGetInteger(3333);
+        int copy = 0;
         try {
             GL11.glFlush();
             GL30C.glBindFramebuffer(36160, 0);
@@ -62,7 +66,8 @@ public final class RoxyTextureBridge {
             GL11.glPixelStorei(3331, 0);
             GL11.glPixelStorei(3332, 0);
             GL11.glPixelStorei(3333, 4);
-            GL11.glBindTexture(3553, textureId);
+            copy = copyTexture(textureId, width, height);
+            GL11.glBindTexture(3553, copy == 0 ? textureId : copy);
             GL11.glGetTexImage(3553, 0, 6408, 5121, pixels);
         } finally {
             GL11.glPixelStorei(3330, rowLength);
@@ -71,9 +76,23 @@ public final class RoxyTextureBridge {
             GL11.glPixelStorei(3332, skipPixels);
             GL11.glPixelStorei(3333, alignment);
             GL11.glBindTexture(3553, texture);
+            if (copy != 0) GL11.glDeleteTextures(copy);
             GL15C.glBindBuffer(35051, pixelPackBuffer);
             GL30C.glBindFramebuffer(36160, framebuffer);
         }
+    }
+
+    private static int copyTexture(int textureId, int width, int height) {
+        if (GL.getCapabilities().glCopyImageSubData == 0L || GL.getCapabilities().glTexStorage2D == 0L) return 0;
+        while (GL11.glGetError() != GL11.GL_NO_ERROR) {
+        }
+        int copy = GL11.glGenTextures();
+        GL11.glBindTexture(GL11.GL_TEXTURE_2D, copy);
+        GL42C.glTexStorage2D(GL11.GL_TEXTURE_2D, 1, GL11.GL_RGBA8, width, height);
+        GL43C.glCopyImageSubData(textureId, GL11.GL_TEXTURE_2D, 0, 0, 0, 0, copy, GL11.GL_TEXTURE_2D, 0, 0, 0, 0, width, height, 1);
+        if (GL11.glGetError() == GL11.GL_NO_ERROR) return copy;
+        GL11.glDeleteTextures(copy);
+        return 0;
     }
 
     private static int readDimension(Object texture, String fieldName, String methodName)

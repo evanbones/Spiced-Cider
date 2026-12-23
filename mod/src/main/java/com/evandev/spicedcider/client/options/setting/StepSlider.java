@@ -32,6 +32,11 @@ public class StepSlider extends AbstractSliderButton {
         return Mth.clamp(min + steps * step, min, max);
     }
 
+    public void moveTo(int target) {
+        value = max == min ? 0 : (double) (Mth.clamp(target, min, max) - min) / (max - min);
+        updateMessage();
+    }
+
     @Override
     protected void updateMessage() {
         setMessage(format.apply(intValue()));

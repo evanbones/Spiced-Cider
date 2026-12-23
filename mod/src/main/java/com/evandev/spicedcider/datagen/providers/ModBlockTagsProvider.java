@@ -30,9 +30,23 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 public class ModBlockTagsProvider extends BlockTagsProvider {
+    static final Map<String, String> CRATES = Map.ofEntries(
+            Map.entry("orange", "orange_crate"),
+            Map.entry("plum", "plum_crate"),
+            Map.entry("hoary_apple", "hoary_apple_crate"),
+            Map.entry("elderberry", "elderberry_crate"),
+            Map.entry("passion_fruit", "passion_fruit_crate"),
+            Map.entry("turnip", "turnip_crate"),
+            Map.entry("goose_egg", "goose_egg_crate"),
+            Map.entry("puffball_mushroom", "puffball_mushroom_crate"),
+            Map.entry("walnut", "walnut_sack"),
+            Map.entry("pine_nut", "pine_nut_sack"),
+            Map.entry("bone_meal", "bone_meal_sack"));
+
 
     public ModBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, @Nullable ExistingFileHelper existingFileHelper) {
         super(output, lookupProvider, SpicedCider.MOD_ID, existingFileHelper);
@@ -75,13 +89,20 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         this.tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks")))
                 .add(ModBlocks.CAST_IRON_BLOCK.get())
                 .add(ModBlocks.TALLOW_BLOCK.get())
-                .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "goose_egg_crate"));
+                .add(ModBlocks.WORM_CRATE.get(), ModBlocks.GOLDEN_WORM_CRATE.get());
+        CRATES.forEach((content, crate) -> {
+            optional(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks")), crate);
+            optional(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + content)), crate);
+        });
+        this.tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/worm")))
+                .add(ModBlocks.WORM_CRATE.get());
+        this.tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/golden_worm")))
+                .add(ModBlocks.GOLDEN_WORM_CRATE.get());
+        optional(BlockTags.MINEABLE_WITH_HOE, "bone_meal_sack");
         this.tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/tallow")))
                 .add(ModBlocks.TALLOW_BLOCK.get());
         this.tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/cast_iron")))
                 .add(ModBlocks.CAST_IRON_BLOCK.get());
-        this.tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/goose_egg")))
-                .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "goose_egg_crate"));
 
         leadBlocks();
         burlapCarpets();
@@ -218,7 +239,6 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     private void paleGarden() {
         List<ResourceLocation> jacks = ModPaleGardenBlocks.JACK_O_LANTERNS.stream().map(DeferredBlock::getId).toList();
-        List<ResourceLocation> paleJacks = jacks.stream().filter(id -> id.getPath().startsWith("pale_")).toList();
         this.tag(BlockTags.MINEABLE_WITH_AXE).add(ModPaleGardenBlocks.PALE_PUMPKIN.get(), ModPaleGardenBlocks.CARVED_PALE_PUMPKIN.get());
         optional(BlockTags.MINEABLE_WITH_AXE, jacks);
         this.tag(Tags.Blocks.PUMPKINS_NORMAL).add(ModPaleGardenBlocks.PALE_PUMPKIN.get());
@@ -227,8 +247,13 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         this.tag(BlockTags.ENDERMAN_HOLDABLE).add(ModPaleGardenBlocks.PALE_PUMPKIN.get());
         this.tag(ModTags.Blocks.GOLEM_HEADS).add(ModPaleGardenBlocks.CARVED_PALE_PUMPKIN.get());
         optional(ModTags.Blocks.GOLEM_HEADS, jacks);
-        this.tag(ModTags.Blocks.PALE_GOLEM_HEADS).add(ModPaleGardenBlocks.CARVED_PALE_PUMPKIN.get());
-        optional(ModTags.Blocks.PALE_GOLEM_HEADS, paleJacks);
+        this.tag(ModTags.Blocks.GOLEM_HEADS).add(Blocks.CARVED_PUMPKIN, Blocks.JACK_O_LANTERN)
+                .addOptional(ResourceLocation.fromNamespaceAndPath("abundant_atmosphere", "carved_gourdnut"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath("autumnity", "soul_jack_o_lantern"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath("autumnity", "redstone_jack_o_lantern"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath("autumnity", "ender_jack_o_lantern"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath("autumnity", "cupric_jack_o_lantern"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath("infernalexp", "glowlight_jack_o_lantern"));
         this.tag(BlockTags.SMALL_FLOWERS).add(ModPaleGardenBlocks.PALE_ROSE.get());
         this.tag(BlockTags.SWORD_EFFICIENT).add(ModPaleGardenBlocks.PALE_BUSH.get(), ModPaleGardenBlocks.TALL_PALE_BUSH.get());
         this.tag(BlockTags.REPLACEABLE_BY_TREES).add(ModPaleGardenBlocks.PALE_BUSH.get(), ModPaleGardenBlocks.TALL_PALE_BUSH.get(), ModBlocks.PLACED_STICK.get());

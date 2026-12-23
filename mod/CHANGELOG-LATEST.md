@@ -23,6 +23,12 @@
 - Controller support for the Reliable Advancements screen.
 - Drying Rack recipes can damage or keep their agent instead of consuming it, and several recipes can share an input.
 - JEI support for Drying Rack recipes.
+- Golem heads tag: modded carved pumpkins and jack o'lanterns work for iron, snow, copper, and Cider Core golems.
+- Options to show lodestones of carried bound compasses and Redomesticate pets with Collar Tags on the Vanilla Backport locator bar (off by default).
+- Volumetric Fog setting: from Off to High in the graphics presets.
+- tool_stats.json "mining_speed" section for per-block-tag mining speed multipliers.
+- Bone Meal Sack, when Quark is installed.
+- Adamantite Sheet, used by the Adamantite Fishing Rod and Pet Armor upgrades.
 
 ### Changed
 
@@ -39,6 +45,12 @@
 - Faster startup times.
 - Vista compatibility updated for Vista 7.
 - Trim patterns on armor icons and trims on tools are now two options (off by default).
+- Haste speeds up Manual Labour mortars and basin stirring by 50% per level, with faster animations to match.
+- Pathfinders only make ambient noise while trading.
+- Retextured the Pocket Jukebox to be bronze.
+- Prismarite and Valkyrium hammer and horse armor smithing take sheets instead of ingots.
+- Snow Golems keep and drop whichever pumpkin or jack o'lantern they were built with.
+- The video settings preset is a slider, and reset buttons follow the current preset.
 
 ### Fixed
 
@@ -68,6 +80,10 @@
 - Controlify pause menu hints only switching to the confirm button on Save & Quit.
 - Startup error with Every Compat 2.11.65+.
 - Water Depth Fog and Water Caustics still running while both were turned off.
+- Accurate Block Placement placing a block after a click that opened a door or used another block.
+- Wind streaks rarely appearing near the ground.
+- The Vanilla Backport locator bar ignoring HUD offsets in Creative.
+- Crates and sacks missing the storage block tags.
 
 ### Removed
 

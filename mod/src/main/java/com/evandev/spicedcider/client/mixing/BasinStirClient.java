@@ -36,13 +36,14 @@ public class BasinStirClient {
         ItemStack spoon;
         float angle;
         float velocity;
+        float speed = 1.0F;
 
         Stir(ItemStack spoon) {
             this.spoon = spoon;
         }
 
         void tick() {
-            this.velocity += (SPEED - this.velocity) * 0.25F;
+            this.velocity += (SPEED * this.speed - this.velocity) * 0.25F;
             this.angle += this.velocity;
         }
     }
@@ -54,6 +55,7 @@ public class BasinStirClient {
         }
         Stir stir = STIRS.computeIfAbsent(payload.pos().immutable(), pos -> new Stir(payload.spoon()));
         stir.spoon = payload.spoon();
+        stir.speed = payload.speed();
     }
 
     @SubscribeEvent

@@ -20,6 +20,7 @@ public class ModTags {
         public static final TagKey<Item> UNPLACEABLE = tag("unplaceable");
         public static final TagKey<Item> TICKS_IN_CHARM_SLOTS = tag("ticks_in_charm_slots");
         public static final TagKey<Item> HEAD_WEARABLE = tag("head_wearable");
+        public static final TagKey<Item> GOLEM_HEADS = tag("golem_heads");
         public static final TagKey<Item> GRINDSTONE_SHARPENABLE = tag("grindstone_sharpenable");
         public static final TagKey<Item> GRINDSTONE_UNSHARPENABLE = tag("grindstone_unsharpenable");
         public static final TagKey<Item> UNIVERSAL_REPAIR_MATERIALS = tag("universal_repair_materials");
@@ -91,7 +92,6 @@ public class ModTags {
         public static final TagKey<Block> STRAW_GOLEM_CROPS = tag("straw_golem_crops");
         public static final TagKey<Block> GOLEM_HEADS = tag("golem_heads");
         public static final TagKey<Block> SULFUR_FIRE_BASE_BLOCKS = tag("sulfur_fire_base_blocks");
-        public static final TagKey<Block> PALE_GOLEM_HEADS = tag("pale_golem_heads");
 
         private static TagKey<Block> tag(String name) {
             return BlockTags.create(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, name));

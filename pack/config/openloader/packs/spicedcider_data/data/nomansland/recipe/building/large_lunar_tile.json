@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "#L#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "nomansland:large_stellar_tile"
+    },
+    "L": {
+      "tag": "c:nuggets/silver"
+    }
+  },
+  "result": {
+    "id": "nomansland:large_lunar_tile",
+    "count": 8
+  }
+}

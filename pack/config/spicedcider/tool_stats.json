@@ -271,5 +271,11 @@
     "manual_labour:netherite_hammer": 10.5,
     "?spicedcider:prismarite_hammer": 10.5,
     "?spicedcider:valkyrium_hammer": 10.5
+  },
+  "mining_speed": {
+    "minecraft:netherite_pickaxe": {
+      "blocks": "spicedcider:obsidian_blocks",
+      "multiplier": 3.0
+    }
   }
 }

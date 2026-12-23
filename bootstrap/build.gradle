@@ -27,6 +27,7 @@ dependencies {
     compileOnly("net.neoforged.fancymodloader:loader:4.0.45") { transitive = false }
     compileOnly("cpw.mods:securejarhandler:3.0.8") { transitive = false }
     compileOnly "net.java.dev.jna:jna:5.14.0"
+    compileOnly "org.apache.logging.log4j:log4j-api:2.22.1"
     compileOnly "org.ow2.asm:asm:9.7"
 }
 

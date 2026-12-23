@@ -56,6 +56,7 @@ DayTheMagpie.
 - BeagleNF404 & MehVahdJukaar: [PolyLight](https://modrinth.com/resourcepack/polylight), [Sunbathing Godrays](https://modrinth.com/resourcepack/sunbathing-godrays)
 - bebebea_loste: [(Bee's) Banner Pattern Clarity](https://modrinth.com/resourcepack/banner-pattern-clarity)
 - Bobisnotaperson: [Vertical Fences](https://modrinth.com/resourcepack/vertical-fences)
+- careeoki: [Adjacent](https://modrinth.com/resourcepack/adjacent)
 - Cassian: [Mod Descriptions](https://modrinth.com/resourcepack/mod-descriptions)
 - Cerealconjugo: [Brush & Juice](https://modrinth.com/resourcepack/brush-and-juice)
 - clouds: [Amended SVC Icons](https://modrinth.com/resourcepack/amendedicons)

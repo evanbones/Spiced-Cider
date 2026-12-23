@@ -46,14 +46,23 @@ public class ToolStatsEvents {
             }
 
             Optional<ToolStats.Stats> found = table.lookup(item);
-            if (found.isEmpty()) continue;
+            Optional<ToolStats.MiningRule> mining = table.miningRule(item);
+            if (found.isEmpty()) {
+                Tool fast = mining.map(rule -> withMiningRule(item, item.components().get(DataComponents.TOOL), Optional.empty(), rule)).orElse(null);
+                if (fast != null) {
+                    event.modify(item, builder -> builder.set(DataComponents.TOOL, fast));
+                    modified++;
+                }
+                continue;
+            }
 
             int maxDamage = item.components().getOrDefault(DataComponents.MAX_DAMAGE, 0);
             if (maxDamage <= 0) continue;
             boolean unbreakable = maxDamage >= Integer.MAX_VALUE || item.components().has(DataComponents.UNBREAKABLE);
 
             ToolStats.Stats stats = found.get();
-            Tool tool = retunedTool(item, stats);
+            Tool retuned = retunedTool(item, stats);
+            Tool tool = mining.map(rule -> withMiningRule(item, retuned != null ? retuned : item.components().get(DataComponents.TOOL), stats.speed(), rule)).orElse(retuned);
             ItemAttributeModifiers armor = retunedArmor(item, stats);
             event.modify(item, builder -> {
                 if (!unbreakable) builder.set(DataComponents.MAX_DAMAGE, stats.durability());
@@ -118,6 +127,16 @@ public class ToolStatsEvents {
             builder.add(Attributes.MOVEMENT_SPEED, new AttributeModifier(id, stats.movementSpeed().get(), AttributeModifier.Operation.ADD_MULTIPLIED_BASE), slot);
         }
         return builder.build();
+    }
+
+    private static Tool withMiningRule(Item item, Tool tool, Optional<Float> speed, ToolStats.MiningRule rule) {
+        if (tool == null || !(item instanceof TieredItem tiered)) return tool;
+        float base = speed.orElse(tiered.getTier().getSpeed());
+        HolderSet<Block> blocks = BuiltInRegistries.BLOCK.getOrCreateTag(TagKey.create(Registries.BLOCK, rule.blocks()));
+        List<Tool.Rule> rules = new ArrayList<>(tool.rules().size() + 1);
+        rules.add(new Tool.Rule(blocks, Optional.of(base * rule.multiplier()), Optional.empty()));
+        rules.addAll(tool.rules());
+        return new Tool(rules, tool.defaultMiningSpeed(), tool.damagePerBlock());
     }
 
     private static Tool retunedTool(Item item, ToolStats.Stats stats) {

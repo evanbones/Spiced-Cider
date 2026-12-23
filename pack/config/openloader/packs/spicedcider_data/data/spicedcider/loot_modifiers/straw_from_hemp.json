@@ -1,0 +1,28 @@
+{
+  "type": "farmersdelight:add_item",
+  "conditions": [
+    {
+      "condition": "minecraft:match_tool",
+      "predicate": {
+        "items": "#farmersdelight:straw_harvesters"
+      }
+    },
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "nirvana:hemp",
+          "properties": {
+            "age": "5"
+          }
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "nirvana:wild_hemp"
+        }
+      ]
+    }
+  ],
+  "item": "farmersdelight:straw"
+}

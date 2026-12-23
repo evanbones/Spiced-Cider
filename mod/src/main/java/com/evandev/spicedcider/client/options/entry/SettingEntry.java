@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.client.options.entry;
 
+import com.evandev.spicedcider.client.options.GraphicsPresets;
 import com.evandev.spicedcider.client.options.SnapSink;
 import com.evandev.spicedcider.client.options.setting.Impact;
 import com.evandev.spicedcider.client.options.setting.QualityColors;
@@ -9,10 +10,12 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public class SettingEntry extends Entry {
 
@@ -23,12 +26,16 @@ public class SettingEntry extends Entry {
     private AbstractWidget widget;
     private Impact impact;
     private boolean qualityColors;
+    @Nullable
+    private String presetId;
+    @Nullable
+    private GraphicsPresets.Knob knob;
 
     public SettingEntry(Setting setting) {
         this.setting = setting;
         this.widget = setting.createWidget(CONTROL_WIDTH);
         this.resetButton = new ResetButton(button -> {
-            setting.reset();
+            if (knob == null || !knob.reset()) setting.reset();
             widget = setting.createWidget(CONTROL_WIDTH);
         });
     }
@@ -47,6 +54,19 @@ public class SettingEntry extends Entry {
         return this;
     }
 
+    public SettingEntry preset(String id) {
+        this.presetId = id;
+        return this;
+    }
+
+    public void bindPreset(Map<String, GraphicsPresets.Knob> knobs) {
+        this.knob = presetId == null ? null : knobs.get(presetId);
+    }
+
+    private boolean isDefault() {
+        return knob == null ? setting.isDefault() : knob.isDefault().orElseGet(setting::isDefault);
+    }
+
     private Impact currentImpact() {
         return impact != null ? impact : setting.impact();
     }
@@ -57,7 +77,7 @@ public class SettingEntry extends Entry {
     }
 
     private boolean showReset() {
-        return setting.canReset() && !setting.isDefault() && setting.isActive();
+        return setting.canReset() && !isDefault() && setting.isActive();
     }
 
     private boolean labelHovered(int mouseX, int mouseY) {

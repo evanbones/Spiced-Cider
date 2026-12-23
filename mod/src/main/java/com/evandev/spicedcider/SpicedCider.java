@@ -97,6 +97,8 @@ import com.evandev.spicedcider.content.loot.LootDisplays;
 import com.evandev.spicedcider.networking.GenerationEdgePayload;
 import com.evandev.spicedcider.networking.GravePositionsPayload;
 import com.evandev.spicedcider.networking.ToolboxPositionsPayload;
+import com.evandev.spicedcider.networking.PetPositionsPayload;
+import com.evandev.spicedcider.client.pets.ClientPets;
 import com.evandev.spicedcider.client.gravestone.ClientGraves;
 import com.evandev.spicedcider.client.toolbox.ClientToolboxes;
 import com.evandev.spicedcider.networking.LodAckPayload;
@@ -456,7 +458,7 @@ public class SpicedCider {
             event.accept(ModItems.BLACKSTONE_DEPOSIT.get(), vis);
             event.accept(ModItems.WORM_CRATE.get(), vis);
             event.accept(ModItems.GOLDEN_WORM_CRATE.get(), vis);
-            Stream.of(ModItems.ORANGE_CRATE, ModItems.PLUM_CRATE, ModItems.HOARY_APPLE_CRATE, ModItems.ELDERBERRY_CRATE, ModItems.PASSION_FRUIT_CRATE, ModItems.TURNIP_CRATE, ModItems.GOOSE_EGG_CRATE, ModItems.PUFFBALL_MUSHROOM_CRATE, ModItems.WALNUT_SACK, ModItems.PINE_NUT_SACK).filter(Objects::nonNull).forEach(item -> event.accept(item.get(), vis));
+            Stream.of(ModItems.ORANGE_CRATE, ModItems.PLUM_CRATE, ModItems.HOARY_APPLE_CRATE, ModItems.ELDERBERRY_CRATE, ModItems.PASSION_FRUIT_CRATE, ModItems.TURNIP_CRATE, ModItems.GOOSE_EGG_CRATE, ModItems.PUFFBALL_MUSHROOM_CRATE, ModItems.WALNUT_SACK, ModItems.PINE_NUT_SACK, ModItems.BONE_MEAL_SACK).filter(Objects::nonNull).forEach(item -> event.accept(item.get(), vis));
             Stream.of(ModItems.CACAO_LOG, ModItems.CACAO_WOOD, ModItems.STRIPPED_CACAO_LOG, ModItems.STRIPPED_CACAO_WOOD).forEach(item -> event.accept(item.get(), vis));
             event.accept(ModItems.CACAO_LEAVES.get(), vis);
             event.accept(ModItems.FLOWERING_CACAO_LEAVES.get(), vis);
@@ -689,6 +691,11 @@ public class SpicedCider {
                 ToolboxPositionsPayload.TYPE,
                 ToolboxPositionsPayload.CODEC,
                 (payload, context) -> context.enqueueWork(() -> ClientToolboxes.receive(payload.positions()))
+        );
+        registrar.playToClient(
+                PetPositionsPayload.TYPE,
+                PetPositionsPayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> ClientPets.receive(payload.positions()))
         );
         registrar.playToClient(
                 AmmoPouchShownPayload.TYPE,

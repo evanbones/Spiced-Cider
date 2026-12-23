@@ -35,6 +35,9 @@ public final class ToolStats {
     private record Entry(Stats stats, Set<ResourceLocation> ids, List<Pattern> patterns) {
     }
 
+    public record MiningRule(ResourceLocation blocks, float multiplier) {
+    }
+
     private static final Path FILE = FMLPaths.CONFIGDIR.get().resolve("spicedcider/tool_stats.json");
     private static ToolStats instance;
 
@@ -43,6 +46,8 @@ public final class ToolStats {
     private final List<Entry> armor = new ArrayList<>();
     private final Map<ResourceLocation, Float> damageIds = new HashMap<>();
     private final Map<Pattern, Float> damagePatterns = new LinkedHashMap<>();
+    private final Map<ResourceLocation, MiningRule> miningIds = new HashMap<>();
+    private final Map<Pattern, MiningRule> miningPatterns = new LinkedHashMap<>();
     private final Set<ResourceLocation> requiredIds = new HashSet<>();
     private final Set<ResourceLocation> optionalIds = new HashSet<>();
 
@@ -57,7 +62,8 @@ public final class ToolStats {
     }
 
     public boolean isEmpty() {
-        return overrides.isEmpty() && tools.isEmpty() && armor.isEmpty() && damageIds.isEmpty() && damagePatterns.isEmpty();
+        return overrides.isEmpty() && tools.isEmpty() && armor.isEmpty() && damageIds.isEmpty() && damagePatterns.isEmpty()
+                && miningIds.isEmpty() && miningPatterns.isEmpty();
     }
 
     public Optional<Float> attackDamage(Item item) {
@@ -66,6 +72,17 @@ public final class ToolStats {
         if (exact != null) return Optional.of(exact);
         String text = id.toString();
         for (Map.Entry<Pattern, Float> e : damagePatterns.entrySet()) {
+            if (e.getKey().matcher(text).matches()) return Optional.of(e.getValue());
+        }
+        return Optional.empty();
+    }
+
+    public Optional<MiningRule> miningRule(Item item) {
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
+        MiningRule exact = miningIds.get(id);
+        if (exact != null) return Optional.of(exact);
+        String text = id.toString();
+        for (Map.Entry<Pattern, MiningRule> e : miningPatterns.entrySet()) {
             if (e.getKey().matcher(text).matches()) return Optional.of(e.getValue());
         }
         return Optional.empty();
@@ -120,6 +137,22 @@ public final class ToolStats {
                     float value = e.getValue().getAsFloat();
                     ids.forEach(id -> stats.damageIds.put(id, value));
                     patterns.forEach(pattern -> stats.damagePatterns.put(pattern, value));
+                }
+            }
+            if (root.has("mining_speed")) {
+                for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("mining_speed").entrySet()) {
+                    JsonObject obj = e.getValue().getAsJsonObject();
+                    ResourceLocation blocks = ResourceLocation.tryParse(obj.get("blocks").getAsString());
+                    if (blocks == null) {
+                        SpicedCider.LOGGER.warn("Tool stats: invalid block tag in mining_speed.{}", e.getKey());
+                        continue;
+                    }
+                    MiningRule rule = new MiningRule(blocks, obj.get("multiplier").getAsFloat());
+                    Set<ResourceLocation> ids = new HashSet<>();
+                    List<Pattern> patterns = new ArrayList<>();
+                    stats.readMatcher("mining_speed", e.getKey(), ids, patterns);
+                    ids.forEach(id -> stats.miningIds.put(id, rule));
+                    patterns.forEach(pattern -> stats.miningPatterns.put(pattern, rule));
                 }
             }
             if (root.has("items")) {

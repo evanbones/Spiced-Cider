@@ -3,6 +3,7 @@ package com.evandev.spicedcider.client.options;
 import com.evandev.spicedcider.client.options.entry.ButtonEntry;
 import com.evandev.spicedcider.compat.quark.client.QuarkRestockClient;
 import com.evandev.spicedcider.compat.voxy.VoxyGpuSupport;
+import com.evandev.spicedcider.config.FogQuality;
 import com.evandev.spicedcider.config.LocatorBarStyle;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.client.options.entry.CategoryEntry;
@@ -74,7 +75,6 @@ import java.util.Objects;
 public final class SettingsPages {
 
     private static final Minecraft MC = Minecraft.getInstance();
-    private static final int VOXY_DEFAULT_DISTANCE = 32;
 
     public static List<SettingsPage> create() {
         return List.of(
@@ -188,9 +188,9 @@ public final class SettingsPages {
                 sodium("sodium:general.render_distance", o.renderDistance()),
                 sodium("sodium:general.simulation_distance", o.simulationDistance()),
                 sodium("sodium:quality.entity_distance", o.entityDistanceScaling()),
-                impact(RenderScaleSetting.entry(), Impact.HIGH),
-                impact(named(lodTerrain(), "spicedcider.options.lod_terrain"), Impact.HIGH),
-                impact(named(sodiumOnly("voxy:render_distance", VOXY_DEFAULT_DISTANCE), "spicedcider.options.lod_distance"), Impact.HIGH),
+                preset(impact(RenderScaleSetting.entry(), Impact.HIGH), "render_scale"),
+                preset(impact(named(lodTerrain(), "spicedcider.options.lod_terrain"), Impact.HIGH), "voxy:enabled"),
+                preset(impact(named(sodiumOnly("voxy:render_distance", GraphicsPresets.LOD_DISTANCE), "spicedcider.options.lod_distance"), Impact.HIGH), "voxy:render_distance"),
                 ModList.get().isLoaded("roxy") ? impact(VoxyFogSettings.start(), Impact.LOW) : null,
                 ModList.get().isLoaded("roxy") ? impact(VoxyFogSettings.end(), Impact.LOW) : null));
         add(entries, graphicsCategory(screen, "visuals",
@@ -198,7 +198,7 @@ public final class SettingsPages {
                 sodium("sodium:quality.ao", o.ambientOcclusion()),
                 sodium("sodium:quality.clouds", o.cloudStatus()),
                 impact(CloudHeightSetting.entry(), Impact.LOW),
-                ModList.get().isLoaded("better_cloud_shadows") ? impact(CloudShadowSettings.enabled(), Impact.MEDIUM) : null,
+                ModList.get().isLoaded("better_cloud_shadows") ? preset(impact(CloudShadowSettings.enabled(), Impact.MEDIUM), "cloud_shadows") : null,
                 ModList.get().isLoaded("better_cloud_shadows") ? impact(CloudShadowSettings.strength(), Impact.LOW) : null,
                 sodium("sodium:quality.weather", null),
                 sodium("sodium:quality.leaves", null),
@@ -207,23 +207,24 @@ public final class SettingsPages {
                         ? named(sodiumOnly("betterbiomeblend:biome_blend_radius", PackDefaults.raw("betterBiomeBlendRadius").map(Integer::valueOf).orElse(null)), "options.biomeBlendRadius")
                         : sodium("sodium:quality.biome_blend", o.biomeBlendRadius()),
                 sodium("sodium:quality.entity_shadows", o.entityShadows()),
-                ModList.get().isLoaded("lambdynlights") ? impact(optional(DynamicLightsSetting.create()), Impact.HIGH) : null,
+                ModList.get().isLoaded("lambdynlights") ? preset(impact(optional(DynamicLightsSetting.create()), Impact.HIGH), "dynamic_lights") : null,
                 sodium("sodium:quality.mipmap_levels", o.mipmapLevels()),
                 cirrus ? impact(CirrusSettings.customStars(), Impact.LOW) : null,
                 cirrus ? impact(CirrusSettings.shootingStars(), Impact.LOW) : null,
                 cirrus ? impact(CirrusSettings.aurora(), Impact.LOW) : null,
                 ModList.get().isLoaded("nomansland") ? impact(NoMansLandSettings.sunDogs(), Impact.LOW) : null,
-                impact(WindFxSettings.foliageSway(), Impact.MEDIUM),
-                ModList.get().isLoaded("modulation") ? impact(ImprovedFogSettings.improvedFog(), Impact.MEDIUM) : null,
+                preset(impact(WindFxSettings.foliageSway(), Impact.MEDIUM), "foliage_sway"),
+                ModList.get().isLoaded("modulation") ? preset(impact(ImprovedFogSettings.improvedFog(), Impact.MEDIUM), "improved_fog") : null,
+                preset(impact(volumetricFog(), Impact.HIGH), "volumetric_fog"),
                 impact(NetherSettings.mist(), Impact.LOW),
-                ModList.get().isLoaded("sodium") ? impact(configToggle("waterCaustics", SpicedCiderConfig.CLIENT.waterCaustics), Impact.LOW) : null,
+                ModList.get().isLoaded("sodium") ? preset(impact(configToggle("waterCaustics", SpicedCiderConfig.CLIENT.waterCaustics), Impact.LOW), "water_caustics") : null,
                 configToggle("smoothStepUp", SpicedCiderConfig.CLIENT.smoothStepUp)));
         if (ModList.get().isLoaded("particular")) {
             add(entries, graphicsCategory(screen, "particles", ParticularSettings.particles().stream().map(entry -> impact(entry, Impact.LOW)).toArray(Entry[]::new)));
         }
         add(entries, graphicsCategory(screen, "post_processing",
-                ModList.get().isLoaded("polytone") ? impact(GodraysSettings.godrays(), Impact.MEDIUM) : null,
-                impact(NetherSettings.heatHaze(), Impact.MEDIUM),
+                ModList.get().isLoaded("polytone") ? preset(impact(GodraysSettings.godrays(), Impact.MEDIUM), "godrays") : null,
+                preset(impact(NetherSettings.heatHaze(), Impact.MEDIUM), "heat_haze"),
                 impact(NetherSettings.ambientTint(), Impact.LOW),
                 sodium("sodium:quality.vignette", null)));
         add(entries, category(screen, "performance",
@@ -235,6 +236,13 @@ public final class SettingsPages {
                 optional(sodiumOnly("sodium:performance.use_entity_culling")),
                 optional(sodiumOnly("sodium:performance.use_fog_occlusion")),
                 optional(sodiumOnly("sodium:performance.use_block_face_culling"))));
+        Map<String, GraphicsPresets.Knob> knobs = GraphicsPresets.byId();
+        for (Entry entry : entries) {
+            if (!(entry instanceof CategoryEntry category)) continue;
+            for (Entry child : category.children()) {
+                if (child instanceof SettingEntry setting) setting.bindPreset(knobs);
+            }
+        }
         return entries;
     }
 
@@ -387,6 +395,11 @@ public final class SettingsPages {
         return entry instanceof SettingEntry setting ? setting.impact(impact) : entry;
     }
 
+    @Nullable
+    private static Entry preset(@Nullable Entry entry, String id) {
+        return entry instanceof SettingEntry setting ? setting.preset(id) : entry;
+    }
+
     private static void add(List<Entry> entries, @Nullable Entry entry) {
         if (entry != null) entries.add(entry);
     }
@@ -405,6 +418,20 @@ public final class SettingsPages {
             value.save();
             QuarkRestockClient.sync();
         }).defaultValue(value.getDefault()).tooltip(Component.translatable("option.spicedcider.quarkAutoRestock.tooltip")));
+    }
+
+    private static Entry volumetricFog() {
+        ModConfigSpec.EnumValue<FogQuality> value = SpicedCiderConfig.CLIENT.volumetricFog;
+        return setting(new CycleSetting<>(
+                Component.translatable("option.spicedcider.volumetricFog"),
+                () -> List.of(FogQuality.values()),
+                value::get,
+                quality -> {
+                    value.set(quality);
+                    value.save();
+                },
+                quality -> Component.translatable("option.spicedcider.volumetricFog." + quality.name().toLowerCase(Locale.ROOT))
+        ).defaultValue(value.getDefault()).tooltip(Component.translatable("option.spicedcider.volumetricFog.tooltip")));
     }
 
     private static Entry locatorBarStyle() {
@@ -438,9 +465,9 @@ public final class SettingsPages {
     private static Entry sodium(String id, @Nullable OptionInstance<?> fallback) {
         if (SettingsScreen.useSodium()) {
             Setting setting = SodiumSetting.of(id, fallback == null ? null : PackDefaults.value(fallback).orElse(null));
-            if (setting != null) return new SettingEntry(setting);
+            if (setting != null) return new SettingEntry(setting).preset(id);
         }
-        return fallback == null ? null : vanilla(fallback);
+        return fallback == null ? null : preset(vanilla(fallback), id);
     }
 
     @Nullable

@@ -1,9 +1,17 @@
 {
-  "type": "modestmining:forging_shaped",
-  "key": {
-    "#": {
-      "item": "minecraft:netherite_sword"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "modestmining"
     },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "architects_palette"
+    }
+  ],
+  "type": "modestmining:forging_shaped",
+  "category": "equipment",
+  "key": {
     "I": {
       "tag": "c:ingots/netherite"
     },
@@ -16,7 +24,7 @@
   },
   "pattern": [
     " IQ",
-    " #I",
+    " BI",
     "B  "
   ],
   "result": {

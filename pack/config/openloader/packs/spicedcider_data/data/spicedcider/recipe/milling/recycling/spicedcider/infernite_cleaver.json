@@ -2,11 +2,7 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "spicedcider"
-    },
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "spelunkery"
+      "modid": "create"
     },
     {
       "type": "neoforge:mod_loaded",
@@ -14,7 +10,7 @@
     },
     {
       "type": "neoforge:mod_loaded",
-      "modid": "create"
+      "modid": "architects_palette"
     }
   ],
   "type": "create:milling",
@@ -26,15 +22,11 @@
   "processing_time": 200,
   "results": [
     {
-      "id": "spelunkery:rough_diamond_shard",
-      "count": 4
-    },
-    {
       "id": "caverns_and_chasms:netherite_nugget",
       "count": 4
     },
     {
-      "id": "minecraft:stick",
+      "id": "architects_palette:withered_bone",
       "chance": 0.5
     }
   ]

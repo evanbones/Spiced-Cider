@@ -37,6 +37,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
+        this.copy(ModTags.Blocks.GOLEM_HEADS, ModTags.Items.GOLEM_HEADS);
         Item leadChain = ModLeadBlocks.LEAD_CHAIN_ITEM.get();
         for (String[] chainTag : new String[][]{{"c", "chains"}, {"minecraft", "chains"}, {"connectiblechains", "hanging_chain_sources"},
                 {"connectiblechains", "banner_chain_sources"}, {"connectiblechains", "glow_lights_chain_sources"}}) {
@@ -211,11 +212,18 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks")))
                 .add(ModItems.CAST_IRON_BLOCK.get())
                 .add(ModItems.TALLOW_BLOCK.get())
-                .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "goose_egg_crate"));
+                .add(ModItems.WORM_CRATE.get(), ModItems.GOLDEN_WORM_CRATE.get());
+        ModBlockTagsProvider.CRATES.forEach((content, crate) -> {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, crate);
+            this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks"))).addOptional(id);
+            this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + content))).addOptional(id);
+        });
+        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/worm")))
+                .add(ModItems.WORM_CRATE.get());
+        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/golden_worm")))
+                .add(ModItems.GOLDEN_WORM_CRATE.get());
         this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/tallow")))
                 .add(ModItems.TALLOW_BLOCK.get());
-        this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/goose_egg")))
-                .addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "goose_egg_crate"));
 
         this.tag(ModTags.Items.WAX_OR_TALLOW)
                 .add(Items.HONEYCOMB)
