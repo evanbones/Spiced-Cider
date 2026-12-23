@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.client.events;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.content.worldgen.PaleGarden;
 import com.mojang.blaze3d.shaders.FogShape;
 import net.minecraft.client.Camera;
@@ -77,7 +78,7 @@ public class PaleGardenFog {
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
-        if (level == null) {
+        if (level == null || !SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.creakingHeartFog, false)) {
             hearts = List.of();
             awakeHearts = List.of();
             return;

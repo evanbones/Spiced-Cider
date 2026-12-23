@@ -374,6 +374,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue gravestoneStoreExperience;
         public final ModConfigSpec.BooleanValue gravestoneKeepAllExperience;
         public final ModConfigSpec.BooleanValue gravestoneExperienceDecay;
+        public final ModConfigSpec.BooleanValue realisticHorses;
         public final ModConfigSpec.BooleanValue staticHorseStats;
         public final ModConfigSpec.DoubleValue staticHorseSpeed;
         public final ModConfigSpec.DoubleValue staticHorseJump;
@@ -1146,6 +1147,11 @@ public class SpicedCiderConfig {
             builder.pop();
             builder.push("horses");
 
+            realisticHorses = builder
+                    .comment(tooltip("realisticHorses"))
+                    .translation("option.spicedcider.realisticHorses")
+                    .define("realisticHorses", false);
+
             staticHorseStats = builder
                     .comment(tooltip("staticHorseStats"))
                     .translation("option.spicedcider.staticHorseStats")
@@ -1317,6 +1323,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue toolTrimIcons;
 
         public final ModConfigSpec.BooleanValue pictureModeClouds;
+        public final ModConfigSpec.BooleanValue creakingHeartFog;
         public final ModConfigSpec.BooleanValue waterDepthFog;
         public final ModConfigSpec.BooleanValue waterCaustics;
 
@@ -1368,6 +1375,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue carvingWheel;
         public final ModConfigSpec.BooleanValue jadeNeedsSpyglassOrMonocle;
         public final ModConfigSpec.BooleanValue stepUpEnabled;
+        public final ModConfigSpec.BooleanValue horseGaits;
         public final ModConfigSpec.BooleanValue smoothStepUp;
         public final ModConfigSpec.BooleanValue stepUpSprintOnly;
         public final ModConfigSpec.BooleanValue ledgeClimbing;
@@ -1519,6 +1527,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("stepUpEnabled"))
                     .translation("option.spicedcider.stepUpEnabled")
                     .define("stepUpEnabled", true);
+
+            horseGaits = builder
+                    .comment(tooltip("horseGaits"))
+                    .translation("option.spicedcider.horseGaits")
+                    .define("horseGaits", false);
 
             smoothStepUp = builder
                     .comment(tooltip("smoothStepUp"))
@@ -1709,6 +1722,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("pictureModeClouds"))
                     .translation("option.spicedcider.pictureModeClouds")
                     .define("pictureModeClouds", true);
+
+            creakingHeartFog = builder
+                    .comment(tooltip("creakingHeartFog"))
+                    .translation("option.spicedcider.creakingHeartFog")
+                    .define("creakingHeartFog", false);
 
             waterDepthFog = builder
                     .comment(tooltip("waterDepthFog"))

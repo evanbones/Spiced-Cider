@@ -136,6 +136,7 @@ public class SpicedCiderConfigScreen {
                         .option(toggle("springWaterComfort", common.springWaterComfort))
                         .option(toggle("springWaterActsLikeWater", common.springWaterActsLikeWater))
                         .option(toggle("frequentValleyGhasts", common.frequentValleyGhasts))
+                        .option(toggle("realisticHorses", common.realisticHorses))
                         .option(toggle("staticHorseStats", common.staticHorseStats))
                         .option(doubleSlider("staticHorseSpeed", common.staticHorseSpeed, 0.05, 1.0, 0.0125))
                         .option(doubleSlider("staticHorseJump", common.staticHorseJump, 0.1, 2.0, 0.05))
@@ -176,6 +177,7 @@ public class SpicedCiderConfigScreen {
                         .option(toggle("invertInventoryModelRotation", client.invertInventoryModelRotation))
                         .option(toggle("musicToastPauseOnly", client.musicToastPauseOnly))
                         .option(toggle("lowDurabilityWarning", client.lowDurabilityWarning))
+                        .option(toggle("horseGaits", client.horseGaits))
                         .option(toggle("smoothStepUp", client.smoothStepUp))
                         .option(toggle("stepUpSprintOnly", client.stepUpSprintOnly))
                         .option(toggle("hideArmorBar", client.hideArmorBar))
@@ -321,6 +323,7 @@ public class SpicedCiderConfigScreen {
                 toggle("sulfurCavesRework", startup.sulfurCavesRework),
                 toggle("vanillaBackportLightTweaks", common.vanillaBackportLightTweaks),
                 toggle("creakingBuff", common.creakingBuff),
+                toggle("creakingHeartFog", client.creakingHeartFog),
                 toggle("copperGolemNoChest", common.copperGolemNoChest),
                 toggle("noCushionHopping", common.noCushionHopping),
                 toggle("paleOakGrowsGloomwood", common.paleOakGrowsGloomwood),
