@@ -58,8 +58,8 @@ public final class VolumetricFog {
 
     private static ShaderInstance shader;
     private static TextureTarget depthCopy;
-    private static final FogField near = new FogField(40, 16, 2, 0, false);
-    private static final FogField far = new FogField(FAR_CELLS, 32, 1, 4, true);
+    private static final FogField near = new FogField(40, 16, 4, 0, false);
+    private static final FogField far = new FogField(FAR_CELLS, 32, 2, 4, true);
     private static float lodDistance;
     private static float driftX;
     private static float driftZ;

@@ -54,11 +54,11 @@
     "heal_interval_ticks": 10,
     "scratch_health": 0,
     "scratch_interval_seconds": 30,
-    "cost_per_stamina_refill": 0.2,
-    "slow_below": 8,
-    "fast_above": 16,
-    "slow_regain": 0.6,
-    "fast_regain": 1.7
+    "cost_per_stamina_refill": 0,
+    "slow_below": -1,
+    "fast_above": 20,
+    "slow_regain": 1,
+    "fast_regain": 1
   },
   "nourishment": "modest_meals:stamina_nourishment",
   "bonus_classes": {
@@ -134,7 +134,9 @@
     "spicedcider:lemon_pie_slice": "minecraft:speed",
     "spicedcider:plum_pie_slice": "minecraft:regeneration",
     "spicedcider:hoary_pie_slice": "minecraft:resistance",
-    "spicedcider:mince_pie_slice": "minecraft:strength"
+    "spicedcider:mince_pie_slice": "minecraft:strength",
+    "nomansdelight:shroomburger": "none",
+    "nomansdelight:venison_tartare": "none"
   },
   "eat_on_the_move_seconds": 1.0,
   "health_by_item": {

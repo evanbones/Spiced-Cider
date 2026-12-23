@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BrewingStandBlockEntity;
 import net.minecraft.world.level.block.entity.CrafterBlockEntity;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
+import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -23,6 +24,7 @@ import java.util.function.BiPredicate;
 
 public class StrawGolemSenses {
     private static final double MAX_REACH_UP = 2.0;
+    private static final double STORAGE_REACH = 1.6;
 
     public static boolean canSee(Entity entity, BlockPos pos) {
         if (Math.abs(entity.getY() - pos.getY()) > StrawGolem.SEARCH_RANGE_VERTICAL) {
@@ -40,6 +42,29 @@ public class StrawGolemSenses {
 
     public static boolean canReach(Mob mob, BlockPos pos) {
         return pos.closerToCenterThan(mob.position(), StrawGolem.REACH);
+    }
+
+    public static boolean canPathToStorage(Mob mob, BlockPos pos) {
+        Path path = mob.getNavigation().createPath(pos, 1);
+        if (path == null) {
+            return false;
+        }
+        if (path.canReach()) {
+            return true;
+        }
+        Node end = path.getEndNode();
+        return end != null && Math.abs(end.x - pos.getX()) + Math.abs(end.z - pos.getZ()) <= 1 && isWithinStorageHeight(end.y, pos);
+    }
+
+    public static boolean canReachStorage(Mob mob, BlockPos pos) {
+        double dx = pos.getX() + 0.5 - mob.getX();
+        double dz = pos.getZ() + 0.5 - mob.getZ();
+        return dx * dx + dz * dz <= STORAGE_REACH * STORAGE_REACH && isWithinStorageHeight(mob.getY(), pos);
+    }
+
+    private static boolean isWithinStorageHeight(double y, BlockPos pos) {
+        double dy = pos.getY() - y;
+        return dy >= -1.1 && dy <= 1.1;
     }
 
     public static boolean canReachPlant(Mob mob, BlockPos pos) {

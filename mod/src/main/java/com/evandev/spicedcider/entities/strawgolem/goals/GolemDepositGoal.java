@@ -14,6 +14,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class GolemDepositGoal extends GolemMoveToBlockGoal {
     private static final int LID_OPEN_TICKS = 12;
+    private static final int STALL_TICKS = 10;
+    private static final int MAX_TRAVEL_TICKS = 1200;
 
     private boolean done;
     private boolean lidOpen;
@@ -40,7 +42,7 @@ public class GolemDepositGoal extends GolemMoveToBlockGoal {
             if (--lidTicks == 0) {
                 done = true;
             }
-        } else if (!golem.getMainHandItem().isEmpty() && StrawGolemSenses.canReach(mob, blockPos)) {
+        } else if (!golem.getMainHandItem().isEmpty() && StrawGolemSenses.canReachStorage(mob, blockPos)) {
             golem.deliverer.deliver(blockPos);
             playSound("open");
             golem.getNavigation().stop();
@@ -63,6 +65,9 @@ public class GolemDepositGoal extends GolemMoveToBlockGoal {
             lidOpen = false;
         }
         lidTicks = 0;
+        if (!done) {
+            blockPos = BlockPos.ZERO;
+        }
         super.stop();
     }
 
@@ -71,7 +76,7 @@ public class GolemDepositGoal extends GolemMoveToBlockGoal {
         if (golem.getMainHandItem().isEmpty() || golem.pickupStatus() != 0) {
             return false;
         }
-        if (!golem.deliverer.isUsable(blockPos) || golem.deliverer.shouldChangeDeliverable(blockPos)) {
+        if (blockPos.equals(BlockPos.ZERO) || !golem.deliverer.isUsable(blockPos) || golem.deliverer.shouldChangeDeliverable(blockPos)) {
             BlockPos target = golem.deliverer.getDeliverable();
             if (target == null) {
                 return false;
@@ -87,7 +92,21 @@ public class GolemDepositGoal extends GolemMoveToBlockGoal {
             return StrawGolemSenses.isStorage(golem.level(), blockPos);
         }
         return !done && !golem.getMainHandItem().isEmpty() && StrawGolemSenses.isStorage(golem.level(), blockPos)
-                && golem.getNavigation().getPath() != null;
+                && golem.getNavigation().getPath() != null && tryTicks <= MAX_TRAVEL_TICKS && !hasStalled();
+    }
+
+    private boolean hasStalled() {
+        return tryTicks > STALL_TICKS && golem.getNavigation().isDone() && !StrawGolemSenses.canReachStorage(mob, blockPos);
+    }
+
+    @Override
+    protected void moveMobToBlock() {
+        mob.getNavigation().moveTo(blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5, 1, speedModifier);
+    }
+
+    @Override
+    protected BlockPos getMoveToTarget() {
+        return blockPos;
     }
 
     private void playSound(String action) {

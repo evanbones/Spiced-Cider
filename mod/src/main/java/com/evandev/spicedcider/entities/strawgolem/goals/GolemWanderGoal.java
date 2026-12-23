@@ -45,7 +45,17 @@ public class GolemWanderGoal extends WaterAvoidingRandomStrollGoal {
 
     @Override
     public boolean canUse() {
-        return mob.getMainHandItem().isEmpty() && super.canUse();
+        if (mob.getMainHandItem().isEmpty()) {
+            return super.canUse();
+        }
+        if (!golem.deliverer.isStranded()) {
+            return false;
+        }
+        BlockPos home = golem.getPriorityPos();
+        if (home != null && !home.closerToCenterThan(mob.position(), StrawGolem.TETHER_RANGE)) {
+            trigger();
+        }
+        return super.canUse();
     }
 
     @Override

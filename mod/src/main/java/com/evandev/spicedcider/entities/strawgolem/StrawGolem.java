@@ -1,5 +1,9 @@
 package com.evandev.spicedcider.entities.strawgolem;
 
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.level.pathfinder.Path;
+import java.util.Set;
 import com.evandev.spicedcider.content.handler.StrawGolemEvents;
 import com.evandev.spicedcider.entities.strawgolem.goals.GolemAvoidEntityGoal;
 import com.evandev.spicedcider.entities.strawgolem.goals.GolemDepositGoal;
@@ -55,6 +59,7 @@ public class StrawGolem extends AbstractGolem {
     public static final int SEARCH_RANGE = 24;
     public static final int SEARCH_RANGE_VERTICAL = 3;
     public static final double REACH = 1.5;
+    public static final double PATH_RANGE = 40.0;
 
     private static final EntityDataAccessor<ItemStack> HAT = SynchedEntityData.defineId(StrawGolem.class, EntityDataSerializers.ITEM_STACK);
     private static final EntityDataAccessor<Boolean> PANIC = SynchedEntityData.defineId(StrawGolem.class, EntityDataSerializers.BOOLEAN);
@@ -73,7 +78,37 @@ public class StrawGolem extends AbstractGolem {
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
                 .add(Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED)
+                .add(Attributes.FOLLOW_RANGE, PATH_RANGE)
                 .add(Attributes.MAX_HEALTH, MAX_HEALTH);
+    }
+
+    @Override
+    protected PathNavigation createNavigation(Level level) {
+        return new GroundPathNavigation(this, level) {
+            @Override
+            @Nullable
+            protected Path createPath(Set<BlockPos> targets, int regionOffset, boolean offsetUpward, int accuracy) {
+                return createPath(targets, regionOffset, offsetUpward, accuracy, (float) PATH_RANGE);
+            }
+        };
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        stopGoals();
+        super.die(source);
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        stopGoals();
+        super.remove(reason);
+    }
+
+    private void stopGoals() {
+        if (!level().isClientSide) {
+            goalSelector.getAvailableGoals().forEach(WrappedGoal::stop);
+        }
     }
 
     @Override
@@ -323,6 +358,7 @@ public class StrawGolem extends AbstractGolem {
 
     public void setPriorityPos(@Nullable BlockPos pos) {
         priorityPos = pos;
+        deliverer.onPriorityChanged();
     }
 
     public boolean isPanicking() {

@@ -32,6 +32,9 @@ public class StrawGolemLids {
     }
 
     public static void close(Level level, BlockPos pos) {
+        if (!level.isLoaded(pos)) {
+            return;
+        }
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity == null) {
             return;
