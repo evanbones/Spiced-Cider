@@ -73,6 +73,8 @@
 	inventoryTabs = true
 	#Detects and uses connected controllers. Turn off if a controller or Steam Input sends stray inputs. Takes effect after restarting.
 	controllerSupport = true
+	#Creaking Hearts are surrounded by thick fog, and awake ones drain the color from the world nearby. Requires Vanilla Backport.
+	creakingHeartFog = true
 
 [vista]
 	#Applies performance fixes to Vista's mirror/TV reflection rendering (better culling, better shared-states, re-render throttling). Requires Vista (obviously).
@@ -140,6 +142,8 @@
 	locatorBarStyle = "DOT"
 	#Run up full blocks without jumping.
 	stepUpEnabled = true
+	#Horses, donkeys and mules get their own animations for walking, trotting, galloping, jumping and turning.
+	horseGaits = true
 	#The camera glides up and down steps instead of snapping, including while riding.
 	smoothStepUp = true
 	#Only step up full blocks while sprinting. When off, you step up them while walking too.
