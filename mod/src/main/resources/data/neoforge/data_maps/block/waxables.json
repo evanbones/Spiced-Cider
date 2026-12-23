@@ -1,18 +1,30 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "infernalexp"
-    }
-  ],
   "values": {
     "spicedcider:glowstone_stairs": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "infernalexp"
+        }
+      ],
       "waxed": "spicedcider:waxed_glowstone_stairs"
     },
     "spicedcider:glowstone_slab": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "infernalexp"
+        }
+      ],
       "waxed": "spicedcider:waxed_glowstone_slab"
     },
     "spicedcider:glowstone_wall": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "infernalexp"
+        }
+      ],
       "waxed": "spicedcider:waxed_glowstone_wall"
     }
   }

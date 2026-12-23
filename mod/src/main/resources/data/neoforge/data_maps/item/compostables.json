@@ -37,6 +37,12 @@
       "chance": 0.65
     },
     "spicedcider:mint_seeds": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "culturaldelights"
+        }
+      ],
       "chance": 0.3
     },
     "spicedcider:chromatic_bramble": {
@@ -52,6 +58,16 @@
       "chance": 0.5
     },
     "spicedcider:luminous_fungus_colony": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "infernalexp"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "farmersdelight"
+        }
+      ],
       "chance": 0.65
     },
     "spicedcider:pale_bush": {
