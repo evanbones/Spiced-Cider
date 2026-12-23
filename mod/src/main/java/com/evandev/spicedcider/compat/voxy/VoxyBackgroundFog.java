@@ -4,10 +4,13 @@ import com.evandev.spicedcider.compat.modulation.ModulationFogBridge;
 import net.neoforged.fml.ModList;
 import org.lwjgl.opengl.GL20C;
 
+import java.util.regex.Pattern;
+
 public final class VoxyBackgroundFog {
     private static final boolean MODULATION = ModList.get().isLoaded("modulation");
     private static final int FLAG_LOCATION = 20;
-    private static final String FOG_MIX = "colour.rgb = mix(colour.rgb, fogColour.rgb, fogLerp*fogColour.a);";
+    private static final Pattern FOG_MIX = Pattern.compile(
+            "(\\bo?colour)\\.rgb = mix\\(\\1\\.rgb, (fogColour|roxyTerrainFogColour)\\.rgb, (fogLerp|roxyFogLerp)\\*\\2\\.a\\);");
     private static final String VERSION = "#version";
     private static final String DECLARATIONS = """
 
@@ -25,20 +28,21 @@ public final class VoxyBackgroundFog {
             }
             """;
     private static final String BACKGROUND_MIX = """
-            vec3 spicedciderTarget = fogColour.rgb;
+            vec3 spicedciderTarget = $2.rgb;
                     if (spicedciderBackground > 0.0) {
-                        spicedciderTarget = mix(fogColour.rgb, spicedcider_background(depth), smoothstep(0.85, 1.0, fogLerp));
+                        spicedciderTarget = mix($2.rgb, spicedcider_background(DEPTH), smoothstep(0.85, 1.0, $3));
                     }
-                    colour.rgb = mix(colour.rgb, spicedciderTarget, fogLerp*fogColour.a);""";
+                    $1.rgb = mix($1.rgb, spicedciderTarget, $3*$2.a);""";
 
     private static volatile boolean patched;
 
     public static String patchShader(String source) {
-        if (!MODULATION || source == null || !source.startsWith(VERSION) || !source.contains(FOG_MIX)) return source;
+        if (!MODULATION || source == null || !source.startsWith(VERSION) || !FOG_MIX.matcher(source).find()) return source;
         patched = true;
         int firstLine = source.indexOf('\n');
         String declarations = source.contains("local_size_x") ? DECLARATIONS.replace("ivec2(gl_FragCoord.xy)", "ivec2(gl_GlobalInvocationID.xy)") : DECLARATIONS;
-        return source.substring(0, firstLine) + declarations + source.substring(firstLine).replace(FOG_MIX, BACKGROUND_MIX);
+        String depth = source.contains("roxyFogPoint") ? "1.0" : "depth";
+        return source.substring(0, firstLine) + declarations + FOG_MIX.matcher(source.substring(firstLine)).replaceAll(BACKGROUND_MIX.replace("DEPTH", depth));
     }
 
     public static void bind() {

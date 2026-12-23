@@ -236,7 +236,7 @@ public final class VoxyFog {
         event.setFarPlaneDistance(fogEnd);
         pending = false;
         applied = true;
-        BundledRoxy.overrideTerrainFog(fogStart, fogEnd, event.getFogShape());
+        RoxyFogOverride.overrideTerrainFog(fogStart, fogEnd, event.getFogShape());
         return true;
     }
 

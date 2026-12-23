@@ -1341,6 +1341,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.IntValue voxyNetherFogDensity;
         public final ModConfigSpec.BooleanValue netherHeatHaze;
         public final ModConfigSpec.EnumValue<FogQuality> volumetricFog;
+        public final ModConfigSpec.IntValue waywardLanternFogRadius;
         public final ModConfigSpec.EnumValue<GraphicsPresets.Preset> graphicsPreset;
         public final ModConfigSpec.BooleanValue netherMist;
         public final ModConfigSpec.IntValue netherAmbientTint;
@@ -1863,6 +1864,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("volumetricFog"))
                     .translation("option.spicedcider.volumetricFog")
                     .defineEnum("volumetricFog", FogQuality.HIGH);
+
+            waywardLanternFogRadius = builder
+                    .comment(tooltip("waywardLanternFogRadius"))
+                    .translation("option.spicedcider.waywardLanternFogRadius")
+                    .defineInRange("waywardLanternFogRadius", 64, 0, 128);
 
             graphicsPreset = builder
                     .comment("The graphics preset last chosen in the video settings. Reset buttons go back to its values.")

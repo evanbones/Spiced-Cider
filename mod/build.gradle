@@ -69,6 +69,7 @@ repositories {
     exclusive('JourneyMap', 'https://jm.gserv.me/repository/maven-public/', ['mysticdrew'])
     exclusive('Sleeping Town', 'https://repo.sleeping.town/', ['folk.sisby'])
     exclusive('JitPack', 'https://jitpack.io', ['com.github.Chocohead'])
+    exclusive('FabricMC', 'https://maven.fabricmc.net/', ['net.fabricmc'])
     exclusive('BlameJared', 'https://maven.blamejared.com/', ['mezz.jei'])
 
     maven {
@@ -253,7 +254,7 @@ dependencies {
     compileOnly 'maven.modrinth:kFU5UCQz:GoEQFc6b' // Picture Mode
     compileOnly 'net.caffeinemc:sodium-neoforge-mod:0.8.15+mc1.21.1'
     compileOnly 'maven.modrinth:voxy:H3w2nVdU'
-    compileOnly project(':roxy')
+    compileOnly('net.fabricmc:fabric-loader:0.16.10') { transitive = false }
 
     // Worldgen and structures
     compileOnly 'maven.modrinth:structurify:KDqZzIc2'

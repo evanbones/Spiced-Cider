@@ -78,6 +78,24 @@ public final class HandLanternCones {
         GLHelper.setProgramUniform(program, HandLanternCone.AURA_ONLY, pixel ? 1 : 0);
     }
 
+    public static int packFor(Vec3 camera) {
+        if (CONES.isEmpty() || color == -1) return 0;
+        if (packedVersion != version || !camera.equals(packedCamera)) pack(camera);
+        return count;
+    }
+
+    public static float[] positions() {
+        return POSITIONS;
+    }
+
+    public static float[] directions() {
+        return DIRECTIONS;
+    }
+
+    public static float[] colors() {
+        return COLORS;
+    }
+
     private static void pack(Vec3 camera) {
         packedVersion = version;
         packedCamera = camera;

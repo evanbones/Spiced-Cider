@@ -23,6 +23,41 @@
     ],
     "uniforms": [
         {
+            "name": "PointCount",
+            "type": "int",
+            "count": 1,
+            "values": [
+                0
+            ]
+        },
+        {
+            "name": "BeamCount",
+            "type": "int",
+            "count": 1,
+            "values": [
+                0
+            ]
+        },
+        {
+            "name": "ZoneCount",
+            "type": "int",
+            "count": 1,
+            "values": [
+                0
+            ]
+        },
+        {
+            "name": "BeamShape",
+            "type": "float",
+            "count": 4,
+            "values": [
+                1.3,
+                0.42,
+                30.0,
+                1.5
+            ]
+        },
+        {
             "name": "InvViewProjMat",
             "type": "matrix4x4",
             "count": 16,

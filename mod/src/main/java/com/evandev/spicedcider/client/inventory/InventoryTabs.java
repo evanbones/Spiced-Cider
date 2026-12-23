@@ -37,7 +37,7 @@ public class InventoryTabs {
         return List.of(
                 new Tab("inventory", Component.translatable("container.inventory"), player -> new ItemStack(Items.CHEST), null),
                 new Tab("advancements", Component.translatable("gui.advancements"), player -> advancementsIcon(), InventoryTabs::openAdvancements),
-                new Tab("field_guide", Component.translatable("item.fieldguide.field_guide"), player -> CarriedItems.find(player, FIELD_GUIDE, false), InventoryTabs::openFieldGuide),
+                new Tab("field_guide", Component.translatable("item.fieldguide.field_guide"), player -> CarriedItems.find(player, FIELD_GUIDE, true), InventoryTabs::openFieldGuide),
                 new Tab("map_atlas", Component.translatable("item.map_atlases.atlas"), InventoryTabs::atlasIcon, InventoryTabs::openAtlas));
     }
 

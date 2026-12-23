@@ -9,6 +9,7 @@ import com.evandev.spicedcider.compat.voxy.VoxyFog;
 import com.evandev.spicedcider.compat.voxy.VoxyIngest;
 import com.evandev.spicedcider.config.FogQuality;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
+import com.evandev.spicedcider.weather.client.GroundFog;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
@@ -51,6 +52,7 @@ public final class VolumetricFog {
     private static final float DAY_GLOW = 0.08F;
     private static final float SUN_HAZE = 0.25F;
     private static final float NIGHT_GLOW = 0.15F;
+    private static final float VEIL_DENSITY = 1.6F;
     private static final float WIND_DRIFT = 0.6F;
     private static final float WIND_GUST_DRIFT = 2.4F;
 
@@ -62,6 +64,8 @@ public final class VolumetricFog {
     private static float driftX;
     private static float driftZ;
     private static long lastNanos;
+    private static float sunVeil;
+    private static long veilNanos;
 
     public static void registerShader(RegisterShadersEvent event) throws IOException {
         event.registerShader(new ShaderInstance(event.getResourceProvider(), SHADER, DefaultVertexFormat.POSITION), loaded -> shader = loaded);
@@ -79,12 +83,14 @@ public final class VolumetricFog {
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
+        Vec3 position = minecraft.gameRenderer.getMainCamera().getPosition();
+        if (level == null || level.dimension() != Level.OVERWORLD) FogClearing.reset();
+        else FogClearing.tick(level, position);
         if (level == null || !enabled() || level.dimension() != Level.OVERWORLD) {
             near.reset();
             far.reset();
             return;
         }
-        Vec3 position = minecraft.gameRenderer.getMainCamera().getPosition();
         near.tick(level, position);
         lodDistance = VoxyIngest.available() ? VoxyBridge.lodDistance() : 0.0F;
         if (lodDistance <= quality().distance || !FogField.active(level)) {
@@ -94,6 +100,19 @@ public final class VolumetricFog {
         int cell = Mth.smallestEncompassingPowerOfTwo(Mth.ceil(lodDistance * 2.0F / (FAR_CELLS - 8)));
         far.cell(Mth.clamp(cell, FAR_CELL_MIN, FAR_CELL_MAX));
         far.tick(level, position);
+    }
+
+    public static float sunVeil() {
+        return sunVeil;
+    }
+
+    private static void updateSunVeil(Vec3 position, float partialTick) {
+        long now = System.nanoTime();
+        float seconds = Math.min((now - veilNanos) / 1.0E9F, 0.25F);
+        veilNanos = now;
+        float density = enabled() ? near.densityAt(position) : GroundFog.cameraDensity();
+        float target = Mth.clamp(density * VEIL_DENSITY, 0.0F, 1.0F) * FogClearing.remaining(position, partialTick);
+        sunVeil += (target - sunVeil) * (1.0F - (float) Math.exp(-seconds * 2.0F));
     }
 
     static float night(float dayTime) {
@@ -107,6 +126,7 @@ public final class VolumetricFog {
     public static void onRenderLevel(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_WEATHER) return;
         boolean lodDepth = LodDepth.take();
+        updateSunVeil(event.getCamera().getPosition(), event.getPartialTick().getGameTimeDeltaPartialTick(false));
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
         if (level == null || !near.any() && !far.any() || !enabled() || level.dimension() != Level.OVERWORLD) return;
@@ -223,6 +243,7 @@ public final class VolumetricFog {
         shader.safeGetUniform("LayerMin").set(near.any() ? near.minY() : 0.0F);
         shader.safeGetUniform("LayerMax").set(near.any() ? near.maxY() : -1.0F);
         shader.safeGetUniform("FieldHeight").set(FogField.FIELD_MIN_Y, FogField.FIELD_RANGE_Y);
+        FogLights.upload(shader, position, partialTick);
         BufferUploader.drawWithShader(quad.buildOrThrow());
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableBlend();

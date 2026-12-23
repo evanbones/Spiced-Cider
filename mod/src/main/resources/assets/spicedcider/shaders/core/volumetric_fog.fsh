@@ -34,6 +34,27 @@ uniform mat4 LodInvViewProjMat;
 uniform vec2 LodDepthMode;
 uniform vec2 TerrainFog;
 uniform vec3 HorizonColor;
+uniform int PointCount;
+uniform vec4 PointPos[16];
+uniform vec4 PointColor[16];
+uniform int BeamCount;
+uniform vec4 BeamPos[8];
+uniform vec4 BeamDir[8];
+uniform vec4 BeamColor[8];
+uniform vec4 BeamShape;
+uniform int ZoneCount;
+uniform vec4 ClearZone[8];
+
+const float GLOW_LIMIT = 0.45;
+const float LIGHT_GAIN = 2.8;
+const float LIGHT_CORE = 0.8;
+const float BEAM_GAIN = 1.1;
+const float BEAM_SCATTER = 0.7;
+const float BEAM_HAZE = 0.25;
+const float BEAM_STEPS = 16.0;
+const float BEAM_START = 0.16;
+const float BEAM_SPREAD = 0.2;
+const float BEAM_OWN_SPREAD = 0.05;
 
 in vec2 texCoord;
 
@@ -99,6 +120,10 @@ float density(vec3 rel, float t) {
     cellLift = clamp((y - floorY) / max(top - floorY, 1.0), 0.0, 1.0);
     cellA = a;
     float amount = a.a * 2.0 * layer * coverage;
+    for (int i = 0; i < ZoneCount; i++) {
+        float size = ClearZone[i].w;
+        amount *= smoothstep(size * 0.6, size, length((rel - ClearZone[i].xyz) * vec3(1.0, 0.6, 1.0)));
+    }
     if (amount <= 0.0) return 0.0;
     float detail = FarDist > 0.0 ? 1.0 - smoothstep(MaxDist, MaxDist * 2.0, t) : 1.0;
     return amount * mix(0.35, 1.0, patches(rel + NoiseOrigin, detail));
@@ -147,6 +172,100 @@ void march(vec3 dir, float from, float to, vec2 heights, float steps, float jitt
     }
 }
 
+vec3 pointGlow(vec3 dir, float limit) {
+    vec3 total = vec3(0.0);
+    for (int i = 0; i < PointCount; i++) {
+        vec3 pos = PointPos[i].xyz;
+        float r2 = PointPos[i].w * PointPos[i].w;
+        float along = dot(pos, dir);
+        float h2 = max(dot(pos, pos) - along * along, 0.0);
+        if (h2 >= r2) continue;
+        float chord = sqrt(r2 - h2);
+        float s0 = max(-along, -chord);
+        float s1 = min(limit - along, chord);
+        if (s1 <= s0) continue;
+        float t = along + clamp(0.0, s0, s1);
+        float d = density(dir * t, t) * Extinction;
+        if (d <= 0.0) continue;
+        float window = 1.0 - h2 / r2;
+        float core = sqrt(h2 + LIGHT_CORE * LIGHT_CORE);
+        float amount = window * window * (atan(s1 / core) - atan(s0 / core)) / core;
+        amount *= mix(0.65, 1.0, smoothstep(1.5, 6.0, length(pos)));
+        for (int j = 0; j < BeamCount; j++) {
+            amount *= mix(0.3, 1.0, smoothstep(1.0, 3.0, length(pos - BeamPos[j].xyz)));
+        }
+        total += PointColor[i].rgb * (min(PointPos[i].w, 15.0) / 15.0) * (1.0 - exp(-d * amount)) * exp(-d * t);
+    }
+    return total;
+}
+
+vec2 beamSpan(vec3 dir, vec3 apex, vec3 axis, float len, float spread, float limit) {
+    float slope = dot(dir, axis);
+    float base = dot(apex, axis);
+    float t0 = 0.0;
+    float t1 = limit;
+    if (abs(slope) > 1.0e-4) {
+        float a = base / slope;
+        float b = (base + len) / slope;
+        t0 = max(t0, min(a, b));
+        t1 = min(t1, max(a, b));
+    } else if (base > 0.0 || base < -len) {
+        return vec2(0.0);
+    }
+    vec3 origin = axis * (BEAM_START / spread) - apex;
+    float m = 1.0 + spread * spread;
+    float height = dot(origin, axis);
+    float a = m * slope * slope - 1.0;
+    float b = m * slope * height - dot(dir, origin);
+    float c = m * height * height - dot(origin, origin);
+    if (abs(a) < 1.0e-4) a = a < 0.0 ? -1.0e-4 : 1.0e-4;
+    float disc = b * b - a * c;
+    if (disc <= 0.0) return a > 0.0 ? vec2(t0, t1) : vec2(0.0);
+    float root = sqrt(disc);
+    float r0 = min((-b - root) / a, (-b + root) / a);
+    float r1 = max((-b - root) / a, (-b + root) / a);
+    if (a < 0.0) return vec2(max(t0, r0), min(t1, r1));
+    return slope > 0.0 ? vec2(max(t0, r1), t1) : vec2(t0, min(t1, r0));
+}
+
+vec3 beamGlow(vec3 dir, float limit, float jitter) {
+    vec3 total = vec3(0.0);
+    for (int i = 0; i < BeamCount; i++) {
+        vec3 apex = BeamPos[i].xyz;
+        vec3 axis = BeamDir[i].xyz;
+        float len = BeamPos[i].w + BeamShape.w;
+        float own = 1.0 - smoothstep(2.0, 7.0, length(apex));
+        float spread = mix(BEAM_SPREAD, BEAM_OWN_SPREAD, own);
+        vec2 span = beamSpan(dir, apex, axis, len, spread, limit);
+        if (span.y <= span.x) continue;
+        float reachLen = span.y - span.x;
+        float depth = span.x > 0.5 ? density(dir * span.x * 0.5, span.x * 0.5) * Extinction * span.x : 0.0;
+        float sum = 0.0;
+        for (float s = 0.0; s < BEAM_STEPS; s += 1.0) {
+            float u = (s + jitter) / BEAM_STEPS;
+            float t = span.x + reachLen * mix(u, u * u, own);
+            float stepLen = reachLen / BEAM_STEPS * mix(1.0, 2.0 * u, own);
+            vec3 pos = dir * t;
+            vec3 v = pos - apex;
+            float ahead = max(dot(v, axis), 0.0);
+            float edge = 1.0 - length(v - axis * ahead) / (BEAM_START + ahead * spread);
+            float fog = density(pos, t);
+            float d = fog * Extinction;
+            float wisp = noise((pos + NoiseOrigin - vec3(Wind.x, 0.0, Wind.y) * Time * 2.0) * vec3(0.55, 0.8, 0.55));
+            float shape = smoothstep(0.0, 0.5, edge) * 0.4 + smoothstep(0.0, 1.0, edge) * 0.6;
+            float reach = 1.0 - clamp(ahead / BeamShape.z, 0.0, 1.0);
+            float power = reach / (0.6 + ahead * 0.05) * smoothstep(mix(0.5, 0.2, own), mix(5.0, 1.2, own), t) * clamp((len - ahead) / BeamShape.w, 0.0, 1.0);
+            sum += fog / (fog + BEAM_HAZE) * stepLen * shape * power * mix(0.45, 1.45, wisp) * exp(-depth);
+            depth += d * stepLen;
+        }
+        float aim = dot(dir, axis);
+        float facing = max(-aim, 0.0);
+        float behind = mix(1.0, mix(0.14, 0.2, own), smoothstep(mix(0.3, 0.9, own), mix(0.97, 0.998, own), aim));
+        total += BeamColor[i].rgb * (1.0 - exp(-sum * BEAM_SCATTER * behind * (1.0 + 1.5 * facing * facing)));
+    }
+    return total;
+}
+
 void main() {
     float reach = max(MaxDist, FarDist);
     float depth = texture(DepthSampler, texCoord).r;
@@ -165,7 +284,13 @@ void main() {
     float jitter = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
     float cosSun = dot(dir, SunDir);
     vec3 glow = SunColor * (SunGlow * phase(cosSun, 0.72) * 6.0 + SunHaze * phase(cosSun, 0.35) * 3.0);
+    glow *= GLOW_LIMIT / (GLOW_LIMIT + max(glow.r, max(glow.g, glow.b)));
     march(dir, 0.0, min(sceneDist, MaxDist), vec2(LayerMin, LayerMax), Steps, jitter, glow);
     if (FarDist > MaxDist) march(dir, MaxDist, min(sceneDist, FarDist), FarLayer, FarSteps, jitter, glow);
+    if (PointCount + BeamCount > 0) {
+        float dark = 1.0 - 0.7 * clamp(max(AmbientColor.r, AmbientColor.b), 0.0, 1.0);
+        vec3 lamps = pointGlow(dir, sceneDist) * LIGHT_GAIN + beamGlow(dir, sceneDist, jitter) * BEAM_GAIN;
+        light += lamps * dark;
+    }
     fragColor = vec4(light, covered);
 }

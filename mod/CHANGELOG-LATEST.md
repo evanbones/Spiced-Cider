@@ -29,6 +29,7 @@
 - tool_stats.json "mining_speed" section for per-block-tag mining speed multipliers.
 - Bone Meal Sack, when Quark is installed.
 - Adamantite Sheet, used by the Adamantite Fishing Rod and Pet Armor upgrades.
+- Wayward Lantern Fog Radius option: placed Wayward Lanterns (Redomesticate) clear fog around them.
 
 ### Changed
 
@@ -54,6 +55,7 @@
 - Move Recipe Book Button makes the button small, places it next to the Quark sort button, and gives it a tooltip.
 - Block tag "harvestable_by_hand": blocks that drop their loot without the right tool.
 - Hid the Farmer's Delight "Placeable when sneaking" tooltip.
+- Voxy is no longer patched by a bundled Roxy. Instead Cider Core applies patches directly to official Roxy/Voxy.
 
 ### Fixed
 
@@ -90,6 +92,7 @@
 - Snow! Real Magic plants ignoring the held tool when broken, so knives and shears did nothing.
 - Brewing ingredient tooltip showing blank on foods that give the same effect.
 - Bountiful Fares "When animals nearby" tooltip not being indented.
+- Field Guide inventory tab missing when the guide is in a worn backpack.
 
 ### Removed
 

@@ -234,6 +234,10 @@
 	# Default: 100
 	# Range: 10 ~ 200
 	renderScale = 100
+	#How many blocks around a placed Wayward Lantern stay clear of fog and mist. 0 turns it off.
+	# Default: 64
+	# Range: 0 ~ 128
+	waywardLanternFogRadius = 64
 
 [windfx]
 	#Plants and leaves are animated by the wind on the graphics card. Needed for foliage motion, shimmer, tint and pushing.

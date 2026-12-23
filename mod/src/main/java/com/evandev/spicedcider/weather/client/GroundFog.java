@@ -1,8 +1,10 @@
 package com.evandev.spicedcider.weather.client;
 
+import com.evandev.spicedcider.client.fog.FogClearing;
 import com.evandev.spicedcider.client.fog.VolumetricFog;
 import com.evandev.spicedcider.networking.FogWeatherPayload;
 import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
@@ -76,7 +78,7 @@ public final class GroundFog {
         mistDay = (float) Mth.smoothstep(mistLinear);
         mist = mistDay * dawn(Math.floorMod(level.getDayTime(), 24000L) + partialTick) * (1.0F - fog);
 
-        float sky = 1.0F - underground;
+        float sky = (1.0F - underground) * FogClearing.remaining(camera.getPosition(), partialTick);
         float seaLevel = level.getSeaLevel();
         float y = (float) camera.getPosition().y;
         float fogDensity = fog * density(y - seaLevel - FOG_TOP, FOG_FALLOFF);
@@ -99,11 +101,12 @@ public final class GroundFog {
             uniform[3] = 0.0F;
             return uniform;
         }
+        float clear = (1.0F - underground) * FogClearing.remaining(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition(), 1.0F);
         float share = fog / weight;
         float top = Mth.lerp(share, MIST_TOP, FOG_TOP);
         float falloff = Mth.lerp(share, MIST_FALLOFF, FOG_FALLOFF);
         float visibility = Mth.lerp(share, MIST_VISIBILITY, FOG_VISIBILITY);
-        float strength = Math.max(fog, mist) * (1.0F - underground) * (end - start) / visibility;
+        float strength = Math.max(fog, mist) * clear * (end - start) / visibility;
         uniform[0] = (float) (cameraY - seaLevel - top);
         uniform[1] = falloff;
         uniform[2] = strength;

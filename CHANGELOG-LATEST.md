@@ -106,6 +106,7 @@
 - Volumetric Fog setting, from Off to High, set by the graphics presets.
 - Bone Meal Sack, a storage block for Bone Meal.
 - Gunpowder Sack, a storage block for Gunpowder.
+- Wayward Lanterns clear fog within 64 blocks.
 
 ### Changed
 
@@ -278,6 +279,7 @@
 - Archaeology gives Rough Diamonds instead of Diamonds.
 - Retextured the Trident.
 - Crypt, shrine, ruin, and conduit loot has more variety.
+- Apple Silicon Macs come with everything distant terrain needs, instead of a popup asking you to install it.
 
 ### Fixed
 

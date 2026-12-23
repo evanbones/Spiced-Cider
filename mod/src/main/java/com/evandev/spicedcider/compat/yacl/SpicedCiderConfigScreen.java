@@ -208,6 +208,7 @@ public class SpicedCiderConfigScreen {
                         .option(toggle("snowfallLeafWhitening", client.snowfallLeafWhitening))
                         .option(intSlider("snowfallLeafWhiteningRadius", client.snowfallLeafWhiteningRadius, 2, 32, 1))
                         .option(toggle("windParticles", client.windParticles))
+                        .option(intSlider("waywardLanternFogRadius", client.waywardLanternFogRadius, 0, 128, 8))
                         .option(intSlider("windParticleStrength", client.windParticleStrength, 0, 300, 5))
                         .option(toggle("windMotes", client.windMotes))
                         .option(toggle("hangingFruitSway", client.hangingFruitSway))

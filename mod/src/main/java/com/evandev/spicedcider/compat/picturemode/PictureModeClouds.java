@@ -1,7 +1,7 @@
 package com.evandev.spicedcider.compat.picturemode;
 
 import com.evandev.spicedcider.SpicedCider;
-import com.evandev.spicedcider.compat.voxy.BundledRoxy;
+import com.evandev.spicedcider.compat.voxy.RoxyFogOverride;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.platform.NativeImage;
@@ -83,7 +83,7 @@ public final class PictureModeClouds {
         event.setNearPlaneDistance(start);
         event.setFogShape(FogShape.CYLINDER);
         event.setCanceled(true);
-        BundledRoxy.overrideTerrainFog(start, end, FogShape.CYLINDER);
+        RoxyFogOverride.overrideTerrainFog(start, end, FogShape.CYLINDER);
     }
 
     @SubscribeEvent

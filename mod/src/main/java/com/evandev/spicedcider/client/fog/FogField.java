@@ -46,6 +46,8 @@ final class FogField {
     private final boolean[] covered;
     private final FogProfile[] profiles;
     private final int[] fogColors;
+    private final float[] densities;
+    private final float[] tops;
 
     private int cell;
     private int originX = Integer.MIN_VALUE;
@@ -72,6 +74,8 @@ final class FogField {
         covered = new boolean[cells * cells];
         profiles = new FogProfile[cells * cells];
         fogColors = new int[cells * cells];
+        densities = new float[cells * cells];
+        tops = new float[cells * cells];
     }
 
     static boolean active(ClientLevel level) {
@@ -96,6 +100,15 @@ final class FogField {
 
     boolean any() {
         return any;
+    }
+
+    float densityAt(Vec3 position) {
+        if (!any) return 0.0F;
+        int x = Mth.floor(position.x / cell) - originX;
+        int z = Mth.floor(position.z / cell) - originZ;
+        if (x < 0 || z < 0 || x >= cells || z >= cells) return 0.0F;
+        int index = z * cells + x;
+        return densities[index] * Mth.clamp((tops[index] - (float) position.y) / FOG_FADE, 0.0F, 1.0F);
     }
 
     int textureA() {
@@ -279,6 +292,8 @@ final class FogField {
                 } else {
                     density = 0.0F;
                 }
+                densities[index] = density;
+                tops[index] = top;
                 int fogColor = fogColors[index];
                 a.setPixelRGBA(x, z, abgr(density * 0.5F,
                         profile.tint(profile.blue(), FastColor.ARGB32.blue(fogColor)),
