@@ -17,10 +17,10 @@ import java.util.function.Predicate;
 
 public final class LodGround {
     private static final int LOD = 3;
-    private static final int VOXEL = 1 << LOD;
-    private static final int SECTION_SHIFT = LOD + 5;
-    private static final int TOP_SECTION = 1;
-    private static final int BOTTOM_SECTION = -1;
+    private static final int COARSE_LOD = 4;
+    private static final int COARSE_CELL = 64;
+    private static final int TOP = 511;
+    private static final int BOTTOM = -256;
 
     private static boolean initialized;
     private static MethodHandle engineOf;
@@ -64,31 +64,34 @@ public final class LodGround {
     }
 
     private static Grid read(WorldEngine engine, int originX, int originZ, int size, int cell, Predicate<BlockState> ground) throws Throwable {
+        int lod = cell >= COARSE_CELL ? COARSE_LOD : LOD;
+        int voxelSize = 1 << lod;
+        int shift = lod + 5;
         float[] heights = new float[size * size];
         String[] biomes = new String[size * size];
         Arrays.fill(heights, Float.NaN);
         Mapper mapper = engine.getMapper();
         Mapper.BiomeEntry[] biomeEntries = mapper.getBiomeEntries();
-        int minX = originX * cell + cell / 2 >> SECTION_SHIFT, maxX = (originX + size - 1) * cell + cell / 2 >> SECTION_SHIFT;
-        int minZ = originZ * cell + cell / 2 >> SECTION_SHIFT, maxZ = (originZ + size - 1) * cell + cell / 2 >> SECTION_SHIFT;
-        for (int sectionY = TOP_SECTION; sectionY >= BOTTOM_SECTION; sectionY--) {
+        int minX = originX * cell + cell / 2 >> shift, maxX = (originX + size - 1) * cell + cell / 2 >> shift;
+        int minZ = originZ * cell + cell / 2 >> shift, maxZ = (originZ + size - 1) * cell + cell / 2 >> shift;
+        for (int sectionY = TOP >> shift; sectionY >= BOTTOM >> shift; sectionY--) {
             for (int sectionZ = minZ; sectionZ <= maxZ; sectionZ++) {
                 for (int sectionX = minX; sectionX <= maxX; sectionX++) {
-                    WorldSection section = engine.acquireIfExists(LOD, sectionX, sectionY, sectionZ);
+                    WorldSection section = engine.acquireIfExists(lod, sectionX, sectionY, sectionZ);
                     if (section == null) continue;
                     try {
                         long[] data = section._unsafeGetRawDataArray();
                         for (int z = 0; z < size; z++) {
                             int blockZ = (originZ + z) * cell + cell / 2;
-                            if (blockZ >> SECTION_SHIFT != sectionZ) continue;
+                            if (blockZ >> shift != sectionZ) continue;
                             for (int x = 0; x < size; x++) {
                                 int blockX = (originX + x) * cell + cell / 2;
                                 int index = z * size + x;
-                                if (blockX >> SECTION_SHIFT != sectionX || !Float.isNaN(heights[index])) continue;
+                                if (blockX >> shift != sectionX || !Float.isNaN(heights[index])) continue;
                                 for (int y = 31; y >= 0; y--) {
-                                    long voxel = data[WorldSection.getIndex(blockX >> LOD & 31, y, blockZ >> LOD & 31)];
+                                    long voxel = data[WorldSection.getIndex(blockX >> lod & 31, y, blockZ >> lod & 31)];
                                     if (Mapper.isAir(voxel) || !ground.test((BlockState) stateOf.invoke(mapper, Mapper.getBlockId(voxel)))) continue;
-                                    heights[index] = (sectionY << SECTION_SHIFT) + y * VOXEL + VOXEL * 0.5F;
+                                    heights[index] = (sectionY << shift) + y * voxelSize + voxelSize * 0.5F;
                                     int biome = Mapper.getBiomeId(voxel);
                                     if (biome < biomeEntries.length) biomes[index] = biomeEntries[biome].biome;
                                     break;

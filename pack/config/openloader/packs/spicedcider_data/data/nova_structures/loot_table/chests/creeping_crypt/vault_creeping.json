@@ -146,18 +146,17 @@
         },
         {
           "type": "minecraft:item",
+          "name": "spelunkery:rough_diamond_shard",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 3.0
-              },
-              "add": false
+                "min": 2,
+                "max": 4
+              }
             }
-          ],
-          "name": "minecraft:diamond"
+          ]
         },
         {
           "type": "minecraft:item",
@@ -177,6 +176,26 @@
             }
           ],
           "name": "minecraft:raw_gold"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "caverns_and_chasms:raw_silver",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "caverns_and_chasms:zirconia",
+          "weight": 1
         }
       ]
     },
@@ -282,6 +301,36 @@
             }
           ],
           "name": "spelunkery:rough_diamond_shard"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "nomansland:firebomb",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "spelunkery:sulfur",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 8,
+                "max": 16
+              }
+            }
+          ]
         }
       ]
     }

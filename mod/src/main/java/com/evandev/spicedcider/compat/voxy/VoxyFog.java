@@ -216,6 +216,14 @@ public final class VoxyFog {
         return applied;
     }
 
+    public static float terrainFogStart() {
+        return applied ? fogStart : 0.0F;
+    }
+
+    public static float terrainFogEnd() {
+        return applied ? fogEnd : 0.0F;
+    }
+
     public static boolean controlsTerrainFog(ViewportEvent.RenderFog event) {
         return pending && event.getMode() == FogRenderer.FogMode.FOG_TERRAIN;
     }

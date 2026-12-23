@@ -470,7 +470,7 @@ hash = "e3aa3a11e5d15c0d489070b1eb8222443da03e4a70f1c0ed057b01f5b5078aba"
 
 [[files]]
 file = "config/drippyloadingscreen/early_loading_startup_profile.properties"
-hash = "cba30e010fc753750f84c2c629f1f4a98c2bd7106966300977a57c6b54c1f91a"
+hash = "53b56cfa2a7bbfb1cedcc2e2fbdfd15679e12dbcab8d6951b0dca0b8437047ca"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -5718,11 +5718,11 @@ hash = "aa7426dcd759b7bb5cbf5b3720179c6c8843380505f0aa5ea13614d407e2abc1"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/archaelogy/jungle_ruins.json"
-hash = "4254ebafd07cd84124e26bd48f855555dcf80484320590a90a6598999bf15965"
+hash = "f58cf505bc05fd17aaf60ad65956bf68162e7a4a6ba64a6de169d14741261b2e"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/archaelogy/ruins.json"
-hash = "66ac601edf12d19198496d2fd7e1875771db9a8bfea7f183e3c11bf018a07c2d"
+hash = "a21ab9ecf88bb7de08b9c95712b8426c7fc73578703a9beae9bb5b1e0f79942c"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/minecraft/loot_table/archaeology/desert_pyramid.json"
@@ -8246,27 +8246,31 @@ hash = "2da321b9a60ba4ca7ca99a8b9f24c75ea88fc4fa851d17e4b9b810e3fd553004"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/archaelogy/conduit_ruin.json"
-hash = "4d455c06fe81906e59fc838bc2d5f5346c219aefbbc0deb5fcc870aeca2530e8"
+hash = "b71c778ce226036acdb8983fa5e507aa0e635cbce92d2e47652b7286868dd10a"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/archaelogy/crypt.json"
-hash = "9afc7cd06e928cb386a961804824c5421ac43de6f66578aa20f8aec96adf79f9"
+hash = "d6c3c60713be956ea7b193d579e5c6d42d7f61d4041106b71caad84173d4093b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/archaelogy/desert_ruin_inside_temple.json"
-hash = "674cd64da9a1dc41e8b46219570eed37ca17250c4c56fd243e6a6d45f31f0874"
+hash = "4c2b5e7b073f07c75541db994f79647a0484557e5fe37ae3a057b1400ef96998"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/archaelogy/desert_ruin_ruins.json"
+hash = "83ee889ed436dd0f44e59d98881dddb9e85f4234f55bdbf041beeb19fb7e364e"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/ancient_city.json"
-hash = "3a6c540a96a38171d6bf61a3ef1d4f952d47e58070be8ffeb16cb012a0cfdd2c"
+hash = "386dd87296dcfa2ab9d99b9566fe4915ba969263c098667719f0f76648cd1937"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/ancient_city_ice_box.json"
-hash = "d68c0f1b1f8ce3e0b590c5e2256a4cb08e0d040d1d4d1ad76f872eacbe3725c0"
+hash = "2fd8d4cfb80ed553a0737b8fbfcc972291ebf0fdefb18f945f0aac74739e25f3"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/badland_miner_outpost_forge.json"
-hash = "c09f7cca3ead44065b56104cfd769df7531e55099632462ab4a0886971cf64f9"
+hash = "75219df6bb7b04d5730051f9d57214d49b1ece10aae81b7872978e405ae52886"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/bunker_altar.json"
@@ -8274,27 +8278,43 @@ hash = "817fe68015597bd3fc5cde9679eb65a6488243dc2d7b9762579b0bdedd0bdb46"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/conduit_ruin/conduit_ruin_big.json"
-hash = "916cb5b5639887ca23fa4f79f4931568cbd8dbae6ab935aae9d5f7df97dce5d3"
+hash = "8908f05788f5a82f0433ec2b490e3618ac87dcad594b6aa9ae06f4f554689e8a"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/conduit_ruin/conduit_ruin_main.json"
-hash = "425f48449a0d9781d86318fc5623f49f5641e2215a2cf6c6765c181beee36fc5"
+hash = "3c8f70f46ff9f4eccfe5db7a0dc3d562637f55c664c00bf4af68d04c95466047"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/conduit_ruin/conduit_ruin_small.json"
-hash = "504ffb099db1bc9a16bb28344f275285277d6b18ac29ecdfea159037b985d606"
+hash = "c3c75d24c6ceedf4d75724d56efc669bbd0abf52ff243380f429eac1a0f90131"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/creeping_crypt/crypt_grave.json"
-hash = "9c1ef3c6b675ce70c7448d97c885727d49f6a8c8d81e1d9da6b2f6e9a1e88a44"
+hash = "d91759ba13a9a8c44f29eb8c3e3059c4321feef38a9453bb464f7da264794815"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/creeping_crypt/crypt_hallway.json"
-hash = "8c1a1e740b1ac31175939b084449c6fa83725abd837d786f7994ac23d8d5d082"
+hash = "6649347dd60e9afd0b4606b2b68406b96951f2e91ed6c366badab6a2493ebb88"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/creeping_crypt/vault_creeping.json"
-hash = "8e16adaa6b0add8abf415d5ba568679a4e809231b9164c26020419ff545141ba"
+hash = "756d43ea3a84f4b4ee33862696def08d008261d09614e588259c1df980065150"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/desert_ruins/desert_ruin_grave.json"
+hash = "3d3cc173e2c30d9f3c470804df46094b6879c15fc06af54e05df5d4e252211bc"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/desert_ruins/desert_ruin_house.json"
+hash = "3b5c0cec815fc6237a20977fcde4a786595da9671bec656ba999c258f8691028"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/desert_ruins/desert_ruin_lesser_treasure.json"
+hash = "4aebc7ddaf5d011af830f2bc931b7c26ba7a6967ab9fa8644eed055131d1bf59"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/desert_ruins/desert_ruin_main_temple.json"
+hash = "362b0913e2a5abbc0b239d55f984e1d9ada3bbb0465ce6c7b2dcc53230ab39bb"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/dungeon_1.json"
@@ -8302,11 +8322,11 @@ hash = "0d9e132209f5e9e638038c757d5f2e6b4d5742a8ec8ca92942dba2040c4b8b36"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/dungeon_2.json"
-hash = "fc8216bd38278d5ae30db9c1eab27543a96db194676c4d6116b51b1388a7fd4c"
+hash = "b69228d6b371b92535b3476ad6d66d4268f2e50c9fa00d00f4d8e6ace18904d1"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/dungeon_3.json"
-hash = "33342fa51fe79943e3c1835eac2c1b1e6a392c9c161fbce425b8eae395cf50ee"
+hash = "e4f53e79ece848b683159b6df9a22f9e76007f5f1b15519474bc94c2bb912f11"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/dungeon_4.json"
@@ -8314,15 +8334,15 @@ hash = "e79333496966a490834b7bcd266e1cb2eb940937027d366ff3bbcf86c4ccc460"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/dungeon_5.json"
-hash = "97d3662b5050fb05581566fac6528ec5fb24b14fb5faec8e5db4be6698d568af"
+hash = "790b0cd134ed424f9519a3193a22045fd0a0c6e6ec7d6436b2a1b4183990785c"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/dungeon_6.json"
-hash = "a0ff61a0d86b5e4f65728ce1f32b08c258a829ad49dc9eb7bd2a4ce96045e462"
+hash = "9764a67af8bf9825cd025035a16f364678d50d5f11cb2cd25cece4ed499d7036"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/dungeon_7.json"
-hash = "cdf68f16c9b6707d414df860371184c40bff21730dcd450f500b8db11bc039f3"
+hash = "d78ef0bff3f06a7c4321c341807ee3b289540474aaa734511ea9e7d5bd3f10c8"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/food_supply.json"
@@ -8337,8 +8357,12 @@ file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table
 hash = "3418368b185f3f2a1bc58228ad388a7183fd21a0c9ffad7aa7373ff972ccb2f3"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/jungle_ruins/jungle_ruins_main_temple_wild.json"
+hash = "00db057af15869a64006d2fb93cd80376983a6d05284797fbe73bc9a5e092426"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/mangrove_witchhud.json"
-hash = "6645eccc260814f73f41607de5272180be83cb1ac80c40ee79ce8f36e4096032"
+hash = "68befe56b831ed4eb4a2101cad413d603703807b74ca0406120185f96d6c0656"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/nether_port/nether_port_chest.json"
@@ -8346,11 +8370,11 @@ hash = "251a54fd3886b0225bc451d87021d640465895e9f8195aa783893ffaf405d33d"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/nether_port/nether_port_supplies.json"
-hash = "9ef2f42fda7878cf6b4c09fac08a8dd60d5296dd07b3cf253db60a5e1d151f97"
+hash = "2a2ca40125ab5e11326ffbdca1108fa7c75fdab69ed782c2cd7cb2c863603b64"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/nether_skeleton_tower/skeleton_tower_camp.json"
-hash = "6fe3a96b6db080bad016a054b67e8d0113584bb16af28ad2cc5cb20848ecbb65"
+hash = "3cdeafaa2b6f0dc265060e5de52dd9105c821c23681f2f670654de15575ce749"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/piglin_camp/chest.json"
@@ -8362,83 +8386,87 @@ hash = "86e7e6936df27b5daf6d5b2b22daf1e0fc0ca79ba9ec484b7061dcc28a06a34a"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/shrine/combat_pot.json"
-hash = "da388967832e725be4d01729b81ecffada3cdd9f7b5b799283fff39b3f8254ab"
+hash = "1de1ab673744a95256d80341a2b047a04452f5a140c073b4f3f70b76c0514eff"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/shrine/combat_treasure_1.json"
-hash = "c1128ed94d34d98180c2e42876245096370d2e7e03fa697bf7d3932b5e47c2dd"
+hash = "26592f9bcafb6c94e2d44d14ee2a5224801f73df1e9520c511db25b65102a95b"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/shrine/combat_treasure_2.json"
-hash = "08f4d2cb61e87e552ad940106b746eddb27411e1442c109168dbd7b405de0c2d"
+hash = "66fb3be77ba5a53f9c87d7b1cb18f975d641f1cc6ab4bbb89783de4272a9341c"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/shrine/combat_treasure_3.json"
-hash = "413101905ad68d9cf011682cb709ea1167adc20833e7f151b81ae8ca2ae1fb72"
+hash = "87891d771032c47590a8a32c633f4d565eeb751a14f2b17297599cc6a59a1bd8"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/shrine/combat_treasure_4.json"
-hash = "907d0b5d24031572c2b535adf4d004fb1cb44243ae06454f8f885e24cee40ba6"
+hash = "238e4a260dff8af5e4ccdc32cf0129eda24e1aafaaa37f630aa62c139d2413b6"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/shrine/combat_treasure_5.json"
-hash = "907d0b5d24031572c2b535adf4d004fb1cb44243ae06454f8f885e24cee40ba6"
+hash = "238e4a260dff8af5e4ccdc32cf0129eda24e1aafaaa37f630aa62c139d2413b6"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/shrine/shrine_lesser_ominous.json"
-hash = "4b2069d8bc742094a677e6371b099eedef2d6bfbb8e9615a3aae6be9a66f3f1c"
+hash = "d2b0e445d362d12884887a2b97e200aae1efd10e3ec166c245f329357c8154ec"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/shrine/shrine_lesser_treasure.json"
-hash = "a2f6e091d865e414871a6c32306ace8933facb1a08f1ed14fd42158a5e9c3304"
+hash = "b09861575a730710256ed63f6d33b150a8dc7a8939849ceafbb5b02fb27738b1"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/shrine/vault_shrine_ominous.json"
-hash = "545e66a7820fa98e5c5ad6db94b9da539ccae814e3ca92a29e8688c2c905364e"
+hash = "a24f446c89dd04b6b5bd648fa58418aa87ce22053fbc751bea1335d680d37eaa"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/chests/undead_crypts_grave.json"
-hash = "731c68971ffab0f2c20c4590024f8686ed36b381cb5cc8be2ff13422a054bfa1"
+hash = "a190050ef9411837e61b05c52902c664b84a4bc34d5fec9f72eabbee46b179fa"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/pots/pot_ancient_city.json"
-hash = "0250b8bb5bc19256cf1db0ea98a0946bd209028e87d5c2d12d3685080658c2f5"
+hash = "c6490b26291b91fc208ac6360e44059fcc4daafac2a3eaf174f7cfbcb9a7039c"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/pots/pot_bunker.json"
-hash = "c4bb5b06f7e081289ec6d4a71a90afb59f7699947dc0a5b4f8268cca0f1891f8"
+hash = "81eaed48a902b7dfbd3a2a04fc269e00a2eb5e0ec40a0358007d584944aedec4"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/pots/pot_conduit_ruin.json"
-hash = "a2875505411ea56f4409f3e86a156df6598ec22af22884acd7c93eb741568a44"
+hash = "eae8a3b06e9ce8dda9e983bf416bd3e41e7f3a710d979b8b2dbfe06898fa7dad"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/pots/pot_creeping_crypt.json"
-hash = "c7f4bc0bbb55c36b7e9ccd310e6646f17d231b987a202f0b492730ea400b6247"
+hash = "6e2f2a9290f27a7343d0c313df2d247f4a044c658d6a16dae8db1bad3dd23029"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/pots/pot_desert_ruin.json"
+hash = "f11d2c406b33d597fb1057f5c38795b6bb647786a5aff9bea05953f061042988"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/pots/pot_generic_ruin.json"
-hash = "0fa24adf83d7797cb4b48ab5d0d3d847fc80ce5b6d9ca510a10552652917f2f8"
+hash = "441098e465d212712d744c9afff32d765a2b71b3fb1021178dfdad4908abed1d"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/pots/pot_jungle_ruin.json"
-hash = "e0d104b17428a9f741186c7287c046fb8bd21ed3628f4f8500fb7e3cb864ff21"
+hash = "6f03d3480575e249b061bf8dce51486849555d42b7d5cf7d48917f5abd9568d9"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/pots/pot_nether_skeleton.json"
-hash = "0a51a9a65592e38dcad39dffac242d6bc3e8bf5b5c7a897acd51ad7d204d42d4"
+hash = "43aec7950a796c76e53ba1c29b6af7964bb11caf2fd868f1ef7a5ed7677e9f3c"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/pots/pot_undead_crypt.json"
-hash = "38d3862f2b092012ede8d842f223281ca8d937970c99a67323c63e7771052ec3"
+hash = "f4b587b41104c9e1341205d0c255062dea424b7bb769f6e0f46b2941b1d13cc1"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/spawners/creeping_crypt/spawner_creeping.json"
-hash = "8454058c8ff355293cde0d28cc2cac68c35c12794afe61467885c57174cb70c5"
+hash = "d92ec0698b3e8161513a6235812d148cc575a897fcd40ce571462fdae30fd6c3"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/loot_table/spawners/creeping_crypt/spawner_creeping_ominous.json"
-hash = "e836b533efe62094b8be459f9756783707829e0d28783092682f986a66bcce59"
+hash = "d016a8305b3fbdb7c33960157605ca854f8772733dea09e4b7e28658885453ba"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/nova_structures/structure/bunker/bunker_underground_hallway_10.nbt"
@@ -25962,7 +25990,7 @@ hash = "86b4f484c10ab9b6d70af5b9030a03c39479ad1887e10e548e99dacf2515cd59"
 
 [[files]]
 file = "config/reliable_advancements_layout.json"
-hash = "208f151332047a5ab1a859af68114f5d651dd392c41fb01d200f85e1fe8186af"
+hash = "a2c0e884b57d895c2c60c806c7240b73c409058cc28c4346db6f8527535709f0"
 
 [[files]]
 file = "config/reliable_backpacks.json"
@@ -29379,7 +29407,7 @@ metafile = true
 
 [[files]]
 file = "mods/spicedcider-5.2.1-dev.jar"
-hash = "eba37162dfe6b11fa6278da996289969af39ce331b05d652fea4124d433cafa5"
+hash = "a1a7e95036dddd8b81823b1049089976ad284898ba165c746834edd6623a5fc0"
 
 [[files]]
 file = "mods/spyglass-improvements.pw.toml"

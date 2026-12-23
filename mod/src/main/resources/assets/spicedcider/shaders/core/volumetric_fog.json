@@ -10,6 +10,15 @@
         },
         {
             "name": "FieldB"
+        },
+        {
+            "name": "FarFieldA"
+        },
+        {
+            "name": "FarFieldB"
+        },
+        {
+            "name": "LodDepthSampler"
         }
     ],
     "uniforms": [
@@ -189,6 +198,99 @@
             "count": 1,
             "values": [
                 0.0
+            ]
+        },
+        {
+            "name": "FarFieldOrigin",
+            "type": "float",
+            "count": 2,
+            "values": [
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "FarFieldInvSize",
+            "type": "float",
+            "count": 1,
+            "values": [
+                0.0
+            ]
+        },
+        {
+            "name": "FarDist",
+            "type": "float",
+            "count": 1,
+            "values": [
+                0.0
+            ]
+        },
+        {
+            "name": "FarSteps",
+            "type": "float",
+            "count": 1,
+            "values": [
+                24.0
+            ]
+        },
+        {
+            "name": "FarLayer",
+            "type": "float",
+            "count": 2,
+            "values": [
+                0.0,
+                -1.0
+            ]
+        },
+        {
+            "name": "LodInvViewProjMat",
+            "type": "matrix4x4",
+            "count": 16,
+            "values": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ]
+        },
+        {
+            "name": "LodDepthMode",
+            "type": "float",
+            "count": 2,
+            "values": [
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "TerrainFog",
+            "type": "float",
+            "count": 2,
+            "values": [
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "HorizonColor",
+            "type": "float",
+            "count": 3,
+            "values": [
+                0.7,
+                0.8,
+                1.0
             ]
         }
     ]

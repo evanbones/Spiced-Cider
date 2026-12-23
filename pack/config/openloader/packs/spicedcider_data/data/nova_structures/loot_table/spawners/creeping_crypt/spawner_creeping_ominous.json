@@ -71,8 +71,18 @@
           "type": "minecraft:item"
         },
         {
-          "name": "minecraft:diamond",
-          "type": "minecraft:item"
+          "name": "spelunkery:rough_diamond_shard",
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -95,6 +105,26 @@
           "name": "minecraft:potion",
           "weight": 4,
           "type": "minecraft:item"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "caverns_and_chasms:raw_silver",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "nomansland:medicinal_bandage",
+          "weight": 4
         }
       ]
     }

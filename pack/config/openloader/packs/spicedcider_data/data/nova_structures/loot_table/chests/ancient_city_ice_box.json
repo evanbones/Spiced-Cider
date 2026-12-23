@@ -9,42 +9,6 @@
         {
           "functions": [
             {
-              "effects": [
-                {
-                  "type": "minecraft:blindness",
-                  "duration": {
-                    "min": 2.0,
-                    "max": 5.0,
-                    "type": "minecraft:uniform"
-                  }
-                },
-                {
-                  "type": "minecraft:night_vision",
-                  "duration": {
-                    "min": 10.0,
-                    "max": 20.0,
-                    "type": "minecraft:uniform"
-                  }
-                }
-              ],
-              "function": "minecraft:set_stew_effect"
-            },
-            {
-              "count": {
-                "min": 2.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              },
-              "add": false,
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:suspicious_stew",
-          "type": "minecraft:item"
-        },
-        {
-          "functions": [
-            {
               "count": {
                 "min": 5.0,
                 "max": 10.0,

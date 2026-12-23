@@ -277,6 +277,7 @@
 - Rocky Dirt can be dug by hand, and only shovels are its proper tool.
 - Archaeology gives Rough Diamonds instead of Diamonds.
 - Retextured the Trident.
+- Crypt, shrine, ruin, and conduit loot has more variety.
 
 ### Fixed
 
