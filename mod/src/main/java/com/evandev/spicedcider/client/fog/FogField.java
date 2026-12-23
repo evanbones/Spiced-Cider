@@ -34,11 +34,15 @@ final class FogField {
     private static final float AMBIENT_THICKNESS = 6.0F;
     private static final float FOG_FADE = 12.0F;
     private static final float MIST_FADE = 3.0F;
+    private static final float DROP_PER_THICKNESS = 2.0F;
+    private static final float SHELTERED = 0.06F;
+    private static final float EXPOSED = 0.4F;
     private static final float RAIN_HAZE = 0.12F;
     private static final float THUNDER_HAZE = 0.12F;
 
     private final int cells;
-    private final int poolRadius;
+    private final int exposureRadius;
+    private final float[] exposureWeights;
     private final int slack;
     private final boolean lodOnly;
     private final float[] ground;
@@ -63,10 +67,11 @@ final class FogField {
     private float minY;
     private float maxY;
 
-    FogField(int cells, int cell, int poolRadius, int slack, boolean lodOnly) {
+    FogField(int cells, int cell, int exposureRadius, int slack, boolean lodOnly) {
         this.cells = cells;
         this.cell = cell;
-        this.poolRadius = poolRadius;
+        this.exposureRadius = exposureRadius;
+        exposureWeights = exposureWeights(exposureRadius);
         this.slack = slack;
         this.lodOnly = lodOnly;
         ground = new float[cells * cells];
@@ -266,14 +271,6 @@ final class FogField {
             for (int x = 0; x < cells; x++) {
                 int index = z * cells + x;
                 FogProfile profile = profiles[index] == null ? FogProfile.DEFAULT : profiles[index];
-                float pool = ground[index];
-                for (int dz = -poolRadius; dz <= poolRadius; dz++) {
-                    for (int dx = -poolRadius; dx <= poolRadius; dx++) {
-                        int nx = x + dx, nz = z + dz;
-                        if (nx < 0 || nz < 0 || nx >= cells || nz >= cells) continue;
-                        pool = Math.min(pool, ground[nz * cells + nx]);
-                    }
-                }
                 float weather = weatherAmount * profile.weather();
                 float ambient = profile.ambient() * ambientTime;
                 float density = covered[index] ? Mth.clamp(weather + ambient + haze, 0.0F, 2.0F) : 0.0F;
@@ -282,10 +279,11 @@ final class FogField {
                         ? (weather * weatherThickness + ambient * AMBIENT_THICKNESS + haze * FOG_THICKNESS) / total * profile.thickness()
                         : 0.0F;
                 float fade = total > 0.0F ? (weather * weatherFade + ambient * MIST_FADE + haze * FOG_FADE) / total : 1.0F;
-                float base = Mth.lerp(0.6F, ground[index], pool);
-                float top = base + thickness;
+                float shelter = density > 0.004F ? shelter(x, z, thickness * DROP_PER_THICKNESS) : 0.0F;
+                density *= shelter;
+                float top = ground[index] + thickness * Mth.lerp(shelter, 0.5F, 1.0F);
                 float floor = ground[index] - 2.0F;
-                if (density > 0.004F && top > floor) {
+                if (density > 0.004F) {
                     any = true;
                     min = Math.min(min, floor - 6.0F);
                     max = Math.max(max, top);
@@ -309,6 +307,35 @@ final class FogField {
         textureB.upload();
         linear(textureA);
         linear(textureB);
+    }
+
+    private float shelter(int x, int z, float fullDrop) {
+        float here = ground[z * cells + x];
+        float exposure = 0.0F;
+        float total = 0.0F;
+        int weight = 0;
+        for (int dz = -exposureRadius; dz <= exposureRadius; dz++) {
+            for (int dx = -exposureRadius; dx <= exposureRadius; dx++, weight++) {
+                int nx = x + dx, nz = z + dz;
+                if (nx < 0 || nz < 0 || nx >= cells || nz >= cells) continue;
+                float drop = here - ground[nz * cells + nx];
+                if (drop > 0.0F) exposure += exposureWeights[weight] * Math.min(drop / fullDrop, 1.0F);
+                total += exposureWeights[weight];
+            }
+        }
+        float open = Mth.clamp((exposure / total - SHELTERED) / (EXPOSED - SHELTERED), 0.0F, 1.0F);
+        return 1.0F - open * open * (3.0F - 2.0F * open);
+    }
+
+    private static float[] exposureWeights(int radius) {
+        int size = radius * 2 + 1;
+        float[] weights = new float[size * size];
+        for (int i = 0; i < weights.length; i++) {
+            float dx = (i % size - radius) * 2.0F / radius;
+            float dz = (i / size - radius) * 2.0F / radius;
+            weights[i] = (float) Math.exp(-0.5F * (dx * dx + dz * dz));
+        }
+        return weights;
     }
 
     private static void linear(DynamicTexture texture) {
