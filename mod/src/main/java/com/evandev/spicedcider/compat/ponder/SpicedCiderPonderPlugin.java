@@ -6,11 +6,14 @@ import com.evandev.spicedcider.compat.ponder.scenes.BasinScenes;
 import com.evandev.spicedcider.compat.ponder.scenes.CastingScenes;
 import com.evandev.spicedcider.compat.ponder.scenes.ChannelScenes;
 import com.evandev.spicedcider.compat.ponder.scenes.GolemScenes;
+import com.evandev.spicedcider.compat.ponder.scenes.HazardScenes;
 import com.evandev.spicedcider.compat.ponder.scenes.MultiblockScenes;
 import com.evandev.spicedcider.compat.ponder.scenes.PackScenes;
 import com.evandev.spicedcider.compat.ponder.scenes.ProcessScenes;
 import com.evandev.spicedcider.compat.ponder.scenes.RedstoneScenes;
+import com.evandev.spicedcider.compat.ponder.scenes.StorageScenes;
 import com.evandev.spicedcider.compat.ponder.scenes.VaultScenes;
+import com.evandev.spicedcider.compat.ponder.scenes.VehicleScenes;
 import net.createmod.ponder.api.registration.MultiSceneBuilder;
 import net.createmod.ponder.api.registration.MultiTagBuilder;
 import net.createmod.ponder.api.registration.PonderPlugin;
@@ -138,6 +141,26 @@ public class SpicedCiderPonderPlugin implements PonderPlugin {
                     .addStoryBoard(PonderFilter.VAULT_STORAGE, VaultScenes::storage,
                             entry -> entry.orderBefore("create", "item_vault_sizes").highlightTags(ResourceLocation.fromNamespaceAndPath("create", "logistics")));
         }
+        components(helper, "spicedcider:lead_weight")
+                .addStoryBoard("misc/lead_weight", HazardScenes::leadWeight);
+        components(helper, "spicedcider:fish_trap")
+                .addStoryBoard("misc/fish_trap", HazardScenes::fishTrap);
+        components(helper, "spicedcider:thermal_calcite")
+                .addStoryBoard("misc/thermal_calcite", HazardScenes::thermalCalcite);
+        components(helper, "spicedcider:smoldering_basalt")
+                .addStoryBoard("misc/smoldering_basalt", HazardScenes::smolderingBasalt);
+        if (has("supplementaries:key")) {
+            components(helper, "spicedcider:item_drawer")
+                    .addStoryBoard("misc/item_drawer", StorageScenes::itemDrawer);
+        }
+        components(helper, "spicedcider:item_drawer_distributor", "spicedcider:item_drawer")
+                .addStoryBoard("misc/item_drawer_distributor", StorageScenes::distributor);
+        components(helper, "spicedcider:cart")
+                .addStoryBoard("vehicles/cart", VehicleScenes::cart);
+        components(helper, "spicedcider:covered_wagon")
+                .addStoryBoard("vehicles/covered_wagon", VehicleScenes::coveredWagon);
+        components(helper, "spicedcider:plow")
+                .addStoryBoard("vehicles/plow", VehicleScenes::plow);
         components(helper, "spicedcider:crucible", "spicedcider:ingot_mould", "spicedcider:plate_mould")
                 .addStoryBoard("casting/crucible", CastingScenes::crucible);
         components(helper, "spicedcider:smeltery")

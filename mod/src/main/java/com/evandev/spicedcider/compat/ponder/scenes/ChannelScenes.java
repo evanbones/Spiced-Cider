@@ -79,7 +79,7 @@ public class ChannelScenes {
         scene.overlay().showText(80)
                 .attachKeyFrame()
                 .colored(PonderPalette.RED)
-                .text("Stone Channels can carry lava as well; Wooden Channels can't")
+                .text("Only Stone Channels can carry lava")
                 .pointAt(util.vector().topOf(3, 1, 2))
                 .placeNearTarget();
         scene.idle(90);
@@ -116,7 +116,7 @@ public class ChannelScenes {
         scene.overlay().showText(80)
                 .attachKeyFrame()
                 .colored(PonderPalette.BLUE)
-                .text("Fluid flowing through a Sluice slowly sifts out finds; still fluid does nothing")
+                .text("Fluid slowly sifts out finds as it flows through a Sluice")
                 .pointAt(util.vector().topOf(sluice))
                 .placeNearTarget();
         scene.idle(90);

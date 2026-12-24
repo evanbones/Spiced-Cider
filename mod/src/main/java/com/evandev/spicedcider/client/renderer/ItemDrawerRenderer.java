@@ -56,9 +56,10 @@ public class ItemDrawerRenderer implements BlockEntityRenderer<ItemDrawerBlockEn
         if (!state.hasProperty(ItemDrawerBlock.FACING)) return;
         Direction facing = state.getValue(ItemDrawerBlock.FACING);
         BlockPos pos = drawer.getBlockPos();
-        if (behind(player.blockPosition(), pos, facing)) return;
+        boolean displayed = drawer.getLevel() != Minecraft.getInstance().level;
+        if (!displayed && behind(player.blockPosition(), pos, facing)) return;
 
-        double distance = Math.sqrt(pos.distToCenterSqr(player.position()));
+        double distance = displayed ? 0 : Math.sqrt(pos.distToCenterSqr(player.position()));
         if (distance > LABEL_DISTANCE) return;
 
         int light = LevelRenderer.getLightColor(drawer.getLevel(), pos.relative(facing));

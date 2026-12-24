@@ -18,7 +18,8 @@ public class StorageScenes {
 
     public static void itemDrawer(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("item_drawer", "Storing Items in Item Drawers");
-        scene.configureBasePlate(0, 0, 5);
+        scene.configureBasePlate(1, 1, 3);
+        scene.scaleSceneView(1.5F);
         scene.showBasePlate();
         scene.idle(10);
 

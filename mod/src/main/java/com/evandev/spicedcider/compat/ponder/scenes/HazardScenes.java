@@ -30,14 +30,16 @@ public class HazardScenes {
     public static void leadWeight(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("lead_weight", "Dropping Lead Weights");
         scene.configureBasePlate(0, 0, 5);
-        scene.scaleSceneView(0.8F);
+        scene.scaleSceneView(0.7F);
+        scene.setSceneOffsetY(-2);
         scene.showBasePlate();
         scene.idle(10);
 
         BlockState weight = SceneHelper.block("spicedcider:lead_weight");
         BlockPos hung = util.grid().at(2, 4, 2);
         BlockPos landing = util.grid().at(2, 1, 2);
-        scene.world().showSection(util.select().fromTo(4, 1, 2, 4, 6, 2).add(util.select().fromTo(2, 5, 2, 3, 6, 2)), Direction.DOWN);
+        scene.world().showSection(util.select().fromTo(4, 1, 2, 4, 6, 2).add(util.select().fromTo(2, 5, 2, 3, 6, 2))
+                .add(util.select().position(landing)).add(util.select().position(4, 1, 1)), Direction.DOWN);
         scene.idle(10);
         scene.world().showSection(util.select().position(hung), Direction.UP);
         scene.idle(10);
@@ -50,7 +52,7 @@ public class HazardScenes {
 
         ElementLink<EntityElement> zombie = SceneHelper.spawn(scene, EntityType.ZOMBIE, util.vector().topOf(2, 0, 2), 180, entity -> ((Mob) entity).setNoAi(true));
         scene.idle(10);
-        scene.overlay().showControls(util.vector().blockSurface(hung, Direction.WEST), Pointing.LEFT, 40).rightClick();
+        scene.overlay().showControls(util.vector().topOf(hung), Pointing.DOWN, 40).rightClick();
         scene.overlay().showText(60)
                 .attachKeyFrame()
                 .text("Use an empty hand on it, shoot it or break its support to drop it")
@@ -89,6 +91,8 @@ public class HazardScenes {
     public static void fishTrap(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("fish_trap", "Catching Fish with a Fish Trap");
         scene.configureBasePlate(0, 0, 5);
+        scene.scaleSceneView(0.9F);
+        scene.setSceneOffsetY(-1);
         scene.showBasePlate();
         scene.idle(10);
 
@@ -116,7 +120,7 @@ public class HazardScenes {
 
         Vec3 far = util.vector().of(0.6, 1.4, 0.6);
         Vec3 near = util.vector().of(2.2, 1.2, 2.2);
-        ElementLink<EntityElement> fish = SceneHelper.spawn(scene, EntityType.COD, far, -45, entity -> {
+        ElementLink<EntityElement> fish = SceneHelper.spawn(scene, EntityType.SALMON, far, -45, entity -> {
             ((Mob) entity).setNoAi(true);
             entity.setNoGravity(true);
         });
@@ -155,7 +159,7 @@ public class HazardScenes {
         BlockPos geyser = beginGeyser(scene, util);
         scene.world().showSection(util.select().fromTo(1, 3, 2, 3, 3, 3), Direction.DOWN);
         scene.idle(10);
-        steam(scene, util, 60);
+        steam(scene, util, 310);
         scene.overlay().showText(60)
                 .attachKeyFrame()
                 .text("Thermal Calcite under water lets off steam, and bathing there gives Comfort")
@@ -171,12 +175,14 @@ public class HazardScenes {
                 .placeNearTarget();
         scene.idle(30);
         erupt(scene, geyser, GeyserState.ERUPTING);
+        spray(scene, geyser.above(2), 0.35, 40);
         scene.idle(40);
         erupt(scene, geyser, GeyserState.DORMANT);
         scene.idle(20);
 
         heat(scene, geyser, Blocks.LAVA.defaultBlockState());
         erupt(scene, geyser, GeyserState.CONTINUOUS);
+        spray(scene, geyser.above(2), 0.35, 135);
         scene.overlay().showText(60)
                 .attachKeyFrame()
                 .text("Lava keeps it erupting without a break")
@@ -193,6 +199,7 @@ public class HazardScenes {
 
         scene.world().setBlocks(util.select().fromTo(1, 4, 2, 3, 4, 3), Blocks.WATER.defaultBlockState(), false);
         scene.world().showSection(util.select().fromTo(1, 4, 2, 3, 4, 3), Direction.DOWN);
+        spray(scene, geyser.above(3), 0.6, 90);
         scene.idle(10);
         scene.overlay().showText(70)
                 .attachKeyFrame()
@@ -286,7 +293,14 @@ public class HazardScenes {
 
     private static void smoke(SceneBuilder scene, BlockPos geyser, int ticks) {
         Vec3 top = Vec3.atBottomCenterOf(geyser.above());
-        scene.effects().emitParticles(top, scene.effects().simpleParticleEmitter(ParticleTypes.SMOKE, new Vec3(0, 0.03, 0)), 0.6F, ticks);
+        scene.effects().emitParticles(top, scene.effects().simpleParticleEmitter(ParticleTypes.SMOKE, new Vec3(0, 0.03, 0)), 2, ticks);
+    }
+
+    private static void spray(SceneBuilder scene, BlockPos surface, double lift, int ticks) {
+        Vec3 origin = Vec3.atBottomCenterOf(surface);
+        scene.effects().emitParticles(origin, (level, x, y, z) -> level.addParticle(ParticleTypes.CLOUD,
+                x + (level.random.nextDouble() - 0.5) * 0.3, y, z + (level.random.nextDouble() - 0.5) * 0.3,
+                (level.random.nextDouble() - 0.5) * 0.05, lift * (0.8 + level.random.nextDouble() * 0.4), (level.random.nextDouble() - 0.5) * 0.05), 4, ticks);
     }
 
     private static void launch(SceneBuilder scene, Vec3 from) {

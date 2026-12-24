@@ -72,7 +72,7 @@ public class LeadWeightEntity extends FallingBlockEntity {
         return weight;
     }
 
-    private static LeadWeightEntity create(Level level, double x, double y, double z, BlockState state, @Nullable Player owner) {
+    public static LeadWeightEntity create(Level level, double x, double y, double z, BlockState state, @Nullable Player owner) {
         LeadWeightEntity weight = new LeadWeightEntity(ModEntityTypes.LEAD_WEIGHT.get(), level);
         weight.blockState = state;
         weight.blocksBuilding = true;

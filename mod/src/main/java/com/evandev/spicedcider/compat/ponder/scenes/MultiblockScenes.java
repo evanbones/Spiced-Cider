@@ -168,7 +168,7 @@ public class MultiblockScenes {
         scene.world().showSection(frame, Direction.DOWN);
         scene.idle(10);
         scene.overlay().showText(80)
-                .text("Frame blocks go in 5 by 5 rings centered on it; 16 is enough to activate it")
+                .text("Frame blocks go in 5 by 5 rings centered on it, and 16 are enough to activate it")
                 .pointAt(util.vector().centerOf(0, 3, 2))
                 .placeNearTarget();
         scene.idle(90);
@@ -190,7 +190,7 @@ public class MultiblockScenes {
         scene.idle(90);
 
         scene.overlay().showText(90)
-                .text("Players in water nearby get Conduit Power; every 7 frame blocks add 16 blocks of range")
+                .text("Players in water nearby get Conduit Power, and every 7 frame blocks add 16 blocks of range")
                 .pointAt(util.vector().centerOf(2, 3, 2))
                 .placeNearTarget();
         scene.idle(100);

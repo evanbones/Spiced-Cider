@@ -347,6 +347,59 @@ public class ModPonderSchematicProvider implements DataProvider {
                 .set(2, 3, 2, "create:spout");
     }
 
+    private static Schematic itemDrawer() {
+        return new Schematic(5)
+                .set(2, 1, 2, "spicedcider:item_drawer", "facing", "north", "locked", "false");
+    }
+
+    private static Schematic itemDrawerDistributor() {
+        return new Schematic(5)
+                .fill(1, 1, 2, 3, 2, 2, "spicedcider:item_drawer", "facing", "north", "locked", "false")
+                .set(2, 2, 2, "spicedcider:item_drawer_distributor", "facing", "north")
+                .set(2, 3, 2, "minecraft:hopper", "facing", "down", "enabled", "true");
+    }
+
+    private static Schematic leadWeight() {
+        return new Schematic(5)
+                .set(2, 0, 2, "minecraft:stone")
+                .fill(4, 1, 2, 4, 6, 2, "minecraft:stone_bricks")
+                .fill(2, 6, 2, 3, 6, 2, "minecraft:stone_bricks")
+                .set(2, 5, 2, "minecraft:chain", "axis", "y", "waterlogged", "false")
+                .set(2, 4, 2, "spicedcider:lead_weight", "hanging", "true", "waterlogged", "false")
+                .set(4, 6, 1, "minecraft:dispenser", "facing", "down", "triggered", "false");
+    }
+
+    private static Schematic fishTrap() {
+        return new Schematic(5)
+                .fill(0, 1, 0, 4, 3, 4, "minecraft:water", "level", "0")
+                .set(2, 1, 2, "spicedcider:fish_trap", "facing", "north", "hanging", "false", "waterlogged", "false");
+    }
+
+    private static Schematic thermalCalcite() {
+        return new Schematic(5)
+                .fill(1, 1, 2, 3, 2, 3, "minecraft:calcite")
+                .set(2, 2, 2, "spicedcider:thermal_calcite", "geyser", "idle")
+                .fill(1, 3, 2, 3, 3, 3, "minecraft:water", "level", "0")
+                .fill(1, 4, 2, 3, 4, 3, "minecraft:air");
+    }
+
+    private static Schematic smolderingBasalt() {
+        return new Schematic(5)
+                .fill(1, 1, 2, 3, 2, 3, "minecraft:basalt", "axis", "y")
+                .set(2, 2, 2, "spicedcider:smoldering_basalt", "geyser", "idle")
+                .fill(1, 3, 2, 3, 5, 3, "minecraft:air");
+    }
+
+    private static Schematic plow() {
+        Schematic schematic = new Schematic(9).fill(0, 0, 3, 8, 0, 5, "minecraft:grass_block", "snowy", "false");
+        for (int x = 0; x < 9; x++) {
+            for (int z = 3; z <= 5; z++) {
+                if ((x * 5 + z * 3) % 4 == 0) schematic.set(x, 1, z, x % 3 == 0 ? "minecraft:poppy" : "minecraft:short_grass");
+            }
+        }
+        return schematic;
+    }
+
     @Override
     public CompletableFuture<?> run(CachedOutput output) {
         Map<String, Schematic> schematics = new LinkedHashMap<>();
@@ -385,6 +438,15 @@ public class ModPonderSchematicProvider implements DataProvider {
         schematics.put("misc/ladle_mixing", basinOnCampfire());
         schematics.put("misc/lightroom", lightroom());
         schematics.put("misc/film_developing", filmDeveloping());
+        schematics.put("misc/item_drawer", itemDrawer());
+        schematics.put("misc/item_drawer_distributor", itemDrawerDistributor());
+        schematics.put("misc/lead_weight", leadWeight());
+        schematics.put("misc/fish_trap", fishTrap());
+        schematics.put("misc/thermal_calcite", thermalCalcite());
+        schematics.put("misc/smoldering_basalt", smolderingBasalt());
+        schematics.put("vehicles/cart", new Schematic(9));
+        schematics.put("vehicles/covered_wagon", new Schematic(9));
+        schematics.put("vehicles/plow", plow());
         return CompletableFuture.allOf(schematics.entrySet().stream()
                 .map(entry -> write(output, entry.getKey(), entry.getValue()))
                 .toArray(CompletableFuture[]::new));

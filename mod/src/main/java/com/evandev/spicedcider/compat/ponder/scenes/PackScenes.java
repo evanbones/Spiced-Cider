@@ -263,7 +263,7 @@ public class PackScenes {
         scene.overlay().showText(80)
                 .attachKeyFrame()
                 .colored(PonderPalette.BLUE)
-                .text("Flowing water running over the grate slowly sifts out finds; still water does nothing")
+                .text("Flowing water slowly sifts out finds as it runs over the grate")
                 .pointAt(util.vector().centerOf(2, 3, 2))
                 .placeNearTarget();
         scene.idle(90);
@@ -271,7 +271,7 @@ public class PackScenes {
         Vec3 caught = util.vector().of(2.5, 3.55, 2.5);
         scene.overlay().showText(110)
                 .attachKeyFrame()
-                .text("Drop Sand, Gravel or other loose blocks upstream; the grate catches them and sifts them for better finds")
+                .text("Drop Sand, Gravel or other loose blocks upstream and the grate sifts them for better finds")
                 .pointAt(util.vector().centerOf(2, 3, 2))
                 .placeNearTarget();
         ElementLink<EntityElement> sand = SceneHelper.floatItem(scene, new ItemStack(Items.SAND), util.vector().of(0.3, 3.55, 2.5), caught, 44);
