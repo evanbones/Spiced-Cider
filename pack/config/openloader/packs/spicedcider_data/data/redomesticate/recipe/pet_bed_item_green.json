@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "minecraft:green_cushion"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:green_cushion"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "redomesticate:pet_bed_green"
+  }
+}

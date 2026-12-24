@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "minecraft:yellow_cushion"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:yellow_cushion"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "redomesticate:pet_bed_yellow"
+  }
+}
