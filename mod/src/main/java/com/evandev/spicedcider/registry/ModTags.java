@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.registry;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.entities.vehicle.VehicleKind;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.material.Fluid;
 public class ModTags {
     public static class Items {
         public static final TagKey<Item> HAMMERS = tag("hammers");
+        public static final TagKey<Item> VEHICLE_CHESTS = tag("vehicle_chests");
         public static final TagKey<Item> UNPLACEABLE = tag("unplaceable");
         public static final TagKey<Item> TICKS_IN_CHARM_SLOTS = tag("ticks_in_charm_slots");
         public static final TagKey<Item> HEAD_WEARABLE = tag("head_wearable");
@@ -56,6 +58,10 @@ public class ModTags {
         public static final TagKey<Item> SULFUR_TORCHES = tag("c", "torches/sulfur");
         public static final TagKey<Item> SULFUR_DUSTS = tag("c", "dusts/sulfur");
 
+        public static TagKey<Item> vehicles(VehicleKind kind) {
+            return tag(kind.id + "s");
+        }
+
         private static TagKey<Item> tag(String name) {
             return ItemTags.create(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, name));
         }
@@ -66,6 +72,8 @@ public class ModTags {
     }
 
     public static class Blocks {
+        public static final TagKey<Block> PLOWABLE = tag("plowable");
+        public static final TagKey<Block> CLEARED_BY_PLOW = tag("cleared_by_plow");
         public static final TagKey<Block> OFFGRID_CARPET_SEATS = tag("offgrid_carpet_seats");
         public static final TagKey<Block> OFFGRID_OVERLAYS = tag("offgrid", "can_overlay");
         public static final TagKey<Block> OFFGRID_LAYERS = tag("offgrid", "layers");
@@ -126,6 +134,7 @@ public class ModTags {
         public static final TagKey<EntityType<?>> BALLOON_UNATTACHABLE = tag("balloon_unattachable");
         public static final TagKey<EntityType<?>> STATIC_HORSE_STATS = tag("static_horse_stats");
         public static final TagKey<EntityType<?>> RANGED_SKELETONS = tag("ranged_skeletons");
+        public static final TagKey<EntityType<?>> PULLS_VEHICLES = tag("pulls_vehicles");
         public static final TagKey<EntityType<?>> NOT_PETTABLE = tag("not_pettable");
 
         private static TagKey<EntityType<?>> tag(String name) {

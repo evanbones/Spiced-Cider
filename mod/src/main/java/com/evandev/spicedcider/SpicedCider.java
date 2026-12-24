@@ -1,5 +1,6 @@
 package com.evandev.spicedcider;
 
+import com.evandev.spicedcider.entities.vehicle.VehicleWoods;
 import com.evandev.spicedcider.client.camp.CampRespawnClient;
 import com.evandev.spicedcider.client.hunger.HungerHud;
 import com.evandev.spicedcider.client.windfx.WindFxClient;
@@ -77,6 +78,8 @@ import com.evandev.spicedcider.compat.getoverit.LedgeClimbStamina;
 import com.evandev.spicedcider.networking.LedgeClimbPayload;
 import com.evandev.spicedcider.compat.everycompat.ChestCapabilities;
 import com.evandev.spicedcider.compat.everycompat.TrimmedPlankShapesModule;
+import com.evandev.spicedcider.compat.everycompat.VehiclesModule;
+import com.evandev.spicedcider.content.item.VehicleItem;
 import com.evandev.spicedcider.compat.nomansland.TrimmedPlankShapes;
 import com.evandev.spicedcider.compat.supplementaries.FireflyJar;
 import com.evandev.spicedcider.content.wallpaper.Wallpapers;
@@ -221,6 +224,7 @@ public class SpicedCider {
             TrimmedPlankShapes.register();
             if (ModList.get().isLoaded("everycomp")) TrimmedPlankShapesModule.register();
         }
+        if (ModList.get().isLoaded("everycomp")) VehiclesModule.register();
         FishRoes.register();
         ModDecoBlocks.registerEvents(modEventBus);
         ModFireBlocks.register();
@@ -363,6 +367,14 @@ public class SpicedCider {
         event.add(EntityType.STRAY, Attributes.MAX_HEALTH, 10.0D);
     }
 
+    private static void addVehicles(BuildCreativeModeTabContentsEvent event) {
+        for (var vehicle : List.of(ModItems.CART, ModItems.WAGON, ModItems.PLOW)) {
+            for (VehicleItem item : VehicleWoods.items(vehicle.get().kind)) {
+                event.accept(item, item == vehicle.get() ? CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS : CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+            }
+        }
+    }
+
     @SubscribeEvent
     public static void buildContents(BuildCreativeModeTabContentsEvent event) {
         CreativeModeTab.TabVisibility vis = CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS;
@@ -374,6 +386,7 @@ public class SpicedCider {
             event.insertAfter(new ItemStack(Items.FLINT_AND_STEEL), new ItemStack(ModItems.FIRE_STRIKER.get()), vis);
             event.insertAfter(new ItemStack(ModItems.FIRE_STRIKER.get()), new ItemStack(ModItems.METEOR_WAND.get()), vis);
             event.insertAfter(new ItemStack(Items.LEAD), new ItemStack(ModItems.RUBBER_CABLE.get()), vis);
+            addVehicles(event);
             ItemStack previous = new ItemStack(ModItems.RUBBER_CABLE.get());
             for (DyeColor color : BALLOON_ORDER) {
                 ItemStack balloon = new ItemStack(ModItems.BALLOONS.get(color).get());

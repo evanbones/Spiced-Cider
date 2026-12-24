@@ -1,10 +1,15 @@
 package com.evandev.spicedcider.registry;
 
+import com.evandev.spicedcider.entities.vehicle.VehicleKind;
 import com.evandev.spicedcider.SpicedCider;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.resources.ResourceLocation;
 
 public class ModModelLayers {
+    public static ModelLayerLocation vehicle(VehicleKind kind) {
+        return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, kind.id), "main");
+    }
+
     public static final ModelLayerLocation COBWEB_PROJECTILE = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "cobweb_projectile"), "main"
     );

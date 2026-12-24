@@ -18,6 +18,8 @@ import com.evandev.spicedcider.entities.projectiles.GrapplingHookEntity;
 import com.evandev.spicedcider.entities.projectiles.ThrownGooseEgg;
 import com.evandev.spicedcider.entities.sputter.SputterEntity;
 import com.evandev.spicedcider.entities.strawgolem.StrawGolem;
+import com.evandev.spicedcider.entities.vehicle.HitchedVehicle;
+import com.evandev.spicedcider.entities.vehicle.VehicleKind;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
@@ -148,6 +150,27 @@ public class ModEntityTypes {
                     .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "wildfire").toString()),
             0x8B3401, 0xFFD528
     );
+
+    public static final DeferredHolder<EntityType<?>, EntityType<HitchedVehicle>> CART = registerVehicle(VehicleKind.CART, 1.8F, 1.3F);
+    public static final DeferredHolder<EntityType<?>, EntityType<HitchedVehicle>> WAGON = registerVehicle(VehicleKind.WAGON, 1.8F, 2.6F);
+    public static final DeferredHolder<EntityType<?>, EntityType<HitchedVehicle>> PLOW = registerVehicle(VehicleKind.PLOW, 1.6F, 1.2F);
+
+    public static EntityType<HitchedVehicle> vehicle(VehicleKind kind) {
+        return switch (kind) {
+            case CART -> CART.get();
+            case WAGON -> WAGON.get();
+            case PLOW -> PLOW.get();
+        };
+    }
+
+    private static DeferredHolder<EntityType<?>, EntityType<HitchedVehicle>> registerVehicle(VehicleKind kind, float width, float height) {
+        return registerEntityWithoutEgg(kind.id, () ->
+                EntityType.Builder.<HitchedVehicle>of((type, level) -> new HitchedVehicle(type, level, kind), MobCategory.MISC)
+                        .sized(width, height)
+                        .clientTrackingRange(10)
+                        .updateInterval(3)
+                        .build(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, kind.id).toString()));
+    }
 
     @Nullable
     public static final DeferredHolder<EntityType<?>, EntityType<GrapplingHookEntity>> GRAPPLING_HOOK = TideCompat.isLoaded()

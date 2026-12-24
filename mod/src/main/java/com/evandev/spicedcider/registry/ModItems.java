@@ -1,5 +1,8 @@
 package com.evandev.spicedcider.registry;
 
+import com.evandev.spicedcider.content.item.VehicleItem;
+import com.evandev.spicedcider.entities.vehicle.VehicleKind;
+import com.evandev.spicedcider.entities.vehicle.VehicleWoods;
 import com.evandev.spicedcider.content.block.FireflyItem;
 import com.evandev.spicedcider.compat.boatload.LuminousBoats;
 import com.evandev.spicedcider.compat.boatload.PowderyBoats;
@@ -59,6 +62,11 @@ public class ModItems {
     public static final List<DeferredItem<Item>> LUMINOUS_BOATS = new ArrayList<>();
     public static final List<DeferredItem<Item>> POWDERY_BOATS = new ArrayList<>();
     public static final List<DeferredItem<Item>> TWISTED_BOATLOAD_BOATS = new ArrayList<>();
+
+    public static final Map<VehicleKind, Map<String, DeferredItem<VehicleItem>>> VEHICLES = vehicles();
+    public static final DeferredItem<VehicleItem> CART = VEHICLES.get(VehicleKind.CART).get("oak");
+    public static final DeferredItem<VehicleItem> WAGON = VEHICLES.get(VehicleKind.WAGON).get("oak");
+    public static final DeferredItem<VehicleItem> PLOW = VEHICLES.get(VehicleKind.PLOW).get("oak");
 
     public static final DeferredItem<Item> FIRE_STRIKER = ITEMS.register("fire_striker",
             () -> new FireStrikerItem(new Item.Properties()));
@@ -529,6 +537,24 @@ public class ModItems {
                     () -> new Item(fireResistant ? new Item.Properties().fireResistant() : new Item.Properties())));
         });
         return sheets;
+    }
+
+    public static VehicleItem vehicle(VehicleKind kind) {
+        return VEHICLES.get(kind).get("oak").get();
+    }
+
+    private static Map<VehicleKind, Map<String, DeferredItem<VehicleItem>>> vehicles() {
+        Map<VehicleKind, Map<String, DeferredItem<VehicleItem>>> vehicles = new EnumMap<>(VehicleKind.class);
+        for (VehicleKind kind : VehicleKind.values()) {
+            Map<String, DeferredItem<VehicleItem>> woods = new LinkedHashMap<>();
+            for (String wood : VehicleWoods.VANILLA) {
+                String name = wood + "_" + kind.id;
+                woods.put(wood, ITEMS.register(name, () -> new VehicleItem(kind, ResourceLocation.withDefaultNamespace(wood + "_planks"),
+                        ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "textures/entity/vehicle/" + name + ".png"))));
+            }
+            vehicles.put(kind, woods);
+        }
+        return vehicles;
     }
 
     private static DeferredItem<Item> charm(String name) {

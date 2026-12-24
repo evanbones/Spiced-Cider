@@ -411,7 +411,7 @@ public class RedstoneScenes {
         scene.world().showSection(util.select().position(hopperPos), Direction.DOWN);
         scene.idle(10);
         scene.overlay().showText(80)
-                .text("Hoppers and Droppers can fill it; each item goes to the slot holding the fewest")
+                .text("Hoppers and Droppers can fill it, with each item going to the slot holding the fewest")
                 .pointAt(util.vector().topOf(hopperPos))
                 .placeNearTarget();
         scene.idle(90);

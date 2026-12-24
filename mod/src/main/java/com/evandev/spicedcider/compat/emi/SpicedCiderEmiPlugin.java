@@ -84,6 +84,7 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
         if (ModList.get().isLoaded("valhelsia_structures")) {
             ToolCraftingEmiRecipes.register(registry);
         }
+        VehicleEmiRecipes.register(registry);
         RepairMaterialTagEmiRecipes.register(registry);
         RemovedRepairEmiRecipes.register(registry);
         TanningEmiRecipe.register(registry);

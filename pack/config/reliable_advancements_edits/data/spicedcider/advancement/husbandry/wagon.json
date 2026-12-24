@@ -1,0 +1,31 @@
+{
+  "parent": "spicedcider:husbandry/tame",
+  "display": {
+    "icon": {
+      "id": "spicedcider:oak_wagon"
+    },
+    "title": {
+      "text": "You Have Died of Dysentery"
+    },
+    "description": {
+      "text": "Get a Wagon"
+    }
+  },
+  "criteria": {
+    "wagon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#spicedcider:wagons"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "wagon"
+    ]
+  ]
+}

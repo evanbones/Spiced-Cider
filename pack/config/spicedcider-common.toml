@@ -99,7 +99,7 @@
 	foodOvereatingCap = true
 	#Shows the charm and belt slots in the inventory above the offhand slot, instead of in a separate screen.
 	curiosInventorySlots = true
-	#Food fills a hunger bar instead of healing directly. Hunger turns into health a few seconds after you were last hurt, and a fuller bar refills stamina faster. Better food tiers can fill more of the bar. Tuned in config/spicedcider/food_tiers.json. Requires Modest Meals.
+	#Food fills a hunger bar instead of healing directly. Hunger turns into health a few seconds after you were last hurt. Better food tiers can fill more of the bar. Tuned in config/spicedcider/food_tiers.json. Requires Modest Meals.
 	hungerBar = true
 	#Quark's Forgotten spawn with a Musket instead of a bow. Their shots blind, like their arrows did. Requires Quark.
 	forgottenMuskets = true
@@ -191,7 +191,7 @@
 	ammoPouch = true
 	#Bookshelves and Chiseled Bookshelves drop themselves when broken without Silk Touch, instead of Books.
 	bookshelvesDropThemselves = true
-	#Steaming Thermal Calcite generates around sulfur pools and spring pools; when off, plain Calcite generates instead. Only affects new chunks.
+	#Steaming Thermal Calcite generates around sulfur pools and spring pools. When off, plain Calcite generates instead. Only affects new chunks.
 	thermalCalcite = true
 	#Dropped Concrete Powder turns into Concrete when it lands in water.
 	concretePowderItemsHarden = true
@@ -327,7 +327,7 @@
 		paleGardenMonsterAvoidance = true
 		#Gem shards can't turn a grindstone into a diamond grindstone.
 		noDiamondGrindstones = true
-		#The grindstone no longer combines two damaged tools into one; repair them at an anvil instead.
+		#The grindstone no longer combines two damaged tools into one. Repair them at an anvil instead.
 		grindstoneNoMerging = true
 		#Loose items in flowing water drift along at a steady walking pace down the middle of the stream, instead of being flung along quickly.
 		gentleWaterCurrents = true
@@ -343,7 +343,7 @@
 		saplingsReplant = true
 		#The Builder's Wrench connects and disconnects the sides of fences, walls, panes and bars. Requires Supplementaries.
 		wrenchConnections = true
-		#Supplementaries Keys can lock chests and Create Item Vaults. Players without the key can't open them; automation still works. Requires Supplementaries.
+		#Supplementaries Keys can lock chests and Create Item Vaults. Players without the key can't open them, but automation still works. Requires Supplementaries.
 		keyLockContainers = true
 
 	[features.voidWater]
@@ -431,6 +431,8 @@
 		gravestoneExperienceDecay = false
 
 	[features.horses]
+		#Ridden horses are steered with left and right, so looking around no longer turns them. They turn gradually, trot by default and gallop while you sprint. Holding jump while standing still makes them rear. Horses standing around no longer turn at random.
+		realisticHorses = true
 		#Every horse, donkey and mule gets the same speed and jump strength for its kind instead of random ones. Applies to entities in the spicedcider:static_horse_stats tag.
 		staticHorseStats = true
 		#Movement speed given to every horse when Fixed Horse Stats is on. 0.3375 is the fastest a vanilla horse can be.

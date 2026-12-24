@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/iron"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_iron"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spicedcider:oak_wagon",
+      "spicedcider:spruce_wagon",
+      "spicedcider:birch_wagon",
+      "spicedcider:jungle_wagon",
+      "spicedcider:acacia_wagon",
+      "spicedcider:dark_oak_wagon",
+      "spicedcider:mangrove_wagon",
+      "spicedcider:cherry_wagon",
+      "spicedcider:bamboo_wagon",
+      "spicedcider:crimson_wagon",
+      "spicedcider:warped_wagon"
+    ]
+  }
+}

@@ -30,6 +30,17 @@
 - Bone Meal Sack, when Quark is installed.
 - Adamantite Sheet, used by the Adamantite Fishing Rod and Pet Armor upgrades.
 - Wayward Lantern Fog Radius option: placed Wayward Lanterns (Redomesticate) clear fog around them.
+- Carts, Wagons, and Plows in every wood, pulled by a horse, donkey, or mule.
+  - Carts haul two chests, or one double chest: right-click with a carried chest, or sneak and right-click with one in hand.
+  - Wagons seat two, and mobs can climb in like they do with boats.
+  - Plows till a strip three blocks wide and hold one chest or barrel.
+  - Ponder scenes for all three.
+- Ponder scenes for Item Drawers, the Item Drawer Distributor, Lead Weights, Fish Traps, Thermal Calcite, and Smoldering Basalt.
+- Realistic Horses option: ridden horses are steered with left and right instead of the camera, turn gradually, trot by default, and gallop while you sprint.
+- Realistic Horses: riders stay facing forward and turn only their head, up to a limit.
+- Not Enough Animations rein movement matches the horse gaits.
+- Horse Gait Animations option: new walk, trot, gallop, jump and turning animations.
+- Chests can be carried into and out of Boats and Minecarts.
 
 ### Changed
 
@@ -55,7 +66,11 @@
 - Move Recipe Book Button makes the button small, places it next to the Quark sort button, and gives it a tooltip.
 - Block tag "harvestable_by_hand": blocks that drop their loot without the right tool.
 - Hid the Farmer's Delight "Placeable when sneaking" tooltip.
+- Creaking Heart fog and greyscale are now an option (off by default).
 - Voxy is no longer patched by a bundled Roxy. Instead Cider Core applies patches directly to official Roxy/Voxy.
+- Now requires NeoForge 21.1.206 or newer.
+- Retextured the Valkyrium Lance.
+- Retextured the Tin Can (@noodlescript).
 
 ### Fixed
 
@@ -79,6 +94,8 @@
 - Big Water fluids drawing squashed in EMI.
 - Crash creating or loading worlds with Moonlight older than 3.9.0.
 - Straw Golems not harvesting hanging Pears, Avocados and Bananas.
+- Straw Golems getting stuck holding an item when their container was far away, raised, or blocked off.
+- Vanilla Backport: chests getting stuck open after Copper Golems use them.
 - Crash on launch with Shutter Up 2.0.
 - Chests on Blueprint rafts sit on the deck instead of sinking into it.
 - D-pad navigation in the Settings screen wrapping to the top instead of scrolling the list.
@@ -93,6 +110,8 @@
 - Brewing ingredient tooltip showing blank on foods that give the same effect.
 - Bountiful Fares "When animals nearby" tooltip not being indented.
 - Field Guide inventory tab missing when the guide is in a worn backpack.
+- Leaded Glass Panes excessive memory.
+- Carry On: being able to swing while carrying something.
 
 ### Removed
 

@@ -107,6 +107,18 @@
 - Bone Meal Sack, a storage block for Bone Meal.
 - Gunpowder Sack, a storage block for Gunpowder.
 - Wayward Lanterns clear fog within 64 blocks.
+- Carts, Wagons, and Plows in every wood, pulled by a horse, donkey, or mule.
+  - Carts haul two chests, or one double chest: right-click with a carried chest, or sneak and right-click with one in hand.
+  - Wagons seat two, and mobs can climb in like they do with boats.
+  - Plows till a strip three blocks wide and hold one chest or barrel.
+  - New Wagon advancement.
+  - Ponder scenes and recipe viewer info pages for all three.
+- Ponder scenes for Item Drawers, the Item Drawer Distributor, Lead Weights, Fish Traps, Thermal Calcite and Smoldering Basalt.
+- New walk, trot, gallop, jump and turning animations for Horses, Donkeys and Mules.
+- Stack groups for Carts, Wagons, and Plows.
+- Chests can be carried into and out of Boats and Minecarts.
+- Cushions can be placed in Carts and Wagons.
+- Cooking Pots can be picked up and carried.
 
 ### Changed
 
@@ -118,10 +130,10 @@
     - Ingredients fill 4 apples, cooked food 6, prepared food 8, meals all 10.
 - Holding food previews how far it would fill the Hunger Bar.
 - New loading tips explain the Hunger Bar.
-- Stamina refills faster on a full Hunger Bar and slower on a low one, and refilling it uses a little hunger.
 - The stamina bar sits above the Hunger Bar and hides when full
 - Air bubbles moved above the hearts.
 - Ingredients are quick to eat and Meals take longer.
+- Shroomburgers and Venison Tartare no longer give Comfort.
 - Quick foods like berries, cookies and slices no longer slow you down while eating, so you can eat them on the run.
 - Food that fills hunger can only be eaten when there is room for it
     - Drinks and Golden Apples can still be had any time.
@@ -268,6 +280,8 @@
 - The Valkyrium Lance comes with Lunge II, which costs no hunger or durability.
 - Retextured undyed Pocket Jukebox to be bronze.
 - Retextured the Nether Star.
+- Retextured the Valkyrium Lance.
+- Retextured the Tin Can (@noodlescript), Lucky Bait, and Magnetic Bait.
 - Milling Ink Sacs gives Brown Dye instead of Gray Dye.
 - Bone Blocks are crafted from four Bones, and can be crafted back. Grinding one gives 12 Bone Meal.
 - Withered Bone Blocks are crafted from four Withered Bones instead of nine.
@@ -280,6 +294,12 @@
 - Retextured the Trident.
 - Crypt, shrine, ruin, and conduit loot has more variety.
 - Apple Silicon Macs come with everything distant terrain needs, instead of a popup asking you to install it.
+- Horses turn gradually when ridden, trot by default, and gallop while you sprint.
+- Horses are steered with left and right, and looking around no longer turns them.
+- Horse riders stay facing forward and turn only their head, up to a limit, and hold the reins in time with the horse.
+- Minecart item sprites now match the new model.
+- Stools are now crafted from a Cushion and a log.
+- Pet Beds are now crafted with a Cushion instead of wool.
 
 ### Fixed
 
@@ -329,6 +349,8 @@
 - Bullet Peppers on top of Powdery Cane swaying out of step with the cane.
 - Doors and other blocks sometimes getting stuck out of sync on servers until another block nearby was changed.
 - Straw Golems stopping work when no player was nearby on servers.
+- Straw Golems getting stuck holding an item when their container was far away, raised, or blocked off.
+- Chests getting stuck open after Copper Golems use them.
 - Copper, Netherite, and Steel horse armor not being enchantable.
 - Luminous Boats with Furnace and Large Luminous Boats turning into oak boats that could burn.
 - Luminous boats missing from the creative tabs.
@@ -420,6 +442,7 @@
 - Sulfur and Glowlight large pumpkin slices not grouping with the others in the recipe viewer.
 - Snow-covered grass and plants not dropping Straw.
 - Blank "As Potion Ingredient" tooltip on Ice Spikes.
+- Cushions flickering and showing the wrong texture in Minecarts.
 
 ### Removed
 

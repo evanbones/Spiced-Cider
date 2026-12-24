@@ -1,5 +1,7 @@
 package com.evandev.spicedcider.compat.ponder;
 
+import com.evandev.spicedcider.entities.vehicle.VehicleWoods;
+import com.evandev.spicedcider.entities.vehicle.VehicleKind;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.compat.ponder.scenes.BasinScenes;
@@ -155,11 +157,11 @@ public class SpicedCiderPonderPlugin implements PonderPlugin {
         }
         components(helper, "spicedcider:item_drawer_distributor", "spicedcider:item_drawer")
                 .addStoryBoard("misc/item_drawer_distributor", StorageScenes::distributor);
-        components(helper, "spicedcider:cart")
+        vehicles(helper, VehicleKind.CART)
                 .addStoryBoard("vehicles/cart", VehicleScenes::cart);
-        components(helper, "spicedcider:covered_wagon")
-                .addStoryBoard("vehicles/covered_wagon", VehicleScenes::coveredWagon);
-        components(helper, "spicedcider:plow")
+        vehicles(helper, VehicleKind.WAGON)
+                .addStoryBoard("vehicles/wagon", VehicleScenes::wagon);
+        vehicles(helper, VehicleKind.PLOW)
                 .addStoryBoard("vehicles/plow", VehicleScenes::plow);
         components(helper, "spicedcider:crucible", "spicedcider:ingot_mould", "spicedcider:plate_mould")
                 .addStoryBoard("casting/crucible", CastingScenes::crucible);
@@ -202,6 +204,10 @@ public class SpicedCiderPonderPlugin implements PonderPlugin {
         tag(helper, MULTIBLOCKS, "minecraft:obsidian", "minecraft:beacon", "minecraft:conduit");
         tag(helper, REDSTONE, "minecraft:comparator", "minecraft:repeater", "minecraft:observer", "minecraft:daylight_detector",
                 "minecraft:hopper", "minecraft:crafter", "minecraft:note_block");
+    }
+
+    private static MultiSceneBuilder vehicles(PonderSceneRegistrationHelper<ResourceLocation> helper, VehicleKind kind) {
+        return helper.forComponents(VehicleWoods.items(kind).stream().map(BuiltInRegistries.ITEM::getKey).toList());
     }
 
     private static MultiSceneBuilder components(PonderSceneRegistrationHelper<ResourceLocation> helper, String... ids) {

@@ -445,7 +445,7 @@ public class ModPonderSchematicProvider implements DataProvider {
         schematics.put("misc/thermal_calcite", thermalCalcite());
         schematics.put("misc/smoldering_basalt", smolderingBasalt());
         schematics.put("vehicles/cart", new Schematic(9));
-        schematics.put("vehicles/covered_wagon", new Schematic(9));
+        schematics.put("vehicles/wagon", new Schematic(9));
         schematics.put("vehicles/plow", plow());
         return CompletableFuture.allOf(schematics.entrySet().stream()
                 .map(entry -> write(output, entry.getKey(), entry.getValue()))

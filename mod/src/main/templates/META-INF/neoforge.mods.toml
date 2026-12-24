@@ -127,6 +127,13 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${ mod_id }]]
+modId = "carryon"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
 modId = "quark"
 type = "optional"
 versionRange = "*"
@@ -719,6 +726,20 @@ side = "BOTH"
 
 [[dependencies.${ mod_id }]]
 modId = "stoneworks"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "modestmasonry"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "nirvana"
 type = "optional"
 versionRange = "*"
 ordering = "AFTER"

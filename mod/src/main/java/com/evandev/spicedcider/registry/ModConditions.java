@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.registry;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.config.BoatloadConfigCondition;
 import com.evandev.spicedcider.config.FeatureCondition;
 import com.evandev.spicedcider.config.SupplementariesFlagCondition;
 import com.mojang.serialization.MapCodec;
@@ -18,4 +19,7 @@ public class ModConditions {
 
     public static final DeferredHolder<MapCodec<? extends ICondition>, MapCodec<SupplementariesFlagCondition>> SUPPLEMENTARIES_FLAG =
             CONDITION_CODECS.register("supplementaries_flag", () -> SupplementariesFlagCondition.CODEC);
+
+    public static final DeferredHolder<MapCodec<? extends ICondition>, MapCodec<BoatloadConfigCondition>> BOATLOAD_CONFIG =
+            CONDITION_CODECS.register("boatload_config", () -> BoatloadConfigCondition.CODEC);
 }

@@ -8,6 +8,7 @@ import com.evandev.spicedcider.content.roe.FishBreeding;
 import com.evandev.spicedcider.content.stuckarrows.StuckArrowSlots;
 import com.evandev.spicedcider.content.worm.WormHunt;
 import com.evandev.spicedcider.entities.balloon.BalloonTethers;
+import com.evandev.spicedcider.entities.vehicle.VehicleHitch;
 import com.mojang.serialization.Codec;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -27,6 +28,11 @@ public class ModAttachments {
                     .serialize(CampSpawn.CODEC)
                     .copyOnDeath()
                     .build()
+    );
+
+    public static final Supplier<AttachmentType<VehicleHitch>> VEHICLE_HITCH = ATTACHMENT_TYPES.register(
+            "vehicle_hitch",
+            () -> AttachmentType.builder(VehicleHitch::new).build()
     );
 
     public static final Supplier<AttachmentType<Integer>> GOOSE_EGG_TIME = ATTACHMENT_TYPES.register(

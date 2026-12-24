@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_steel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/steel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_steel"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spicedcider:oak_plow",
+      "spicedcider:spruce_plow",
+      "spicedcider:birch_plow",
+      "spicedcider:jungle_plow",
+      "spicedcider:acacia_plow",
+      "spicedcider:dark_oak_plow",
+      "spicedcider:mangrove_plow",
+      "spicedcider:cherry_plow",
+      "spicedcider:bamboo_plow",
+      "spicedcider:crimson_plow",
+      "spicedcider:warped_plow"
+    ]
+  }
+}

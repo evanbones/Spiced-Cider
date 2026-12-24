@@ -68,7 +68,7 @@
 	#Entities that CAN be picked up (useWhitelistEntities must be true)
 	allowedEntities = []
 	#Blocks that CAN be picked up (useWhitelistBlocks must be true)
-	allowedBlocks = ["#c:chests", "#c:barrels", "minecraft:barrel", "quark:crate", "tide:wooden_crate", "tide:obsidian_crate"]
+	allowedBlocks = ["#c:chests", "#c:barrels", "minecraft:barrel", "quark:crate", "tide:wooden_crate", "tide:obsidian_crate", "farmersdelight:cooking_pot"]
 	#Entities that CAN have other entities stacked on top of them (useWhitelistStacking must be true)
 	allowedStacking = []
 

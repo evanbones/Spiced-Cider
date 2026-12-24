@@ -1,5 +1,8 @@
 package com.evandev.spicedcider.client.events;
 
+import com.evandev.spicedcider.client.renderer.vehicle.VehicleModels;
+import com.evandev.spicedcider.client.renderer.vehicle.VehicleRenderer;
+import com.evandev.spicedcider.entities.vehicle.VehicleKind;
 import com.evandev.spicedcider.client.FirePitColors;
 import com.evandev.spicedcider.client.block.DryingRackClientExtensions;
 import com.evandev.spicedcider.client.fog.VolumetricFog;
@@ -181,6 +184,9 @@ public class ClientModEvents {
         event.registerEntityRenderer(ModEntityTypes.COBWEB_PROJECTILE.get(), CobwebProjectileRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.BALLOON.get(), BalloonRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.LEAD_WEIGHT.get(), FallingBlockRenderer::new);
+        for (VehicleKind kind : VehicleKind.values()) {
+            event.registerEntityRenderer(ModEntityTypes.vehicle(kind), context -> new VehicleRenderer(context, kind));
+        }
         event.registerEntityRenderer(ModEntityTypes.PANNING_SPOT.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.METEOR.get(), MeteorRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.MUSKET_BALL.get(), MusketBallRenderer::new);
@@ -223,6 +229,9 @@ public class ClientModEvents {
         event.registerLayerDefinition(ModModelLayers.PATHFINDER, PathfinderModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.WRAITH, WraithModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.WILDFIRE, WildfireModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.vehicle(VehicleKind.CART), VehicleModels::cart);
+        event.registerLayerDefinition(ModModelLayers.vehicle(VehicleKind.WAGON), VehicleModels::wagon);
+        event.registerLayerDefinition(ModModelLayers.vehicle(VehicleKind.PLOW), VehicleModels::plow);
     }
 
     @SubscribeEvent
