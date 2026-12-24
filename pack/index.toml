@@ -470,7 +470,7 @@ hash = "e3aa3a11e5d15c0d489070b1eb8222443da03e4a70f1c0ed057b01f5b5078aba"
 
 [[files]]
 file = "config/drippyloadingscreen/early_loading_startup_profile.properties"
-hash = "098de5e697a17b5add76c18ab50dbfaed7e800b4cdab51ce1838f4a9430e4941"
+hash = "bbdee4f2586ec50c453e0f9430ae5fda7990a8176f81714bed4ad5846c86c382"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -535,10 +535,6 @@ hash = "94963a32de05ccd41429dceefb8d0d22c3b722041e2dde69db104f8df3a42e5b"
 [[files]]
 file = "config/emi_discovery_pre_discovered.json"
 hash = "7cb6ef3cce8738adf096ebc91a8c4f1fcd6dffabc17a7279d29466ccff093e26"
-
-[[files]]
-file = "config/ender_christmas_plus.json"
-hash = "51315508be804f0272ad7bf6a42aff864c1735ce1e50655433842d9098f773dd"
 
 [[files]]
 file = "config/enhancedtooltips.json5"
@@ -14238,7 +14234,7 @@ hash = "628dfffebcd0536beef01d8da4c85217c54a56de89f7c71b20ad99f71702f482"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/milling/recycling/upgrade_aquatic/trident.json"
-hash = "847a157b079ff0c61a44634bff80d2ff91b51a5a5aa7e7ddefe9cbae5ab4c05b"
+hash = "3bf083b1a9283831f70bc813838dd97c9c3a51bbac53bbb90f92704deced974a"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/milling/shell_from_red_sand.json"
@@ -24378,7 +24374,7 @@ hash = "32b47027c78091d1e42d497994f81791bbf1c0541503cc58294c0a34fcdaa135"
 
 [[files]]
 file = "config/quark-common.toml"
-hash = "3d595ac95055874f2cee4ee3921a71e6247a19660a8075827e0fb12977e31aeb"
+hash = "0ed8cab3b7dc22eaf8ffdd10e3e7e9f8bb3751e50d73f0af974b1ba612d94587"
 
 [[files]]
 file = "config/quark_ponders-client.toml"
@@ -26246,7 +26242,7 @@ hash = "13da3c13af0041742fbffff0a323de750f40045a90efd6c845c9879c27511e05"
 
 [[files]]
 file = "config/reliable_recipes/replace_input.json"
-hash = "d8cc9c949eb4f8d96491fe14a033287783ac9de64384c09c82f9c9f2c7060354"
+hash = "c6cc858066b59b64f34b46d511ab4a3f5f468753d41361d21eae9ed3247a59bd"
 
 [[files]]
 file = "config/reliable_recipes/rule_leaks.json"
@@ -27481,6 +27477,10 @@ file = "config/remi/stack_groups/stone_calcite.json"
 hash = "dfb8080860d37fd96e46f738929a84888aaf53aba37efb87e9e93a5717c27bd1"
 
 [[files]]
+file = "config/remi/stack_groups/stone_cement.json"
+hash = "5342cbed38b3ebd3681abccb14379561650402425ddfd28e84db4aff6913a293"
+
+[[files]]
 file = "config/remi/stack_groups/stone_deepslate.json"
 hash = "902e0a0577e1565961ec6253a16b6e915a7aa7a15f5171d58984d5f8a3d4e665"
 
@@ -27990,7 +27990,7 @@ hash = "20054029e0014a38add4a1f49f3709dab64de66cb5457277a774407952e66d88"
 
 [[files]]
 file = "config/spicedcider-client.toml"
-hash = "3efd4151b793adb4bb23099f1f3292b041af1e90c804c316c4d12d9663a27baf"
+hash = "71d541b0d98bde945e9c9b35c31d0884fb1b50a4034dc4dfa7706f6c3575185f"
 
 [[files]]
 file = "config/spicedcider-common.toml"
@@ -28010,7 +28010,7 @@ hash = "22d84de08ec8074f5a3c31b65af9114ac8ea63d604392477128a00c39f16ef9d"
 
 [[files]]
 file = "config/spicedcider/tips.txt"
-hash = "d953c0fb1eff85fd837dc33f0c375ae434aa8c6ac7cb83507a8e8ccda000a473"
+hash = "b312f805900a63ba990cabe5189364d344dcdcefdd37d25af421503d5ddc88f1"
 
 [[files]]
 file = "config/spicedcider/tool_stats.json"
@@ -28338,7 +28338,7 @@ hash = "00c6e34f0adbb41db954d296fd7c55dc3412463a38038dc836626433dd7f6d92"
 
 [[files]]
 file = "config/yosbr/options.txt"
-hash = "51daadbac3234928a95c29d0765b45e087e87120e8f6ecd21e9ae6d1b82739e0"
+hash = "f00adaaf17319597eae6509a214d52f7ba6ec6c43458798cb8a70f0f17c5f3c5"
 
 [[files]]
 file = "config/zeta-common.toml"
@@ -28802,11 +28802,6 @@ metafile = true
 [[files]]
 file = "mods/emi.pw.toml"
 hash = "67bb77eae0b644960be3b1074178ceb5d54facbb42f326981b9d94625238a54a"
-metafile = true
-
-[[files]]
-file = "mods/ender-christmas+.pw.toml"
-hash = "98e7d19017cc3cf088c71ecb6d87d61ab807f3c4b44116443b7e6246e80e7c5f"
 metafile = true
 
 [[files]]
@@ -29570,7 +29565,7 @@ metafile = true
 
 [[files]]
 file = "mods/spicedcider-5.4.0-dev.jar"
-hash = "a3f623567e724df998650a09dc992bd955ed834051f9a2530af6d5f3ced312a4"
+hash = "cc1e8a465883282ea66446bdbd41e5833d4f759200a3ff106871772e7350c48b"
 
 [[files]]
 file = "mods/spyglass-improvements.pw.toml"
@@ -31465,7 +31460,7 @@ hash = "221951d84cd982226fe85a4713f3bb06790ab612749ebf4d6a6edc04ee27cc4d"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/caverns_and_chasms/lang/en_us.json"
-hash = "c784a7b4baf0a0e7ae58c2b33e4b5ed3d08f771bfb7155361a1e57b669b5c413"
+hash = "412179c263f88f70bb350635d4d41fd885e271a8355784fa97c5cb773485fcf2"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/caverns_and_chasms/models/block/deepslate_silver_ore.json"
@@ -35749,7 +35744,7 @@ hash = "654ef43330ed1eb91b15f3b707062940a96416080c07199ca814b8070d5ab63a"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/farmersdelight/lang/en_us.json"
-hash = "f4f1268ccff41e0c959070fb7283433a1f52962c505b3fbff8204b9837600bdf"
+hash = "6f7ae44e2bc8ba171f35883a6b00097d8083c2b304864e86471d9436dc1d5144"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/farmersdelight/models/block/pie_slice1.json"
@@ -36109,7 +36104,7 @@ hash = "a7e80061645c9aebcc79a6c4fa655228b36fb5ae21002e95a7b5e7b21d456dd1"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/item_descriptions/lang/en_us.json"
-hash = "c753acec4e3a81c6a427f85047c36a3f7a8915a80beaa3aea936643f4037d17f"
+hash = "450bf5d6a5654a87aa4bd1eef111b35b57f6b090ae95c85afe94f8040c9b9005"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/iteminteractions/textures/gui/container/inventory_tooltip.png"
@@ -36201,7 +36196,7 @@ hash = "1ddb7d4fd0876e4e734df84f6de8b313e51f0e8946128d020b08ab0d84bf223f"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/manual_labour/lang/en_us.json"
-hash = "c26268e85b0615fe6c30b8284dddffddce951506af18c08a98004625ba9ac560"
+hash = "d84d2e1f73c63a0794014ba5475e936f11318b15f0db5c48ae94233e582acddb"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/manual_labour/textures/gui/jei/workstone.png"
@@ -39809,7 +39804,7 @@ hash = "4c07fd51775ca40307630182e6c5cf87f99eb902444b462ad721e1f541f5de0f"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/oooh_pinky/lang/en_us.json"
-hash = "7665648c9c96a4dc6e08809ccc9eb8e27549568c754ff5c6ce80c7d3558d4076"
+hash = "16ed606f287a62b9741a960e8bb90bfca0d691ddb505fae0ca353eed1fd56d20"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/oooh_pinky/textures/block/rose_gold_block.png"
@@ -41841,7 +41836,7 @@ hash = "71341002dcc43dd8e4b8ac10e4ad84c6901b3b134037379ded7e18200558064a"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/lang/en_us.json"
-hash = "94f9617b43da5478326158d7082ca29e02c4df35c90067d892370ec944616c3b"
+hash = "806f0178653bd083b43996cd1f67b0b3760c8c18eae560c87f7f3e977e96b0ba"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/leaf_tints.json"
@@ -48961,7 +48956,7 @@ hash = "0a8a8b31118a1d8b2ef6ec942fa0721feba082c158c2623037617986af50fbbe"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/upgrade_aquatic/lang/en_us.json"
-hash = "d61dca16514ac322393d6ee40f49e61abca0254817c2e69cd1992fc3b3c62e56"
+hash = "30ffb8d54f8236c8503a41f6479a57c3c429fd3de418d93da803dc4c3a2bfc74"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/upgrade_aquatic/models/block/pickerelweed/cattail_bottom.png"

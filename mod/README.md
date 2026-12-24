@@ -420,6 +420,7 @@ Ported from Valcon (thanks, Ivqry!).
   climbs can cost Modest Meals stamina *(off by default)*, and a Ledge Climbing control setting turns climbing off
 - Food doesn't list or give effects removed by Reliable Remover
 - Optional custom window title, and taskbar icon on Windows
+- Option to keep chests from turning into presents around Christmas *(off by default)*
 - Optional Bronze gear icons in the gamemode switcher and armor stand menu, with Modest Mining
 - Render Scale video setting: renders the world above or below the window's resolution
 - First launch screen offering Quality and Fast graphics presets *(off by default)*

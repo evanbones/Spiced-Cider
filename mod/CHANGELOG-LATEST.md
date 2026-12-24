@@ -41,6 +41,8 @@
 - Not Enough Animations rein movement matches the horse gaits.
 - Horse Gait Animations option: new walk, trot, gallop, jump and turning animations.
 - Chests can be carried into and out of Boats and Minecarts.
+- Personality: hold or toggle Crawl option in the Controls settings.
+- No Christmas Chests option: chests keep their normal look around Christmas (off by default).
 
 ### Changed
 

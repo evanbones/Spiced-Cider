@@ -109,6 +109,14 @@
   {
     "action": "replace_input",
     "filter": {
+      "id": "create:crafting/curiosities/minecart_coupling"
+    },
+    "target": "alloyed:bronze_ingot",
+    "replacement": "#c:ingots/iron"
+  },
+  {
+    "action": "replace_input",
+    "filter": {
       "id": "/create:crafting/kinetics/(hose|elevator)_pulley/"
     },
     "target": "minecraft:dried_kelp_block",

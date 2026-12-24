@@ -1290,6 +1290,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.ConfigValue<String> windowTitleFormat;
         public final ModConfigSpec.BooleanValue bronzeMenuIcons;
         public final ModConfigSpec.BooleanValue hideArmorStandHint;
+        public final ModConfigSpec.BooleanValue noChristmasChests;
         public final ModConfigSpec.BooleanValue oldProgressScreen;
         public final ModConfigSpec.BooleanValue customOptionsScreen;
         public final ModConfigSpec.BooleanValue firstLaunchScreen;
@@ -1592,6 +1593,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("hideArmorStandHint"))
                     .translation("option.spicedcider.hideArmorStandHint")
                     .define("hideArmorStandHint", false);
+
+            noChristmasChests = builder
+                    .comment(tooltip("noChristmasChests"))
+                    .translation("option.spicedcider.noChristmasChests")
+                    .define("noChristmasChests", false);
 
             oldProgressScreen = builder
                     .comment(tooltip("oldProgressScreen"))

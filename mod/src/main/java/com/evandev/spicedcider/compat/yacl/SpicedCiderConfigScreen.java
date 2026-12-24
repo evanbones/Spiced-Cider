@@ -165,6 +165,7 @@ public class SpicedCiderConfigScreen {
                         .option(toggle("customWindowTitle", client.customWindowTitle))
                         .option(stringField("windowTitleFormat", client.windowTitleFormat))
                         .option(toggle("customWindowIcon", startup.customWindowIcon))
+                        .option(toggle("noChristmasChests", client.noChristmasChests))
                         .option(toggle("oldProgressScreen", client.oldProgressScreen))
                         .option(toggle("customOptionsScreen", client.customOptionsScreen))
                         .option(toggle("firstLaunchScreen", client.firstLaunchScreen))

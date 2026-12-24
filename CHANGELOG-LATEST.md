@@ -115,10 +115,10 @@
   - Ponder scenes and recipe viewer info pages for all three.
 - Ponder scenes for Item Drawers, the Item Drawer Distributor, Lead Weights, Fish Traps, Thermal Calcite and Smoldering Basalt.
 - New walk, trot, gallop, jump and turning animations for Horses, Donkeys and Mules.
-- Stack groups for Carts, Wagons, and Plows.
 - Chests can be carried into and out of Boats and Minecarts.
 - Cushions can be placed in Carts and Wagons.
 - Cooking Pots can be picked up and carried.
+- Crawl option in the Controls settings: hold or toggle.
 
 ### Changed
 
@@ -300,6 +300,9 @@
 - Minecart item sprites now match the new model.
 - Stools are now crafted from a Cushion and a log.
 - Pet Beds are now crafted with a Cushion instead of wool.
+- Built-in enchantments are explained in the item's info page instead of its tooltip.
+- Minecart Couplings are crafted with Iron Ingots instead of Bronze.
+- Milling a Prismarite Trident gives back Thrasher Teeth instead of a Prismarine Rod.
 
 ### Fixed
 
@@ -461,3 +464,5 @@
 - Leftover mechanical crafting recipes for Steel gear.
 - Dimensional Tears fish from the Field Guide and recipe viewer (since they're unavailable until the Otherside).
 - "Placeable when sneaking" tooltip from the Skillet.
+- Christmas chest textures.
+- Ender Christmas Plus.

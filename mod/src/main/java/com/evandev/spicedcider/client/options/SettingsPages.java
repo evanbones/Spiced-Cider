@@ -31,6 +31,7 @@ import com.evandev.spicedcider.compat.musictweaks.MusicTweaksSettings;
 import com.evandev.spicedcider.compat.nomansland.NoMansLandSettings;
 import com.evandev.spicedcider.compat.particular.ParticularSettings;
 import com.evandev.spicedcider.compat.modulation.ImprovedFogSettings;
+import com.evandev.spicedcider.compat.personality.PersonalitySettings;
 import com.evandev.spicedcider.compat.polytone.GodraysSettings;
 import com.evandev.spicedcider.compat.treeliable.TreeliableSettings;
 import com.evandev.spicedcider.compat.presencefootsteps.FootstepsVolumeSetting;
@@ -259,6 +260,7 @@ public final class SettingsPages {
         add(entries, category(screen, "movement_options",
                 vanilla(o.toggleCrouch()),
                 vanilla(o.toggleSprint()),
+                ModList.get().isLoaded("personality") ? PersonalitySettings.toggleCrawl() : null,
                 SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.stepUp, false) ? vanilla(StepUpOption.get()) : vanilla(o.autoJump()),
                 SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.stepUp, false) ? configToggle("stepUpSprintOnly", SpicedCiderConfig.CLIENT.stepUpSprintOnly) : null,
                 ModList.get().isLoaded("getoverit") ? configToggle("ledgeClimbing", SpicedCiderConfig.CLIENT.ledgeClimbing) : null,
