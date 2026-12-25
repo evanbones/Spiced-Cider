@@ -57,7 +57,7 @@
 - The Controlify radial menu greys out the Field Guide and Map Atlases minimap when they can't open.
 - The Controlify keyboard for EMI search opens beside the search results instead of over them.
 - Faster startup times.
-- Vista compatibility updated for Vista 7.
+- Vista compatibility updated for Vista 7.1.4.
 - Trim patterns on armor icons and trims on tools are now two options (off by default).
 - Haste speeds up Manual Labour mortars and basin stirring by 50% per level, with faster animations to match.
 - Pathfinders only make ambient noise while trading.

@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.client.fog;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.client.render.DepthCopy;
 import com.evandev.spicedcider.client.windfx.WindFx;
 import com.evandev.spicedcider.client.windfx.state.WindState;
 import com.evandev.spicedcider.compat.voxy.LodDepth;
@@ -57,6 +58,7 @@ public final class VolumetricFog {
     private static final float WIND_GUST_DRIFT = 2.4F;
 
     private static ShaderInstance shader;
+    private static final DepthCopy DEPTH_COPY = new DepthCopy();
     private static TextureTarget depthCopy;
     private static final FogField near = new FogField(40, 16, 4, 0, false);
     private static final FogField far = new FogField(FAR_CELLS, 32, 2, 4, true);
@@ -151,12 +153,7 @@ public final class VolumetricFog {
         float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         Vec3 position = camera.getPosition();
         RenderTarget main = minecraft.getMainRenderTarget();
-        if (depthCopy == null) {
-            depthCopy = new TextureTarget(main.width, main.height, true, Minecraft.ON_OSX);
-            if (main.isStencilEnabled()) depthCopy.enableStencil();
-        } else if (depthCopy.width != main.width || depthCopy.height != main.height) {
-            depthCopy.resize(main.width, main.height, Minecraft.ON_OSX);
-        }
+        depthCopy = DEPTH_COPY.matching(main);
         depthCopy.copyDepthFrom(main);
         main.bindWrite(false);
 

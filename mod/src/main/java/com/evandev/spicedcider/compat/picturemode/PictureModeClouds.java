@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.compat.picturemode;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.client.render.DepthCopy;
 import com.evandev.spicedcider.compat.voxy.RoxyFogOverride;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.mojang.blaze3d.pipeline.RenderTarget;
@@ -53,6 +54,7 @@ public final class PictureModeClouds {
     private static float ringRadius;
     private static float fogStart;
     private static ShaderInstance depthFogShader;
+    private static final DepthCopy DEPTH_COPY = new DepthCopy();
     private static TextureTarget depthCopy;
     private static DynamicTexture ringTexture;
 
@@ -162,11 +164,7 @@ public final class PictureModeClouds {
 
     private static void cutFoggedDepth(RenderLevelStageEvent event, float distance) {
         RenderTarget main = Minecraft.getInstance().getMainRenderTarget();
-        if (depthCopy == null) {
-            depthCopy = new TextureTarget(main.width, main.height, true, Minecraft.ON_OSX);
-        } else if (depthCopy.width != main.width || depthCopy.height != main.height) {
-            depthCopy.resize(main.width, main.height, Minecraft.ON_OSX);
-        }
+        depthCopy = DEPTH_COPY.matching(main);
         depthCopy.copyDepthFrom(main);
         main.bindWrite(false);
 

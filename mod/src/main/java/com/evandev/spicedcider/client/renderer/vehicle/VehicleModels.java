@@ -8,6 +8,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 
+import java.util.EnumSet;
 import java.util.Set;
 
 public class VehicleModels {
@@ -88,9 +89,18 @@ public class VehicleModels {
         float y = 24.0F - radius;
         root.addOrReplaceChild(prefix + "axle", CubeListBuilder.create()
                 .texOffs(axleU, axleV).addBox(-16.0F, -2.0F, -2.0F, 32.0F, 4.0F, 4.0F), PartPose.offset(0.0F, y, z));
-        root.addOrReplaceChild(prefix + "wheel_left", CubeListBuilder.create()
-                .texOffs(0, 0).addBox(-1.0F, -radius, -radius, 2.0F, radius * 2.0F, radius * 2.0F), PartPose.offset(13.0F, y, z));
-        root.addOrReplaceChild(prefix + "wheel_right", CubeListBuilder.create()
-                .texOffs(0, 0).mirror().addBox(-1.0F, -radius, -radius, 2.0F, radius * 2.0F, radius * 2.0F).mirror(false), PartPose.offset(-13.0F, y, z));
+        addWheel(root, prefix + "wheel_left", radius, 13.0F, y, z, false);
+        addWheel(root, prefix + "wheel_right", radius, -13.0F, y, z, true);
+    }
+
+    private static void addWheel(PartDefinition root, String name, float radius, float x, float y, float z, boolean mirror) {
+        float size = radius * 2.0F;
+        int s = (int) size;
+        root.addOrReplaceChild(name, CubeListBuilder.create().mirror(mirror)
+                .texOffs(0, 2).addBox(-1.0F, 2.0F - radius, -radius, 2.0F, size - 4.0F, size)
+                .texOffs(2, 4).addBox(-1.0F, -radius, 2.0F - radius, 2.0F, 2.0F, size - 4.0F, EnumSet.of(Direction.WEST, Direction.NORTH))
+                .texOffs(6, 4).addBox(-1.0F, -radius, 2.0F - radius, 2.0F, 2.0F, size - 4.0F, EnumSet.of(Direction.EAST, Direction.SOUTH, Direction.DOWN))
+                .texOffs(2, s + 2).addBox(-1.0F, radius - 2.0F, 2.0F - radius, 2.0F, 2.0F, size - 4.0F, EnumSet.of(Direction.WEST, Direction.NORTH, Direction.UP))
+                .texOffs(6, s + 2).addBox(-1.0F, radius - 2.0F, 2.0F - radius, 2.0F, 2.0F, size - 4.0F, EnumSet.of(Direction.EAST, Direction.SOUTH)), PartPose.offset(x, y, z));
     }
 }

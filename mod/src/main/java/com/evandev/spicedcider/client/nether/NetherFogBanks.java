@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.client.nether;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.client.render.DepthCopy;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
@@ -57,6 +58,7 @@ public final class NetherFogBanks {
 
     private static final List<Bank> BANKS = new ArrayList<>();
     private static ShaderInstance shader;
+    private static final DepthCopy DEPTH_COPY = new DepthCopy();
     private static TextureTarget depthCopy;
     private static ClientLevel lastLevel;
 
@@ -200,11 +202,7 @@ public final class NetherFogBanks {
     }
 
     private static void copyDepth(RenderTarget main) {
-        if (depthCopy == null) {
-            depthCopy = new TextureTarget(main.width, main.height, true, Minecraft.ON_OSX);
-        } else if (depthCopy.width != main.width || depthCopy.height != main.height) {
-            depthCopy.resize(main.width, main.height, Minecraft.ON_OSX);
-        }
+        depthCopy = DEPTH_COPY.matching(main);
         depthCopy.copyDepthFrom(main);
         main.bindWrite(false);
     }

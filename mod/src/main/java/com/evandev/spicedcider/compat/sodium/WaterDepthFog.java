@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.compat.sodium;
 
+import com.evandev.spicedcider.client.render.DepthCopy;
 import com.evandev.spicedcider.weather.CloudCover;
 import com.evandev.spicedcider.weather.client.CloudCoverClient;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
@@ -237,6 +238,7 @@ public final class WaterDepthFog {
                 }
                 fragColor = _linearFog(color, v_FragDistance, u_FogColor, u_FogStart, u_FogEnd);""";
 
+    private static final DepthCopy SCENE_COPY = new DepthCopy();
     private static TextureTarget sceneDepth;
     private static volatile boolean patch;
     private static volatile boolean patchComputed;
@@ -311,14 +313,7 @@ public final class WaterDepthFog {
         RenderTarget main = minecraft.getMainRenderTarget();
         if (GL11C.glGetInteger(GL30C.GL_DRAW_FRAMEBUFFER_BINDING) != main.frameBufferId) return;
 
-        if (sceneDepth == null) {
-            sceneDepth = new TextureTarget(main.width, main.height, true, Minecraft.ON_OSX);
-        }
-        if (main.isStencilEnabled() && !sceneDepth.isStencilEnabled()) {
-            sceneDepth.enableStencil();
-        } else if (sceneDepth.width != main.width || sceneDepth.height != main.height) {
-            sceneDepth.resize(main.width, main.height, Minecraft.ON_OSX);
-        }
+        sceneDepth = SCENE_COPY.matching(main);
         GlStateManager._glBindFramebuffer(GL30C.GL_READ_FRAMEBUFFER, main.frameBufferId);
         GlStateManager._glBindFramebuffer(GL30C.GL_DRAW_FRAMEBUFFER, sceneDepth.frameBufferId);
         int mask = causticsActive ? GL11C.GL_DEPTH_BUFFER_BIT | GL11C.GL_COLOR_BUFFER_BIT : GL11C.GL_DEPTH_BUFFER_BIT;
