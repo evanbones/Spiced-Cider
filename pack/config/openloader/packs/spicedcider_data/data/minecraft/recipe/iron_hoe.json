@@ -1,0 +1,21 @@
+{
+  "type": "modestmining:forging_shaped",
+  "category": "equipment",
+  "cooktime": 144,
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "II",
+    "S ",
+    "S "
+  ],
+  "result": {
+    "id": "minecraft:iron_hoe"
+  }
+}

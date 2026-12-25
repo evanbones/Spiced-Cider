@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "dummmmmmy:target_dummy"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "dummmmmmy:target_dummy"
+    },
+    "weight": 1,
+    "text": "What did it ever do/ to you?"
+}

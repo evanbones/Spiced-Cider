@@ -1,0 +1,17 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:fire_striker"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:flint_and_steel",
+            "spicedcider:fire_striker"
+        ]
+    },
+    "weight": 1,
+    "text": "The very first secret.//\nI hear it was never given to you./ You simply/ took it.///\nGood for you."
+}

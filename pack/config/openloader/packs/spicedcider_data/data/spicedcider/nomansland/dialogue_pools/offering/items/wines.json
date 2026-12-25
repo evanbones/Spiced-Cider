@@ -1,0 +1,46 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "culturaldelights:wine"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "culturaldelights:mead"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "culturaldelights:beer"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "bountifulfares:elderberry_wine_bottle"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:maple_mead_bottle"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:plum_cider"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:hoary_cider"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "culturaldelights:wine",
+            "culturaldelights:mead",
+            "culturaldelights:beer",
+            "bountifulfares:elderberry_wine_bottle",
+            "nomansland:maple_mead_bottle",
+            "spicedcider:plum_cider",
+            "spicedcider:hoary_cider"
+        ]
+    },
+    "weight": 1,
+    "text": "First,/ the fruit must be ruined.//\nOnly then/ does the spirit come loose.\nYou have been/ paying attention!"
+}

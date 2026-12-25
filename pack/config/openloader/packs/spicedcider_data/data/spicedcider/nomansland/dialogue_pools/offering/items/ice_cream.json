@@ -1,0 +1,41 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "neapolitan:neapolitan_ice_cream"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "neapolitan:vanilla_ice_cream"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "neapolitan:chocolate_ice_cream"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "neapolitan:strawberry_ice_cream"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "neapolitan:banana_ice_cream"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "neapolitan:mint_ice_cream"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "neapolitan:neapolitan_ice_cream",
+            "neapolitan:vanilla_ice_cream",
+            "neapolitan:chocolate_ice_cream",
+            "neapolitan:strawberry_ice_cream",
+            "neapolitan:banana_ice_cream",
+            "neapolitan:mint_ice_cream"
+        ]
+    },
+    "weight": 1,
+    "text": "Winter,/ with all of its unkindness/ taken out."
+}

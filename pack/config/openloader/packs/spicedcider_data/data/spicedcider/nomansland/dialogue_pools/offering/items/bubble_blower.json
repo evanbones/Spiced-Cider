@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "supplementaries:bubble_blower"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "supplementaries:bubble_blower"
+    },
+    "weight": 1,
+    "text": "Oh!/// Oh!/// Tiny moons!"
+}

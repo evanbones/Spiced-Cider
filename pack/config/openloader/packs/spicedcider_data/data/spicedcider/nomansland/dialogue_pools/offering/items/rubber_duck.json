@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "etcetera:rubber_chicken"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "etcetera:rubber_chicken"
+    },
+    "weight": 1,
+    "text": "...///\nIt squeaks.///\nEons of contemplation,/ and not once did I think of this."
+}

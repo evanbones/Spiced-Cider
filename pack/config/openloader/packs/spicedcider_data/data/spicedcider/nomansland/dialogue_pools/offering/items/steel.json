@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "alloyed:steel_ingot"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "alloyed:steel_nugget"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "alloyed:steel_ingot",
+            "alloyed:steel_nugget"
+        ]
+    },
+    "weight": 1,
+    "text": "Iron,/ having walked through fire,/ and come out the other side/ with something to say."
+}

@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:stripped_creaking_heart"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "spicedcider:stripped_creaking_heart"
+    },
+    "weight": 1,
+    "text": "It still listens for me,/ but it has forgotten/ how to answer.///\nGood night,/ little heart."
+}

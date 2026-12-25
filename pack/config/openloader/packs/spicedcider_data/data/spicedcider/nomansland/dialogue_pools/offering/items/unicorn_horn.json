@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "caverns_and_chasms:unicorn_horn"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "caverns_and_chasms:unicorn_horn"
+    },
+    "weight": 1,
+    "text": "Did this come from.../////\nNo matter./\nI shall simply believe in them/ twice as hard."
+}

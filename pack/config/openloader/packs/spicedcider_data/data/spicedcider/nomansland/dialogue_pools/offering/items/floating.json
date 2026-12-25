@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "nirvana:joint"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:fat_joint"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "nirvana:joint",
+            "nomansland:fat_joint"
+        ]
+    },
+    "weight": 1,
+    "text": "Ohh...///\nAre you/ floating, too?"
+}

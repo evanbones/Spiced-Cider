@@ -1,0 +1,31 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "bountifulfares:bellflower_tea_cup"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "bountifulfares:chamomile_tea_cup"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "bountifulfares:honeysuckle_tea_cup"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "bountifulfares:torchflower_tea_cup"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "bountifulfares:bellflower_tea_cup",
+            "bountifulfares:chamomile_tea_cup",
+            "bountifulfares:honeysuckle_tea_cup",
+            "bountifulfares:torchflower_tea_cup"
+        ]
+    },
+    "weight": 1,
+    "text": "Sit./ Let it steep.//\nThere is no knowledge so urgent/ that it cannot wait for the cup to cool."
+}

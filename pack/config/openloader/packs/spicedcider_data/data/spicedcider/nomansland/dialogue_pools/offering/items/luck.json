@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "buzzier_bees:four_leaf_clover"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:lucky_horseshoe"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "buzzier_bees:four_leaf_clover",
+            "spicedcider:lucky_horseshoe"
+        ]
+    },
+    "weight": 1,
+    "text": "Luck/ is only the cosmos/ glancing the other way.//\nI shall pretend/ I did not see you."
+}

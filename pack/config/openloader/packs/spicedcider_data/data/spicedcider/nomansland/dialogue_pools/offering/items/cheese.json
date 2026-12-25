@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "culturaldelights:cheese_wedge"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "culturaldelights:cheese_wheel"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "culturaldelights:cheese_wedge",
+            "culturaldelights:cheese_wheel"
+        ]
+    },
+    "weight": 1,
+    "text": "I have heard/ what they say about me.///\nIt is not true.///\n...I checked."
+}

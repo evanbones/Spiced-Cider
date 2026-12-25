@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmining:valkyrium_ingot"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmining:valkyrium_nugget"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "modestmining:valkyrium_ingot",
+            "modestmining:valkyrium_nugget"
+        ]
+    },
+    "weight": 1,
+    "text": "Sky and earth,/ wedded in the crucible.//\nYou have taught a fallen thing/ to fly again."
+}

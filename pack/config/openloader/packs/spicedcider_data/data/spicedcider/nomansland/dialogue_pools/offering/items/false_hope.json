@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "caverns_and_chasms:false_hope"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "caverns_and_chasms:false_hope"
+    },
+    "weight": 1,
+    "text": "Gold,/ blooming where no light has ever reached.//\nHope is never false, Friend.// Only early."
+}

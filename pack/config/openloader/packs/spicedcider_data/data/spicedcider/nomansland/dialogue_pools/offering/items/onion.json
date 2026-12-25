@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "farmersdelight:onion"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "farmersdelight:onion"
+    },
+    "weight": 1,
+    "text": "Peel it away,/ and there is only more of it beneath.//\nAt last,/ an honest philosopher."
+}

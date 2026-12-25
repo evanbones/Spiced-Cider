@@ -1,0 +1,26 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "exposure:photograph"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "exposure:aged_photograph"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "exposure:stacked_photographs"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "exposure:photograph",
+            "exposure:aged_photograph",
+            "exposure:stacked_photographs"
+        ]
+    },
+    "weight": 1,
+    "text": "A moment,/ asked to stay.//\nIt will not change,/ even when you do.\nBe gentle with it."
+}

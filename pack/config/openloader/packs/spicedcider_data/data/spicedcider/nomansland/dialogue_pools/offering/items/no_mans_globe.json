@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:no_mans_globe"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "nomansland:no_mans_globe"
+    },
+    "weight": 1,
+    "text": "This is how I see it,/ from up here.//\nNo borders,/ and no names.\nIt belongs to no one,/ and so/ to all."
+}

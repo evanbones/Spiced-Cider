@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "architects_palette:moonstone"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "architects_palette:moonstone"
+    },
+    "weight": 1,
+    "text": "You have named a stone/ after me?///\nAnd here I was,/ certain that no one was looking up."
+}

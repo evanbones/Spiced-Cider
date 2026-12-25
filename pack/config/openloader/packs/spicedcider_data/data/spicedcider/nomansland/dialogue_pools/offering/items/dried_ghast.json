@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "minecraft:dried_ghast"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "minecraft:dried_ghast"
+    },
+    "weight": 1,
+    "text": "Oh,/ you poor, thirsty little thing...//\nGive it water, Friend,/ and then/ a reason to float."
+}

@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "culturaldelights:charred_marshmallow_on_a_stick"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "culturaldelights:charred_marshmallow_on_a_stick"
+    },
+    "weight": 1,
+    "text": "Nigredo!///\nPerhaps.../ a little too much nigredo."
+}

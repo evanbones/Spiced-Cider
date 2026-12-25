@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "culturaldelights:magic_beans"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "culturaldelights:magic_beans"
+    },
+    "weight": 1,
+    "text": "You traded something for these,/ didn't you?///\n.../ Was it a cow?"
+}

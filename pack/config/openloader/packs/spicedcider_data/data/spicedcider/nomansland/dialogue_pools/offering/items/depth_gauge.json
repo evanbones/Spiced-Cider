@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spelunkery:depth_gauge"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "spelunkery:depth_gauge"
+    },
+    "weight": 1,
+    "text": "It tells you/ how far you have gone from me.///\nDo keep an eye on it."
+}

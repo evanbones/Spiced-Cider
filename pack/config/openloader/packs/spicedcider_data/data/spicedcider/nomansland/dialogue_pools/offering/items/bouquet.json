@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "etcetera:bouquet"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "etcetera:bouquet"
+    },
+    "weight": 1,
+    "text": "For.../ for me?///\nIn all these eons,/ no one has ever...///\nOh,/ they are lovely."
+}

@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:grappling_hook"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:sticky_grappling_hook"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "spicedcider:grappling_hook",
+            "spicedcider:sticky_grappling_hook"
+        ]
+    },
+    "weight": 1,
+    "text": "If you were to throw it/ high enough...///\nNo.// No,/ best not."
+}

@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "quark:bottled_cloud"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "quark:bottled_cloud"
+    },
+    "weight": 1,
+    "text": "They will keep drifting in front of me,/ you know.//\nHold on to that one/ for as long as you like."
+}

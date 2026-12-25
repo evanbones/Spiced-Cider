@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "quark:forgotten_hat"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "quark:forgotten_hat"
+    },
+    "weight": 1,
+    "text": "Someone wore this,/ and hoped to be remembered.//\nNow you have remembered them,/ if only a little.\nThat counts."
+}

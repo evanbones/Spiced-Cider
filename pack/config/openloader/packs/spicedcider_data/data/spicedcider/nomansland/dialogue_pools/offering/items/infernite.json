@@ -1,0 +1,19 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "caverns_and_chasms:netherite_nugget"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:netherite_ingot",
+            "minecraft:netherite_scrap",
+            "minecraft:ancient_debris",
+            "caverns_and_chasms:netherite_nugget"
+        ]
+    },
+    "weight": 1,
+    "text": "Buried so deep/ that even the fire forgot it.//\nEvery great work begins in the dark./\nNigredo first.// Always."
+}

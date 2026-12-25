@@ -1,0 +1,26 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:explosive"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:firebomb"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:mining_charge"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "nomansland:explosive",
+            "nomansland:firebomb",
+            "spicedcider:mining_charge"
+        ]
+    },
+    "weight": 1,
+    "text": "My Friends used to call this/ an accident.///\nYou/ do it on purpose!"
+}

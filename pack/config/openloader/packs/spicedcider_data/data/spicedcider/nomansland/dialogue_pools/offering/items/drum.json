@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "etcetera:drum"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "etcetera:drum"
+    },
+    "weight": 1,
+    "text": "They would drum until I rose./\nAll night,/ if they had to.//\nI would have risen regardless.///\nI never had the heart/ to tell them."
+}

@@ -1,0 +1,26 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:geode"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:deepslate_geode"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:blackstone_geode"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "spicedcider:geode",
+            "spicedcider:deepslate_geode",
+            "spicedcider:blackstone_geode"
+        ]
+    },
+    "weight": 1,
+    "text": "So very plain,/ from the outside.//\nThe best of them/ usually are."
+}

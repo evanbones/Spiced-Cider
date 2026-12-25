@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "supplementaries:pancake"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "supplementaries:pancake"
+    },
+    "weight": 1,
+    "text": "Round,/ golden,/ and stacked up to the heavens...///\nI feel/ rather outdone."
+}

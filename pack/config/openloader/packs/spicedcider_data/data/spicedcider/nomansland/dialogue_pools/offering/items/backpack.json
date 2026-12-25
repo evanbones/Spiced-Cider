@@ -1,0 +1,22 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "reliable_backpacks:backpack"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:travelers_pouch"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "reliable_backpacks:backpack",
+            "minecraft:bundle",
+            "spicedcider:travelers_pouch"
+        ]
+    },
+    "weight": 1,
+    "text": "You carry/ so very much with you.//\nSet some of it down, now and then./\nI shall keep watch over it."
+}

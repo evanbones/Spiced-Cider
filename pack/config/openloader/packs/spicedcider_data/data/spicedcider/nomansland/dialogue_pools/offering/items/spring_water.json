@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spelunkery:spring_water_bucket"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "spelunkery:spring_water_bucket"
+    },
+    "weight": 1,
+    "text": "It has spent an age beneath the world,/ and come back up/ to tell us of it."
+}

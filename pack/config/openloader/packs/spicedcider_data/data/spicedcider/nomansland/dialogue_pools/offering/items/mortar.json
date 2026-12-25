@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "manual_labour:mortar"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "manual_labour:pestle"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "manual_labour:mortar",
+            "manual_labour:pestle"
+        ]
+    },
+    "weight": 1,
+    "text": "Separate!// Yes!/ Separate,/ then purify,/ then...///\nOh,/ you do remember."
+}

@@ -1,0 +1,18 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmining:forge"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:furnace",
+            "minecraft:blast_furnace",
+            "modestmining:forge"
+        ]
+    },
+    "weight": 1,
+    "text": "Combust!///\nAnd then.../// Remember...?"
+}

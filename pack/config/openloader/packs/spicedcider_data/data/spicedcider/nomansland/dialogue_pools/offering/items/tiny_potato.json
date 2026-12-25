@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "quark:tiny_potato"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "supplementaries:tater_in_a_jar"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "quark:tiny_potato",
+            "supplementaries:tater_in_a_jar"
+        ]
+    },
+    "weight": 1,
+    "text": "It is looking at me.///\nI have met with many great minds,/ and none of them/ ever looked at me like this."
+}

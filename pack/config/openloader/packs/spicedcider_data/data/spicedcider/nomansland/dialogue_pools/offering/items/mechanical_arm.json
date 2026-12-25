@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "create:mechanical_arm"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "create:mechanical_arm"
+    },
+    "weight": 1,
+    "text": "A hand,/ with nobody attached,/ and it works so diligently!//\nDo remember/ to thank it."
+}

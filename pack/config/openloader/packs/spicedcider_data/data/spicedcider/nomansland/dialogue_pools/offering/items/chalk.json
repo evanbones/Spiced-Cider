@@ -1,0 +1,96 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "chalk:chalk"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chalk:white_chalk"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chalk:light_gray_chalk"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chalk:gray_chalk"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chalk:black_chalk"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chalk:brown_chalk"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chalk:red_chalk"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chalk:orange_chalk"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chalk:yellow_chalk"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chalk:lime_chalk"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chalk:green_chalk"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chalk:cyan_chalk"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chalk:light_blue_chalk"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chalk:blue_chalk"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chalk:purple_chalk"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chalk:magenta_chalk"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chalk:pink_chalk"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "chalk:chalk",
+            "chalk:white_chalk",
+            "chalk:light_gray_chalk",
+            "chalk:gray_chalk",
+            "chalk:black_chalk",
+            "chalk:brown_chalk",
+            "chalk:red_chalk",
+            "chalk:orange_chalk",
+            "chalk:yellow_chalk",
+            "chalk:lime_chalk",
+            "chalk:green_chalk",
+            "chalk:cyan_chalk",
+            "chalk:light_blue_chalk",
+            "chalk:blue_chalk",
+            "chalk:purple_chalk",
+            "chalk:magenta_chalk",
+            "chalk:pink_chalk"
+        ]
+    },
+    "weight": 1,
+    "text": "A circle.//\nThey would always begin with a circle./\nInside it,/ everything is allowed to change."
+}

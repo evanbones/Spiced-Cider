@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:worm"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:grub"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "spicedcider:worm",
+            "spicedcider:grub"
+        ]
+    },
+    "weight": 1,
+    "text": "A humble laborer.//\nIt turns the old into the new,/ grain by grain,/ and asks for no credit.\nThe first alchemist,/ if you ask me."
+}

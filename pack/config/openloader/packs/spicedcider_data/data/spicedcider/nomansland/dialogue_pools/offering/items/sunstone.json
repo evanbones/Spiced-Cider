@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "architects_palette:sunstone"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "architects_palette:sunstone"
+    },
+    "weight": 1,
+    "text": "A pebble of morning.//\nThe Sun and I so rarely share the sky./\nDo give it my regards."
+}

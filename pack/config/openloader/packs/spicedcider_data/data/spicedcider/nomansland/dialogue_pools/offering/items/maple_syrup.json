@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:maple_syrup_bottle"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "nomansland:maple_syrup_bottle"
+    },
+    "weight": 1,
+    "text": "How many buckets of patience/ were boiled down/ to fill this one bottle?//\nYou have made/ a very sweet sort of time."
+}

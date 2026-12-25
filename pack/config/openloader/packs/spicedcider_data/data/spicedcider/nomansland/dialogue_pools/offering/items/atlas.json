@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "map_atlases:atlas"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "map_atlases:atlas"
+    },
+    "weight": 1,
+    "text": "So many places,/ bound together by a single thread.//\nIs there a page left/ for up here?"
+}

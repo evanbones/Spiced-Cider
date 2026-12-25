@@ -1,0 +1,31 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "alloyed:bronze_bell"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "etcetera:handbell"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "create:peculiar_bell"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "create:desk_bell"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "alloyed:bronze_bell",
+            "etcetera:handbell",
+            "create:peculiar_bell",
+            "create:desk_bell"
+        ]
+    },
+    "weight": 1,
+    "text": "A small voice of metal.//\nThey rang great ones for me, once,/ and I would lean in close/ to listen."
+}

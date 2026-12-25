@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "upgrade_aquatic:elder_eye"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "upgrade_aquatic:elder_eye"
+    },
+    "weight": 1,
+    "text": "It has kept watch for so long/ that it has forgotten how to do anything else.///\n.../\nDo I/ look like that?"
+}

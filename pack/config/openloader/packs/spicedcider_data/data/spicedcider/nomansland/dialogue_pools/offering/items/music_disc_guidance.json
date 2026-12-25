@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:music_disc_guidance"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "nomansland:music_disc_guidance"
+    },
+    "weight": 1,
+    "text": "That one is yours./ It was always meant to be.//\nMy new Friend hums it,/ when they think I am not listening."
+}

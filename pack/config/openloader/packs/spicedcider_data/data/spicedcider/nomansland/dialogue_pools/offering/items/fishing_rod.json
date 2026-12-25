@@ -1,0 +1,27 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "tide:iron_fishing_rod"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "alloyed:steel_fishing_rod"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "tide:netherite_fishing_rod"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:fishing_rod",
+            "tide:iron_fishing_rod",
+            "alloyed:steel_fishing_rod",
+            "tide:netherite_fishing_rod"
+        ]
+    },
+    "weight": 1,
+    "text": "You cast a line into the dark,/ and wait/ for something to answer.///\nYes.// I know a little of that."
+}

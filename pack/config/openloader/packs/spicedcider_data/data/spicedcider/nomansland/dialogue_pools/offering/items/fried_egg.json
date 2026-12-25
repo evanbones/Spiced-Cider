@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "farmersdelight:fried_egg"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "farmersdelight:fried_egg"
+    },
+    "weight": 1,
+    "text": "It might have been/ anything.///\nIt is breakfast."
+}

@@ -1,0 +1,31 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:bandage"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:antidote_bandage"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:medicinal_bandage"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:warding_bandage"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "nomansland:bandage",
+            "nomansland:antidote_bandage",
+            "nomansland:medicinal_bandage",
+            "nomansland:warding_bandage"
+        ]
+    },
+    "weight": 1,
+    "text": "You mend/ by wrapping,/ and by waiting.//\nThe body knows the rest of the work./\nIt always did."
+}

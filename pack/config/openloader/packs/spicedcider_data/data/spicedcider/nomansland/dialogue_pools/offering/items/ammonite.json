@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "upgrade_aquatic:embedded_ammonite"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "upgrade_aquatic:embedded_ammonite"
+    },
+    "weight": 1,
+    "text": "Round and round it grew,/ and never once turned back.//\nMy Friends told me/ that the seas were full of spirals, once."
+}

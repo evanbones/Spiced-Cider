@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:hardtack"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "nomansland:hardtack"
+    },
+    "weight": 1,
+    "text": "Is this food?///\nOr/ is it a very small brick?"
+}

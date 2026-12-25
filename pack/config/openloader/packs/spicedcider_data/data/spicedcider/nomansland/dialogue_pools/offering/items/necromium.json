@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "caverns_and_chasms:necromium_ingot"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "caverns_and_chasms:necromium_nugget"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "caverns_and_chasms:necromium_ingot",
+            "caverns_and_chasms:necromium_nugget"
+        ]
+    },
+    "weight": 1,
+    "text": "A metal that remembers the grave.//\nTransmutation was meant to raise things up./\nNot/ to call them back."
+}

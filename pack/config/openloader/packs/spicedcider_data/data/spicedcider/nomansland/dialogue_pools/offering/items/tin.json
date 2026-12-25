@@ -1,0 +1,26 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "caverns_and_chasms:tin_ingot"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "caverns_and_chasms:tin_nugget"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "caverns_and_chasms:raw_tin"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "caverns_and_chasms:tin_ingot",
+            "caverns_and_chasms:tin_nugget",
+            "caverns_and_chasms:raw_tin"
+        ]
+    },
+    "weight": 1,
+    "text": "It cries out when it is bent,/ did you know?//\nSo quietly./ Most never think to listen."
+}

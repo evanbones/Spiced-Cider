@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:mining_helmet"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "spicedcider:mining_helmet"
+    },
+    "weight": 1,
+    "text": "You wear a little moon/ upon your brow!///\nI am flattered.// Truly."
+}

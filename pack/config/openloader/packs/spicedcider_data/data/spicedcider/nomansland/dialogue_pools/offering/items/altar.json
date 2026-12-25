@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmagic:altar"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmagic:pedestal"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "modestmagic:altar",
+            "modestmagic:pedestal"
+        ]
+    },
+    "weight": 1,
+    "text": "So the old art/ is not wholly lost!//\nThey, too, would lay their gifts in a ring,/ and ask the middle/ to become something new."
+}

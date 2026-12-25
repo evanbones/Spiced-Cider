@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:resin"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "minecraft:resin_clump"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "nomansland:resin",
+            "minecraft:resin_clump"
+        ]
+    },
+    "weight": 1,
+    "text": "The tree was hurt,/ and this/ was its answer.//\nI have heard few gentler replies."
+}

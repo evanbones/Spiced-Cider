@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:map_in_a_bottle"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "spicedcider:map_in_a_bottle"
+    },
+    "weight": 1,
+    "text": "Someone was lost,/ and thought to share it.//\nThere are kinder ways to say 'find me',/ but few/ so honest."
+}

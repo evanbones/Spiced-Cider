@@ -1,0 +1,26 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "tide:swordfish"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "tide:sailfish"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "tide:blazing_swordfish"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "tide:swordfish",
+            "tide:sailfish",
+            "tide:blazing_swordfish"
+        ]
+    },
+    "weight": 1,
+    "text": "It carries a blade before it,/ wherever it goes.//\nBut it was born that way,/ and never once had to choose.\nWe shall not/ hold it against them."
+}

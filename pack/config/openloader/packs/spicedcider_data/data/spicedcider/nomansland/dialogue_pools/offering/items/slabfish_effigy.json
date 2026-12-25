@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "environmental:slabfish_effigy"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "environmental:slabfish_effigy"
+    },
+    "weight": 1,
+    "text": "What is it?///\nNo./ No, do not tell me.///\nI love it."
+}

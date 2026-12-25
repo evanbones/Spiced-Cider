@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:firefly"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "spicedcider:firefly"
+    },
+    "weight": 1,
+    "text": "It blinks,/ and I blink,/ and so/ we have spoken."
+}

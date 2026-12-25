@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "create:super_glue"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "create:super_glue"
+    },
+    "weight": 1,
+    "text": "Two things,/ persuaded/ never to part.///\nIf only/ it were always so simple."
+}

@@ -1,0 +1,96 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmagic:enchantment_tablet"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmagic:enchantment_tablet_aquatic"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmagic:enchantment_tablet_cyclic"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmagic:enchantment_tablet_enduring"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmagic:enchantment_tablet_everlasting"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmagic:enchantment_tablet_flinging"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmagic:enchantment_tablet_glacial"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmagic:enchantment_tablet_hallowed"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmagic:enchantment_tablet_haunted"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmagic:enchantment_tablet_heavy"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmagic:enchantment_tablet_infested"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmagic:enchantment_tablet_puncturing"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmagic:enchantment_tablet_swift"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:enchantment_tablet_beastly"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:enchantment_tablet_otherworldly"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:enchantment_tablet_pulling"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:enchantment_tablet_silent"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "modestmagic:enchantment_tablet",
+            "modestmagic:enchantment_tablet_aquatic",
+            "modestmagic:enchantment_tablet_cyclic",
+            "modestmagic:enchantment_tablet_enduring",
+            "modestmagic:enchantment_tablet_everlasting",
+            "modestmagic:enchantment_tablet_flinging",
+            "modestmagic:enchantment_tablet_glacial",
+            "modestmagic:enchantment_tablet_hallowed",
+            "modestmagic:enchantment_tablet_haunted",
+            "modestmagic:enchantment_tablet_heavy",
+            "modestmagic:enchantment_tablet_infested",
+            "modestmagic:enchantment_tablet_puncturing",
+            "modestmagic:enchantment_tablet_swift",
+            "spicedcider:enchantment_tablet_beastly",
+            "spicedcider:enchantment_tablet_otherworldly",
+            "spicedcider:enchantment_tablet_pulling",
+            "spicedcider:enchantment_tablet_silent"
+        ]
+    },
+    "weight": 1,
+    "text": "Words,/ cut so deep/ that the stone began to believe them.//\nMind/ what you ask it to say."
+}

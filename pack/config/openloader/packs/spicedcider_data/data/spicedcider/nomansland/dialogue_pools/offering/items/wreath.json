@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "snowyspirit:wreath"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "snowyspirit:wreath"
+    },
+    "weight": 1,
+    "text": "A circle,/ still green in the dead of winter.//\nMy longest nights/ are when you all gather closest./\nI have always liked that."
+}

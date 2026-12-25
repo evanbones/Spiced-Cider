@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "supplementaries:hourglass"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "supplementaries:hourglass"
+    },
+    "weight": 1,
+    "text": "You have put time in a bottle,/ and still/ it runs.//\nTurn it over, Friend./ That is all any of us can do."
+}

@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "create:haunted_bell"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "create:haunted_bell"
+    },
+    "weight": 1,
+    "text": "This one rings for those who no longer dream.///\nLet us not wake them."
+}

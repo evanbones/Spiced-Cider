@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:monster_anchor"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "nomansland:monster_anchor"
+    },
+    "weight": 1,
+    "text": "Called back,/ and back,/ and back again,/ with no one there to greet them...///\nTell me/ this was not their doing.///\nBreak it, Friend."
+}

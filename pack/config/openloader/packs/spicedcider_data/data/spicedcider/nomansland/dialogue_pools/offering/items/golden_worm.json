@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:golden_worm"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "spicedcider:golden_worm"
+    },
+    "weight": 1,
+    "text": "You have gilded/ the worm.///\nI do not think it noticed."
+}

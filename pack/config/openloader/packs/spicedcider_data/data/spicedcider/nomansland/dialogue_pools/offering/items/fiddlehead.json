@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:fiddlehead"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "nomansland:fiddlehead"
+    },
+    "weight": 1,
+    "text": "It has not yet decided/ to unfurl.//\nThere is no hurry."
+}

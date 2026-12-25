@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "neapolitan:chocolate_bar"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "neapolitan:chocolate_bar"
+    },
+    "weight": 1,
+    "text": "Bitter at the root,/ and sweet by intention.//\nRather like an apology."
+}

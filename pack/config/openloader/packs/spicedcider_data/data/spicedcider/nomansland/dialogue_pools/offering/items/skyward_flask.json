@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:skyward_flask"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "spicedcider:skyward_flask"
+    },
+    "weight": 1,
+    "text": "You jump,/ and then,/ finding nothing there,/ you jump again.///\nMarvelous!"
+}

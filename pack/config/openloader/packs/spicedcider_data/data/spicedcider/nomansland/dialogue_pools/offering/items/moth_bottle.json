@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "infernalexp:glowsilk_moth_bottle"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "infernalexp:glowsilk_moth_bottle"
+    },
+    "weight": 1,
+    "text": "It mistook you for me,/ I expect.//\nMoths/ are always making that mistake.\nI am flattered,/ every time."
+}

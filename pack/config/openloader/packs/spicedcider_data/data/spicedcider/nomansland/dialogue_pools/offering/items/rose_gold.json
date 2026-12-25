@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "oooh_pinky:rose_gold_ingot"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "oooh_pinky:rose_gold_nugget"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "oooh_pinky:rose_gold_ingot",
+            "oooh_pinky:rose_gold_nugget"
+        ]
+    },
+    "weight": 1,
+    "text": "Copper's blush,/ upon the face of the Sun.//\nA metal in love,/ I should think."
+}

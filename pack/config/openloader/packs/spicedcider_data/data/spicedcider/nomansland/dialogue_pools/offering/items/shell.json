@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmining:shell"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmining:clam"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "modestmining:shell",
+            "modestmining:clam"
+        ]
+    },
+    "weight": 1,
+    "text": "An empty house.//\nHold it to your ear./ That is not the sea you are hearing.\nThat is You,/ going about your day."
+}

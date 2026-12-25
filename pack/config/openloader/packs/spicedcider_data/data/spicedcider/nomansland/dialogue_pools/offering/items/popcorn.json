@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "culturaldelights:popcorn"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "culturaldelights:popcorn"
+    },
+    "weight": 1,
+    "text": "It was so very calm,/ right up until/ it was not."
+}

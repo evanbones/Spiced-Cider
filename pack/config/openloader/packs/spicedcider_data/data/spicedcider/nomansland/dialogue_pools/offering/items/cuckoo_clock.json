@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "create:cuckoo_clock"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "create:cuckoo_clock"
+    },
+    "weight": 1,
+    "text": "There is a bird/ in this clock.///\nDoes it know?"
+}

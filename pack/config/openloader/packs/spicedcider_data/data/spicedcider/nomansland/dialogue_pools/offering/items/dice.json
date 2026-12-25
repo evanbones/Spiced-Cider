@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "etcetera:dice"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "etcetera:dice"
+    },
+    "weight": 1,
+    "text": "They told me the cosmos does not leave things to chance.///\nI/ would not be so certain."
+}

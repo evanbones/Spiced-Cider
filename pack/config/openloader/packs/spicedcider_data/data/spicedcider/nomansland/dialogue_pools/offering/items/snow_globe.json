@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "snowyspirit:snow_globe"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "snowyspirit:snow_globe"
+    },
+    "weight": 1,
+    "text": "A whole winter,/ held in one hand!//\nDo the ones inside look up, too?"
+}

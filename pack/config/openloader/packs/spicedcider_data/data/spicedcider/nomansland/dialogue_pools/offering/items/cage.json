@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "supplementaries:cage"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "supplementaries:cage"
+    },
+    "weight": 1,
+    "text": "I would much prefer it/ if you kept nothing/ in there."
+}

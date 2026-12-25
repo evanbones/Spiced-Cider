@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spelunkery:tuning_fork"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spelunkery:echo_fork"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "spelunkery:tuning_fork",
+            "spelunkery:echo_fork"
+        ]
+    },
+    "weight": 1,
+    "text": "Strike it,/ and the world hums back.//\nIt was in this way that they first reached me./\nSoftly, now./ I may answer."
+}

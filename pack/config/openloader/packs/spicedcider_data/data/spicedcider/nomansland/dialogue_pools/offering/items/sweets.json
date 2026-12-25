@@ -1,0 +1,26 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "supplementaries:candy"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "snowyspirit:candy_cane"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "neapolitan:mint_candies"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "supplementaries:candy",
+            "snowyspirit:candy_cane",
+            "neapolitan:mint_candies"
+        ]
+    },
+    "weight": 1,
+    "text": "Sweetness,/ and nothing else whatsoever.//\nHow refreshing,/ to meet something/ with no hidden meaning."
+}

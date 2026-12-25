@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmining:pearl"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "modestmining:pearl"
+    },
+    "weight": 1,
+    "text": "A small hurt,/ made beautiful by patience.///\nIt looks a little like me,/ does it not?"
+}

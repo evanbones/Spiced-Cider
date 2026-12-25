@@ -1,0 +1,91 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:pet_bed_white"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:pet_bed_light_gray"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:pet_bed_gray"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:pet_bed_black"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:pet_bed_brown"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:pet_bed_red"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:pet_bed_orange"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:pet_bed_yellow"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:pet_bed_lime"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:pet_bed_green"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:pet_bed_cyan"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:pet_bed_light_blue"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:pet_bed_blue"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:pet_bed_purple"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:pet_bed_magenta"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:pet_bed_pink"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "redomesticate:pet_bed_white",
+            "redomesticate:pet_bed_light_gray",
+            "redomesticate:pet_bed_gray",
+            "redomesticate:pet_bed_black",
+            "redomesticate:pet_bed_brown",
+            "redomesticate:pet_bed_red",
+            "redomesticate:pet_bed_orange",
+            "redomesticate:pet_bed_yellow",
+            "redomesticate:pet_bed_lime",
+            "redomesticate:pet_bed_green",
+            "redomesticate:pet_bed_cyan",
+            "redomesticate:pet_bed_light_blue",
+            "redomesticate:pet_bed_blue",
+            "redomesticate:pet_bed_purple",
+            "redomesticate:pet_bed_magenta",
+            "redomesticate:pet_bed_pink"
+        ]
+    },
+    "weight": 1,
+    "text": "Someone small/ is going to sleep very well tonight.//\nI wonder/ what they dream about."
+}

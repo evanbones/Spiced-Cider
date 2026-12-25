@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "tide:coelacanth"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "tide:coelacanth"
+    },
+    "weight": 1,
+    "text": "You are/ still here?!///\n.../\nI thought I was the only one left/ who remembered."
+}

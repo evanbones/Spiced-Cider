@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "minecraft:open_eyeblossom"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "minecraft:closed_eyeblossom"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:open_eyeblossom",
+            "minecraft:closed_eyeblossom"
+        ]
+    },
+    "weight": 1,
+    "text": "It opens its eye for me,/ every night,/ without fail.//\nI do try/ to look my best."
+}

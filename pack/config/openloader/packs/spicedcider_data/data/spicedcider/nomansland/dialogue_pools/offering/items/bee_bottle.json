@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "buzzier_bees:bee_bottle"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "buzzier_bees:bee_bottle"
+    },
+    "weight": 1,
+    "text": "It has somewhere to be.//\nYou will let it go,/ won't you?"
+}

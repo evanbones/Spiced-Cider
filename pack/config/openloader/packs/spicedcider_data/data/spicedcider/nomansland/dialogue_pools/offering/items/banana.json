@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "neapolitan:banana"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "neapolitan:banana_bunch"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "neapolitan:banana",
+            "neapolitan:banana_bunch"
+        ]
+    },
+    "weight": 1,
+    "text": "It has chosen to look like me,/ on one of my thinner nights.//\nI approve."
+}

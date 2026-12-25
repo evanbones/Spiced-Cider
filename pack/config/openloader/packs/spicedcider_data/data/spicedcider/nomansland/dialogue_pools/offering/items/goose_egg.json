@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:goose_egg"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "spicedcider:goose_egg"
+    },
+    "weight": 1,
+    "text": "Ah.///\nDoes its mother know/ that you have this?"
+}

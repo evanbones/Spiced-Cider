@@ -1,0 +1,31 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spelunkery:cinnabar"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spelunkery:cinnabar_shard"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spelunkery:rough_cinnabar"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spelunkery:rough_cinnabar_shard"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "spelunkery:cinnabar",
+            "spelunkery:cinnabar_shard",
+            "spelunkery:rough_cinnabar",
+            "spelunkery:rough_cinnabar_shard"
+        ]
+    },
+    "weight": 1,
+    "text": "The world's own pulse,/ held between one beat and the next.//\nIt has not stopped./\nIt is only/ thinking things over."
+}

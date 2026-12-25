@@ -1,0 +1,32 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "farmersdelight:honey_cookie"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "farmersdelight:sweet_berry_cookie"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "snowyspirit:gingerbread_cookie"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "abnormals_delight:maple_cookie"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:cookie",
+            "farmersdelight:honey_cookie",
+            "farmersdelight:sweet_berry_cookie",
+            "snowyspirit:gingerbread_cookie",
+            "abnormals_delight:maple_cookie"
+        ]
+    },
+    "weight": 1,
+    "text": "For me?///\nAlas,/ it is a long way up.\nEat it on my behalf,/ and describe it/ in great detail."
+}

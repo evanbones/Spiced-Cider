@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "minecraft:golden_dandelion"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "minecraft:golden_dandelion"
+    },
+    "weight": 1,
+    "text": "To stay small,/ forever...///\nI cannot decide/ if this is a kindness."
+}

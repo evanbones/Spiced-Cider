@@ -1,0 +1,36 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:margherita_pizza"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:meat_lovers_pizza"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:mushroom_pizza"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:veggie_pizza"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansdelight:pesto_pizza"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "spicedcider:margherita_pizza",
+            "spicedcider:meat_lovers_pizza",
+            "spicedcider:mushroom_pizza",
+            "spicedcider:veggie_pizza",
+            "nomansdelight:pesto_pizza"
+        ]
+    },
+    "weight": 1,
+    "text": "A full moon,/ with toppings!///\nAnd you may eat it/ in phases."
+}

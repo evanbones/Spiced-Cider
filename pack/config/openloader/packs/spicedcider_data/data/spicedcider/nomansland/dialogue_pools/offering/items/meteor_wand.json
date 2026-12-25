@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:meteor_wand"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "spicedcider:meteor_wand"
+    },
+    "weight": 1,
+    "text": "You would call them down?///\nAsk them kindly, Friend./ It is a long way to fall."
+}

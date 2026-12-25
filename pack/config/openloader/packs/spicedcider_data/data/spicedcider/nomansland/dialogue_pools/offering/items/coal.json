@@ -1,0 +1,27 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmining:coal_chunk"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmining:coke"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmining:coke_chunk"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:coal",
+            "modestmining:coal_chunk",
+            "modestmining:coke",
+            "modestmining:coke_chunk"
+        ]
+    },
+    "weight": 1,
+    "text": "A forest,/ asleep since long before you.//\nBe kind when you wake it./\nIt only knows how to do so once."
+}

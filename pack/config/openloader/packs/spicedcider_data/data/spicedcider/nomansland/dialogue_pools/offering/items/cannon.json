@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "supplementaries:cannon"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "supplementaries:cannonball"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "supplementaries:cannon",
+            "supplementaries:cannonball"
+        ]
+    },
+    "weight": 1,
+    "text": "If you mean to pay me a visit,/ there are gentler ways.///\n...Are there?"
+}

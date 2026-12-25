@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "caverns_and_chasms:monocle"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "caverns_and_chasms:monocle"
+    },
+    "weight": 1,
+    "text": "How distinguished!//\nThere are nights when I, too,/ keep only the one eye open."
+}

@@ -1,0 +1,17 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "caverns_and_chasms:lost_goat_horn"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:goat_horn",
+            "caverns_and_chasms:lost_goat_horn"
+        ]
+    },
+    "weight": 1,
+    "text": "Your own breath,/ made large enough to cross a valley.//\nIf you mean to call for me,/ you need only look up."
+}

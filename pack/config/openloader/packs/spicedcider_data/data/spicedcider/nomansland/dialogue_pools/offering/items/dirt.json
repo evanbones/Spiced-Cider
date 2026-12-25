@@ -1,0 +1,17 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:silt"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:dirt",
+            "nomansland:silt"
+        ]
+    },
+    "weight": 1,
+    "text": "Do not call it lowly.//\nEverything you have ever loved/ was this, once,/ and shall be again."
+}

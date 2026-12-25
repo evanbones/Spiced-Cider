@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "minecraft:sulfur"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spelunkery:sulfur"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:sulfur",
+            "spelunkery:sulfur"
+        ]
+    },
+    "weight": 1,
+    "text": "Brimstone!/ The restless soul within all things,/ or so my Friends would say.///\nIt reeks,/ even from here."
+}

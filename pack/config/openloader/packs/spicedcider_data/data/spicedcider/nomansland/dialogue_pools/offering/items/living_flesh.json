@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "caverns_and_chasms:living_flesh"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "caverns_and_chasms:living_flesh"
+    },
+    "weight": 1,
+    "text": "It moves,/ and there is no one within.///\nTake it away, Friend.// Please."
+}

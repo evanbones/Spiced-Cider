@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:gravestone"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "spicedcider:gravestone"
+    },
+    "weight": 1,
+    "text": "So that something may stand/ where you fell.//\nI have shone on a great many of these./\nI remember/ every name."
+}

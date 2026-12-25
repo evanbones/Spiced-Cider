@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spelunkery:salt"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "spelunkery:salt"
+    },
+    "weight": 1,
+    "text": "Sulfur for the soul,/ quicksilver for the spirit,/ and salt/ for the body.///\nAlso for supper."
+}

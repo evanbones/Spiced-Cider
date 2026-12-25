@@ -1,0 +1,37 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "neapolitan:chocolate_cake"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "neapolitan:strawberry_cake"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "neapolitan:vanilla_cake"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "neapolitan:banana_cake"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "neapolitan:mint_cake"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:cake",
+            "neapolitan:chocolate_cake",
+            "neapolitan:strawberry_cake",
+            "neapolitan:vanilla_cake",
+            "neapolitan:banana_cake",
+            "neapolitan:mint_cake"
+        ]
+    },
+    "weight": 1,
+    "text": "Is it somebody's birthday?///\nI have forgotten mine.\nMight we/ share this one?"
+}

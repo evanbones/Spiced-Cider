@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "supplementaries:ash"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "supplementaries:ash"
+    },
+    "weight": 1,
+    "text": "All that was not needed/ has already left.//\nWhat remains/ is honest."
+}

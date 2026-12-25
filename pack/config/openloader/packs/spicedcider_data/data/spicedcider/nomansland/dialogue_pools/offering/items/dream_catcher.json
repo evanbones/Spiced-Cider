@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "etcetera:dream_catcher"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "etcetera:dream_catcher"
+    },
+    "weight": 1,
+    "text": "So this is why some of them never reach me!///\nI had wondered."
+}

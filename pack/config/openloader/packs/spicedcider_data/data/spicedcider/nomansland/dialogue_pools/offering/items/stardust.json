@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmagic:stardust"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "modestmagic:stardust"
+    },
+    "weight": 1,
+    "text": "Star into dust,/ and dust into You.//\nYou were made of this/ long before you ever held it."
+}

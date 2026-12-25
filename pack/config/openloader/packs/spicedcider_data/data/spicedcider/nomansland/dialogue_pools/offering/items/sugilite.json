@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "caverns_and_chasms:sugilite"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "caverns_and_chasms:sugilite"
+    },
+    "weight": 1,
+    "text": "It sings a little out of tune,/ and does not mind who hears.//\nWe should all/ be so brave."
+}

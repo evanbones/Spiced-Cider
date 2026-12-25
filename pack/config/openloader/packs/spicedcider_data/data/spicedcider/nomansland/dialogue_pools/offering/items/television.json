@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "vista:television"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "vista:viewfinder"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "vista:television",
+            "vista:viewfinder"
+        ]
+    },
+    "weight": 1,
+    "text": "A window,/ looking out on somewhere else entirely.///\nSo this is what you watch,/ on the nights you do not visit."
+}

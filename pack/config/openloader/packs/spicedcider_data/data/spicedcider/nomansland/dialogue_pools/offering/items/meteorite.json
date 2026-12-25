@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmining:meteorite"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmining:meteoric_scrap"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "modestmining:meteorite",
+            "modestmining:meteoric_scrap"
+        ]
+    },
+    "weight": 1,
+    "text": "Oh!/// I knew this one.//\nWe drifted side by side for an age,/ and it never said a word.\nHow good,/ that it found somewhere to land."
+}

@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "environmental:duck_egg"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "autumnity:turkey_egg"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "environmental:duck_egg",
+            "autumnity:turkey_egg"
+        ]
+    },
+    "weight": 1,
+    "text": "Hush.//\nSomeone in there/ is still deciding what to be."
+}

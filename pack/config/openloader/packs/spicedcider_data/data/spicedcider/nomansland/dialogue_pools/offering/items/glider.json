@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "reliable_gliders:glider"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "reliable_gliders:glider"
+    },
+    "weight": 1,
+    "text": "You borrow the wind,/ and give it back when you land.//\nA fair arrangement./\nI never did learn/ the second half."
+}

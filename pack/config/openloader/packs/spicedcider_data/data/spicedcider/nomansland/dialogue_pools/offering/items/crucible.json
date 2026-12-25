@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:crucible"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:smeltery"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "spicedcider:crucible",
+            "spicedcider:smeltery"
+        ]
+    },
+    "weight": 1,
+    "text": "The vessel!/// The womb of metals!//\nBe patient with it.\nIt does its finest work/ while no one is looking."
+}

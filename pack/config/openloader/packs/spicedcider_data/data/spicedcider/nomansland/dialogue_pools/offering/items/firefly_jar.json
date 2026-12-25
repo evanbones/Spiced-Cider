@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:firefly_jar"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "spicedcider:firefly_jar"
+    },
+    "weight": 1,
+    "text": "Little stars,/ too shy for the sky.//\nYou will let them out in the morning,/ won't you?"
+}

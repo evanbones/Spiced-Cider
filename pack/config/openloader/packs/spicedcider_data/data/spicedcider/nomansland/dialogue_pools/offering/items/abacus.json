@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "quark:abacus"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "quark:abacus"
+    },
+    "weight": 1,
+    "text": "You count your stones,/ one by one.//\nI tried it with the stars, once./ I lost my place.//\nI have been meaning to start over."
+}

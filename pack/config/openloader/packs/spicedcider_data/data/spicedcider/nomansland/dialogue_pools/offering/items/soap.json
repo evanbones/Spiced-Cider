@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "supplementaries:soap"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "supplementaries:soap"
+    },
+    "weight": 1,
+    "text": "Are you going to bathe?///\nOr am I/ being told something?"
+}

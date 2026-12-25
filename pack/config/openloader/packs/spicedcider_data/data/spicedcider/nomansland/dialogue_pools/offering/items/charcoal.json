@@ -1,0 +1,17 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmining:charcoal_chunk"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:charcoal",
+            "modestmining:charcoal_chunk"
+        ]
+    },
+    "weight": 1,
+    "text": "Black/ into.../////\nAh,/ but you have only taken the first step!"
+}

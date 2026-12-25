@@ -1,0 +1,17 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:collar_tag"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:name_tag",
+            "redomesticate:collar_tag"
+        ]
+    },
+    "weight": 1,
+    "text": "To name a thing/ is to promise to remember it.//\nThey gave me mine./\nI have tried/ to be worthy of it."
+}

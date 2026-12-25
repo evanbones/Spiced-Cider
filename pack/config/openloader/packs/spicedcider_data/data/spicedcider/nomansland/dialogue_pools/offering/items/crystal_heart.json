@@ -1,0 +1,26 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "reliable_requiem:crystal_heart"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "reliable_requiem:crystal_shard"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:life_charm"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "reliable_requiem:crystal_heart",
+            "reliable_requiem:crystal_shard",
+            "spicedcider:life_charm"
+        ]
+    },
+    "weight": 1,
+    "text": "A heart,/ grown facet by facet.//\nKeep it close to your own./\nI would have you around/ a good while longer."
+}

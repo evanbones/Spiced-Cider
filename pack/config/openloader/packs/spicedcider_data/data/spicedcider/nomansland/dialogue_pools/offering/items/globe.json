@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "supplementaries:globe"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "supplementaries:globe_sepia"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "supplementaries:globe",
+            "supplementaries:globe_sepia"
+        ]
+    },
+    "weight": 1,
+    "text": "How small you have made it!//\nAnd where am I?///\n...Ah./ You will be needing a second,/ smaller ball."
+}

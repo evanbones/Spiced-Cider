@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "quark:pathfinders_quill"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "supplementaries:cartographers_quill"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "quark:pathfinders_quill",
+            "supplementaries:cartographers_quill"
+        ]
+    },
+    "weight": 1,
+    "text": "It already knows the way.//\nIt only makes a show of thinking/ to be polite."
+}

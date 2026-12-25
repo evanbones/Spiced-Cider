@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:ruined_page"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "spicedcider:ruined_page"
+    },
+    "weight": 1,
+    "text": "I know these words.//\nI have heard them whispered in between the stars,/ by no one I could ever find.///\nThey were speaking/ of You."
+}

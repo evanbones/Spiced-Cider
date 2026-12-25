@@ -1,0 +1,17 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "dimensional_tears:dimensional_tears_bottle"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "dimensional_tears:dimensional_tears_bottle",
+            "minecraft:crying_obsidian"
+        ]
+    },
+    "weight": 1,
+    "text": "The stone weeps/ where the world was folded.//\nI would tell it that such things mend with time./\nBut I do not like to lie."
+}

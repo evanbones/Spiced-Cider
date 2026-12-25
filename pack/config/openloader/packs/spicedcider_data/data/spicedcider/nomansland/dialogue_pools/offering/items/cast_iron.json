@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:cast_iron_ingot"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:cast_iron_nugget"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "spicedcider:cast_iron_ingot",
+            "spicedcider:cast_iron_nugget"
+        ]
+    },
+    "weight": 1,
+    "text": "Brittle,/ stubborn,/ and faithful to the first shape it was ever given.//\nI have known people like this."
+}

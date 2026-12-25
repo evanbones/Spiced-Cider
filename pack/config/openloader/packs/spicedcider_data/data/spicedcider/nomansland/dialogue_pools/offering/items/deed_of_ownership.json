@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "redomesticate:deed_of_ownership"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "redomesticate:deed_of_ownership"
+    },
+    "weight": 1,
+    "text": "You may own/ the paper.//\nThe creature/ was only ever choosing to stay."
+}

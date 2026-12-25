@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:spike_trap"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "nomansland:spike_trap"
+    },
+    "weight": 1,
+    "text": "You have given the floor/ teeth.///\nWhatever did the floor do/ to need them?"
+}

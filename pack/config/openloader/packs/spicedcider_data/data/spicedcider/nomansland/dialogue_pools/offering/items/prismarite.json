@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmining:prismarite_ingot"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "modestmining:prismarite_nugget"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "modestmining:prismarite_ingot",
+            "modestmining:prismarite_nugget"
+        ]
+    },
+    "weight": 1,
+    "text": "Metal that has learned to breathe water.//\nI pull at the tides,/ and this one,/ ever so faintly,/ pulls back."
+}

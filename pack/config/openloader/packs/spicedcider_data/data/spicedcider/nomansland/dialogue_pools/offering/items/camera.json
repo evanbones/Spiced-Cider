@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "exposure:camera"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "exposure_polaroid:instant_camera"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "exposure:camera",
+            "exposure_polaroid:instant_camera"
+        ]
+    },
+    "weight": 1,
+    "text": "You would keep a moment still?//\nWait,/ wait!/// Let me wax a little first."
+}

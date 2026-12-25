@@ -1,0 +1,26 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:walnuts"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "nomansland:pine_nuts"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "environmental:pinecone"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "nomansland:walnuts",
+            "nomansland:pine_nuts",
+            "environmental:pinecone"
+        ]
+    },
+    "weight": 1,
+    "text": "A forest,/ in a very small box."
+}

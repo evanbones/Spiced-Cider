@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "architects_palette:moonshale"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "architects_palette:craterstone"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "architects_palette:moonshale",
+            "architects_palette:craterstone"
+        ]
+    },
+    "weight": 1,
+    "text": "Pale,/ pitted,/ a little cold to the touch...///\nIs this how you picture me?"
+}

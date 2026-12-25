@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "valhelsia_structures:explorers_tent"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "valhelsia_structures:explorers_tent"
+    },
+    "weight": 1,
+    "text": "You would put a roof/ between us?///\n.../\nI understand./ It might rain."
+}

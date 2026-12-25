@@ -1,0 +1,17 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:pocket_jukebox"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:jukebox",
+            "spicedcider:pocket_jukebox"
+        ]
+    },
+    "weight": 1,
+    "text": "...Must we?///\nThe wind does very well on its own."
+}

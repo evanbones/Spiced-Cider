@@ -1,0 +1,17 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "farmersdelight:milk_bottle"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:milk_bucket",
+            "farmersdelight:milk_bottle"
+        ]
+    },
+    "weight": 1,
+    "text": "There is a white river/ that runs above me, as well.//\nI have often wondered/ who spilled it."
+}

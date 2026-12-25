@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "minecraft:creaking_heart"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "minecraft:creaking_heart"
+    },
+    "weight": 1,
+    "text": "It beats when I rise,/ and stops when I set.///\nI have never learned/ what it is waiting for me/ to say."
+}

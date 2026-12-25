@@ -1,0 +1,23 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "supplementaries:key"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "suppsquared:heavy_key"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:trial_key",
+            "minecraft:ominous_trial_key",
+            "supplementaries:key",
+            "suppsquared:heavy_key"
+        ]
+    },
+    "weight": 1,
+    "text": "Somewhere,/ a door/ is thinking of this."
+}

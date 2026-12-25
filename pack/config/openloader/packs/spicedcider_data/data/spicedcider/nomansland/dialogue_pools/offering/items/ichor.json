@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "supplementaries:lumisene_bottle"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "supplementaries:lumisene_bottle"
+    },
+    "weight": 1,
+    "text": "Bottled radiance.//\nDrink,/ and you shall glow as I do.///\nIt is lonelier than it looks."
+}

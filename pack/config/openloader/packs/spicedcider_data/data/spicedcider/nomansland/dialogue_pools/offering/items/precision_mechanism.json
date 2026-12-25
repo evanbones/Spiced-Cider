@@ -1,0 +1,31 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "create:precision_mechanism"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:bronze_movement"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "create:cogwheel"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "create:large_cogwheel"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "create:precision_mechanism",
+            "spicedcider:bronze_movement",
+            "create:cogwheel",
+            "create:large_cogwheel"
+        ]
+    },
+    "weight": 1,
+    "text": "So many small teeth,/ all turning toward one purpose.//\nI have watched the heavens do this for an eternity,/ and you have built one/ for your pocket!"
+}

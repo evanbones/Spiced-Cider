@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:musket"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "spicedcider:musket"
+    },
+    "weight": 1,
+    "text": "It throws thunder/ at whoever stands before it.///\nI had so hoped/ we were past this."
+}

@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "alloyed:bronze_ingot"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "alloyed:bronze_nugget"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "alloyed:bronze_ingot",
+            "alloyed:bronze_nugget"
+        ]
+    },
+    "weight": 1,
+    "text": "Two soft metals,/ made strong by each other's company.//\nOf all the alloys,/ this was the one my Friends loved best.\nI think/ you can see why."
+}

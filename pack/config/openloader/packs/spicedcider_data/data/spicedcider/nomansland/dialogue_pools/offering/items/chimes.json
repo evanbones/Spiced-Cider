@@ -1,0 +1,41 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "chimes:amethyst_chimes"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chimes:bamboo_chimes"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chimes:carved_bamboo_chimes"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chimes:copper_chimes"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chimes:glass_bells"
+        },
+        {
+            "type": "neoforge:item_exists",
+            "item": "chimes:iron_chimes"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "chimes:amethyst_chimes",
+            "chimes:bamboo_chimes",
+            "chimes:carved_bamboo_chimes",
+            "chimes:copper_chimes",
+            "chimes:glass_bells",
+            "chimes:iron_chimes"
+        ]
+    },
+    "weight": 1,
+    "text": "The wind has so much to say,/ and no mouth to say it.//\nHow kind of you,/ to lend it one."
+}

@@ -1,0 +1,18 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "spicedcider:crude_bow"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:bow",
+            "minecraft:crossbow",
+            "spicedcider:crude_bow"
+        ]
+    },
+    "weight": 1,
+    "text": "Bend,/ but do not break.// Let go,/ but do not regret.//\nIt makes a finer lesson/ than it does a weapon."
+}

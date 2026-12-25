@@ -1,0 +1,14 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "vista:mirror"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": "vista:mirror"
+    },
+    "weight": 1,
+    "text": "Oh, hello there!///\n...///\nAh./ It is me."
+}

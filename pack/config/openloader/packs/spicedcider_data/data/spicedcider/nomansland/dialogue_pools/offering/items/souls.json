@@ -1,0 +1,18 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:item_exists",
+            "item": "quark:soul_bead"
+        }
+    ],
+    "condition": {
+        "type": "nomansland:item_conditional",
+        "items": [
+            "minecraft:soul_sand",
+            "minecraft:soul_soil",
+            "quark:soul_bead"
+        ]
+    },
+    "weight": 1,
+    "text": "Hush.//\nThey are not gone,/ only very tired.\nTread lightly."
+}
