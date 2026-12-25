@@ -9,6 +9,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.client.loading.ClientModLoader;
 import net.neoforged.neoforge.client.settings.KeyModifier;
 
 @EventBusSubscriber(modid = SpicedCider.MOD_ID, value = Dist.CLIENT)
@@ -17,7 +18,7 @@ public class DisabledKeys {
 
     @SubscribeEvent
     public static void onScreenInit(ScreenEvent.Init.Post event) {
-        if (applied) return;
+        if (applied || ClientModLoader.isLoading()) return;
         applied = true;
         if (!SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.customOptionsScreen, false)) return;
 

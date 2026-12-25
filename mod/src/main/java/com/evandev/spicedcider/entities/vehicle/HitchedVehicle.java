@@ -30,6 +30,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
@@ -96,6 +97,10 @@ public class HitchedVehicle extends VehicleEntity {
     private static final float WHEEL_REST_STEP = 0.2F;
     private static final int SETTLE_INTERVAL = 20;
     private static final float WIDEST_MOB = 1.375F;
+    private static final double FULL_REACH_STEP = 0.1;
+    private static final double FLOAT_DRAFT = 0.45;
+    private static final double SWIM_LIFT = 0.75;
+    private static final double MAX_DROP = 3.0;
 
     public final VehicleKind kind;
     private final CargoChest[] cargo;
@@ -120,6 +125,7 @@ public class HitchedVehicle extends VehicleEntity {
     private double restY = Double.NaN;
     private double restYO = Double.NaN;
     private double reach;
+    private Vec3 pulledFrom = Vec3.ZERO;
     private Vec3 settledAt = Vec3.ZERO;
     private float settledYaw;
     private double frontGround;
@@ -298,16 +304,18 @@ public class HitchedVehicle extends VehicleEntity {
         float yaw = getYRot() + Mth.clamp(behind * (1.0F - SHAFT_GIVE), -MAX_SWING, MAX_SWING);
         double climb = Double.isNaN(restY) ? 0.0 : Mth.clamp(pivot.y - restY, -kind.hitchLength * 0.6, kind.hitchLength * 0.6);
         double wantedReach = Math.sqrt(kind.hitchLength * kind.hitchLength - climb * climb);
-        reach = reach == 0.0 ? wantedReach : reach + (wantedReach - reach) * 0.3;
+        double pulled = Math.min(1.0, pivot.subtract(pulledFrom).horizontalDistance() / FULL_REACH_STEP);
+        pulledFrom = pivot;
+        reach = reach == 0.0 ? wantedReach : reach + (wantedReach - reach) * 0.3 * pulled;
         Vec3 target = pivot.subtract(forward(yaw).scale(reach));
 
-        double fall = fall(getDeltaMovement().y);
+        double fall = isInWater() ? floatBeside(horse) : isOverDrop(pivot.y) ? hangFrom(pivot.y) : fall(getDeltaMovement().y);
         Vec3 step = new Vec3(target.x - getX(), fall, target.z - getZ());
         if (step.horizontalDistanceSqr() > 16.0) {
             setPos(target.x, pivot.y, target.z);
         } else {
             move(MoverType.SELF, step);
-            if (new Vec3(target.x - getX(), 0.0, target.z - getZ()).length() > SNAP_DISTANCE || Math.abs(pivot.y - getY()) > 3.0) {
+            if (new Vec3(target.x - getX(), 0.0, target.z - getZ()).length() > SNAP_DISTANCE || Math.abs(pivot.y - getY()) > MAX_DROP) {
                 setPos(target.x, pivot.y, target.z);
             }
         }
@@ -325,6 +333,33 @@ public class HitchedVehicle extends VehicleEntity {
     private double fall(double speed) {
         if (isNoGravity()) return 0.0;
         return isInWater() ? Math.max(speed - 0.02, -0.1) : (speed - 0.08) * 0.98;
+    }
+
+    private boolean isOverDrop(double pullerY) {
+        AABB box = getBoundingBox();
+        return level().noCollision(this, box.setMinY(Math.min(box.minY, pullerY - MAX_DROP)));
+    }
+
+    private double hangFrom(double pullerY) {
+        double lift = pullerY - getY();
+        return lift > 0.0 ? Math.min(lift * 0.4, 0.3) : Math.max(fall(getDeltaMovement().y), lift);
+    }
+
+    private double floatBeside(AbstractHorse horse) {
+        double limit = horse.onGround() ? horse.getY() : horse.getY() + SWIM_LIFT;
+        double lift = Math.min(waterSurface() - FLOAT_DRAFT, limit) - getY();
+        return Mth.clamp(lift * 0.4, -0.2, 0.3);
+    }
+
+    private double waterSurface() {
+        BlockPos.MutableBlockPos pos = blockPosition().mutable();
+        if (!level().getFluidState(pos).is(FluidTags.WATER)) pos.move(Direction.UP);
+        double surface = getY();
+        while (level().getFluidState(pos).is(FluidTags.WATER)) {
+            surface = pos.getY() + level().getFluidState(pos).getHeight(level(), pos);
+            pos.move(Direction.UP);
+        }
+        return surface;
     }
 
     private void tickParked() {
@@ -373,7 +408,7 @@ public class HitchedVehicle extends VehicleEntity {
                     ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
             if (hit.getType() != HitResult.Type.MISS) highest = Math.max(highest, hit.getLocation().y);
         }
-        return highest == Double.NEGATIVE_INFINITY ? getY() : highest;
+        return highest == Double.NEGATIVE_INFINITY || isInWater() ? Math.max(highest, getY()) : highest;
     }
 
     public double restHeight(float partialTick) {
@@ -444,6 +479,10 @@ public class HitchedVehicle extends VehicleEntity {
     public static boolean isInUse(Entity entity) {
         HitchedVehicle vehicle = entity instanceof HitchedVehicle self ? self : entity instanceof AbstractHorse horse ? VehicleHitch.vehicleOf(horse) : null;
         return vehicle != null && vehicle.isVehicle();
+    }
+
+    public static boolean isPulling(Entity puller, Entity rider) {
+        return rider.getVehicle() instanceof HitchedVehicle vehicle && vehicle.puller() == puller;
     }
 
     public boolean isDriver(Entity entity) {
@@ -689,7 +728,7 @@ public class HitchedVehicle extends VehicleEntity {
         return new ChestMenu(type, id, inventory, chest, rows);
     }
 
-    private int aimedChest(Player player) {
+    public int aimedChest(Player player) {
         Vec3 eye = toLocal(player.getEyePosition());
         Vec3 end = toLocal(player.getEyePosition().add(player.getViewVector(1.0F).scale(player.entityInteractionRange() + 2.0)));
         int aimed = -1;

@@ -119,6 +119,7 @@
 - Cushions can be placed in Carts and Wagons.
 - Cooking Pots can be picked up and carried.
 - Crawl option in the Controls settings: hold or toggle.
+- The Friend Moon has something to say about nearly 700 more items.
 
 ### Changed
 
@@ -235,7 +236,7 @@
 - Cages can catch the babies of larger animals like Horses, Llamas, Mooshrooms, Deer and Pandas.
 - Diamonds are a bit more common, and small veins can now show on cave walls.
 - Zebra herds are smaller (4-8) but more common.
-- There's only one Hoe now (except for me 🔥) which is unbreakable and made from Copper.
+- There's only one Hoe now (except for me 🔥) which is unbreakable and forged from Iron.
 - Shears are unbreakable and no longer called Copper Shears.
 - Retextured the Item Stand, Glow Item Stand and Trowel.
 - The Trident is now the Prismarite Trident and is forged using Prismarite Ingots.
@@ -453,7 +454,7 @@
 - Fine Wood Walls (replaced with Fine Wood Palisades).
 - Rich Gravel.
 - Fast Paintings.
-- Every hoe except the copper one, now just called Hoe.
+- Every hoe except the iron one, now just called Hoe.
 - Steel Shears.
 - Crafting Soap with dyed items to undye them (use Soapy Water instead).
 - Glazed Jars.

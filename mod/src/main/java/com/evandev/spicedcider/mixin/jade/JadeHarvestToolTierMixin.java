@@ -24,16 +24,15 @@ public class JadeHarvestToolTierMixin {
             Map.entry(Items.WOODEN_PICKAXE, "modestmining:flint_mattock"),
             Map.entry(Items.WOODEN_AXE, "modestmining:flint_hatchet"),
             Map.entry(Items.WOODEN_SHOVEL, "modestmining:flint_spade"),
-            Map.entry(Items.WOODEN_HOE, "modestmining:flint_hoe"),
+            Map.entry(Items.WOODEN_HOE, "minecraft:iron_hoe"),
             Map.entry(Items.WOODEN_SWORD, "modestmining:flint_blade"),
             Map.entry(Items.STONE_PICKAXE, "minecraft:copper_pickaxe"),
             Map.entry(Items.STONE_AXE, "minecraft:copper_axe"),
             Map.entry(Items.STONE_SHOVEL, "minecraft:copper_shovel"),
-            Map.entry(Items.STONE_HOE, "minecraft:copper_hoe"),
+            Map.entry(Items.STONE_HOE, "minecraft:iron_hoe"),
             Map.entry(Items.IRON_PICKAXE, "alloyed:steel_pickaxe"),
             Map.entry(Items.IRON_AXE, "alloyed:steel_axe"),
-            Map.entry(Items.IRON_SHOVEL, "alloyed:steel_shovel"),
-            Map.entry(Items.IRON_HOE, "alloyed:steel_hoe"));
+            Map.entry(Items.IRON_SHOVEL, "alloyed:steel_shovel"));
 
     @ModifyVariable(method = "create(Lnet/minecraft/resources/ResourceLocation;Ljava/util/List;Z)Lsnownee/jade/addon/harvest/SimpleToolHandler;", at = @At("HEAD"), argsOnly = true)
     private static List<Item> spicedcider$useTierTools(List<Item> tools) {

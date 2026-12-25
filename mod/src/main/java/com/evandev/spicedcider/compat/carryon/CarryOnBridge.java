@@ -5,6 +5,7 @@ import com.evandev.spicedcider.entities.vehicle.CargoChest;
 import com.evandev.spicedcider.entities.vehicle.HitchedVehicle;
 import com.evandev.spicedcider.registry.ModAttachments;
 import com.evandev.spicedcider.registry.ModTags;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -14,16 +15,22 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.ContainerEntity;
 import net.minecraft.world.entity.vehicle.VehicleEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import tschipp.carryon.CarryOnCommon;
 import tschipp.carryon.Constants;
 import tschipp.carryon.common.carry.CarryOnData;
@@ -46,6 +53,35 @@ class CarryOnBridge {
 
     static boolean handsAreFull(Player player) {
         return isCarrying(player) && !Constants.COMMON_CONFIG.settings.hitWhileCarrying;
+    }
+
+    static boolean canPickUp(Player player, HitResult aim) {
+        if (!player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty() || isCarrying(player) || !player.mayBuild()) return false;
+        if (aim instanceof EntityHitResult hit) return canTakeChest(player, hit.getEntity());
+        return aim instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK && canPickUpBlock(player, hit.getBlockPos());
+    }
+
+    private static boolean canTakeChest(Player player, Entity entity) {
+        ItemStack chest = ItemStack.EMPTY;
+        if (entity instanceof HitchedVehicle vehicle) {
+            int slot = vehicle.aimedChest(player);
+            if (slot >= 0) chest = vehicle.chestItem(slot);
+        } else if (entity instanceof VehicleEntity boat && BoatChests.canCarryChests(boat) && BoatChests.isAimedAt(boat, player)) {
+            chest = BoatChests.chest(boat);
+        }
+        return !chest.isEmpty() && ListHandler.isPermitted(Block.byItem(chest.getItem()));
+    }
+
+    private static boolean canPickUpBlock(Player player, BlockPos pos) {
+        Level level = player.level();
+        BlockState state = level.getBlockState(pos);
+        if (!ListHandler.isPermitted(state.getBlock())) return false;
+        if (level.getBlockEntity(pos) == null && !Constants.COMMON_CONFIG.settings.pickupAllBlocks) return false;
+        double distance = Constants.COMMON_CONFIG.settings.maxDistance;
+        if (Constants.COMMON_CONFIG.settings.scaleDistance) {
+            distance *= player.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE) / player.getAttributeBaseValue(Attributes.BLOCK_INTERACTION_RANGE);
+        }
+        return player.distanceToSqr(Vec3.atCenterOf(pos)) < distance * distance;
     }
 
     static void placeInVehicle(ServerPlayer player, HitchedVehicle vehicle) {

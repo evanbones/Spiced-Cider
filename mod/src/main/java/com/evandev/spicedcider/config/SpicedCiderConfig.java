@@ -1358,6 +1358,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue voiceChatHideSingleplayerHud;
         public final ModConfigSpec.BooleanValue clutterNoMoreShapeWheel;
         public final ModConfigSpec.BooleanValue itemWheels;
+        public final ModConfigSpec.BooleanValue carryHint;
         public final ModConfigSpec.BooleanValue remiRightSideTabs;
         public final ModConfigSpec.BooleanValue roughGemsOnGrindstone;
         public final ModConfigSpec.BooleanValue emiHideSmithingCategory;
@@ -1446,6 +1447,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("itemWheels"))
                     .translation("option.spicedcider.itemWheels")
                     .define("itemWheels", false);
+
+            carryHint = builder
+                    .comment(tooltip("carryHint"))
+                    .translation("option.spicedcider.carryHint")
+                    .define("carryHint", false);
 
             remiRightSideTabs = builder
                     .comment(tooltip("remiRightSideTabs"))

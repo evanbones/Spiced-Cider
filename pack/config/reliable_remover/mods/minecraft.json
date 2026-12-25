@@ -61,7 +61,6 @@
       "minecraft:iron_shovel",
       "minecraft:iron_pickaxe",
       "minecraft:iron_axe",
-      "minecraft:iron_hoe",
       "minecraft:iron_sword",
       "minecraft:iron_helmet",
       "minecraft:iron_chestplate",
@@ -423,6 +422,7 @@
   {
     "action": "remove",
     "items": [
+      "minecraft:copper_hoe",
       "minecraft:golden_hoe",
       "minecraft:diamond_hoe",
       "minecraft:netherite_hoe"

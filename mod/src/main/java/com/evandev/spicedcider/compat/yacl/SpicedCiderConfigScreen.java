@@ -265,6 +265,8 @@ public class SpicedCiderConfigScreen {
                 toggle("basinDyeing", common.basinDyeing),
                 toggle("createHideItemDescriptions", client.createHideItemDescriptions),
                 ModList.get().isLoaded("supplementaries") ? null : toggle("itemWheels", client.itemWheels));
+        group(groups, List.of("carryon"),
+                toggle("carryHint", client.carryHint));
         group(groups, List.of("culturaldelights"),
                 toggle("drinkIntoxication", startup.drinkIntoxication));
         group(groups, List.of("farmersdelight"),

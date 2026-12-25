@@ -46,10 +46,14 @@ public final class KeyLayout {
             "key.immersiveoverlays.toggle",
             "key.exposure.camera_controls",
             "net.clayborn.accurateblockplacement.togglevanillaplacement",
-            "net.clayborn.accurateblockplacement.togglefastbreaking"
+            "net.clayborn.accurateblockplacement.togglefastbreaking",
+            "key.carry.desc",
+            "key.curios.open.desc",
+            "key.spicedcider.item_wheel"
     );
 
-    private static final Set<String> HIDDEN_ACTIVE = Set.of("create.keyinfo.shift_modifier", "create.keyinfo.ctrl_modifier", "create.keyinfo.alt_modifier");
+    private static final Set<String> HIDDEN_ACTIVE = Set.of("create.keyinfo.shift_modifier", "create.keyinfo.ctrl_modifier", "create.keyinfo.alt_modifier",
+            "key.spicedcider.item_wheel");
 
     private static final List<Set<String>> SHARED = List.of(
             Set.of("key.sneak", "key.jade.show_details", "create.keyinfo.shift_modifier"),

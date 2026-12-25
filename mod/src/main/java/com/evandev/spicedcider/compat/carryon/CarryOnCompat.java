@@ -4,6 +4,7 @@ import com.evandev.spicedcider.entities.vehicle.HitchedVehicle;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.VehicleEntity;
+import net.minecraft.world.phys.HitResult;
 import net.neoforged.fml.ModList;
 
 public class CarryOnCompat {
@@ -19,6 +20,10 @@ public class CarryOnCompat {
 
     public static boolean isCarryingBlock(Player player) {
         return LOADED && CarryOnBridge.isCarryingBlock(player);
+    }
+
+    public static boolean canPickUp(Player player, HitResult aim) {
+        return LOADED && CarryOnBridge.canPickUp(player, aim);
     }
 
     public static void placeInVehicle(ServerPlayer player, HitchedVehicle vehicle) {

@@ -149,7 +149,7 @@ public class ModItems {
 
     public static final DeferredItem<Item> INFERNITE_CLEAVER = ITEMS.register("infernite_cleaver",
             () -> new InferniteCleaverItem(ModItemTiers.CLEAVER,
-                    new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(1)
+                    new Item.Properties().rarity(Rarity.RARE).stacksTo(1)
                             .attributes(DiggerItem.createAttributes(ModItemTiers.CLEAVER, 11.0F, -3.4F))));
 
     public static final DeferredItem<Item> PIGLIN_BROADSWORD = ITEMS.register("piglin_broadsword",

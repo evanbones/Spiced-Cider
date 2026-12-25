@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_steel": {
+    "has_iron": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
-            "items": "#c:ingots/steel"
+            "items": "#c:ingots/iron"
           }
         ]
       }
@@ -14,7 +14,7 @@
   },
   "requirements": [
     [
-      "has_steel"
+      "has_iron"
     ]
   ],
   "rewards": {

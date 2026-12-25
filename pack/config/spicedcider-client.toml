@@ -156,12 +156,14 @@
 	emiFishingCrateCategory = true
 	#When a tool breaks or the last item of a stack is used, a matching one from your inventory takes its place in your hand.
 	quarkAutoRestock = true
-	#Picking from a Lunch Basket, Quiver or Toolbox shows a radial wheel of its contents instead of a bar. Hold the Open Item Wheel key (Left Alt) to open it.
+	#Picking from a Lunch Basket, Quiver or Toolbox shows a radial wheel of its contents instead of a bar. Hold Left Alt to open it.
 	itemWheels = true
 	#While a compass bound to a Lodestone is in your inventory, that Lodestone shows on the locator bar. Requires Vanilla Backport.
 	lodestoneLocatorBar = true
 	#Your pets wearing a Collar Tag show on the locator bar, at their last known spot when far away. Requires Vanilla Backport and Redomesticate.
 	petLocatorBar = true
+	#Shows a hand by the crosshair when you look at something you can pick up and carry with empty hands.
+	carryHint = true
 
 [voxy]
 	#Replaces the terrain fog with configurable start and end distances that cover Voxy's LoD terrain, plus weather and cave fog. Disable to use Roxy's own fog.
