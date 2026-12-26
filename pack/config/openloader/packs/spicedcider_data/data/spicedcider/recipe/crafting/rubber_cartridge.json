@@ -2,20 +2,14 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "modestmining"
+      "modid": "etcetera"
     }
   ],
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
     {
-      "tag": "c:nuggets/lead"
-    },
-    {
-      "tag": "c:nuggets/lead"
-    },
-    {
-      "tag": "c:nuggets/lead"
+      "item": "etcetera:rubber"
     },
     {
       "item": "minecraft:gunpowder"
@@ -25,7 +19,7 @@
     }
   ],
   "result": {
-    "id": "spicedcider:lead_ball",
+    "id": "spicedcider:rubber_cartridge",
     "count": 3
   }
 }

@@ -51,6 +51,7 @@ import com.evandev.spicedcider.client.renderer.TapStreamRenderer;
 import com.evandev.spicedcider.client.FireVariantClient;
 import com.evandev.spicedcider.client.MapIconProperty;
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.client.models.armor.BronzeArmor;
 import com.evandev.spicedcider.client.models.armor.MischiefArmorModel;
 import com.evandev.spicedcider.client.models.projectile.CobwebProjectileModel;
 import com.evandev.spicedcider.client.nether.NetherFogBanks;
@@ -258,6 +259,8 @@ public class ClientModEvents {
         event.registerItem(PanningClient.EXTENSIONS, ModItems.PAN.get());
         event.registerBlock(new DryingRackClientExtensions(), ModBlocks.TANNING_RACK.get());
         event.registerItem(MusketClient.EXTENSIONS, ModItems.MUSKET.get());
+        if (ModItems.HANDCANNON != null) event.registerItem(MusketClient.EXTENSIONS, ModItems.HANDCANNON.get());
+        BronzeArmor.register(event);
         IClientItemExtensions mischiefArmorExtensions = new IClientItemExtensions() {
             @Override
             public HumanoidModel<?> getHumanoidArmorModel(

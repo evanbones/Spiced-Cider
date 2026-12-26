@@ -28,6 +28,7 @@ public class ModTags {
         public static final TagKey<Item> UNIVERSAL_REPAIR_MATERIALS = tag("universal_repair_materials");
         public static final TagKey<Item> SLABFISH_RAVE_DISCS = tag("slabfish_rave_discs");
         public static final TagKey<Item> MUSKET_AMMO = tag("musket_ammo");
+        public static final TagKey<Item> HANDCANNON_AMMO = tag("handcannon_ammo");
         public static final TagKey<Item> TIDAL_TOOLS = tag("tidal_tools");
         public static final TagKey<Item> TIDAL_ARMOR = tag("tidal_armor");
         public static final TagKey<Item> HAMMER_TOOLS = tag("c", "tools/hammer");

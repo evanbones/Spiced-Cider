@@ -26,7 +26,8 @@ public class EmiRegistryHauntingMixin {
     private static final ResourceLocation SPICEDCIDER$HAUNTING = ResourceLocation.fromNamespaceAndPath("create", "fan_haunting");
     private static final Set<ResourceLocation> SPICEDCIDER$FAN_ONLY = Set.of(
             ResourceLocation.fromNamespaceAndPath("create", "fan_washing"),
-            ResourceLocation.fromNamespaceAndPath("create", "fan_blasting")
+            ResourceLocation.fromNamespaceAndPath("create", "fan_blasting"),
+            ResourceLocation.fromNamespaceAndPath("create", "fan_smoking")
     );
     private static final ResourceLocation SPICEDCIDER$SOUL_FIRE = ResourceLocation.withDefaultNamespace("block/soul_fire_0");
 

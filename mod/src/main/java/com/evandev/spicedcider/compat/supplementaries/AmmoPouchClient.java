@@ -1,6 +1,6 @@
 package com.evandev.spicedcider.compat.supplementaries;
 
-import com.evandev.spicedcider.content.item.musket.MusketItem;
+import com.evandev.spicedcider.registry.ModItems;
 import com.evandev.spicedcider.registry.ModItems;
 import net.mehvahdjukaar.supplementaries.client.hud.SelectableContainerItemHud;
 import net.mehvahdjukaar.supplementaries.client.renderers.items.SelectableItemOverlayRenderer;
@@ -41,7 +41,7 @@ public class AmmoPouchClient {
             pouchOpen = false;
             return;
         }
-        if (!(player.getMainHandItem().getItem() instanceof MusketItem)) return;
+        if (!(player.getMainHandItem().is(ModItems.MUSKET.get()))) return;
         SlotReference pouch = AmmoPouches.find(player, false);
         if (pouch.isEmpty()) return;
         SelectableContainerItemHud.getInstance().setUsingKeybind(pouch, player);

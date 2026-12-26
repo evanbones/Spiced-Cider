@@ -7,6 +7,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -17,8 +19,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -31,7 +35,15 @@ public class CharmEvents {
     private static final ResourceLocation LIFE = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "life_charm");
     private static final ResourceLocation SWIFTNESS = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "swiftfoot_anklet");
     private static final ResourceLocation LUCK = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "lucky_horseshoe");
+    private static final ResourceLocation BLOCK_REACH = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "sticky_hand_block_reach");
+    private static final ResourceLocation ENTITY_REACH = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "sticky_hand_entity_reach");
+    private static final ResourceLocation BRACED = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "reinforced_cuffs");
     public static final float THORNS_FRACTION = 0.3F;
+    public static final float EXTRA_OFFSPRING_CHANCE = 0.8F;
+    private static final double ARMOR_PER_HIT = 2.0;
+    private static final double MAX_BRACED_ARMOR = 6.0;
+    private static final int BRACED_TICKS = 120;
+    private static final Map<Player, Integer> BRACED_UNTIL = new WeakHashMap<>();
     private static final Map<Player, Map<ResourceLocation, Holder<Attribute>>> WORN_ARMOR_MODIFIERS = new WeakHashMap<>();
 
     @SubscribeEvent
@@ -45,8 +57,41 @@ public class CharmEvents {
         modifier(player, Attributes.MAX_HEALTH, LIFE, ModItems.LIFE_CHARM.get(), 5.0, AttributeModifier.Operation.ADD_VALUE);
         modifier(player, Attributes.MOVEMENT_SPEED, SWIFTNESS, ModItems.SWIFTFOOT_ANKLET.get(), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         modifier(player, Attributes.LUCK, LUCK, ModItems.LUCKY_HORSESHOE.get(), 1.0, AttributeModifier.Operation.ADD_VALUE);
+        modifier(player, Attributes.BLOCK_INTERACTION_RANGE, BLOCK_REACH, ModItems.STICKY_HAND.get(), 1.0, AttributeModifier.Operation.ADD_VALUE);
+        modifier(player, Attributes.ENTITY_INTERACTION_RANGE, ENTITY_REACH, ModItems.STICKY_HAND.get(), 1.0, AttributeModifier.Operation.ADD_VALUE);
+        relaxCuffs(player);
         wornArmorModifiers(player);
         if (player.getHealth() > player.getMaxHealth()) player.setHealth(player.getMaxHealth());
+    }
+
+    private static void relaxCuffs(Player player) {
+        Integer until = BRACED_UNTIL.get(player);
+        if (until == null || player.tickCount < until && Charms.isWearing(player, ModItems.REINFORCED_CUFFS.get())) return;
+        BRACED_UNTIL.remove(player);
+        AttributeInstance armor = player.getAttribute(Attributes.ARMOR);
+        if (armor != null) armor.removeModifier(BRACED);
+    }
+
+    private static void braceCuffs(Player player) {
+        AttributeInstance armor = player.getAttribute(Attributes.ARMOR);
+        if (armor == null || !Charms.isWearing(player, ModItems.REINFORCED_CUFFS.get())) return;
+        AttributeModifier current = armor.getModifier(BRACED);
+        double amount = Math.min(MAX_BRACED_ARMOR, (current == null ? 0.0 : current.amount()) + ARMOR_PER_HIT);
+        armor.addOrUpdateTransientModifier(new AttributeModifier(BRACED, amount, AttributeModifier.Operation.ADD_VALUE));
+        BRACED_UNTIL.put(player, player.tickCount + BRACED_TICKS);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onBred(BabyEntitySpawnEvent event) {
+        Player player = event.getCausedByPlayer();
+        if (player == null || event.getChild() == null || !(event.getParentA() instanceof AgeableMob first) || !(event.getParentB() instanceof AgeableMob second)) return;
+        if (!(first.level() instanceof ServerLevel level) || !Charms.isWearing(player, ModItems.DESTINY_KNOT.get())) return;
+        if (player.getRandom().nextFloat() >= EXTRA_OFFSPRING_CHANCE) return;
+        AgeableMob twin = first.getBreedOffspring(level, second);
+        if (twin == null) return;
+        twin.setBaby(true);
+        twin.moveTo(first.getX(), first.getY(), first.getZ(), 0.0F, 0.0F);
+        level.addFreshEntityWithPassengers(twin);
     }
 
     private static void wornArmorModifiers(Player player) {
@@ -88,6 +133,7 @@ public class CharmEvents {
         LivingEntity victim = event.getEntity();
         DamageSource source = event.getSource();
         if (victim.level().isClientSide() || source.is(DamageTypes.THORNS) || event.getNewDamage() <= 0) return;
+        if (victim instanceof Player player && source.getEntity() instanceof LivingEntity enemy && enemy != victim) braceCuffs(player);
         if (!(source.getDirectEntity() instanceof LivingEntity attacker) || source.getEntity() != attacker || attacker == victim) return;
         if (!Charms.isWearing(victim, ModItems.THORNS_CHARM.get())) return;
         attacker.hurt(victim.damageSources().thorns(victim), Math.max(1.0F, event.getNewDamage() * THORNS_FRACTION));

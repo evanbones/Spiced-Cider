@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloyed"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "amendments"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "spicedcider:handcannon"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "alloyed:steel_nugget",
+      "count": 10
+    }
+  ]
+}

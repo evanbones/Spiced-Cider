@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.content.handler;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.compat.amendments.HandcannonItem;
 import com.evandev.spicedcider.content.item.InferniteCleaverItem;
 import com.evandev.spicedcider.registry.ModAttachments;
 import com.evandev.spicedcider.registry.ModAttributes;
@@ -139,6 +140,7 @@ public class MischiefEvents {
                 .registryOrThrow(Registries.ENCHANTMENT)
                 .getHolderOrThrow(Enchantments.BLAST_PROTECTION);
 
+        boolean ownHandcannon = ModItems.HANDCANNON != null && HandcannonItem.isOwnBlast(event.getSource(), target);
         double decrease = 0;
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             ItemStack stack = target.getItemBySlot(slot);
@@ -155,7 +157,8 @@ public class MischiefEvents {
 
             if (hasReduction) {
                 int blastProtLevel = EnchantmentHelper.getItemEnchantmentLevel(blastProtection, stack);
-                stack.hurtAndBreak(22 - blastProtLevel * 8, target, slot);
+                int wear = ownHandcannon ? 2 : 22 - blastProtLevel * 8;
+                stack.hurtAndBreak(wear, target, slot);
             }
         }
 

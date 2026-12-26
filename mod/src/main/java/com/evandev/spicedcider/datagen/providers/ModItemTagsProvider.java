@@ -123,7 +123,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         this.tag(ItemTags.DURABILITY_ENCHANTABLE)
                 .add(ModItems.CRUDE_BOW.get(), ModItems.MUSKET.get());
         this.tag(ModTags.Items.MUSKET_AMMO)
-                .add(ModItems.LEAD_BALL.get(), ModItems.SILVER_BALL.get(), ModItems.RUBBER_BALL.get());
+                .add(ModItems.LEAD_CARTRIDGE.get(), ModItems.SILVER_CARTRIDGE.get(), ModItems.RUBBER_CARTRIDGE.get());
 
         this.tag(ItemTags.SWORDS)
                 .add(ModItems.PIGLIN_BROADSWORD.get());
@@ -322,6 +322,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 ItemTags.WEAPON_ENCHANTABLE, ItemTags.FIRE_ASPECT_ENCHANTABLE)) {
             this.tag(tag).add(lance);
         }
+
+        this.tag(ItemTags.SWORDS).add(ModTierItems.BRONZE_HALBERD.get());
+        this.tag(Tags.Items.MELEE_WEAPON_TOOLS).add(ModTierItems.BRONZE_HALBERD.get());
+        this.tag(ItemTags.DURABILITY_ENCHANTABLE).addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "handcannon"));
 
         this.tag(Tags.Items.TOOLS_SHIELD).add(steelShield);
 

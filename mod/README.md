@@ -42,8 +42,8 @@ crater with Meteorite (from Modest Mining, if installed) at its center.
 
 **Musket**
 
-A flintlock gun that you load by holding use, then fire with another use. Lead Balls hit hard, Silver Balls do 50% more
-damage to undead, and Rubber Balls do no damage but knock the target back. It takes Power, Punch, Flame and Infinity,
+A flintlock gun that you load by holding use, then fire with another use. Lead Cartridges hit hard, Silver Cartridges do 50% more
+damage to undead, and Rubber Cartridges do no damage but knock the target back. It takes Power, Punch, Flame, and Infinity,
 and can't be loaded or fired underwater.
 
 **Less Deadly Bed & Respawn Anchors** *(off by default)*
@@ -546,6 +546,8 @@ Delight](https://github.com/vectorwing/FarmersDelight) by vectorwing, used under
 
 Contains code from [Better Log4j Config](https://modrinth.com/mod/better-log4j-config), used under its [Apache License
 2.0](https://github.com/BigWingBeat/better_log4j_config/blob/fabric/LICENSE).
+
+The bronze armor and Bronze Halberd are based on designs by Bagels (@mythrilbagels).
 
 The Musket is based on [Musket Mod](https://github.com/ewewukek/mc-musketmod) by ewewukek, used under its MIT license
 (included at `META-INF/licenses/musketmod-LICENSE.txt`).

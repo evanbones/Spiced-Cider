@@ -56,11 +56,11 @@ public class SmelteryMenu extends AbstractContainerMenu {
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + growth() + row * 18));
+                addSlot(new Slot(inventory, col + row * 9 + 9, inventoryX() + col * 18, 84 + growth() + row * 18));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inventory, col, 8 + col * 18, 142 + growth()));
+            addSlot(new Slot(inventory, col, inventoryX() + col * 18, 142 + growth()));
         }
         addDataSlots(data);
     }
@@ -71,6 +71,8 @@ public class SmelteryMenu extends AbstractContainerMenu {
             case 4 -> 2;
             case 9 -> 3;
             case 8, 12 -> 4;
+            case 18 -> 6;
+            case 27 -> 9;
             default -> 5;
         };
     }
@@ -83,8 +85,16 @@ public class SmelteryMenu extends AbstractContainerMenu {
         return Math.max(0, rows() * STEP_Y - AREA_H);
     }
 
+    public int widening() {
+        return columns() > 5 ? columns() * STEP_X + 6 - AREA_W : 0;
+    }
+
+    public int inventoryX() {
+        return 8 + widening() / 2;
+    }
+
     public int slotX(int slot) {
-        return AREA_X + (AREA_W - columns() * STEP_X) / 2 + 1 + slot % columns() * STEP_X;
+        return AREA_X + (AREA_W + widening() - columns() * STEP_X) / 2 + 1 + slot % columns() * STEP_X;
     }
 
     public int slotY(int slot) {

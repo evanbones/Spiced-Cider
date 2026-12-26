@@ -5,7 +5,6 @@ import com.evandev.spicedcider.registry.ModAttributes;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
@@ -34,10 +33,5 @@ public class MischiefArmorItem extends ArmorItem {
                 new AttributeModifier(id, reduction, AttributeModifier.Operation.ADD_VALUE),
                 EquipmentSlotGroup.bySlot(this.getEquipmentSlot())
         );
-    }
-
-    @Override
-    public boolean makesPiglinsNeutral(@NotNull ItemStack stack, @NotNull LivingEntity wearer) {
-        return true;
     }
 }

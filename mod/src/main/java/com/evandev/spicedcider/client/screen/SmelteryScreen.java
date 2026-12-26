@@ -25,6 +25,10 @@ import java.util.function.Function;
 public class SmelteryScreen extends AbstractContainerScreen<SmelteryMenu> {
     private static final ResourceLocation LARGE_LAVA = ResourceLocation.fromNamespaceAndPath("bigwater", "block/lava_still");
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "textures/gui/container/smeltery.png");
+    private static final int BASE_WIDTH = 176;
+    private static final int SPLIT_X = 64;
+    private static final int EDGE = 7;
+    private static final int INVENTORY_TOP = 82;
     public static final int FUEL_X = 8;
     public static final int FUEL_Y = 18;
     public static final int FUEL_W = 14;
@@ -42,7 +46,9 @@ public class SmelteryScreen extends AbstractContainerScreen<SmelteryMenu> {
 
     public SmelteryScreen(SmelteryMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
+        this.imageWidth = BASE_WIDTH + menu.widening();
         this.imageHeight = 166 + menu.growth();
+        this.inventoryLabelX = menu.inventoryX();
         this.inventoryLabelY = this.imageHeight - 94;
     }
 
@@ -59,14 +65,15 @@ public class SmelteryScreen extends AbstractContainerScreen<SmelteryMenu> {
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         int x = this.leftPos;
         int y = this.topPos;
-        graphics.blit(TEXTURE, x, y, 0, 0, this.imageWidth, BODY_TOP);
         int body = BODY_H + this.menu.growth();
+        machineRow(graphics, y, 0, BODY_TOP);
         for (int row = 0; row < body; row += BODY_H) {
-            graphics.blit(TEXTURE, x, y + BODY_TOP + row, 0, BODY_TOP, this.imageWidth, Math.min(BODY_H, body - row));
+            machineRow(graphics, y + BODY_TOP + row, BODY_TOP, Math.min(BODY_H, body - row));
         }
-        graphics.blit(TEXTURE, x, y + BODY_TOP + body, 0, BODY_TOP + BODY_H, this.imageWidth, 166 - BODY_TOP - BODY_H);
+        machineRow(graphics, y + BODY_TOP + body, BODY_TOP + BODY_H, INVENTORY_TOP - BODY_TOP - BODY_H);
+        inventoryRows(graphics, y + INVENTORY_TOP + this.menu.growth());
         for (int tick = 1; tick < 4; tick++) {
-            graphics.blit(TEXTURE, x + TANK_X + TANK_W - TICK_W, y + TANK_Y + tankHeight() * tick / 4, SLOT_U, TICK_V, TICK_W, 1);
+            graphics.blit(TEXTURE, x + tankX() + TANK_W - TICK_W, y + TANK_Y + tankHeight() * tick / 4, SLOT_U, TICK_V, TICK_W, 1);
         }
         for (int slot = 0; slot < this.menu.machineSlots(); slot++) {
             graphics.blit(TEXTURE, x + this.menu.slotX(slot) - 1, y + this.menu.slotY(slot) - 1, SLOT_U, 0, 20, 18);
@@ -88,8 +95,34 @@ public class SmelteryScreen extends AbstractContainerScreen<SmelteryMenu> {
         }
         int bottom = y + TANK_Y + tankHeight();
         for (Segment segment : segments(smeltery)) {
-            fluid(graphics, segment.fluid(), x + TANK_X, bottom - segment.top(), TANK_W, segment.top() - segment.bottom());
+            fluid(graphics, segment.fluid(), x + tankX(), bottom - segment.top(), TANK_W, segment.top() - segment.bottom());
         }
+    }
+
+    private void machineRow(GuiGraphics graphics, int y, int v, int height) {
+        int widening = this.menu.widening();
+        graphics.blit(TEXTURE, this.leftPos, y, 0, v, SPLIT_X, height);
+        plain(graphics, this.leftPos + SPLIT_X, y, v, widening, height);
+        graphics.blit(TEXTURE, this.leftPos + SPLIT_X + widening, y, SPLIT_X, v, BASE_WIDTH - SPLIT_X, height);
+    }
+
+    private void inventoryRows(GuiGraphics graphics, int y) {
+        int widening = this.menu.widening();
+        int height = 166 - INVENTORY_TOP;
+        int left = widening / 2;
+        graphics.blit(TEXTURE, this.leftPos, y, 0, INVENTORY_TOP, EDGE, height);
+        plain(graphics, this.leftPos + EDGE, y, INVENTORY_TOP, left, height);
+        graphics.blit(TEXTURE, this.leftPos + EDGE + left, y, EDGE, INVENTORY_TOP, BASE_WIDTH - 2 * EDGE, height);
+        plain(graphics, this.leftPos + BASE_WIDTH - EDGE + left, y, INVENTORY_TOP, widening - left, height);
+        graphics.blit(TEXTURE, this.leftPos + BASE_WIDTH - EDGE + widening, y, BASE_WIDTH - EDGE, INVENTORY_TOP, EDGE, height);
+    }
+
+    private static void plain(GuiGraphics graphics, int x, int y, int v, int width, int height) {
+        if (width > 0) graphics.blit(TEXTURE, x, y, width, height, v < INVENTORY_TOP ? SPLIT_X : EDGE - 1, v, 1, height, 256, 256);
+    }
+
+    private int tankX() {
+        return TANK_X + this.menu.widening();
     }
 
     private int tankHeight() {
@@ -150,7 +183,7 @@ public class SmelteryScreen extends AbstractContainerScreen<SmelteryMenu> {
     private boolean inTank(double mouseX, double mouseY) {
         double x = mouseX - this.leftPos;
         double y = mouseY - this.topPos;
-        return x >= TANK_X && x < TANK_X + TANK_W && y >= TANK_Y && y < TANK_Y + tankHeight();
+        return x >= tankX() && x < tankX() + TANK_W && y >= TANK_Y && y < TANK_Y + tankHeight();
     }
 
     private Segment segmentAt(double mouseY) {

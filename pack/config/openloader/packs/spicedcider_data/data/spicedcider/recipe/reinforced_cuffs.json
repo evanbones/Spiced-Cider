@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spicedcider:feature",
+      "feature": "charms"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": {
+      "tag": "c:ingots/steel"
+    },
+    "C": {
+      "item": "minecraft:chain"
+    }
+  },
+  "pattern": [
+    "ICI",
+    "ICI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "spicedcider:reinforced_cuffs"
+  }
+}

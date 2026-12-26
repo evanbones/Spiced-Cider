@@ -608,15 +608,19 @@ public class SpicedCider {
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.insertBefore(new ItemStack(Items.BOW), new ItemStack(ModItems.CRUDE_BOW.get()), vis);
             event.insertAfter(new ItemStack(Items.CROSSBOW), new ItemStack(ModItems.MUSKET.get()), vis);
-            event.insertAfter(new ItemStack(ModItems.MUSKET.get()), new ItemStack(ModItems.LEAD_BALL.get()), vis);
-            event.insertAfter(new ItemStack(ModItems.LEAD_BALL.get()), new ItemStack(ModItems.SILVER_BALL.get()), vis);
-            event.insertAfter(new ItemStack(ModItems.SILVER_BALL.get()), new ItemStack(ModItems.RUBBER_BALL.get()), vis);
-            if (ModItems.AMMO_POUCH != null) event.insertAfter(new ItemStack(ModItems.RUBBER_BALL.get()), new ItemStack(ModItems.AMMO_POUCH.get()), vis);
+            event.insertAfter(new ItemStack(ModItems.MUSKET.get()), new ItemStack(ModItems.LEAD_CARTRIDGE.get()), vis);
+            event.insertAfter(new ItemStack(ModItems.LEAD_CARTRIDGE.get()), new ItemStack(ModItems.SILVER_CARTRIDGE.get()), vis);
+            event.insertAfter(new ItemStack(ModItems.SILVER_CARTRIDGE.get()), new ItemStack(ModItems.RUBBER_CARTRIDGE.get()), vis);
+            if (ModItems.AMMO_POUCH != null) event.insertAfter(new ItemStack(ModItems.RUBBER_CARTRIDGE.get()), new ItemStack(ModItems.AMMO_POUCH.get()), vis);
             event.accept(ModItems.SKYWARD_FLASK.get(), vis);
             event.accept(ModItems.LUCKY_HORSESHOE.get(), vis);
             event.accept(ModItems.SWIFTFOOT_ANKLET.get(), vis);
             event.accept(ModItems.LIFE_CHARM.get(), vis);
             event.accept(ModItems.THORNS_CHARM.get(), vis);
+            event.accept(ModItems.STICKY_HAND.get(), vis);
+            event.accept(ModItems.DESTINY_KNOT.get(), vis);
+            event.accept(ModItems.REINFORCED_CUFFS.get(), vis);
+            if (ModItems.HANDCANNON != null) event.insertAfter(new ItemStack(ModItems.MUSKET.get()), new ItemStack(ModItems.HANDCANNON.get()), vis);
             if (ModItems.UNFINISHED_BOW != null) event.insertBefore(new ItemStack(Items.BOW), new ItemStack(ModItems.UNFINISHED_BOW.get()), vis);
             event.insertAfter(new ItemStack(Items.NETHERITE_AXE), new ItemStack(ModItems.INFERNITE_CLEAVER.get()), vis);
             event.insertAfter(new ItemStack(Items.GOLDEN_SWORD), new ItemStack(ModItems.PIGLIN_BROADSWORD.get()), vis);

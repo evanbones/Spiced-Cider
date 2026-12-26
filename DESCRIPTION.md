@@ -95,7 +95,7 @@ DayTheMagpie.
 - Crabbarition: Wind Chime item textures
 - [RareSauce](https://modrinth.com/user/RareSauce): Sulfur cube texture, sled item textures, pet bed item textures
 - alice (@batchat.net): Tart textures
-- Bagels (@mythrilbagels): Smoldering Basalt textures
+- Bagels (@mythrilbagels): Smoldering Basalt textures, bronze armor, and Bronze Halberd designs
 - Raspmary: Diamond drill textures/model
 
 **Special thanks to the following people for their help in the development of this pack!**

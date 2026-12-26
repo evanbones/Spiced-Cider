@@ -15,6 +15,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -42,10 +43,14 @@ public class MusketClient {
     }
 
     public static void registerItemProperties() {
-        ItemProperties.register(ModItems.MUSKET.get(), id("loaded"), (stack, level, entity, seed) -> MusketItem.isLoaded(stack) ? 1.0F : 0.0F);
-        ItemProperties.register(ModItems.MUSKET.get(), id("loading"),
-                (stack, level, entity, seed) -> entity != null && isLoading(entity, stack) ? 1.0F : 0.0F);
-        ItemProperties.register(ModItems.MUSKET.get(), id("aiming"), (stack, level, entity, seed) -> entity != null && isAiming(entity, stack) ? 1.0F : 0.0F);
+        registerItemProperties(ModItems.MUSKET.get());
+        if (ModItems.HANDCANNON != null) registerItemProperties(ModItems.HANDCANNON.get());
+    }
+
+    private static void registerItemProperties(Item gun) {
+        ItemProperties.register(gun, id("loaded"), (stack, level, entity, seed) -> MusketItem.isLoaded(stack) ? 1.0F : 0.0F);
+        ItemProperties.register(gun, id("loading"), (stack, level, entity, seed) -> entity != null && isLoading(entity, stack) ? 1.0F : 0.0F);
+        ItemProperties.register(gun, id("aiming"), (stack, level, entity, seed) -> entity != null && isAiming(entity, stack) ? 1.0F : 0.0F);
     }
 
     private static ResourceLocation id(String path) {

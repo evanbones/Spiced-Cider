@@ -470,7 +470,7 @@ hash = "e3aa3a11e5d15c0d489070b1eb8222443da03e4a70f1c0ed057b01f5b5078aba"
 
 [[files]]
 file = "config/drippyloadingscreen/early_loading_startup_profile.properties"
-hash = "5cfc2cee2e8a58fcf8f217bbb560ea3518496debd560b4963c1157ecaf47b05e"
+hash = "d504a3f0ac61bf0287216778a7f6cac60095fa408622cbb84cef689ca5a6f839"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -4677,11 +4677,19 @@ file = "config/openloader/packs/spicedcider_data/data/create/tags/block/fan_proc
 hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/create/tags/block/fan_processing_catalysts/smoking.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/create/tags/block/wrench_pickup.json"
 hash = "691301aac305f4a6b1658cf4bd76e3c35a33f03ac817fb23a204665b1977e0f7"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/create/tags/fluid/fan_processing_catalysts/blasting.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/create/tags/fluid/fan_processing_catalysts/smoking.json"
 hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
 
 [[files]]
@@ -9114,7 +9122,7 @@ hash = "2af4a561a49a4cb276a8e1d3b8af51c18c8aff8bf1e2eed2e0fdf53284a47240"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/reliable_requiem/tags/item/retained_on_death.json"
-hash = "61af2d4636b7d612d6ca70dcfd9012ce2cd7c29c642e9ce3db2fa02f4f323ae5"
+hash = "e73707136442cdc8f3a7959d1a5d9414002973774f3531f1360e6e3cff89e975"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/sage_brush/data_maps/entity_type/resource_map.json"
@@ -11733,6 +11741,10 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/blastin
 hash = "b0749b19e956976d2308c233e2ac1597272a0608b58bd0744bd1ea8556aaf02f"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/bronze_halberd.json"
+hash = "9d04767340fe4c92b0d5a6806e95d0b0d4fd4302b97bebffbfdc9cd3948ca1c1"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/bronze_hammer.json"
 hash = "75389337e18d7cc28cab4aed84f6b460fcc4fb3697812999048867302f5bd512"
 
@@ -12173,8 +12185,8 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/craftin
 hash = "c50ab61e953d36ff7012685b10fa6413891978862cce3d56550b91883b2eb76a"
 
 [[files]]
-file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/crafting/lead_ball.json"
-hash = "d1a2a335baa36283b98126e29d9b991ffb95b809d6d02d1350ecf2d00f06882c"
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/crafting/lead_cartridge.json"
+hash = "14ac8950327fd50b0423af53f31aba3b6e2a0d7698ffc8298a60d331df959910"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/crafting/lead_from_rope.json"
@@ -12709,8 +12721,8 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/craftin
 hash = "ad8eb84a5ab2f1f3a036466448be59090a43b55c0626c8021b0ef9f621484190"
 
 [[files]]
-file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/crafting/rubber_ball.json"
-hash = "0e4cec44ba4629269768d61953644b87aad25616e7a86e153848d8f7a11e91d3"
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/crafting/rubber_cartridge.json"
+hash = "98caf8c53a242673464d5b1d50bac46a99e7133d72f7da6000fc58e5f3cbb687"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/crafting/rune/black_rune.json"
@@ -12781,8 +12793,8 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/craftin
 hash = "4ed7487eee32a481574c4575078227d96d40a99bbce3006f562c05b70cebc10a"
 
 [[files]]
-file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/crafting/silver_ball.json"
-hash = "4a11c32be3930d9f4702cd8d1cac1f2c24f65ddcccc74358f4633caad39d1039"
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/crafting/silver_cartridge.json"
+hash = "9d369e2e171a48fd17ab871892e2338ac12c0ca455f91019a07e78e5d1c9e2a4"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/crafting/smooth_mud_from_packed_mud.json"
@@ -13809,6 +13821,10 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/cutting
 hash = "2f4b06c7c7c815426d1e842c86debe41db3d86e486e5637ceeef03f144ce42af"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/destiny_knot.json"
+hash = "4029cae8fbd63326ba6d786b22335e044a6cb0cb6a02af89c4070f422e21ff0a"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/dimstone_glowlight_fire_ring.json"
 hash = "e9cc3e9bf871c9e2076d8783f484c7aed600655f82d97d9bf65cc28881baed45"
 
@@ -13919,6 +13935,10 @@ hash = "79db03fdfa8e1209f926c99b15c0805182ce93dedc456ef55ab62fa5d1e33f7f"
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/glowlight_pyre.json"
 hash = "4486c7d65507631adb294dfc8eae512df3ebb1e53b446fe9b2f42404bac6fb0f"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/handcannon.json"
+hash = "9e9abecb563e246880637d57f7c29ab436db888b816aaea562f758bd862fbe2d"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/infusing/enchantment_tablet_beastly.json"
@@ -15009,6 +15029,10 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/milling
 hash = "49774e918ba5c7d5b0db76136c25afcd69de65f2221c347ca373d2309c2dfeec"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/milling/recycling/spicedcider/bronze_halberd.json"
+hash = "58a8cd00ae596ba1a3c5d58ad907b741b18718516b567d5b9d35b7936b155f9f"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/milling/recycling/spicedcider/bronze_hammer.json"
 hash = "eaf0d45fac7a78096d542769231289d651b5cf7ba6a5eef4b1e599f944869f18"
 
@@ -15019,6 +15043,10 @@ hash = "a6198b21f789d0b6bca11b8e457dc81e280c679f955c578ef607a5d024a54533"
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/milling/recycling/spicedcider/copper_hammer.json"
 hash = "44b734b74a9d5b0b57a91e9a5b0eeb3f100872d0090b4d3694eca32ef3876af6"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/milling/recycling/spicedcider/handcannon.json"
+hash = "fb581992768a1ad833d385d44dc1ebcf29d6e6285e6650f62a0ce01482fe2f61"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/milling/recycling/spicedcider/infernite_cleaver.json"
@@ -15535,6 +15563,10 @@ hash = "c32fb36248059aa7380680073e2321775694a147e9bd2da03b3780b75411b707"
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/panels/nomansland/willow_boards.json"
 hash = "addbc28cbc3c572656139fa08b2c895cfb5ab229ba575cf606949e86c91a690f"
+
+[[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/reinforced_cuffs.json"
+hash = "313265da51345035be503011bae8eeb8da8564bd3f3c9858b4b882e4a03d6992"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/rose_gold_hammer.json"
@@ -20177,6 +20209,10 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/steel_s
 hash = "d295b161f4ab89441693804fb33dc47d0a4efb81eae53752a4c6b8979475f6a7"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sticky_hand.json"
+hash = "152834cb562eac07128d9316ef2b65101def5ed5e7eb4f2c5c99bc046b1debf4"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stone_generation/andesite_from_calcite.json"
 hash = "474bdcfe0675d8af9a29c762853b5bae5cc026736da37aca9c9d3ae285f2a27a"
 
@@ -23773,6 +23809,10 @@ file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/item/repa
 hash = "498089c9fa5472d36945d7042a4f1ab03db599ec87c6fbe50c4281e14ceca86d"
 
 [[files]]
+file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/item/repair_materials/spicedcider/handcannon.json"
+hash = "0f8f59c7fde1350ee998501f4ddade4cc00ac61145a193d5c3fda7091e3ee784"
+
+[[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/tags/item/repair_materials/spicedcider/musket.json"
 hash = "0f8f59c7fde1350ee998501f4ddade4cc00ac61145a193d5c3fda7091e3ee784"
 
@@ -25258,7 +25298,7 @@ hash = "2edbf62b60165a7ebbea68d5babc9b1991c73ece3e00c57832d6e99529ed69ef"
 
 [[files]]
 file = "config/recreative/tab_layout.json"
-hash = "a5f3ad1ed7e59b1cceb6dc03cf92e3110b2c90113a2e76de5fbc9d82ba113de1"
+hash = "bf9972509bf959ae3e29c7c7ce8f4c4a9998e43c16f51c4cfaf352dfbe0ba643"
 
 [[files]]
 file = "config/recreative/tab_order.json"
@@ -28069,6 +28109,10 @@ file = "config/remi/stack_groups/food_wraps.json"
 hash = "1f781650c8789091b4f6492327f581d005163be3274bb5fdb9af38ef8a4fae1c"
 
 [[files]]
+file = "config/remi/stack_groups/froglights.json"
+hash = "3b74c958a0994c2cee5dd7cd5b72c21ab18e9462fa9606846cff34f929724052"
+
+[[files]]
 file = "config/remi/stack_groups/heads.json"
 hash = "be84343e36b2124ab325da8f37158c2e072fc17e00713b811484d66200d314ed"
 
@@ -28842,7 +28886,7 @@ hash = "20054029e0014a38add4a1f49f3709dab64de66cb5457277a774407952e66d88"
 
 [[files]]
 file = "config/spicedcider-client.toml"
-hash = "d0583094c936fe9f54b83923aa04dee7639e74c7c37db6e7853a4f954189a9b7"
+hash = "c23b4df236139e1d5821d95a9c9bd189d1d5bd1dfe47df4f774659fa1aa3c8e5"
 
 [[files]]
 file = "config/spicedcider-common.toml"
@@ -28862,11 +28906,11 @@ hash = "22d84de08ec8074f5a3c31b65af9114ac8ea63d604392477128a00c39f16ef9d"
 
 [[files]]
 file = "config/spicedcider/tips.txt"
-hash = "54da2ee2201249e3ee5cfb9da3a6d9e91c5b3b0e64f87030059d0f1e70003b8b"
+hash = "23c15cfa817c4fcc98ad7155977c38ca57c16c5b191fb6646a1cc1df031005bb"
 
 [[files]]
 file = "config/spicedcider/tool_stats.json"
-hash = "aeb039b5d0283b4241c0443a9b51936027f89fae5b12b462b5b1b48f4a21630b"
+hash = "8a48945bd940640da7ac9884ad93922cdb5a8e93837240f0f78bba21bf53ecfe"
 
 [[files]]
 file = "config/stacksizetweaks.json5"
@@ -30417,7 +30461,7 @@ metafile = true
 
 [[files]]
 file = "mods/spicedcider-5.5.0-dev.jar"
-hash = "6013036a6e499b1b43d619926a5204b3ec197c05de1ba4a351c68278bc4e2559"
+hash = "b6745dff556f305b8d32feaf250bfbf0aa1c1fda3459f669837d61c674c948c0"
 
 [[files]]
 file = "mods/spyglass-improvements.pw.toml"
@@ -31388,7 +31432,15 @@ hash = "1273a36c6daab3c36a763cfa9c98f5cc800dd7ec9860fab1f2606e20795be3a2"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/alloyed/textures/models/armor/baby/steel.png"
-hash = "0e4878eba43fe05063ba7372281ff3c483fa8ef484b6fd3ed2d9ecf2678bfa22"
+hash = "4e90e8a90742d8a3d89eb4149bbfd822abb972bf39afa94309b55c25ac802fc9"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/alloyed/textures/models/armor/steel_layer_1.png"
+hash = "33a5f04995d381eb25950c8157bfc0bdd12d32b3aa6cc70eb800413f558fdcec"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/alloyed/textures/models/armor/steel_layer_2.png"
+hash = "7257b02b495c3450340982b1c5df351c9d96edf16cd3393dc852213135060a21"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/allurement/lang/en_us.json"
@@ -34064,7 +34116,7 @@ hash = "1ea98e337b5d9d189712731334ef609b36b6fdeb5552bc1addf9d6c8ff45a47d"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/create/lang/en_us.json"
-hash = "c849977312fa064ff83ad076a1d758a493310a9ed7c2c8f21cae2de6d87b93b8"
+hash = "1a80ee81087428caccc3afe78de550bd8f2f411f0546ead1b36f019c024c3646"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/create/models/block/brass_belt_funnel_extended_powered.json"
@@ -35313,6 +35365,10 @@ hash = "580a274c04f290bd3e3b747bddc53e763887071e9925f0cd9a7d510be0ae02a4"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/create/textures/models/armor/baby/weathered_copper_diving.png"
 hash = "c8791157a2335b20aacc71befae482cbe6f8c10dac431c3daf5c4a935026020e"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/create/textures/models/armor/cardboard_layer_2.png"
+hash = "083488c9f785f9eb67dae27b2b35558b71a3a34efa74ad4afa657c0ff80b1b7c"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/create/textures/models/armor/exposed_copper_diving_layer_1.png"
@@ -39980,11 +40036,11 @@ hash = "56473137bdaeb1b17ab7bb61864c2e69cbdce60b78e69979d241e92f5cef6fab"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/item/overrides/bronze_boots.png"
-hash = "d84d16c234fa7e235dfaa14ec65a26145ab579ca6539d809c16ede40175f47b9"
+hash = "dea342813b2da09213fddc3918ff2c11d0d28d3eef5f2af3f58afea2ce722c00"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/item/overrides/bronze_chestplate.png"
-hash = "97194d059df98aee2ff5ac818e29c793058f383d872a658e6eee8f62c0ee95ff"
+hash = "21962394b465e72a5e16ab663b85808a1813282c398f5139b2836286e24b933f"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/item/overrides/bronze_hammer.png"
@@ -39992,7 +40048,7 @@ hash = "3f5aec2465551b2995f6d170e08f050675b51ae80891ebf506a2ac34fea79cac"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/item/overrides/bronze_helmet.png"
-hash = "37e658692040751f5fad1524a05fa0637371d2a7acd380e9045bd8199d745fa9"
+hash = "5ce14613034c3d52194b8e0d44a089bf5b90ebe88867736c24601b0d5d98da13"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/item/overrides/bronze_hoe.png"
@@ -40000,7 +40056,7 @@ hash = "02c734f166fdd51e5eeebd8a0d73f5979136fa72931275d6858c88dfe00bf812"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/item/overrides/bronze_leggings.png"
-hash = "79b6235a25f1c5dd6499eab02c02f6beffb6b625512d55ddef85a22ba3372257"
+hash = "dc7240ef2feaf80e2b3ff516af23ead1a0c4a4f73617213710d5af486dddc76c"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/item/overrides/bronze_pickaxe.png"
@@ -40044,7 +40100,7 @@ hash = "acaf13e9466e0986b469b59f850cf7781d2a5c26725b4ece56378cbf059460c8"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/models/armor/baby/bronze.png"
-hash = "4966a24383fb52cb5dc0a9324a5a93b24aea29cc799a1a442d66ea16af54adfc"
+hash = "7062290b7b0658fbcf38d139d2a3e92019c4d5aa1cce953019f2c1932acfbb98"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/models/armor/baby/fiber.png"
@@ -40052,7 +40108,7 @@ hash = "3a952edb7a5e2afe1bdd3347e7b57effe68052d8387d5234beaa29d9d49732cb"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/models/armor/baby/prismarite.png"
-hash = "2fdd07df8f32454fe6e0cdfd841860ae3426ca566db49d0d46a35038afce1e22"
+hash = "787b6f3b7eb1f2c20dc5370de3db425ebb0ddc82a6dd2fe41e09a4cd58e32af4"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/models/armor/baby/steel.png"
@@ -40060,15 +40116,31 @@ hash = "c626df62a31d93a5f420ddda06b2acc73d4c2ab175e696c36ac0b23bd0ed5f66"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/models/armor/baby/valkyrium.png"
-hash = "65e61b019223ffe28367ed5b40ce953df9f293adb31694f63e3b1226a4836277"
+hash = "fcfeb7d5848df9ef0e5a1df96ef409324d4031d37964ea4f9cf0c16f6053a21c"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/models/armor/bronze_layer_1.png"
-hash = "22021e72554bb4d67b17c9e70916622e283183d6fe4d9e5e75a06ebb4761f7ad"
+hash = "4a0d21daf80fbdffba6cad54727031dd32191d3c4b111d4bfd2f26a4a14e60bd"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/models/armor/bronze_layer_2.png"
-hash = "d97ef488af30207b5cbc4ddc64bb2115be7922be3898c3a1d821a977e49c7aae"
+hash = "fb4f71c2b6e1b9fcab0d982697f9f35b4d5b5d8b4e705a77e40137e30e5255c6"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/models/armor/prismarite_layer_1.png"
+hash = "ba457ccb1f52b4ce2c9cdc435f31ce1e5cc26d813f9764eb75850a8f908dfecf"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/models/armor/prismarite_layer_2.png"
+hash = "2c31410094674f47de15139314553fde276e67acacdee0df1f108f0597764373"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/models/armor/valkyrium_layer_1.png"
+hash = "e2768aadf3e6c52d9c9285f210c7faecbe23c3333087f3f8cd8c5d499df52fb0"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/modestmining/textures/models/armor/valkyrium_layer_2.png"
+hash = "9970e554755f89b91c37512e6351e262d208835a8e2aab8e0b45ae8d47d446bf"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/modulation/textures/gui/clear_button_tab.png"
@@ -42688,7 +42760,7 @@ hash = "71341002dcc43dd8e4b8ac10e4ad84c6901b3b134037379ded7e18200558064a"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/lang/en_us.json"
-hash = "832a2ece83f5734d7b583f427535564d7aa84cda2849518f86906fdf89b5cac4"
+hash = "b1575555de5ac4ff054fece802f513080294ab57104d8c8ae55b543a6d732fc9"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/leaf_tints.json"
@@ -47811,10 +47883,6 @@ file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/lat
 hash = "29264c0e6d693f49881796c111cac011acf27e14c949309076f22a04f58a25ba"
 
 [[files]]
-file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/lead_ball.png"
-hash = "01091fa696c151fb7c2fec943f66dcaf253164d0ccb236c401ce7a667aca4f7d"
-
-[[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/lead_chain.png"
 hash = "a40ee2b2e3a5b6838d4c05c33f17f539454944d5b412428bc7a3db226d538fb7"
 
@@ -47939,16 +48007,8 @@ file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/ros
 hash = "499ea80ba9139b171f5683121ac8681469fbcfb792b02370648f7680b8fb8120"
 
 [[files]]
-file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/rubber_ball.png"
-hash = "5757166729eb25503790ef23680089171cfe5ec766fae91b79169d211286e25d"
-
-[[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/sconce_sulfur.png"
 hash = "2b11257e563991ae06f64c8c4df60d71b72c77bf083183359095084a60291c08"
-
-[[files]]
-file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/silver_ball.png"
-hash = "04a635d3326472970d2d3f752d8020dfbfcfdcc2fec05cb93c47fd0014ad017c"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/item/silver_sheet.png"

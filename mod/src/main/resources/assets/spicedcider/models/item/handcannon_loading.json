@@ -1,0 +1,58 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "spicedcider:item/handcannon"
+  },
+  "base": {
+    "parent": "spicedcider:item/handcannon_handheld",
+    "display": {
+      "thirdperson_righthand": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          0,
+          3.75,
+          1
+        ],
+        "scale": [
+          0.55,
+          0.55,
+          0.55
+        ]
+      },
+      "thirdperson_lefthand": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          0,
+          3.75,
+          1
+        ],
+        "scale": [
+          0.55,
+          0.55,
+          0.55
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "spicedcider:item/handcannon_gui"
+    },
+    "fixed": {
+      "parent": "spicedcider:item/handcannon_gui"
+    },
+    "ground": {
+      "parent": "spicedcider:item/handcannon_gui"
+    }
+  }
+}

@@ -2,20 +2,20 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "caverns_and_chasms"
+      "modid": "modestmining"
     }
   ],
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
     {
-      "tag": "c:nuggets/silver"
+      "tag": "c:nuggets/lead"
     },
     {
-      "tag": "c:nuggets/silver"
+      "tag": "c:nuggets/lead"
     },
     {
-      "tag": "c:nuggets/silver"
+      "tag": "c:nuggets/lead"
     },
     {
       "item": "minecraft:gunpowder"
@@ -25,7 +25,7 @@
     }
   ],
   "result": {
-    "id": "spicedcider:silver_ball",
+    "id": "spicedcider:lead_cartridge",
     "count": 3
   }
 }

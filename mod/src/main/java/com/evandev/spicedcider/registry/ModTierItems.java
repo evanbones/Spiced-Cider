@@ -3,6 +3,7 @@ package com.evandev.spicedcider.registry;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.compat.farmersdelight.FarmersDelightCompat;
 import com.evandev.spicedcider.compat.vanillabackport.VanillaBackportCompat;
+import com.evandev.spicedcider.content.item.HalberdItem;
 import com.evandev.spicedcider.content.item.MetalShieldItem;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -65,6 +66,8 @@ public class ModTierItems {
     public static final DeferredItem<Item> STEEL_SHIELD = ITEMS.register("steel_shield",
             () -> new MetalShieldItem(STEEL_INGOTS, new Item.Properties().durability(1500)));
 
+    public static final DeferredItem<Item> BRONZE_HALBERD = ITEMS.register("bronze_halberd",
+            () -> new HalberdItem(BRONZE, new Item.Properties().attributes(HalberdItem.createAttributes(BRONZE))));
     public static final DeferredItem<Item> VALKYRIUM_LANCE = ITEMS.register("valkyrium_lance",
             () -> VanillaBackportCompat.createLance(VALKYRIUM,
                     ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "valkyrium_lance_reach"), new Item.Properties()));
@@ -83,10 +86,11 @@ public class ModTierItems {
             ROSE_GOLD_HAMMER, "oooh_pinky",
             PRISMARITE_HAMMER, "modestmining",
             VALKYRIUM_HAMMER, "modestmining",
+            BRONZE_HALBERD, "modestmining",
             VALKYRIUM_LANCE, "modestmining");
     public static final List<DeferredItem<Item>> TOOLS = List.of(COPPER_HAMMER, BRONZE_HAMMER, ROSE_GOLD_HAMMER,
             STEEL_HAMMER, PRISMARITE_HAMMER, VALKYRIUM_HAMMER);
-    public static final List<DeferredItem<Item>> COMBAT = List.of(STEEL_SHIELD, VALKYRIUM_LANCE, BRONZE_HORSE_ARMOR,
+    public static final List<DeferredItem<Item>> COMBAT = List.of(STEEL_SHIELD, BRONZE_HALBERD, VALKYRIUM_LANCE, BRONZE_HORSE_ARMOR,
             ROSE_GOLD_HORSE_ARMOR, PRISMARITE_HORSE_ARMOR, VALKYRIUM_HORSE_ARMOR, ADAMANTITE_HORSE_ARMOR);
 
     public static void register(IEventBus modEventBus) {

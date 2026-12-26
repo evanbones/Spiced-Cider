@@ -120,8 +120,14 @@
 - Cooking Pots can be picked up and carried.
 - Crawl option in the Controls settings: hold or toggle.
 - The Friend Moon has something to say about nearly 700 more items.
-- Brick Oven: bakes Oven and Kiln recipes with a recipe filter, joins into bigger ovens that bake more at once, and connects to Hoppers and Funnels.
+- Brick Oven: cooks Oven, Kiln, and Smoker recipes with a recipe filter, joins into bigger ovens that bake more at once, and connects to Hoppers and Funnels.
 - Tin Silo: an upright Item Vault.
+- Sticky Hand charm: reach and attack 1 block further.
+- Destiny Knot charm: 80% chance of an extra baby when breeding.
+- Reinforced Cuffs charm: each hit you take adds 2 Armor for 6 seconds, up to 6.
+- Bronze Halberd: a slow, heavy polearm with 1.5 blocks of extra reach.
+- Handcannon: a steel gun that fires explosive Fire Charges. Wear Mischief armor to blast yourself into the air safely (TF2 reference??).
+- Froglights are grouped in the recipe viewer.
 
 ### Changed
 
@@ -309,6 +315,10 @@
 - Smelteries are built block by block, up to 3x3x3, with bigger ones holding more and melting faster. Existing ones convert on their own.
 - Pipes and Hoppers connect to every side of a Smeltery but the front and top. Use a Wrench to limit a side to input or output.
 - Clicking an Item Vault while holding one places it instead of opening the menu.
+- Bronze armor has a new model and textures, based on designs by Bagels.
+- Lava and molten metal in a Basin burn anything standing in them.
+- Renamed Lead, Silver and Rubber Balls to Lead, Silver, and Rubber Cartridges.
+- Piglins no longer ignore players wearing Mischief armor.
 
 ### Fixed
 
@@ -453,6 +463,7 @@
 - Blank "As Potion Ingredient" tooltip on Ice Spikes.
 - Cushions flickering and showing the wrong texture in Minecarts.
 - Missing "As Potion Ingredient" tooltip on Gunpowder and Creeper Spores.
+- Fluids and items in a Basin vanishing from 16 blocks away.
 
 ### Removed
 
@@ -473,3 +484,4 @@
 - "Placeable when sneaking" tooltip from the Skillet.
 - Christmas chest textures.
 - Ender Christmas Plus.
+- Bulk smoking with an Encased Fan, now that the Brick Oven cooks Smoker recipes.

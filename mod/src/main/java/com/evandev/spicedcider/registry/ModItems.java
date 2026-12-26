@@ -11,6 +11,7 @@ import com.evandev.spicedcider.compat.boatload.TwistedBoats;
 import com.evandev.spicedcider.compat.chimes.RedBambooChimes;
 import com.evandev.spicedcider.compat.nomansland.Geese;
 import com.evandev.spicedcider.compat.supplementaries.AmmoPouchRegistration;
+import com.evandev.spicedcider.compat.amendments.HandcannonItem;
 import com.evandev.spicedcider.compat.supplementaries.CanvasWaySigns;
 import com.evandev.spicedcider.content.casting.CrucibleItem;
 import com.evandev.spicedcider.content.casting.MouldShape;
@@ -74,20 +75,26 @@ public class ModItems {
 
     public static final DeferredItem<Item> MUSKET = ITEMS.register("musket",
             () -> new MusketItem(new Item.Properties().durability(250)));
-    public static final DeferredItem<Item> LEAD_BALL = ITEMS.register("lead_ball",
+    public static final DeferredItem<Item> LEAD_CARTRIDGE = ITEMS.register("lead_cartridge",
             () -> new MusketAmmoItem(new Item.Properties(), MusketAmmoItem.Type.LEAD));
-    public static final DeferredItem<Item> RUBBER_BALL = ITEMS.register("rubber_ball",
+    public static final DeferredItem<Item> RUBBER_CARTRIDGE = ITEMS.register("rubber_cartridge",
             () -> new MusketAmmoItem(new Item.Properties(), MusketAmmoItem.Type.RUBBER));
-    public static final DeferredItem<Item> SILVER_BALL = ITEMS.register("silver_ball",
+    public static final DeferredItem<Item> SILVER_CARTRIDGE = ITEMS.register("silver_cartridge",
             () -> new MusketAmmoItem(new Item.Properties(), MusketAmmoItem.Type.SILVER));
     public static final DeferredItem<Item> AMMO_POUCH = ModList.get().isLoaded("supplementaries")
             ? ITEMS.register("ammo_pouch", AmmoPouchRegistration::createItem)
+            : null;
+    public static final DeferredItem<Item> HANDCANNON = ModList.get().isLoaded("amendments")
+            ? ITEMS.register("handcannon", () -> new HandcannonItem(new Item.Properties().durability(250)))
             : null;
     public static final DeferredItem<Item> SKYWARD_FLASK = charm("skyward_flask");
     public static final DeferredItem<Item> LUCKY_HORSESHOE = charm("lucky_horseshoe");
     public static final DeferredItem<Item> SWIFTFOOT_ANKLET = charm("swiftfoot_anklet");
     public static final DeferredItem<Item> LIFE_CHARM = charm("life_charm");
     public static final DeferredItem<Item> THORNS_CHARM = charm("thorns_charm");
+    public static final DeferredItem<Item> STICKY_HAND = charm("sticky_hand");
+    public static final DeferredItem<Item> DESTINY_KNOT = charm("destiny_knot");
+    public static final DeferredItem<Item> REINFORCED_CUFFS = charm("reinforced_cuffs");
     public static final DeferredItem<Item> METEOR_WAND = ITEMS.register("meteor_wand",
             () -> new MeteorWandItem(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.RARE)));
 
@@ -300,6 +307,9 @@ public class ModItems {
     static {
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "diamond_sheet"), ResourceLocation.fromNamespaceAndPath("spicedcider", "diamond_plating"));
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "rich_gravel"), ResourceLocation.withDefaultNamespace("gravel"));
+        ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "lead_ball"), LEAD_CARTRIDGE.getId());
+        ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "rubber_ball"), RUBBER_CARTRIDGE.getId());
+        ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "silver_ball"), SILVER_CARTRIDGE.getId());
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "copper_pan"), ResourceLocation.fromNamespaceAndPath("spicedcider", "pan"));
         if (ModBlocks.FINE_WOOD_PALISADE != null) {
             ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "fine_wood_wall"), ResourceLocation.fromNamespaceAndPath("spicedcider", "fine_wood_palisade"));

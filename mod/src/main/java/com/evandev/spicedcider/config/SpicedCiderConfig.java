@@ -1364,6 +1364,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue emiHideSmithingCategory;
         public final ModConfigSpec.BooleanValue emiCreateFanRework;
         public final ModConfigSpec.BooleanValue fullerBasinFluids;
+        public final ModConfigSpec.BooleanValue bronzeArmorModel;
         public final ModConfigSpec.BooleanValue createHideItemDescriptions;
         public final ModConfigSpec.BooleanValue quarkHideHints;
         public final Map<String, ModConfigSpec.BooleanValue> ponders = new LinkedHashMap<>();
@@ -1477,6 +1478,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("fullerBasinFluids"))
                     .translation("option.spicedcider.fullerBasinFluids")
                     .define("fullerBasinFluids", false);
+
+            bronzeArmorModel = builder
+                    .comment(tooltip("bronzeArmorModel"))
+                    .translation("option.spicedcider.bronzeArmorModel")
+                    .define("bronzeArmorModel", false);
 
             createHideItemDescriptions = builder
                     .comment(tooltip("createHideItemDescriptions"))

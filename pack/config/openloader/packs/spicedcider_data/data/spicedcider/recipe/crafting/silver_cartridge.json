@@ -2,14 +2,20 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "etcetera"
+      "modid": "caverns_and_chasms"
     }
   ],
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
     {
-      "item": "etcetera:rubber"
+      "tag": "c:nuggets/silver"
+    },
+    {
+      "tag": "c:nuggets/silver"
+    },
+    {
+      "tag": "c:nuggets/silver"
     },
     {
       "item": "minecraft:gunpowder"
@@ -19,7 +25,7 @@
     }
   ],
   "result": {
-    "id": "spicedcider:rubber_ball",
+    "id": "spicedcider:silver_cartridge",
     "count": 3
   }
 }

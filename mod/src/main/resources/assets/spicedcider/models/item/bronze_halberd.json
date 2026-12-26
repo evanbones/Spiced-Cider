@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:item/handheld",
+  "loader": "neoforge:separate_transforms",
+  "textures": {
+    "layer0": "spicedcider:item/bronze_halberd"
+  },
+  "base": {
+    "parent": "spicedcider:item/bronze_halberd_in_hand"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/handheld",
+      "textures": {
+        "layer0": "spicedcider:item/bronze_halberd"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/handheld",
+      "textures": {
+        "layer0": "spicedcider:item/bronze_halberd"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/handheld",
+      "textures": {
+        "layer0": "spicedcider:item/bronze_halberd"
+      }
+    }
+  }
+}

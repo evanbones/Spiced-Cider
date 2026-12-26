@@ -119,10 +119,12 @@
 	roughGemsOnGrindstone = true
 	#Removes the smithing table category from EMI. Requires EMI.
 	emiHideSmithingCategory = true
-	#EMI lists the soul campfire as a haunting station next to the encased fan, and hides the fan washing and blasting categories. Requires EMI and Create.
+	#EMI lists the soul campfire as a haunting station next to the encased fan, and hides the fan washing, blasting and smoking categories. Requires EMI and Create.
 	emiCreateFanRework = true
 	#Fluids in a Create Basin look full at one bucket instead of two, matching how high molten metal and glass sit while casting. Requires Create.
 	fullerBasinFluids = true
+	#Gives bronze armor a crested helmet and wide pauldrons. Requires Modest Mining.
+	bronzeArmorModel = true
 	#Hides the hold-shift item descriptions Create adds to item tooltips. Requires Create.
 	createHideItemDescriptions = true
 	#Hides the item information pages Quark adds to the recipe viewer. Requires Quark.

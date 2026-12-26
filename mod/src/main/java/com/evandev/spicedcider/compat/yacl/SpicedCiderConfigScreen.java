@@ -358,7 +358,8 @@ public class SpicedCiderConfigScreen {
                 toggle("minimapMovesOverlays", client.minimapMovesOverlays));
         group(groups, List.of("modestmining"),
                 intSlider("forgeMinimumCookTime", common.forgeMinimumCookTime, 0, 600, 20),
-                toggle("bronzeMenuIcons", client.bronzeMenuIcons));
+                toggle("bronzeMenuIcons", client.bronzeMenuIcons),
+                toggle("bronzeArmorModel", client.bronzeArmorModel));
         group(groups, List.of("modest_meals", "farmersdelight"),
                 intSlider("nourishmentDurationPercent", common.nourishmentDurationPercent, 5, 100, 5));
         group(groups, List.of("quark", "create"),

@@ -25,7 +25,8 @@ import java.util.Set;
 public class SpicedCiderEmiPlugin implements EmiPlugin {
     private static final Set<String> DUPLICATE_INFO_NAMESPACES = Set.of("mynethersdelight", "exposure");
     private static final Set<ResourceLocation> OVEN_CATEGORIES = Set.of(ResourceLocation.fromNamespaceAndPath("culturaldelights", "shapeless_baking"),
-            ResourceLocation.fromNamespaceAndPath("culturaldelights", "shaped_baking"), ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "baking"));
+            ResourceLocation.fromNamespaceAndPath("culturaldelights", "shaped_baking"), ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "baking"),
+            VanillaEmiRecipeCategories.SMOKING.getId());
     private static final ResourceLocation WOODWORKS_SAWING = ResourceLocation.fromNamespaceAndPath("woodworks", "sawing");
     private static final ResourceLocation CREATE_MIXING = ResourceLocation.fromNamespaceAndPath("create", "mixing");
     private static final String STATUE_MENUS = "fuzs.statuemenus.";

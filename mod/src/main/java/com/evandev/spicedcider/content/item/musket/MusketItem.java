@@ -72,7 +72,7 @@ public class MusketItem extends Item {
         return !entity.isEyeInFluid(FluidTags.WATER) && !entity.isEyeInFluid(FluidTags.LAVA);
     }
 
-    private static boolean freeAmmo(Player player, ItemStack gun) {
+    protected static boolean freeAmmo(Player player, ItemStack gun) {
         return player.getAbilities().instabuild || level(player.level(), gun, Enchantments.INFINITY) > 0;
     }
 
@@ -93,15 +93,14 @@ public class MusketItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (hand != InteractionHand.MAIN_HAND || !canUse(player)) return InteractionResultHolder.pass(stack);
         if (isLoaded(stack)) {
-            if (!level.isClientSide) fire((ServerLevel) level, player, stack, Vec3.directionFromRotation(player.getXRot(), player.getYRot()), BULLET_STD_DEV, 1.0F);
-            player.playSound(ModSounds.MUSKET_FIRE.get(), 3.5F, 1.0F);
+            shoot(level, player, stack);
             stack.remove(ModDataComponents.MUSKET_AMMO.get());
             stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
             player.releaseUsingItem();
             return InteractionResultHolder.consume(stack);
         }
         if (getLoadingStage(stack) == 0) {
-            if (!freeAmmo(player, stack) && findAmmo(player).isEmpty()) return InteractionResultHolder.fail(stack);
+            if (!freeAmmo(player, stack) && ammoFor(player).isEmpty()) return InteractionResultHolder.fail(stack);
             setLoadingStage(stack, 1);
         } else if (getLoadingStage(stack) == LOADING_STAGES) {
             setLoadingStage(stack, LOADING_STAGES + 1);
@@ -110,9 +109,22 @@ public class MusketItem extends Item {
         return InteractionResultHolder.consume(stack);
     }
 
-    private static Item takeAmmo(Player player, ItemStack gun) {
+    protected void shoot(Level level, Player player, ItemStack stack) {
+        if (!level.isClientSide) fire((ServerLevel) level, player, stack, Vec3.directionFromRotation(player.getXRot(), player.getYRot()), BULLET_STD_DEV, 1.0F);
+        player.playSound(ModSounds.MUSKET_FIRE.get(), 3.5F, 1.0F);
+    }
+
+    protected ItemStack ammoFor(Player player) {
+        return findAmmo(player);
+    }
+
+    protected Item defaultAmmo() {
+        return ModItems.LEAD_CARTRIDGE.get();
+    }
+
+    protected Item takeAmmo(Player player, ItemStack gun) {
         ItemStack ammo = findAmmo(player);
-        Item item = ammo.isEmpty() ? ModItems.LEAD_BALL.get() : ammo.getItem();
+        Item item = ammo.isEmpty() ? ModItems.LEAD_CARTRIDGE.get() : ammo.getItem();
         if (freeAmmo(player, gun) || ammo.isEmpty()) return item;
         if (!inInventory(player, ammo)) {
             Item pouched = MusketPouch.take(player);
@@ -142,12 +154,12 @@ public class MusketItem extends Item {
         }
         if (stage <= LOADING_STAGES || isLoaded(stack)) return;
         if (level.isClientSide) {
-            ItemStack ammo = entity instanceof Player player ? findAmmo(player) : ItemStack.EMPTY;
-            stack.set(ModDataComponents.MUSKET_AMMO.get(), ammo.isEmpty() ? ModItems.LEAD_BALL.get() : ammo.getItem());
+            ItemStack ammo = entity instanceof Player player ? ammoFor(player) : ItemStack.EMPTY;
+            stack.set(ModDataComponents.MUSKET_AMMO.get(), ammo.isEmpty() ? defaultAmmo() : ammo.getItem());
             return;
         }
         level.playSound(null, entity.getX(), entity.getY(), entity.getZ(), ModSounds.MUSKET_READY.get(), entity.getSoundSource(), 0.8F, 1.0F);
-        Item ammo = entity instanceof Player player ? takeAmmo(player, stack) : ModItems.LEAD_BALL.get();
+        Item ammo = entity instanceof Player player ? takeAmmo(player, stack) : defaultAmmo();
         stack.set(ModDataComponents.MUSKET_AMMO.get(), ammo);
     }
 
@@ -177,6 +189,10 @@ public class MusketItem extends Item {
             ball.setSharedFlagOnFire(true);
         }
         level.addFreshEntity(ball);
+        smoke(level, shooter, origin, direction);
+    }
+
+    protected static void smoke(ServerLevel level, LivingEntity shooter, Vec3 origin, Vec3 direction) {
         Vec3 smoke = origin.add(smokeOffset(shooter));
         RandomSource random = shooter.getRandom();
         for (int i = 0; i < 10; i++) {

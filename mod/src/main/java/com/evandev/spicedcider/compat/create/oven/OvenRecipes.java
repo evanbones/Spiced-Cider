@@ -24,6 +24,7 @@ public class OvenRecipes {
     private static final Object CACHE_KEY = new Object();
     private static volatile Accepted accepted;
     private static final Set<ResourceLocation> TYPES = Set.of(
+            ResourceLocation.withDefaultNamespace("smoking"),
             ResourceLocation.fromNamespaceAndPath("culturaldelights", "baking"),
             ResourceLocation.fromNamespaceAndPath("culturaldelights", "baking_shaped"),
             ResourceLocation.fromNamespaceAndPath("cookscollection", "baking"),
