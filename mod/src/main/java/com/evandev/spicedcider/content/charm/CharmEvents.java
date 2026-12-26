@@ -4,6 +4,7 @@ import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.registry.ModItems;
 import com.evandev.spicedcider.registry.ModTags;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -38,6 +39,8 @@ public class CharmEvents {
     private static final ResourceLocation BLOCK_REACH = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "sticky_hand_block_reach");
     private static final ResourceLocation ENTITY_REACH = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "sticky_hand_entity_reach");
     private static final ResourceLocation BRACED = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "reinforced_cuffs");
+    private static final ResourceLocation STAMINA = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "energy_drink");
+    private static final ResourceLocation STAMINA_CAPACITY = ResourceLocation.fromNamespaceAndPath("modest_meals", "stamina_capacity");
     public static final float THORNS_FRACTION = 0.3F;
     public static final float EXTRA_OFFSPRING_CHANCE = 0.8F;
     private static final double ARMOR_PER_HIT = 2.0;
@@ -59,6 +62,10 @@ public class CharmEvents {
         modifier(player, Attributes.LUCK, LUCK, ModItems.LUCKY_HORSESHOE.get(), 1.0, AttributeModifier.Operation.ADD_VALUE);
         modifier(player, Attributes.BLOCK_INTERACTION_RANGE, BLOCK_REACH, ModItems.STICKY_HAND.get(), 1.0, AttributeModifier.Operation.ADD_VALUE);
         modifier(player, Attributes.ENTITY_INTERACTION_RANGE, ENTITY_REACH, ModItems.STICKY_HAND.get(), 1.0, AttributeModifier.Operation.ADD_VALUE);
+        if (ModItems.ENERGY_DRINK != null) {
+            BuiltInRegistries.ATTRIBUTE.getHolder(STAMINA_CAPACITY).ifPresent(capacity ->
+                    modifier(player, capacity, STAMINA, ModItems.ENERGY_DRINK.get(), 20.0, AttributeModifier.Operation.ADD_VALUE));
+        }
         relaxCuffs(player);
         wornArmorModifiers(player);
         if (player.getHealth() > player.getMaxHealth()) player.setHealth(player.getMaxHealth());
@@ -124,7 +131,8 @@ public class CharmEvents {
         AttributeInstance instance = player.getAttribute(attribute);
         if (instance == null) return;
         boolean wearing = Charms.isWearing(player, charm);
-        if (wearing && !instance.hasModifier(id)) instance.addPermanentModifier(new AttributeModifier(id, amount, operation));
+        AttributeModifier wanted = new AttributeModifier(id, amount, operation);
+        if (wearing && !wanted.equals(instance.getModifier(id))) instance.addOrReplacePermanentModifier(wanted);
         else if (!wearing && instance.hasModifier(id)) instance.removeModifier(id);
     }
 

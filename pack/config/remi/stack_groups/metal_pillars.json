@@ -1,0 +1,14 @@
+{
+  "id": "spicedcider:metal_pillars",
+  "type": "remi:group",
+  "name": "Metal Pillars",
+  "contents": [
+    "quark:iron_pillar",
+    "spicedcider:lead_pillar"
+  ],
+  "regexes": [
+    "blockbox:(waxed_)?((exposed|weathered|oxidized)_)?copper_pillar",
+    "alloyed:(waxed_)?((exposed|weathered|oxidized)_)?bronze_pillar"
+  ],
+  "enabled": true
+}

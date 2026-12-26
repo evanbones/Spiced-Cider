@@ -70,6 +70,9 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
             addMixingWorkstations(registry);
             addOvenWorkstation(registry);
             BasinWashingEmiRecipes.register(registry);
+            if (SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.emiCreateFanRework, false) && SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.soulCampfireHaunting, true)) {
+                SoulCampfireHauntingEmiRecipe.register(registry);
+            }
             if (ModList.get().isLoaded("moonlight") && SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.basinDyeing, false)) {
                 BasinDyeingEmiRecipe.register(registry);
             }

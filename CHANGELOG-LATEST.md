@@ -128,6 +128,7 @@
 - Bronze Halberd: a slow, heavy polearm with 1.5 blocks of extra reach.
 - Handcannon: a steel gun that fires explosive Fire Charges. Wear Mischief armor to blast yourself into the air safely (TF2 reference??).
 - Froglights are grouped in the recipe viewer.
+- Energy Drink charm: adds 10 bolts of max stamina.
 
 ### Changed
 
@@ -319,6 +320,10 @@
 - Lava and molten metal in a Basin burn anything standing in them.
 - Renamed Lead, Silver and Rubber Balls to Lead, Silver, and Rubber Cartridges.
 - Piglins no longer ignore players wearing Mischief armor.
+- Soul Campfire Haunting and Bulk Haunting have separate pages in the recipe viewer.
+- Shorter Grappling Hook and Sticky Grappling Hook tooltips.
+- The third and fourth rows of stamina are purple and violet.
+- Metal blocks are grouped by shape in the recipe viewer, such as Bars, instead of by metal.
 
 ### Fixed
 
@@ -464,6 +469,9 @@
 - Cushions flickering and showing the wrong texture in Minecarts.
 - Missing "As Potion Ingredient" tooltip on Gunpowder and Creeper Spores.
 - Fluids and items in a Basin vanishing from 16 blocks away.
+- Standing in lava or molten metal in a Create Basin now acts like standing in regular lava, including setting you on fire.
+- Lopsided arrows on Create recipe pages.
+- Haunting recipe with an empty ingredient.
 
 ### Removed
 

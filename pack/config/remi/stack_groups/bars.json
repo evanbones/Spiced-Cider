@@ -1,0 +1,19 @@
+{
+  "id": "spicedcider:bars",
+  "type": "remi:group",
+  "name": "Bars",
+  "contents": [
+    "minecraft:iron_bars",
+    "caverns_and_chasms:tin_bars",
+    "quark:gold_bars",
+    "caverns_and_chasms:silver_bars",
+    "spicedcider:lead_bars",
+    "alloyed:steel_bars",
+    "architects_palette:sunmetal_bars",
+    "architects_palette:entwine_bars"
+  ],
+  "regexes": [
+    "caverns_and_chasms:(waxed_)?((exposed|weathered|oxidized)_)?copper_bars"
+  ],
+  "enabled": true
+}

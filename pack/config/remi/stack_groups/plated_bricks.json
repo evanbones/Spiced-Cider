@@ -1,8 +1,9 @@
 {
-  "id": "spicedcider:caverns_and_chasms_copper_bricks",
+  "id": "spicedcider:plated_bricks",
   "type": "remi:group",
-  "name": "Copper Plated Bricks",
+  "name": "Plated Bricks",
   "regexes": [
+    "caverns_and_chasms:(iron|tin|gold|silver)_bricks",
     "caverns_and_chasms:(waxed_)?((exposed|weathered|oxidized)_)?copper_bricks"
   ],
   "enabled": true

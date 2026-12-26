@@ -470,7 +470,7 @@ hash = "e3aa3a11e5d15c0d489070b1eb8222443da03e4a70f1c0ed057b01f5b5078aba"
 
 [[files]]
 file = "config/drippyloadingscreen/early_loading_startup_profile.properties"
-hash = "d504a3f0ac61bf0287216778a7f6cac60095fa408622cbb84cef689ca5a6f839"
+hash = "cd12a890074573cdc0f8ebe02805e2dbc1fc658280df2c2349232c83c9b25be3"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -20210,7 +20210,7 @@ hash = "d295b161f4ab89441693804fb33dc47d0a4efb81eae53752a4c6b8979475f6a7"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/sticky_hand.json"
-hash = "152834cb562eac07128d9316ef2b65101def5ed5e7eb4f2c5c99bc046b1debf4"
+hash = "39d4c9a3f92760892d8cb88e0dcf8a9d0c1ffb61415781d8272ba833724d5139"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/stone_generation/andesite_from_calcite.json"
@@ -27074,7 +27074,7 @@ hash = "151c2699ecf3c57195202cef9f7429eb9251e79df37930c5b101190d7027cc65"
 
 [[files]]
 file = "config/reliable_recipes/fan.json"
-hash = "5f65436d5c75c1769e56fcd17164fb0cf911f50f5303308d1451af27c0a548ab"
+hash = "ccf799a5841f81beb17a82a27763ffe7fea70af7777fe5823358a34e744a1574"
 
 [[files]]
 file = "config/reliable_recipes/fermentation.json"
@@ -27617,6 +27617,10 @@ file = "config/remi/stack_groups/autumnity_large_pumpkin_slices.json"
 hash = "ef0469931b6dcebfb962aeec8d4563b334fa314ffc581f11d71712275ad6d989"
 
 [[files]]
+file = "config/remi/stack_groups/bars.json"
+hash = "04a111754487c1c3230ad10cf58c8354723f9531ed4dda72a64d6e906e1f4a1e"
+
+[[files]]
 file = "config/remi/stack_groups/beams.json"
 hash = "229e6320c48fdc0e14e7616b08771e2c562e832ba2dd4a94552e12644276bba6"
 
@@ -27637,14 +27641,6 @@ file = "config/remi/stack_groups/block_blue_nether_bricks.json"
 hash = "51dbb2958f96a457d3fcdf09be22fac2d56b4bfcb986ded680017810f31e3a7f"
 
 [[files]]
-file = "config/remi/stack_groups/block_bronze.json"
-hash = "bc49815903e238020dbd57dc081d30b9f23d6698bec009751352ee7d16686f07"
-
-[[files]]
-file = "config/remi/stack_groups/block_cast_iron.json"
-hash = "e6a4246036fc0ca8df40081179e5182983f2d49ef69e30ade03ce885323d4c62"
-
-[[files]]
 file = "config/remi/stack_groups/block_citrine.json"
 hash = "78aa53432ac94bf533285e7de04b86ac92e541ab58daf26dae008211590dd272"
 
@@ -27655,18 +27651,6 @@ hash = "6193ef8decb3d9f14db79fc464b9aa1e95a0a11610beee77b781146cf20e5ada"
 [[files]]
 file = "config/remi/stack_groups/block_feldspar.json"
 hash = "e487fe10e01e81899a5f37130ff4078944a98d8c1dcfa9b2ad4d278cc8286628"
-
-[[files]]
-file = "config/remi/stack_groups/block_gold.json"
-hash = "8c544eb5c85fbd8989c90072cd9620dadfdde4d8dfdbad96e9c563e079902629"
-
-[[files]]
-file = "config/remi/stack_groups/block_iron.json"
-hash = "ca189a475726589cbae74c41e15ca8c34812a77b2e8e43f1ca1668c2f00a9d12"
-
-[[files]]
-file = "config/remi/stack_groups/block_lead.json"
-hash = "33f026f673a255c79bc6361edd9ce6bec12b9aac14bc88eda794654ddf3d6d2e"
 
 [[files]]
 file = "config/remi/stack_groups/block_nether_bricks.json"
@@ -27709,10 +27693,6 @@ file = "config/remi/stack_groups/block_sandstone.json"
 hash = "c0ac06e3430907c283fc9e231283d0f0660bbe019cc140264059f651d42c19b8"
 
 [[files]]
-file = "config/remi/stack_groups/block_silver.json"
-hash = "f9cf7b670bd89d188e0d05279d9cd6436418377a6c3652b493696ab274323b42"
-
-[[files]]
 file = "config/remi/stack_groups/block_snow_bricks.json"
 hash = "c516de53ac93d44b7360c425caf359c1c47943c213969260eb674f75712cd6f7"
 
@@ -27721,24 +27701,12 @@ file = "config/remi/stack_groups/block_soul_sandstone.json"
 hash = "b0f70bc0cbbfffff0769728ecbf16d0f1727464cc4b3217f3dacffcc92aaa28f"
 
 [[files]]
-file = "config/remi/stack_groups/block_steel.json"
-hash = "7fba58894ea9ae1225e7ea4df2c4f1cc1dc158656610c535a0bacbb0e8d48f85"
-
-[[files]]
 file = "config/remi/stack_groups/block_thatch.json"
 hash = "7c3662675a5cec65e0fd4d8fd95724d50e4eea35798f0947da5862183a609c06"
 
 [[files]]
-file = "config/remi/stack_groups/block_tin.json"
-hash = "a2dc1812b8a302a71311d7fb52612f70fd4157abed14f553f7beeed029ec9e6f"
-
-[[files]]
 file = "config/remi/stack_groups/blockbox_copper_bars.json"
 hash = "4db91e1e4e05e65e80acc2bb28cf6eec82a3bd0596c7255bedf8e16762839f57"
-
-[[files]]
-file = "config/remi/stack_groups/blockbox_copper_pillars.json"
-hash = "f66b64bce696ea7c41c273e89ee72c0e3a10f37ad783142f31979696b7c6bd59"
 
 [[files]]
 file = "config/remi/stack_groups/blockbox_palisades.json"
@@ -27861,18 +27829,6 @@ file = "config/remi/stack_groups/catwalks.json"
 hash = "c43c848dc364962e428b065cdbbe16f442581a1974230b3c2c1bc8ac59bbea41"
 
 [[files]]
-file = "config/remi/stack_groups/caverns_and_chasms_chiseled_copper_bricks.json"
-hash = "e67b0aa5aa7b9e472cbe8dfec695b806a1e1f9c66ac667bcca9422b64f3533d1"
-
-[[files]]
-file = "config/remi/stack_groups/caverns_and_chasms_copper_bars.json"
-hash = "e82810a0d6d65b7e0c17d158f0c151d31a2c91db6c13e02ff3ab501e723485a1"
-
-[[files]]
-file = "config/remi/stack_groups/caverns_and_chasms_copper_bricks.json"
-hash = "37ddd1ed959d7891fa79d4eae298a2f4c1c2bba5e6df10cc1c32c782770cd8ca"
-
-[[files]]
 file = "config/remi/stack_groups/caverns_and_chasms_floodlights.json"
 hash = "3851d37e18151ee553d234ba3b93c690f0e1de2f3cfbb5b92bc15f227c8af884"
 
@@ -27899,6 +27855,10 @@ hash = "52212461cdb3fc25ca69ae858de2fb366fc7834a658176f834a7e3496a93bee5"
 [[files]]
 file = "config/remi/stack_groups/chiseled_copper.json"
 hash = "840e0b7bdfaa67415f1d149c3a8d5925f81311f6b6fd7bf53e6810629f6990d5"
+
+[[files]]
+file = "config/remi/stack_groups/chiseled_plated_bricks.json"
+hash = "e02e3629800280dce1dd13c4e5e4993cd8874e0cfd9abf0437efefee9cb980a8"
 
 [[files]]
 file = "config/remi/stack_groups/clayworks_chiseled_terracotta_bricks.json"
@@ -27959,6 +27919,10 @@ hash = "59b002feec85429c1ee2eae86c316ef8c8c626bcc9a1a92c70afe417348aea8b"
 [[files]]
 file = "config/remi/stack_groups/create_valve_handles.json"
 hash = "96d2d36866675ce8ce01eb57d46bcf29f92d71ab1828996689cefd53a4a57ddb"
+
+[[files]]
+file = "config/remi/stack_groups/cut_bronze.json"
+hash = "8716c0eacc2ec8b1aabb3bcf7b0eb969d2d3d32502ad2241940f2d29fb021cf0"
 
 [[files]]
 file = "config/remi/stack_groups/cut_copper.json"
@@ -28133,6 +28097,14 @@ file = "config/remi/stack_groups/lightning_rods.json"
 hash = "4f563c4e764cd16be9bcd48f88d30d44091c56e18c436345eea2d80ad9638e7e"
 
 [[files]]
+file = "config/remi/stack_groups/metal_blocks.json"
+hash = "1ed83605ee11ea6d7014b4d2e1d8127d9ffaac431f84f826287c1ca0347bae09"
+
+[[files]]
+file = "config/remi/stack_groups/metal_pillars.json"
+hash = "6083fe89a755fb40acdc9812c25119109089d69ca8283c362d445f6b0aee5663"
+
+[[files]]
 file = "config/remi/stack_groups/minecraft_bundles.json"
 hash = "c2f7ba66cacd9f2db1d2be2ac46ccb9865697e577123ae3a7b0640af413eb8e2"
 
@@ -28219,6 +28191,10 @@ hash = "d86997f12d3057359d15ed33abffa4b6e792f23f32673cac4cf34166ae610891"
 [[files]]
 file = "config/remi/stack_groups/pathfinders_quills.json"
 hash = "02c3a0461bb089accdad7ae1c6a48c50ae3e503d261d1c2d87133f4b815cf588"
+
+[[files]]
+file = "config/remi/stack_groups/plated_bricks.json"
+hash = "71bf23e5fb857223d2cf9234e656c31cf2e8967ba30562129a033b22045cc1a9"
 
 [[files]]
 file = "config/remi/stack_groups/pyres.json"
@@ -28886,7 +28862,7 @@ hash = "20054029e0014a38add4a1f49f3709dab64de66cb5457277a774407952e66d88"
 
 [[files]]
 file = "config/spicedcider-client.toml"
-hash = "c23b4df236139e1d5821d95a9c9bd189d1d5bd1dfe47df4f774659fa1aa3c8e5"
+hash = "c54a65ca6c8829c9a18ba2e4c0263544817ebcf67d967fe786f86157eacbcf13"
 
 [[files]]
 file = "config/spicedcider-common.toml"
@@ -28906,7 +28882,7 @@ hash = "22d84de08ec8074f5a3c31b65af9114ac8ea63d604392477128a00c39f16ef9d"
 
 [[files]]
 file = "config/spicedcider/tips.txt"
-hash = "23c15cfa817c4fcc98ad7155977c38ca57c16c5b191fb6646a1cc1df031005bb"
+hash = "7711c70b540b0a1780c745683971c3c20dee59fa081f7ce7ffe8485541449322"
 
 [[files]]
 file = "config/spicedcider/tool_stats.json"
@@ -30461,7 +30437,7 @@ metafile = true
 
 [[files]]
 file = "mods/spicedcider-5.5.0-dev.jar"
-hash = "b6745dff556f305b8d32feaf250bfbf0aa1c1fda3459f669837d61c674c948c0"
+hash = "3fa39ca4131d7b00d162ce8ea0d97e6fbe821e94d11a9e065a72c4e807216b98"
 
 [[files]]
 file = "mods/spyglass-improvements.pw.toml"
@@ -34116,7 +34092,7 @@ hash = "1ea98e337b5d9d189712731334ef609b36b6fdeb5552bc1addf9d6c8ff45a47d"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/create/lang/en_us.json"
-hash = "1a80ee81087428caccc3afe78de550bd8f2f411f0546ead1b36f019c024c3646"
+hash = "e61948a0d17067ab7776e3ada09f501e87dff39d5a283a68fb49ca78898eb005"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/create/models/block/brass_belt_funnel_extended_powered.json"
@@ -35224,7 +35200,7 @@ hash = "e9ac0f935ebd5ef304bdd15df0aa8b3501f57d85316a0735b6bad75ff7c8a04b"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/create/textures/gui/jei/widgets.png"
-hash = "6bfe385989dac64557a02ad34c19c413bf679ca9b700cad0c02e6cc848443ba8"
+hash = "5dbb5bacd6989fb19946d034cc24bfda5134e2ea6785e44d1ffefb7a5699d7ef"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/create/textures/gui/player_inventory.png"
@@ -35668,7 +35644,7 @@ hash = "be709d3cbc676457587f6b32658b98bd0b282063a67abca862f8ee1bfbddc764"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/emi/category/properties/recipecategorysort.json"
-hash = "e1274b0f21c5b983f158d0af5b63895333bdf5f14a322782bb54c4e34e27c3e5"
+hash = "7d29aa8fec3f4dafbcfc0795726666af1a722df0216e46fe1f1308e1e0de702a"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/emi/index/stacks/caverns_and_chasms.json"
@@ -42760,7 +42736,7 @@ hash = "71341002dcc43dd8e4b8ac10e4ad84c6901b3b134037379ded7e18200558064a"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/lang/en_us.json"
-hash = "b1575555de5ac4ff054fece802f513080294ab57104d8c8ae55b543a6d732fc9"
+hash = "94d56ab0c930a6959e90cee9ff22aa5269b960de98f979ed5665721d329337d8"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/leaf_tints.json"
@@ -47809,6 +47785,22 @@ hash = "e0e47c065b98186cc8c4fe0f587c04db2f314ce2f9ae0caeacab79c7edb5d802"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/gui/sprites/hud/stamina_overflow_level_half.png"
 hash = "f1e326a921b76c4e953780765e83b402612df62360a737495bbf770b5dd47f8e"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/gui/sprites/hud/stamina_overflow_purple.png"
+hash = "9d50df84329268e2f5a7cd594caed6ab29d12f821005028164def2b6173624d3"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/gui/sprites/hud/stamina_overflow_purple_half.png"
+hash = "308b9be0bd959a4d8376d8b4da7887a5e3605ef14f70cba8dd07c8d418ee0496"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/gui/sprites/hud/stamina_overflow_violet.png"
+hash = "a1e4495dd41f5d2f923ca2b40718d9ac0fd4fc9f2e6a2a27b526def87ece1470"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/gui/sprites/hud/stamina_overflow_violet_half.png"
+hash = "edea1b04ca4693d6978af23004aaa27f4d00d16525fe36b93167a7990efe91af"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/immersiveoverlays/abyss.png"

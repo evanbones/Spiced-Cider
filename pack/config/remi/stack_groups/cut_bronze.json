@@ -1,0 +1,9 @@
+{
+  "id": "spicedcider:cut_bronze",
+  "type": "remi:group",
+  "name": "Cut Bronze",
+  "regexes": [
+    "alloyed:(waxed_)?cut_((exposed|weathered|oxidized)_)?bronze"
+  ],
+  "enabled": true
+}

@@ -55,7 +55,7 @@
 	toolTrimIcons = true
 	#Dragging your player model in the inventory turns it the other way.
 	invertInventoryModelRotation = false
-	#With Overflowing Bars, the second layer of stamina icons is teal instead of tinted orange.
+	#With Overflowing Bars, extra layers of stamina icons are teal, purple and violet instead of tinted orange and red.
 	tealStaminaOverflow = true
 	#Immersive Overlays panels on the right move down for a bigger Map Atlases minimap and up when no minimap is on the right. Assumes their positions are set for a minimap at 100%.
 	minimapMovesOverlays = true
@@ -119,7 +119,7 @@
 	roughGemsOnGrindstone = true
 	#Removes the smithing table category from EMI. Requires EMI.
 	emiHideSmithingCategory = true
-	#EMI lists the soul campfire as a haunting station next to the encased fan, and hides the fan washing, blasting and smoking categories. Requires EMI and Create.
+	#EMI gives soul campfire haunting its own page, and hides the fan washing, blasting and smoking categories. Requires EMI and Create.
 	emiCreateFanRework = true
 	#Fluids in a Create Basin look full at one bucket instead of two, matching how high molten metal and glass sit while casting. Requires Create.
 	fullerBasinFluids = true

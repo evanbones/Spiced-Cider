@@ -9,6 +9,7 @@
 - Bronze Halberd: a slow, heavy polearm with 1.5 blocks of extra reach. Requires Modest Mining.
 - Handcannon: a steel gun that fires explosive Fire Charges. Wear Mischief armor to blast yourself into the air safely. Requires Amendments.
 - Option for a new bronze armor model, based on designs by Bagels.
+- Energy Drink charm: adds 10 bolts of max stamina. Requires Modest Meals.
 
 ### Changed
 
@@ -22,6 +23,9 @@
 - Renamed Lead, Silver and Rubber Balls to Lead, Silver and Rubber Cartridges.
 - Lead, Silver and Rubber Cartridges have new textures.
 - Piglins no longer ignore players wearing Mischief armor.
+- Soul Campfire Haunting and Bulk Haunting have separate pages in the recipe viewer.
+- Shorter Grappling Hook and Sticky Grappling Hook tooltips.
+- The third and fourth rows of stamina are purple and violet.
 
 ### Fixed
 
@@ -32,5 +36,6 @@
 - Carts jittering up and down when hanging over a cliff.
 - Missing "As Potion Ingredient" tooltip on Gunpowder and Creeper Spores.
 - Fluids and items in a Create Basin vanishing from 16 blocks away.
+- Standing in lava or molten metal in a Create Basin now acts like standing in regular lava, including setting you on fire.
 
 ### Removed

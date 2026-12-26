@@ -8,12 +8,14 @@ import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
+import java.util.List;
 import java.util.Optional;
 
 public final class SoulHaunting {
@@ -26,13 +28,17 @@ public final class SoulHaunting {
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
+    public static List<RecipeHolder<?>> recipes(RecipeManager manager) {
+        RecipeType type = BuiltInRegistries.RECIPE_TYPE.get(HAUNTING);
+        return type == null ? List.of() : (List) manager.getAllRecipesFor(type);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public static Optional<ItemStack> result(Level level, ItemStack stack) {
         if (stack.isEmpty()) return Optional.empty();
-        RecipeType<?> type = BuiltInRegistries.RECIPE_TYPE.get(HAUNTING);
-        if (type == null) return Optional.empty();
         SingleRecipeInput input = new SingleRecipeInput(stack);
-        for (Object entry : level.getRecipeManager().getAllRecipesFor((RecipeType) type)) {
-            Recipe recipe = ((RecipeHolder<?>) entry).value();
+        for (RecipeHolder<?> entry : recipes(level.getRecipeManager())) {
+            Recipe recipe = entry.value();
             try {
                 if (recipe.matches(input, level)) {
                     ItemStack output = recipe.getResultItem(level.registryAccess());

@@ -95,6 +95,8 @@ public class ModItems {
     public static final DeferredItem<Item> STICKY_HAND = charm("sticky_hand");
     public static final DeferredItem<Item> DESTINY_KNOT = charm("destiny_knot");
     public static final DeferredItem<Item> REINFORCED_CUFFS = charm("reinforced_cuffs");
+    @Nullable
+    public static final DeferredItem<Item> ENERGY_DRINK = ModList.get().isLoaded("modest_meals") ? charm("energy_drink") : null;
     public static final DeferredItem<Item> METEOR_WAND = ITEMS.register("meteor_wand",
             () -> new MeteorWandItem(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.RARE)));
 
