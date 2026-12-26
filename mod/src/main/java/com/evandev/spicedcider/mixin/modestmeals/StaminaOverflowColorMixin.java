@@ -21,20 +21,19 @@ public class StaminaOverflowColorMixin {
     private static int[] LAYER_COLORS;
 
     @Unique
-    private static final ResourceLocation spicedcider$LEVEL = ResourceLocation.fromNamespaceAndPath("spicedcider", "hud/stamina_overflow_level");
-    @Unique
-    private static final ResourceLocation spicedcider$LEVEL_HALF = ResourceLocation.fromNamespaceAndPath("spicedcider", "hud/stamina_overflow_level_half");
+    private static final String[] spicedcider$LAYERS = {"stamina_overflow_level", "stamina_overflow_purple", "stamina_overflow_violet"};
 
     @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lcom/evandev/modest_meals/client/RenderCompat;blitSprite(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/resources/ResourceLocation;IIIII)V"))
-    private static void spicedcider$tealOverflowLayer(GuiGraphics graphics, ResourceLocation sprite, int x, int y, int width, int height, int color, Operation<Void> original) {
-        if (color == LAYER_COLORS[0] && "modest_meals".equals(sprite.getNamespace())
-                && SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.tealStaminaOverflow, false)) {
-            if (sprite.getPath().equals("hud/stamina_level")) {
-                original.call(graphics, spicedcider$LEVEL, x, y, width, height, -1);
-                return;
-            }
-            if (sprite.getPath().equals("hud/stamina_level_half")) {
-                original.call(graphics, spicedcider$LEVEL_HALF, x, y, width, height, -1);
+    private static void spicedcider$recolorOverflowLayers(GuiGraphics graphics, ResourceLocation sprite, int x, int y, int width, int height, int color, Operation<Void> original) {
+        String suffix = switch (sprite.toString()) {
+            case "modest_meals:hud/stamina_level" -> "";
+            case "modest_meals:hud/stamina_level_half" -> "_half";
+            default -> null;
+        };
+        if (suffix != null && SpicedCiderConfig.clientOr(SpicedCiderConfig.CLIENT.tealStaminaOverflow, false)) {
+            for (int layer = 0; layer < spicedcider$LAYERS.length && layer < LAYER_COLORS.length; layer++) {
+                if (color != LAYER_COLORS[layer]) continue;
+                original.call(graphics, ResourceLocation.fromNamespaceAndPath("spicedcider", "hud/" + spicedcider$LAYERS[layer] + suffix), x, y, width, height, -1);
                 return;
             }
         }
