@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:plates/tin"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TBT"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:plates/tin"
+    },
+    "B": {
+      "tag": "c:barrels/wooden"
+    }
+  },
+  "result": {
+    "id": "spicedcider:tin_silo",
+    "count": 1
+  }
+}

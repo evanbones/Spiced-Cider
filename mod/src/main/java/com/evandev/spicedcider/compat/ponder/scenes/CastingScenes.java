@@ -6,6 +6,7 @@ import com.evandev.spicedcider.content.casting.CrucibleBlockEntity;
 import com.evandev.spicedcider.content.casting.MouldBlockEntity;
 import com.evandev.spicedcider.content.casting.smeltery.SmelteryBlock;
 import com.evandev.spicedcider.content.casting.smeltery.SmelteryBlockEntity;
+import com.evandev.spicedcider.content.multiblock.Cuboid;
 import com.evandev.spicedcider.registry.ModItems;
 import java.util.Arrays;
 import net.createmod.catnip.math.Pointing;
@@ -53,8 +54,9 @@ public class CastingScenes {
 
     private static void smeltery(SceneBuilder scene, BlockPos pos, int fuel, List<FluidStack> metals, boolean active) {
         scene.world().modifyBlockEntity(pos, SmelteryBlockEntity.class, be -> be.setContents(new FluidStack(Fluids.LAVA, fuel), metals, active));
-        scene.world().modifyBlock(pos, state -> state.setValue(SmelteryBlock.LIT, active), false);
-        scene.world().modifyBlock(pos.east(), state -> state.setValue(SmelteryBlock.LIT, active), false);
+        for (BlockPos part : Cuboid.positions(pos, 2, 2)) {
+            scene.world().modifyBlock(part, state -> state.setValue(SmelteryBlock.LIT, active), false);
+        }
     }
 
     private static void stream(SceneBuilder scene, BlockPos tap, Fluid fluid, float length) {
@@ -179,15 +181,26 @@ public class CastingScenes {
         Fluid tin = molten("tin");
         Fluid bronze = molten("bronze");
 
-        scene.world().showSection(util.select().fromTo(2, 1, 2, 3, 2, 3), Direction.DOWN);
+        SceneHelper.cuboid(scene, util, controller, 1);
+        scene.world().showSection(util.select().position(controller), Direction.DOWN);
         scene.idle(15);
-        scene.overlay().showOutline(PonderPalette.GREEN, "smeltery", util.select().fromTo(2, 1, 2, 3, 2, 3), 80);
         scene.overlay().showText(80)
                 .attachKeyFrame()
-                .text("The Smeltery is a large furnace that melts metal in bulk")
+                .text("The Smeltery is a furnace that melts metal in bulk")
                 .pointAt(util.vector().centerOf(controller))
                 .placeNearTarget();
         scene.idle(90);
+
+        scene.world().showSection(util.select().fromTo(2, 1, 2, 3, 2, 3).substract(util.select().position(controller)), Direction.DOWN);
+        scene.idle(12);
+        SceneHelper.cuboid(scene, util, controller, 2);
+        scene.overlay().showOutline(PonderPalette.GREEN, "smeltery", util.select().fromTo(2, 1, 2, 3, 2, 3), 90);
+        scene.overlay().showText(90)
+                .attachKeyFrame()
+                .text("Place more together and they join into one, up to three blocks wide and tall. Bigger ones hold more, and wider ones melt faster")
+                .pointAt(util.vector().topOf(2, 2, 2))
+                .placeNearTarget();
+        scene.idle(100);
 
         scene.overlay().showControls(util.vector().blockSurface(controller, Direction.NORTH), Pointing.RIGHT, 50).rightClick().withItem(new ItemStack(Items.LAVA_BUCKET));
         scene.idle(10);
@@ -200,7 +213,7 @@ public class CastingScenes {
 
         scene.overlay().showText(90)
                 .attachKeyFrame()
-                .text("Up to eight items melt at once: put them in through its menu, or with a Hopper")
+                .text("Each block melts one item at a time: put them in through the menu, or with a Hopper on its side")
                 .pointAt(util.vector().topOf(2, 2, 2))
                 .placeNearTarget();
         scene.idle(20);
@@ -254,6 +267,19 @@ public class CastingScenes {
                 .pointAt(util.vector().blockSurface(controller, Direction.NORTH))
                 .placeNearTarget();
         scene.idle(100);
+
+        BlockPos portPos = util.grid().at(2, 2, 3);
+        scene.overlay().showControls(util.vector().blockSurface(portPos, Direction.WEST), Pointing.DOWN, 60).rightClick().withItem(SceneHelper.item("create:wrench"));
+        scene.idle(10);
+        SceneHelper.port(scene, util, portPos, Direction.WEST, Cuboid.INPUT);
+        scene.overlay().showText(80)
+                .attachKeyFrame()
+                .text("Use a Wrench on a side to limit it to input or output, or to close it")
+                .pointAt(util.vector().blockSurface(portPos, Direction.WEST))
+                .placeNearTarget();
+        scene.idle(30);
+        SceneHelper.port(scene, util, portPos, Direction.WEST, Cuboid.OUTPUT);
+        scene.idle(60);
 
         if (ModList.get().isLoaded("create")) {
             BlockPos spoutMould = util.grid().at(4, 1, 2);

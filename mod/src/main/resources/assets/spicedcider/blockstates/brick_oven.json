@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "lit=false,open=false": {
+      "model": "spicedcider:block/brick_oven"
+    },
+    "lit=false,open=true": {
+      "model": "spicedcider:block/brick_oven_open"
+    },
+    "lit=true,open=false": {
+      "model": "spicedcider:block/brick_oven_lit"
+    },
+    "lit=true,open=true": {
+      "model": "spicedcider:block/brick_oven_open_lit"
+    }
+  }
+}

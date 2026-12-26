@@ -233,6 +233,11 @@ are melted in a heated basin, cast back into ingots, and mixed into alloys.
 
 <img src="https://raw.githubusercontent.com/evanbones/Spiced-Cider/main/mod/images/molten_metals.png" alt="A channel filled with every molten metal, with their buckets in the hotbar" width="640">
 
+**Brick Ovens & Tin Silos** *(requires Create)*
+
+Brick Ovens bake Cultural Delights and Clayworks recipes over heat. They have a recipe filter, connect to hoppers and
+funnels, and get bigger and faster as you place more together. They need either of those mods. Tin Silos are upright Item Vaults.
+
 **No Tree Punching** *(off by default)*
 
 Logs need an axe to drop, stripping a log drops Farmer's Delight Tree Bark (which can be put back on a stripped log),

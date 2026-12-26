@@ -470,7 +470,7 @@ hash = "e3aa3a11e5d15c0d489070b1eb8222443da03e4a70f1c0ed057b01f5b5078aba"
 
 [[files]]
 file = "config/drippyloadingscreen/early_loading_startup_profile.properties"
-hash = "45795771c572e79de0465c2ef9cbd26046bcb1066152b160cc62f6e2744360cc"
+hash = "5cfc2cee2e8a58fcf8f217bbb560ea3518496debd560b4963c1157ecaf47b05e"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -20070,7 +20070,7 @@ hash = "e7fe892263d42ca5d57af2c039a6eb6fe018c33638fdfb59d02a86d4c432ddb4"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/smeltery.json"
-hash = "1efb3308bc3c950da2688d8c89810378af5a75d741c015c2f547f144dde76ba3"
+hash = "d7f2bcba858d9b16f96abe2edf5f7c4fd5a43a7e5ffd53aa215965241b23a7c0"
 
 [[files]]
 file = "config/openloader/packs/spicedcider_data/data/spicedcider/recipe/smeltery_alloying/steel.json"
@@ -25258,7 +25258,7 @@ hash = "2edbf62b60165a7ebbea68d5babc9b1991c73ece3e00c57832d6e99529ed69ef"
 
 [[files]]
 file = "config/recreative/tab_layout.json"
-hash = "6c3cfd95dccda9f7f2cab948582bec57200da5449d97c09560434f7b3b47afeb"
+hash = "a5f3ad1ed7e59b1cceb6dc03cf92e3110b2c90113a2e76de5fbc9d82ba113de1"
 
 [[files]]
 file = "config/recreative/tab_order.json"
@@ -28862,7 +28862,7 @@ hash = "22d84de08ec8074f5a3c31b65af9114ac8ea63d604392477128a00c39f16ef9d"
 
 [[files]]
 file = "config/spicedcider/tips.txt"
-hash = "b312f805900a63ba990cabe5189364d344dcdcefdd37d25af421503d5ddc88f1"
+hash = "54da2ee2201249e3ee5cfb9da3a6d9e91c5b3b0e64f87030059d0f1e70003b8b"
 
 [[files]]
 file = "config/spicedcider/tool_stats.json"
@@ -30417,7 +30417,7 @@ metafile = true
 
 [[files]]
 file = "mods/spicedcider-5.5.0-dev.jar"
-hash = "ed0b02ee37230e5d5930ecb8ba96c53fa3ca59ce7ca936c1a517c2b3a97cf09e"
+hash = "6013036a6e499b1b43d619926a5204b3ec197c05de1ba4a351c68278bc4e2559"
 
 [[files]]
 file = "mods/spyglass-improvements.pw.toml"
@@ -42688,7 +42688,7 @@ hash = "71341002dcc43dd8e4b8ac10e4ad84c6901b3b134037379ded7e18200558064a"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/lang/en_us.json"
-hash = "806f0178653bd083b43996cd1f67b0b3760c8c18eae560c87f7f3e977e96b0ba"
+hash = "832a2ece83f5734d7b583f427535564d7aa84cda2849518f86906fdf89b5cac4"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/leaf_tints.json"
@@ -44893,6 +44893,10 @@ hash = "a84658361b67f0cf81471cad6ec4920d138b66bd41c320e910352742d6fa02c3"
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/polytone/colored_lights/cider/berry_good_glow_berry_basket.json"
 hash = "7185067058e79adfbeb45844b9ccbb68e10b490919f1551c9f58ecafdb9950fc"
+
+[[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/polytone/colored_lights/cider/brick_oven.json"
+hash = "5c3ca8a9a8bcfa8b6d33df22473b66a67a14f34c8977b446c9877fe4dc6aeb0d"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/polytone/colored_lights/cider/chimes_amethyst.json"
@@ -47507,26 +47511,6 @@ file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/block/sc
 hash = "ae2b993a6de0cc102ad4968c0aabb6aabfaad6e3d9e2ebc7a141f7fa3b94413c"
 
 [[files]]
-file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/block/smeltery_bottom.png"
-hash = "965391b455295db5560dbf35a40c3f02a5a3d1121f4c1eca876769342064a78c"
-
-[[files]]
-file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/block/smeltery_front.png"
-hash = "6b11687834bc05411ce80080f9165886c9acebbf23b5197f03ecda985c30b744"
-
-[[files]]
-file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/block/smeltery_front_on.png"
-hash = "e3bb5950097ddde5e5d44ca91aeb0982961f357383126249a10fe8f9d2fa588c"
-
-[[files]]
-file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/block/smeltery_side.png"
-hash = "081ce591d3f1e8561702d63f1e82b1bf1193d943c1a84adeb2460643ea3ecfe5"
-
-[[files]]
-file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/block/smeltery_top.png"
-hash = "0ac75395cd3c72ce310e6df84fd2c6a92ba9c60f1ecbf369f019f801ec37d07e"
-
-[[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/block/stripped_creaking_heart_awake.png"
 hash = "11f31a586296a1df227730f0722711afab5bff5d08ee4fb858d506ed2fbeb384"
 
@@ -47683,12 +47667,16 @@ file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/entity/w
 hash = "45274de7903c6fb8757cf5983db56a72b7c9fc9b561c4978309476af5574fe40"
 
 [[files]]
+file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/gui/container/brick_oven.png"
+hash = "7fc6cb2ee6cd800b7aa5199d4006dba4e4601c55669fd1a09b97135999f3d97d"
+
+[[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/gui/container/item_vault.png"
 hash = "88dc0847190edbc090a85db0cae3b2e9b49ff03be0709bd46cc2cd6a39c1435c"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/gui/container/smeltery.png"
-hash = "965915c018152dc8b518a2163eb4e7c1fbfca5e716ef18d78744a68fea2dae9a"
+hash = "b3375c912a90f5c7ac08aeca98a4919d31c463e1a2a67ded1d335d1d4fd47bfa"
 
 [[files]]
 file = "resourcepacks/spicedcider_resources/assets/spicedcider/textures/gui/creative_tabs/building_icon.png"

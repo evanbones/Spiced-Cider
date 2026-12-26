@@ -3,15 +3,20 @@ package com.evandev.spicedcider.content.casting.smeltery;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.content.casting.Casting;
 import com.evandev.spicedcider.content.casting.CrucibleMeltingRecipe;
+import com.evandev.spicedcider.content.multiblock.Cuboid;
+import com.evandev.spicedcider.content.multiblock.CuboidBlock;
+import com.evandev.spicedcider.content.multiblock.CuboidEntity;
+import com.evandev.spicedcider.content.multiblock.CuboidForming;
 import com.evandev.spicedcider.registry.ModBlockEntities;
 import com.evandev.spicedcider.registry.ModRecipeSerializers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -20,6 +25,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -31,6 +37,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
@@ -44,19 +51,25 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
 
-public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
-    public static final int INPUTS = 8;
-    public static final int FUEL_CAPACITY = 4000;
-    public static final int METAL_CAPACITY = 9000;
-    public static final int DATA_COUNT = INPUTS * 2;
+public class SmelteryBlockEntity extends BlockEntity implements MenuProvider, CuboidEntity {
+    public static final int INPUTS = Cuboid.MAX_VOLUME;
+    private static final int LEGACY_INPUTS = 8;
     public static final TagKey<Fluid> FUELS = TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "smeltery_fuels"));
     private static final int ALLOY_INTERVAL = 5;
+    private static final int[] TIME_PERCENT = {150, 100, 67};
+    private static final int[] FUEL_PERCENT = {150, 100, 75};
     public static final int POUR_UNIT = 250;
+
+    private final Cuboid cuboid = new Cuboid();
+    private long lastTick = -1;
+
+    private record Contents(List<ItemStack> items, FluidStack fuel, List<FluidStack> metals) {
+    }
 
     private final ItemStackHandler items = new ItemStackHandler(INPUTS) {
         @Override
         public boolean isItemValid(int slot, @NotNull ItemStack stack) {
-            return level == null || meltingRecipe(level, stack) != null || isAdditive(level, stack);
+            return slot < slots() && (level == null || meltingRecipe(level, stack) != null || isAdditive(level, stack));
         }
 
         @Override
@@ -79,7 +92,7 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
     private final ContainerData data = new ContainerData() {
         @Override
         public int get(int index) {
-            return index < INPUTS ? progress[index] : total[index - INPUTS];
+            return index < slots() ? progress[index] : total[index - slots()];
         }
 
         @Override
@@ -88,14 +101,14 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
 
         @Override
         public int getCount() {
-            return DATA_COUNT;
+            return slots() * 2;
         }
     };
 
     private final IItemHandler automation = new IItemHandler() {
         @Override
         public int getSlots() {
-            return INPUTS;
+            return slots();
         }
 
         @Override
@@ -140,7 +153,7 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
 
         @Override
         public int getTankCapacity(int tank) {
-            return tank == 0 ? FUEL_CAPACITY : METAL_CAPACITY;
+            return tank == 0 ? fuelCapacity() : metalCapacity();
         }
 
         @Override
@@ -157,7 +170,7 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
                 if (!fuel.isEmpty() && !FluidStack.isSameFluidSameComponents(fuel, resource)) {
                     return 0;
                 }
-                int accepted = Math.min(resource.getAmount(), FUEL_CAPACITY - fuel.getAmount());
+                int accepted = Math.min(resource.getAmount(), fuelCapacity() - fuel.getAmount());
                 if (accepted > 0 && action.execute()) {
                     if (fuel.isEmpty()) {
                         fuel = resource.copyWithAmount(accepted);
@@ -171,7 +184,7 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
             if (!acceptsMetal(resource)) {
                 return 0;
             }
-            int accepted = Math.min(resource.getAmount(), METAL_CAPACITY - metalAmount());
+            int accepted = Math.min(resource.getAmount(), metalCapacity() - metalAmount());
             if (accepted > 0 && action.execute()) {
                 addMetal(resource.copyWithAmount(accepted));
                 changed();
@@ -247,13 +260,23 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, SmelteryBlockEntity smeltery) {
-        smeltery.tick(level, pos);
+        if (smeltery.isRemoved()) return;
+        CuboidForming.tick(level, pos, smeltery);
+        if (smeltery.cuboid.pending()) return;
+        long now = level.getGameTime();
+        if (smeltery.cuboid.isController()) {
+            smeltery.tick(level, pos);
+        } else if (smeltery.lastTick == now) {
+            SmelteryBlockEntity controller = CuboidEntity.controller(smeltery, SmelteryBlockEntity.class);
+            if (controller != null) controller.tick(level, controller.worldPosition);
+        }
+        smeltery.lastTick = now;
     }
 
     private void tick(Level level, BlockPos pos) {
         boolean dirty = false;
         boolean working = false;
-        for (int slot = 0; slot < INPUTS; slot++) {
+        for (int slot = 0; slot < slots(); slot++) {
             ItemStack stack = this.items.getStackInSlot(slot);
             CrucibleMeltingRecipe recipe = meltingRecipe(level, stack);
             if (recipe == null) {
@@ -262,9 +285,9 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
                 continue;
             }
             FluidStack result = recipe.result();
-            int cost = fuelCost(result);
-            this.total[slot] = meltTime(recipe);
-            if (this.fuel.getAmount() < cost || metalAmount() + result.getAmount() > METAL_CAPACITY) {
+            int cost = Math.max(1, fuelCost(result) * FUEL_PERCENT[this.cuboid.width() - 1] / 100);
+            this.total[slot] = Math.max(10, meltTime(recipe) * TIME_PERCENT[this.cuboid.width() - 1] / 100);
+            if (this.fuel.getAmount() < cost || metalAmount() + result.getAmount() > metalCapacity()) {
                 continue;
             }
             working = true;
@@ -286,7 +309,7 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
         }
         if (working != this.active) {
             this.active = working;
-            SmelteryBlock.setLit(level, pos, getBlockState(), working);
+            CuboidBlock.setAll(level, pos, this.cuboid, getBlockState().getBlock(), CuboidBlock.LIT, working);
             dirty = true;
         }
         if (dirty) {
@@ -387,7 +410,7 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
             }
             consumed += amount;
         }
-        if (metalAmount() - consumed + recipe.result().getAmount() > METAL_CAPACITY) {
+        if (metalAmount() - consumed + recipe.result().getAmount() > metalCapacity()) {
             return false;
         }
         consume(recipe, tanks, 1, 1);
@@ -448,6 +471,78 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
             }
         }
         return 0;
+    }
+
+    public int slots() {
+        return this.cuboid.volume();
+    }
+
+    public int metalCapacity() {
+        return Math.max(4000, this.cuboid.volume() * 1125);
+    }
+
+    public int fuelCapacity() {
+        return Math.max(1000, this.cuboid.volume() * 500);
+    }
+
+    @Override
+    public Cuboid cuboid() {
+        return this.cuboid;
+    }
+
+    @Override
+    public void cuboidChanged() {
+        changed();
+    }
+
+    @Override
+    public ModelData getModelData() {
+        return CuboidEntity.modelData(this.cuboid.shape());
+    }
+
+    @Override
+    public @Nullable Object takeContents() {
+        List<ItemStack> stacks = inputs().stream().filter(stack -> !stack.isEmpty()).map(ItemStack::copy).toList();
+        Contents contents = new Contents(stacks, this.fuel.copy(), this.metals.stream().map(FluidStack::copy).toList());
+        for (int i = 0; i < INPUTS; i++) {
+            this.items.setStackInSlot(i, ItemStack.EMPTY);
+        }
+        this.fuel = FluidStack.EMPTY;
+        this.metals.clear();
+        this.active = false;
+        return contents.items().isEmpty() && contents.fuel().isEmpty() && contents.metals().isEmpty() ? null : contents;
+    }
+
+    @Override
+    public @Nullable Object addContents(Object added) {
+        Contents contents = (Contents) added;
+        List<ItemStack> items = new ArrayList<>();
+        for (ItemStack stack : contents.items()) {
+            ItemStack left = stack.copy();
+            for (int i = 0; i < slots() && !left.isEmpty(); i++) {
+                if (this.items.getStackInSlot(i).isEmpty()) this.items.setStackInSlot(i, left.split(1));
+            }
+            if (!left.isEmpty()) items.add(left);
+        }
+        FluidStack fuel = contents.fuel().copy();
+        fuel.shrink(this.fluidHandler.fill(fuel, IFluidHandler.FluidAction.EXECUTE));
+        List<FluidStack> metals = new ArrayList<>();
+        for (FluidStack metal : contents.metals()) {
+            int accepted = Math.min(metal.getAmount(), Math.max(0, metalCapacity() - metalAmount()));
+            if (accepted > 0) addMetal(metal.copyWithAmount(accepted));
+            if (accepted < metal.getAmount()) metals.add(metal.copyWithAmount(metal.getAmount() - accepted));
+        }
+        changed();
+        return items.isEmpty() && fuel.isEmpty() && metals.isEmpty() ? null : new Contents(items, fuel, metals);
+    }
+
+    @Override
+    public void dropContents(Level level, BlockPos pos, Object contents) {
+        ((Contents) contents).items().forEach(stack -> Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack));
+    }
+
+    public IFluidHandler portHandler(int access) {
+        return access == Cuboid.BOTH ? this.fluidHandler : new PortFluidHandler(this.fluidHandler, (access & Cuboid.INPUT) != 0, (access & Cuboid.OUTPUT) != 0);
     }
 
     public void dumpMetal(int index) {
@@ -512,12 +607,6 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
         return this.fluidHandler;
     }
 
-    public NonNullList<ItemStack> drops() {
-        NonNullList<ItemStack> list = NonNullList.create();
-        list.addAll(inputs());
-        return list;
-    }
-
     private void changed() {
         setChanged();
         if (this.level != null && !this.level.isClientSide()) {
@@ -539,8 +628,9 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        this.cuboid.load(tag);
         if (tag.contains("Inventory")) {
-            ItemStackHandler saved = new ItemStackHandler(INPUTS);
+            ItemStackHandler saved = new ItemStackHandler(LEGACY_INPUTS);
             saved.deserializeNBT(registries, tag.getCompound("Inventory"));
             for (int i = 0; i < INPUTS; i++) {
                 this.items.setStackInSlot(i, i < saved.getSlots() ? saved.getStackInSlot(i) : ItemStack.EMPTY);
@@ -565,6 +655,7 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        this.cuboid.save(tag);
         tag.put("Inventory", this.items.serializeNBT(registries));
         if (!this.fuel.isEmpty()) {
             tag.put("Fuel", this.fuel.save(registries));
@@ -581,6 +672,13 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         return saveCustomOnly(registries);
+    }
+
+    @Override
+    public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries) {
+        Cuboid.Shape before = this.cuboid.shape();
+        super.onDataPacket(connection, packet, registries);
+        if (!before.equals(this.cuboid.shape())) CuboidEntity.refreshModel(this);
     }
 
     @Override

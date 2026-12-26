@@ -1,6 +1,8 @@
 package com.evandev.spicedcider.registry;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.compat.create.CreateMultiblocks;
+import com.evandev.spicedcider.compat.create.client.CreateMultiblocksClient;
 import com.evandev.spicedcider.compat.create.deco.CreateDecoBlocks;
 import com.evandev.spicedcider.compat.create.framedpipe.FramedPipes;
 import com.evandev.spicedcider.compat.create.deco.client.CreateDecoClient;
@@ -56,12 +58,14 @@ public class ModDecoBlocks {
     public static void registerEvents(IEventBus modBus) {
         if (ModList.get().isLoaded("create")) {
             CreateDecoBlocks.registerEvents(modBus);
+            CreateMultiblocks.register(modBus);
         }
     }
 
     public static void commonSetup() {
         if (ModList.get().isLoaded("create")) {
             CreateDecoBlocks.registerMountedStorage();
+            CreateMultiblocks.commonSetup();
             if (ModList.get().isLoaded("supplementaries")) FramedPipes.commonSetup();
         }
     }
@@ -69,6 +73,7 @@ public class ModDecoBlocks {
     public static void registerClient(IEventBus modBus) {
         if (ModList.get().isLoaded("create")) {
             CreateDecoClient.register(modBus);
+            CreateMultiblocksClient.register(modBus);
         }
     }
 
@@ -91,6 +96,8 @@ public class ModDecoBlocks {
         for (DyeColor color : CONTAINER_COLORS) {
             ids.add(id(color.getName() + "_shipping_container"));
         }
+        ids.add(id("tin_silo"));
+        ids.add(id("brick_oven"));
         return ids;
     }
 

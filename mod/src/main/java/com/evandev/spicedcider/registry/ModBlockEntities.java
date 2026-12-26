@@ -11,7 +11,6 @@ import com.evandev.spicedcider.content.block.sluice.SluiceGrateBlockEntity;
 import com.evandev.spicedcider.content.casting.CrucibleBlockEntity;
 import com.evandev.spicedcider.content.casting.MouldBlockEntity;
 import com.evandev.spicedcider.content.casting.smeltery.SmelteryBlockEntity;
-import com.evandev.spicedcider.content.casting.smeltery.SmelteryPartBlockEntity;
 import com.evandev.spicedcider.content.drawer.DrawerDistributorBlockEntity;
 import com.evandev.spicedcider.content.drawer.ItemDrawerBlockEntity;
 import com.evandev.spicedcider.content.fishtrap.FishTrapBlockEntity;
@@ -20,6 +19,7 @@ import com.evandev.spicedcider.content.roe.RoeBlockEntity;
 import com.evandev.spicedcider.content.block.geyser.GeyserBlockEntity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -45,8 +45,9 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmelteryBlockEntity>> SMELTERY = BLOCK_ENTITIES.register("smeltery",
             () -> BlockEntityType.Builder.of(SmelteryBlockEntity::new, ModBlocks.SMELTERY.get()).build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmelteryPartBlockEntity>> SMELTERY_PART = BLOCK_ENTITIES.register("smeltery_part",
-            () -> BlockEntityType.Builder.of(SmelteryPartBlockEntity::new, ModBlocks.SMELTERY.get()).build(null));
+    static {
+        BLOCK_ENTITIES.addAlias(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "smeltery_part"), ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "smeltery"));
+    }
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RoeBlockEntity>> ROE = BLOCK_ENTITIES.register("roe",
             () -> BlockEntityType.Builder.of(RoeBlockEntity::new, FishRoes.blocks()).build(null));

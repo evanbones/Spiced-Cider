@@ -1,6 +1,10 @@
 {
   "values": [
     "spicedcider:crucible",
-    "spicedcider:smeltery"
+    "spicedcider:smeltery",
+    {
+      "id": "spicedcider:brick_oven",
+      "required": false
+    }
   ]
 }

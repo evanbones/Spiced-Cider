@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.compat.emi;
 
+import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.client.inventory.InventoryTabButton;
 import com.evandev.spicedcider.compat.create.BasinStirring;
 import com.evandev.spicedcider.compat.reliableremover.ReliableRemoverCompat;
@@ -23,6 +24,8 @@ import java.util.Set;
 @EmiEntrypoint
 public class SpicedCiderEmiPlugin implements EmiPlugin {
     private static final Set<String> DUPLICATE_INFO_NAMESPACES = Set.of("mynethersdelight", "exposure");
+    private static final Set<ResourceLocation> OVEN_CATEGORIES = Set.of(ResourceLocation.fromNamespaceAndPath("culturaldelights", "shapeless_baking"),
+            ResourceLocation.fromNamespaceAndPath("culturaldelights", "shaped_baking"), ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "baking"));
     private static final ResourceLocation WOODWORKS_SAWING = ResourceLocation.fromNamespaceAndPath("woodworks", "sawing");
     private static final ResourceLocation CREATE_MIXING = ResourceLocation.fromNamespaceAndPath("create", "mixing");
     private static final String STATUE_MENUS = "fuzs.statuemenus.";
@@ -64,6 +67,7 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
         }
         if (ModList.get().isLoaded("create")) {
             addMixingWorkstations(registry);
+            addOvenWorkstation(registry);
             BasinWashingEmiRecipes.register(registry);
             if (ModList.get().isLoaded("moonlight") && SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.basinDyeing, false)) {
                 BasinDyeingEmiRecipe.register(registry);
@@ -121,6 +125,13 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
         if (ModList.get().isLoaded("supplementaries") && ModList.get().isLoaded("quark")) {
             PathfinderQuillEmi.register(registry);
         }
+    }
+
+    private static void addOvenWorkstation(EmiRegistry registry) {
+        BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "brick_oven")).ifPresent(oven ->
+                registry.addDeferredRecipes(consumer -> EmiRecipes.categories.stream()
+                        .filter(category -> OVEN_CATEGORIES.contains(category.getId()))
+                        .forEach(category -> registry.addWorkstation(category, EmiStack.of(oven)))));
     }
 
     private static void addMixingWorkstations(EmiRegistry registry) {

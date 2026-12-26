@@ -19,6 +19,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -292,13 +293,7 @@ public class ModPonderSchematicProvider implements DataProvider {
 
     private static Schematic smeltery() {
         Schematic schematic = new Schematic(6);
-        for (int i = 0; i < 8; i++) {
-            boolean right = (i & 1) != 0;
-            boolean top = (i & 2) != 0;
-            boolean back = (i & 4) != 0;
-            schematic.set(2 + (right ? 1 : 0), 1 + (top ? 1 : 0), 2 + (back ? 1 : 0), "spicedcider:smeltery",
-                    "facing", "north", "right", String.valueOf(right), "top", String.valueOf(top), "back", String.valueOf(back));
-        }
+        cuboid(schematic, "spicedcider:smeltery", 2, 1, 2, 2, "facing", "north", "lit", "false");
         return schematic
                 .set(1, 2, 2, "nomansland:tap", "facing", "west", "closed", "false")
                 .set(1, 1, 2, "spicedcider:ingot_mould", "facing", "north")
@@ -309,6 +304,52 @@ public class ModPonderSchematicProvider implements DataProvider {
                 .set(4, 4, 2, "create:fluid_pipe", pipe("south", "down"))
                 .set(4, 3, 2, "create:spout")
                 .set(4, 1, 2, "spicedcider:ingot_mould", "facing", "north");
+    }
+
+    private static Schematic brickOven() {
+        Schematic schematic = new Schematic(6);
+        cuboid(schematic, "spicedcider:brick_oven", 2, 2, 2, 2, "facing", "north", "lit", "true", "open", "false");
+        return schematic
+                .fill(2, 1, 2, 3, 1, 3, "minecraft:campfire", "facing", "north", "lit", "true", "signal_fire", "false", "waterlogged", "false")
+                .set(4, 3, 3, "minecraft:hopper", "facing", "west", "enabled", "true")
+                .set(1, 2, 3, "create:andesite_funnel", "facing", "west", "extracting", "true", "powered", "false", "waterlogged", "false")
+                .set(1, 1, 3, "minecraft:barrel", "facing", "up", "open", "false");
+    }
+
+    private static void cuboid(Schematic schematic, String block, int x, int y, int z, int width, String... properties) {
+        for (int dx = 0; dx < width; dx++) {
+            for (int dy = 0; dy < width; dy++) {
+                for (int dz = 0; dz < width; dz++) {
+                    CompoundTag cuboid = new CompoundTag();
+                    cuboid.putIntArray("Offset", new int[]{dx, dy, dz});
+                    cuboid.putInt("Width", width);
+                    cuboid.putInt("Height", width);
+                    CompoundTag nbt = new CompoundTag();
+                    nbt.putString("id", block);
+                    nbt.put("Cuboid", cuboid);
+                    schematic.set(x + dx, y + dy, z + dz, block, properties).data(x + dx, y + dy, z + dz, nbt);
+                }
+            }
+        }
+    }
+
+    private static Schematic tinSilo() {
+        Schematic schematic = new Schematic(5);
+        BlockPos origin = new BlockPos(2, 1, 2);
+        for (BlockPos pos : BlockPos.betweenClosed(origin, origin.offset(1, 3, 1))) {
+            CompoundTag nbt = new CompoundTag();
+            nbt.putString("id", "spicedcider:tin_silo");
+            if (pos.equals(origin)) {
+                nbt.putInt("Size", 2);
+                nbt.putInt("Length", 4);
+            } else {
+                nbt.put("Controller", NbtUtils.writeBlockPos(origin));
+            }
+            schematic.set(pos.getX(), pos.getY(), pos.getZ(), "spicedcider:tin_silo", "axis", "x", "large", "false").data(pos.getX(), pos.getY(), pos.getZ(), nbt);
+        }
+        return schematic
+                .set(2, 5, 2, "minecraft:hopper", "facing", "down", "enabled", "true")
+                .set(1, 1, 3, "create:andesite_funnel", "facing", "west", "extracting", "true", "powered", "false", "waterlogged", "false");
     }
 
     private static String[] pipe(String... open) {
@@ -434,6 +475,8 @@ public class ModPonderSchematicProvider implements DataProvider {
         schematics.put("misc/weeping_obsidian", weepingObsidian());
         schematics.put("casting/crucible", crucible());
         schematics.put("casting/smeltery", smeltery());
+        schematics.put("misc/brick_oven", brickOven());
+        schematics.put("misc/tin_silo", tinSilo());
         schematics.put("misc/basin_brewing", basinOnCampfire());
         schematics.put("misc/ladle_mixing", basinOnCampfire());
         schematics.put("misc/lightroom", lightroom());
@@ -473,6 +516,7 @@ public class ModPonderSchematicProvider implements DataProvider {
 
     private static final class Schematic {
         private final Map<BlockPos, CompoundTag> blocks = new LinkedHashMap<>();
+        private final Map<BlockPos, CompoundTag> data = new HashMap<>();
 
         private Schematic(int floorSize) {
             for (int x = 0; x < floorSize; x++) {
@@ -493,6 +537,11 @@ public class ModPonderSchematicProvider implements DataProvider {
                 state.put("Properties", props);
             }
             blocks.put(new BlockPos(x, y, z), state);
+            return this;
+        }
+
+        private Schematic data(int x, int y, int z, CompoundTag nbt) {
+            data.put(new BlockPos(x, y, z), nbt);
             return this;
         }
 
@@ -527,6 +576,7 @@ public class ModPonderSchematicProvider implements DataProvider {
                 posTag.add(IntTag.valueOf(pos.getZ()));
                 block.put("pos", posTag);
                 block.putInt("state", index);
+                if (data.containsKey(pos)) block.put("nbt", data.get(pos));
                 blockList.add(block);
                 maxX = Math.max(maxX, pos.getX());
                 maxY = Math.max(maxY, pos.getY());

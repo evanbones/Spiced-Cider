@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "spicedcider:multiblock",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "particle": "spicedcider:block/tin_silo/wall_1",
+    "lid_1": "spicedcider:block/tin_silo/lid_1",
+    "lid_2": "spicedcider:block/tin_silo/lid_2",
+    "lid_3": "spicedcider:block/tin_silo/lid_3",
+    "wall_1": "spicedcider:block/tin_silo/wall_1",
+    "wall_2": "spicedcider:block/tin_silo/wall_2",
+    "wall_3": "spicedcider:block/tin_silo/wall_3"
+  }
+}

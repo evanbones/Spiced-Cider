@@ -3,6 +3,7 @@ package com.evandev.spicedcider.compat.create;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.content.vault.VaultMenu;
 import com.evandev.spicedcider.registry.ModSounds;
+import com.simibubi.create.content.logistics.vault.ItemVaultBlock;
 import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,6 +14,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -47,7 +49,7 @@ public class VaultInterface {
     }
 
     private static boolean blocksOpening(ItemStack stack) {
-        return stack.is(Tags.Items.TOOLS_WRENCH) || stack.is(Tags.Items.DYES) || WRENCH.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+        return stack.getItem() instanceof BlockItem item && item.getBlock() instanceof ItemVaultBlock || stack.is(Tags.Items.TOOLS_WRENCH) || stack.is(Tags.Items.DYES) || WRENCH.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()));
     }
 
     private static void open(ServerPlayer player, Level level, BlockPos pos, ItemVaultBlockEntity controller) {

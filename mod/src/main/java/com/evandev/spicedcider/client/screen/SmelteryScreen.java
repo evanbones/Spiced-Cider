@@ -28,17 +28,22 @@ public class SmelteryScreen extends AbstractContainerScreen<SmelteryMenu> {
     public static final int FUEL_X = 8;
     public static final int FUEL_Y = 18;
     public static final int FUEL_W = 14;
-    public static final int FUEL_H = 48;
-    public static final int TANK_X = 124;
+    private static final int BODY_TOP = 20;
+    private static final int BODY_H = 44;
+    private static final int TICK_V = 20;
+    private static final int TICK_W = 9;
+    public static final int TANK_X = 131;
     public static final int TANK_Y = 18;
-    public static final int TANK_W = 44;
-    public static final int TANK_H = 48;
+    public static final int TANK_W = 37;
     private static final int MIN_LAYER = 3;
-    public static final int BAR_W = 3;
+    private static final int SLOT_U = 176;
+    public static final int BAR_W = 2;
     public static final int BAR_COLOR = 0xFFE8752A;
 
     public SmelteryScreen(SmelteryMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
+        this.imageHeight = 166 + menu.growth();
+        this.inventoryLabelY = this.imageHeight - 94;
     }
 
     private SmelteryBlockEntity smeltery() {
@@ -54,12 +59,21 @@ public class SmelteryScreen extends AbstractContainerScreen<SmelteryMenu> {
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         int x = this.leftPos;
         int y = this.topPos;
-        graphics.blit(TEXTURE, x, y, 0, 0, this.imageWidth, this.imageHeight);
-        for (int slot = 0; slot < SmelteryBlockEntity.INPUTS; slot++) {
+        graphics.blit(TEXTURE, x, y, 0, 0, this.imageWidth, BODY_TOP);
+        int body = BODY_H + this.menu.growth();
+        for (int row = 0; row < body; row += BODY_H) {
+            graphics.blit(TEXTURE, x, y + BODY_TOP + row, 0, BODY_TOP, this.imageWidth, Math.min(BODY_H, body - row));
+        }
+        graphics.blit(TEXTURE, x, y + BODY_TOP + body, 0, BODY_TOP + BODY_H, this.imageWidth, 166 - BODY_TOP - BODY_H);
+        for (int tick = 1; tick < 4; tick++) {
+            graphics.blit(TEXTURE, x + TANK_X + TANK_W - TICK_W, y + TANK_Y + tankHeight() * tick / 4, SLOT_U, TICK_V, TICK_W, 1);
+        }
+        for (int slot = 0; slot < this.menu.machineSlots(); slot++) {
+            graphics.blit(TEXTURE, x + this.menu.slotX(slot) - 1, y + this.menu.slotY(slot) - 1, SLOT_U, 0, 20, 18);
             int height = Math.round(this.menu.progress(slot) * 16.0F);
             if (height > 0) {
-                int bx = x + SmelteryMenu.slotX(slot) + 18;
-                int by = y + SmelteryMenu.slotY(slot) + 16;
+                int bx = x + this.menu.slotX(slot) + 17;
+                int by = y + this.menu.slotY(slot) + 16;
                 graphics.fill(bx, by - height, bx + BAR_W, by, BAR_COLOR);
             }
         }
@@ -69,28 +83,32 @@ public class SmelteryScreen extends AbstractContainerScreen<SmelteryMenu> {
         }
         FluidStack fuel = smeltery.getFuel();
         if (!fuel.isEmpty()) {
-            int height = Math.max(1, Math.round((float) FUEL_H * fuel.getAmount() / SmelteryBlockEntity.FUEL_CAPACITY));
-            fluid(graphics, fuel, x + FUEL_X, y + FUEL_Y + FUEL_H - height, FUEL_W, height);
+            int height = Math.max(1, Math.round((float) tankHeight() * fuel.getAmount() / smeltery.fuelCapacity()));
+            fluid(graphics, fuel, x + FUEL_X, y + FUEL_Y + tankHeight() - height, FUEL_W, height);
         }
-        int bottom = y + TANK_Y + TANK_H;
+        int bottom = y + TANK_Y + tankHeight();
         for (Segment segment : segments(smeltery)) {
             fluid(graphics, segment.fluid(), x + TANK_X, bottom - segment.top(), TANK_W, segment.top() - segment.bottom());
         }
     }
 
+    private int tankHeight() {
+        return 48 + this.menu.growth();
+    }
+
     private record Segment(FluidStack fluid, int index, int bottom, int top) {
     }
 
-    private static List<Segment> segments(SmelteryBlockEntity smeltery) {
+    private List<Segment> segments(SmelteryBlockEntity smeltery) {
         List<Segment> list = new ArrayList<>();
         int level = 0;
         int amount = 0;
         List<FluidStack> metals = smeltery.getMetals();
         for (int i = 0; i < metals.size(); i++) {
             amount += metals.get(i).getAmount();
-            int top = Math.max(level + MIN_LAYER, Math.round((float) TANK_H * amount / SmelteryBlockEntity.METAL_CAPACITY));
-            top = Math.min(TANK_H - MIN_LAYER * (metals.size() - 1 - i), top);
-            top = Math.min(TANK_H, top);
+            int top = Math.max(level + MIN_LAYER, Math.round((float) tankHeight() * amount / smeltery.metalCapacity()));
+            top = Math.min(tankHeight() - MIN_LAYER * (metals.size() - 1 - i), top);
+            top = Math.min(tankHeight(), top);
             if (top > level) {
                 list.add(new Segment(metals.get(i), i, level, top));
                 level = top;
@@ -132,7 +150,7 @@ public class SmelteryScreen extends AbstractContainerScreen<SmelteryMenu> {
     private boolean inTank(double mouseX, double mouseY) {
         double x = mouseX - this.leftPos;
         double y = mouseY - this.topPos;
-        return x >= TANK_X && x < TANK_X + TANK_W && y >= TANK_Y && y < TANK_Y + TANK_H;
+        return x >= TANK_X && x < TANK_X + TANK_W && y >= TANK_Y && y < TANK_Y + tankHeight();
     }
 
     private Segment segmentAt(double mouseY) {
@@ -140,7 +158,7 @@ public class SmelteryScreen extends AbstractContainerScreen<SmelteryMenu> {
         if (smeltery == null) {
             return null;
         }
-        double fromBottom = this.topPos + TANK_Y + TANK_H - mouseY;
+        double fromBottom = this.topPos + TANK_Y + tankHeight() - mouseY;
         for (Segment segment : segments(smeltery)) {
             if (fromBottom >= segment.bottom() && fromBottom < segment.top()) {
                 return segment;
@@ -178,14 +196,14 @@ public class SmelteryScreen extends AbstractContainerScreen<SmelteryMenu> {
             List<Component> lines = new ArrayList<>();
             Segment segment = segmentAt(mouseY);
             if (segment == null) {
-                lines.add(Component.translatable("spicedcider.smeltery.metal", smeltery == null ? 0 : smeltery.metalAmount(), SmelteryBlockEntity.METAL_CAPACITY));
+                lines.add(Component.translatable("spicedcider.smeltery.metal", smeltery == null ? 0 : smeltery.metalAmount(), smeltery == null ? 0 : smeltery.metalCapacity()));
             } else {
                 lines.add(Component.translatable("spicedcider.crucible.fluid", segment.fluid().getAmount(), segment.fluid().getHoverName()));
                 lines.add(Component.translatable(segment.index() == 0 ? "spicedcider.smeltery.draining" : "spicedcider.smeltery.select").withStyle(ChatFormatting.GRAY));
                 lines.add(Component.translatable("spicedcider.smeltery.dump").withStyle(ChatFormatting.DARK_GRAY));
             }
             graphics.renderComponentTooltip(this.font, lines, mouseX, mouseY);
-        } else if (x >= FUEL_X && x < FUEL_X + FUEL_W && y >= FUEL_Y && y < FUEL_Y + FUEL_H) {
+        } else if (x >= FUEL_X && x < FUEL_X + FUEL_W && y >= FUEL_Y && y < FUEL_Y + tankHeight()) {
             FluidStack fuel = smeltery == null ? FluidStack.EMPTY : smeltery.getFuel();
             Component line = fuel.isEmpty()
                     ? Component.translatable("spicedcider.smeltery.no_fuel")

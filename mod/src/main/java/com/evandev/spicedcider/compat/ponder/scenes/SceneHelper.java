@@ -3,6 +3,12 @@ package com.evandev.spicedcider.compat.ponder.scenes;
 import net.createmod.ponder.api.element.ElementLink;
 import net.createmod.ponder.api.element.EntityElement;
 import net.createmod.ponder.api.scene.SceneBuilder;
+import com.evandev.spicedcider.content.multiblock.Cuboid;
+import net.createmod.ponder.api.scene.SceneBuildingUtil;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -18,6 +24,30 @@ import net.minecraft.world.phys.Vec3;
 import java.util.function.Consumer;
 
 final class SceneHelper {
+
+    static void cuboid(SceneBuilder scene, SceneBuildingUtil util, BlockPos origin, int width) {
+        for (BlockPos pos : Cuboid.positions(origin, width, width)) {
+            BlockPos offset = pos.subtract(origin);
+            editCuboid(scene, util, pos, tag -> {
+                tag.putIntArray("Offset", new int[]{offset.getX(), offset.getY(), offset.getZ()});
+                tag.putInt("Width", width);
+                tag.putInt("Height", width);
+            });
+        }
+    }
+
+    static void port(SceneBuilder scene, SceneBuildingUtil util, BlockPos pos, Direction side, int mode) {
+        int shift = side.get3DDataValue() * Cuboid.PORT_BITS;
+        editCuboid(scene, util, pos, tag -> tag.putInt("Sides", tag.getInt("Sides") & ~(7 << shift) | mode << shift));
+    }
+
+    private static void editCuboid(SceneBuilder scene, SceneBuildingUtil util, BlockPos pos, Consumer<CompoundTag> edit) {
+        scene.world().modifyBlockEntityNBT(util.select().position(pos), BlockEntity.class, nbt -> {
+            CompoundTag tag = nbt.getCompound("Cuboid");
+            edit.accept(tag);
+            nbt.put("Cuboid", tag);
+        }, true);
+    }
 
     static ItemStack item(String id) {
         return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)).getDefaultInstance();

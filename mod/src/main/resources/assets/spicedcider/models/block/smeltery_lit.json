@@ -1,0 +1,18 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "spicedcider:multiblock",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "particle": "minecraft:block/bricks",
+    "wall": "spicedcider:block/smeltery/wall",
+    "front_1": "spicedcider:block/smeltery/front_1_lit",
+    "vent_1": "spicedcider:block/smeltery/vent_1",
+    "port_1": "spicedcider:block/smeltery/port_1",
+    "front_2": "spicedcider:block/smeltery/front_2_lit",
+    "vent_2": "spicedcider:block/smeltery/vent_2",
+    "port_2": "spicedcider:block/smeltery/port_2",
+    "front_3": "spicedcider:block/smeltery/front_3_lit",
+    "vent_3": "spicedcider:block/smeltery/vent_3",
+    "port_3": "spicedcider:block/smeltery/port_3"
+  }
+}

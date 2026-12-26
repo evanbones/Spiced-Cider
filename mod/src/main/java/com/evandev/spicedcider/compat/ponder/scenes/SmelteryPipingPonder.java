@@ -31,7 +31,7 @@ final class SmelteryPipingPonder {
         scene.world().setKineticSpeed(util.select().position(pump), 64);
         scene.overlay().showText(90)
                 .attachKeyFrame()
-                .text("Pipes connect to any side. A Mechanical Pump can push Lava or molten metal in, or pull molten metal out")
+                .text("A Mechanical Pump can push Lava or molten metal in, or pull molten metal out")
                 .pointAt(util.vector().centerOf(pump))
                 .placeNearTarget();
         scene.idle(100);

@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.registry;
 
+import com.evandev.spicedcider.content.multiblock.CuboidBlockItem;
 import com.evandev.spicedcider.content.item.VehicleItem;
 import com.evandev.spicedcider.entities.vehicle.VehicleKind;
 import com.evandev.spicedcider.entities.vehicle.VehicleWoods;
@@ -179,7 +180,7 @@ public class ModItems {
     public static final DeferredItem<Item> CRUCIBLE = ITEMS.register("crucible",
             () -> new CrucibleItem(ModBlocks.CRUCIBLE.get(), new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> SMELTERY = ITEMS.register("smeltery",
-            () -> new BlockItem(ModBlocks.SMELTERY.get(), new Item.Properties().stacksTo(1)));
+            () -> new CuboidBlockItem(ModBlocks.SMELTERY.get(), new Item.Properties()));
     public static final Map<MouldShape, DeferredItem<Item>> UNFIRED_MOULDS = moulds("unfired_%s_mould", false);
     public static final Map<MouldShape, DeferredItem<Item>> MOULDS = moulds("%s_mould", true);
     public static final Map<String, ResourceLocation> SHEET_INGOTS = sheetIngots();

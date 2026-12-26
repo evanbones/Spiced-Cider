@@ -7,6 +7,7 @@ import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.compat.ponder.scenes.BasinScenes;
 import com.evandev.spicedcider.compat.ponder.scenes.CastingScenes;
 import com.evandev.spicedcider.compat.ponder.scenes.ChannelScenes;
+import com.evandev.spicedcider.compat.ponder.scenes.CreateMultiblockScenes;
 import com.evandev.spicedcider.compat.ponder.scenes.GolemScenes;
 import com.evandev.spicedcider.compat.ponder.scenes.HazardScenes;
 import com.evandev.spicedcider.compat.ponder.scenes.MultiblockScenes;
@@ -142,6 +143,14 @@ public class SpicedCiderPonderPlugin implements PonderPlugin {
             components(helper, "create:item_vault")
                     .addStoryBoard(PonderFilter.VAULT_STORAGE, VaultScenes::storage,
                             entry -> entry.orderBefore("create", "item_vault_sizes").highlightTags(ResourceLocation.fromNamespaceAndPath("create", "logistics")));
+        }
+        if (has("spicedcider:tin_silo")) {
+            components(helper, "spicedcider:tin_silo")
+                    .addStoryBoard("misc/tin_silo", CreateMultiblockScenes::tinSilo);
+        }
+        if (has("spicedcider:brick_oven")) {
+            components(helper, "spicedcider:brick_oven")
+                    .addStoryBoard("misc/brick_oven", CreateMultiblockScenes::brickOven);
         }
         components(helper, "spicedcider:lead_weight")
                 .addStoryBoard("misc/lead_weight", HazardScenes::leadWeight);

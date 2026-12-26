@@ -1,14 +1,13 @@
 package com.evandev.spicedcider.content.casting.smeltery;
 
-import com.evandev.spicedcider.registry.ModBlocks;
 import com.evandev.spicedcider.registry.ModMenuTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -18,58 +17,82 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 import org.jetbrains.annotations.Nullable;
 
 public class SmelteryMenu extends AbstractContainerMenu {
-    public static final int SLOT_X = 30;
-    public static final int SLOT_Y = 18;
-    public static final int SLOT_STEP_X = 23;
-    public static final int SLOT_STEP_Y = 32;
+    public static final int AREA_X = 26;
+    public static final int AREA_W = 102;
+    public static final int AREA_Y = 17;
+    public static final int AREA_H = 50;
+    public static final int STEP_X = 20;
+    public static final int STEP_Y = 18;
     public static final int DUMP_OFFSET = 100;
 
-    private final ContainerLevelAccess access;
     private final ContainerData data;
     private final BlockPos pos;
+    private final int machineSlots;
     @Nullable
     private final SmelteryBlockEntity smeltery;
 
     public SmelteryMenu(int id, Inventory inventory, RegistryFriendlyByteBuf buf) {
-        this(id, inventory, buf.readBlockPos());
+        this(id, inventory, buf.readBlockPos(), buf.readVarInt());
     }
 
-    private SmelteryMenu(int id, Inventory inventory, BlockPos pos) {
+    private SmelteryMenu(int id, Inventory inventory, BlockPos pos, int slots) {
         this(id, inventory, inventory.player.level().getBlockEntity(pos) instanceof SmelteryBlockEntity be ? be : null,
-                new ItemStackHandler(SmelteryBlockEntity.INPUTS), new SimpleContainerData(SmelteryBlockEntity.DATA_COUNT), pos);
+                new ItemStackHandler(slots), new SimpleContainerData(slots * 2), pos, slots);
     }
 
     public SmelteryMenu(int id, Inventory inventory, SmelteryBlockEntity smeltery, ContainerData data) {
-        this(id, inventory, smeltery, smeltery.getItems(), data, smeltery.getBlockPos());
+        this(id, inventory, smeltery, smeltery.getItems(), data, smeltery.getBlockPos(), smeltery.slots());
     }
 
-    private SmelteryMenu(int id, Inventory inventory, @Nullable SmelteryBlockEntity smeltery, IItemHandler items, ContainerData data, BlockPos pos) {
+    private SmelteryMenu(int id, Inventory inventory, @Nullable SmelteryBlockEntity smeltery, IItemHandler items, ContainerData data, BlockPos pos, int slots) {
         super(ModMenuTypes.SMELTERY.get(), id);
         this.smeltery = smeltery;
         this.data = data;
         this.pos = pos;
-        this.access = ContainerLevelAccess.create(inventory.player.level(), pos);
+        this.machineSlots = slots;
         IItemHandler handler = smeltery != null && !inventory.player.level().isClientSide() ? smeltery.getItems() : items;
-        for (int i = 0; i < SmelteryBlockEntity.INPUTS; i++) {
+        for (int i = 0; i < slots; i++) {
             addSlot(new SlotItemHandler(handler, i, slotX(i), slotY(i)));
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + growth() + row * 18));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inventory, col, 8 + col * 18, 142));
+            addSlot(new Slot(inventory, col, 8 + col * 18, 142 + growth()));
         }
         addDataSlots(data);
     }
 
-    public static int slotX(int slot) {
-        return SLOT_X + (slot % 4) * SLOT_STEP_X;
+    private int columns() {
+        return switch (this.machineSlots) {
+            case 1, 2, 3 -> this.machineSlots;
+            case 4 -> 2;
+            case 9 -> 3;
+            case 8, 12 -> 4;
+            default -> 5;
+        };
     }
 
-    public static int slotY(int slot) {
-        return SLOT_Y + (slot / 4) * SLOT_STEP_Y;
+    private int rows() {
+        return Mth.positiveCeilDiv(this.machineSlots, columns());
+    }
+
+    public int growth() {
+        return Math.max(0, rows() * STEP_Y - AREA_H);
+    }
+
+    public int slotX(int slot) {
+        return AREA_X + (AREA_W - columns() * STEP_X) / 2 + 1 + slot % columns() * STEP_X;
+    }
+
+    public int slotY(int slot) {
+        return AREA_Y + (AREA_H + growth() - rows() * STEP_Y) / 2 + 1 + slot / columns() * STEP_Y;
+    }
+
+    public int machineSlots() {
+        return this.machineSlots;
     }
 
     @Nullable
@@ -82,7 +105,7 @@ public class SmelteryMenu extends AbstractContainerMenu {
     }
 
     public float progress(int slot) {
-        int total = this.data.get(SmelteryBlockEntity.INPUTS + slot);
+        int total = this.data.get(this.machineSlots + slot);
         return total <= 0 ? 0.0F : Math.min(1.0F, (float) this.data.get(slot) / total);
     }
 
@@ -107,7 +130,7 @@ public class SmelteryMenu extends AbstractContainerMenu {
         }
         ItemStack stack = slot.getItem();
         ItemStack original = stack.copy();
-        int machine = SmelteryBlockEntity.INPUTS;
+        int machine = this.machineSlots;
         if (index < machine) {
             if (!moveItemStackTo(stack, machine, this.slots.size(), true)) {
                 return ItemStack.EMPTY;
@@ -129,6 +152,8 @@ public class SmelteryMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return stillValid(this.access, player, ModBlocks.SMELTERY.get());
+        if (this.smeltery == null) return true;
+        return !this.smeltery.isRemoved() && this.smeltery.cuboid().isController() && this.smeltery.slots() == this.machineSlots
+                && player.canInteractWithEntity(this.smeltery.cuboid().bounds(this.pos), 4.0);
     }
 }

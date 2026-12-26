@@ -5,9 +5,6 @@ import com.evandev.spicedcider.content.casting.CrucibleBlockEntity;
 import com.evandev.spicedcider.content.casting.MouldBlock;
 import com.evandev.spicedcider.content.casting.MouldBlockEntity;
 import com.evandev.spicedcider.content.casting.MouldShape;
-import com.evandev.spicedcider.content.casting.smeltery.SmelteryBlock;
-import com.evandev.spicedcider.content.casting.smeltery.SmelteryBlockEntity;
-import net.minecraft.client.renderer.LevelRenderer;
 import com.evandev.spicedcider.registry.ModBlockEntities;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -36,7 +33,7 @@ public class CastingRenderers {
     public static void register(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.CRUCIBLE.get(), Crucible::new);
         event.registerBlockEntityRenderer(ModBlockEntities.MOULD.get(), Mould::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.SMELTERY.get(), Smeltery::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.SMELTERY.get(), SmelteryRenderer::new);
     }
 
     public static class Mould implements BlockEntityRenderer<MouldBlockEntity> {
@@ -78,74 +75,6 @@ public class CastingRenderers {
                 }
             }
             poseStack.popPose();
-        }
-    }
-
-    public static class Smeltery implements BlockEntityRenderer<SmelteryBlockEntity> {
-        public static final float WINDOW_LEFT = 10.0F;
-        public static final float WINDOW_RIGHT = 22.0F;
-        public static final float WINDOW_TOP = 6.0F;
-        public static final float WINDOW_BOTTOM = 19.0F;
-
-        public Smeltery(BlockEntityRendererProvider.Context context) {
-        }
-
-        @Override
-        public void render(SmelteryBlockEntity smeltery, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay) {
-            poseStack.pushPose();
-            poseStack.translate(0.5F, 0.0F, 0.5F);
-            poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - smeltery.getBlockState().getValue(SmelteryBlock.FACING).toYRot()));
-            poseStack.translate(-0.5F, 0.0F, -0.5F);
-            int front = smeltery.getLevel() == null ? light : LevelRenderer.getLightColor(smeltery.getLevel(), smeltery.getBlockPos().relative(smeltery.getBlockState().getValue(SmelteryBlock.FACING)));
-            float level = WINDOW_BOTTOM;
-            int amount = 0;
-            for (FluidStack metal : smeltery.getMetals()) {
-                amount += metal.getAmount();
-                float top = WINDOW_BOTTOM - (WINDOW_BOTTOM - WINDOW_TOP) * Math.min(1.0F, (float) amount / SmelteryBlockEntity.METAL_CAPACITY);
-                if (top < level - 0.01F) {
-                    front(poseStack, buffers, metal, WINDOW_LEFT, top, WINDOW_RIGHT, level, front);
-                    level = top;
-                }
-            }
-            poseStack.popPose();
-        }
-
-        @Override
-        public AABB getRenderBoundingBox(SmelteryBlockEntity smeltery) {
-            return new AABB(smeltery.getBlockPos()).inflate(2.0);
-        }
-    }
-
-    private static void front(PoseStack poseStack, MultiBufferSource buffers, FluidStack fluid, float left, float top, float right, float bottom, int light) {
-        IClientFluidTypeExtensions extensions = IClientFluidTypeExtensions.of(fluid.getFluid());
-        TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(extensions.getStillTexture(fluid));
-        int color = extensions.getTintColor(fluid) | 0xFF000000;
-        int glow = Math.max(fluid.getFluid().getFluidType().getLightLevel(fluid), 10);
-        int packed = LightTexture.pack(Math.max(LightTexture.block(light), glow), LightTexture.sky(light));
-        VertexConsumer consumer = buffers.getBuffer(RenderType.entityTranslucentCull(InventoryMenu.BLOCK_ATLAS));
-        PoseStack.Pose pose = poseStack.last();
-        float z = -0.002F;
-        for (float cellLeft = left; cellLeft < right - 0.001F; ) {
-            float cellRight = Math.min(right, (float) Math.floor(cellLeft / 16.0F) * 16.0F + 16.0F);
-            float originX = (float) Math.floor(cellLeft / 16.0F) * 16.0F;
-            float u0 = sprite.getU((cellLeft - originX) / 16.0F);
-            float u1 = sprite.getU((cellRight - originX) / 16.0F);
-            float x0 = 2.0F - cellRight / 16.0F;
-            float x1 = 2.0F - cellLeft / 16.0F;
-            for (float cellTop = top; cellTop < bottom - 0.001F; ) {
-                float cellBottom = Math.min(bottom, (float) Math.floor(cellTop / 16.0F) * 16.0F + 16.0F);
-                float originY = (float) Math.floor(cellTop / 16.0F) * 16.0F;
-                float v0 = sprite.getV((cellTop - originY) / 16.0F);
-                float v1 = sprite.getV((cellBottom - originY) / 16.0F);
-                float y0 = 2.0F - cellBottom / 16.0F;
-                float y1 = 2.0F - cellTop / 16.0F;
-                consumer.addVertex(pose, x1, y1, z).setColor(color).setUv(u0, v0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packed).setNormal(pose, 0, 0, -1);
-                consumer.addVertex(pose, x1, y0, z).setColor(color).setUv(u0, v1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packed).setNormal(pose, 0, 0, -1);
-                consumer.addVertex(pose, x0, y0, z).setColor(color).setUv(u1, v1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packed).setNormal(pose, 0, 0, -1);
-                consumer.addVertex(pose, x0, y1, z).setColor(color).setUv(u1, v0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packed).setNormal(pose, 0, 0, -1);
-                cellTop = cellBottom;
-            }
-            cellLeft = cellRight;
         }
     }
 
@@ -195,11 +124,11 @@ public class CastingRenderers {
         }
     }
 
-    private static void surface(PoseStack poseStack, MultiBufferSource buffers, FluidStack fluid, float minX, float minZ, float maxX, float maxZ, float height, int light, float shade) {
+    static void surface(PoseStack poseStack, MultiBufferSource buffers, FluidStack fluid, float minX, float minZ, float maxX, float maxZ, float height, int light, float shade) {
         surface(poseStack, buffers, fluid, minX, minZ, maxX, maxZ, height, light, shade, 255);
     }
 
-    private static void surface(PoseStack poseStack, MultiBufferSource buffers, FluidStack fluid, float minX, float minZ, float maxX, float maxZ, float height, int light, float shade, int alpha) {
+    static void surface(PoseStack poseStack, MultiBufferSource buffers, FluidStack fluid, float minX, float minZ, float maxX, float maxZ, float height, int light, float shade, int alpha) {
         IClientFluidTypeExtensions extensions = IClientFluidTypeExtensions.of(fluid.getFluid());
         TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(extensions.getStillTexture(fluid));
         int tint = extensions.getTintColor(fluid);
@@ -223,7 +152,7 @@ public class CastingRenderers {
         vertex(consumer, pose, x1, y, z0, u1, v0, color, packed);
     }
 
-    private static void vertex(VertexConsumer consumer, PoseStack.Pose pose, float x, float y, float z, float u, float v, int color, int light) {
+    static void vertex(VertexConsumer consumer, PoseStack.Pose pose, float x, float y, float z, float u, float v, int color, int light) {
         consumer.addVertex(pose, x, y, z)
                 .setColor(color)
                 .setUv(u, v)

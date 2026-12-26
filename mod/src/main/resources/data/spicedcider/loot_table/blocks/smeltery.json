@@ -7,15 +7,6 @@
       "conditions": [
         {
           "condition": "minecraft:survives_explosion"
-        },
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "spicedcider:smeltery",
-          "properties": {
-            "right": "false",
-            "top": "false",
-            "back": "false"
-          }
         }
       ],
       "entries": [

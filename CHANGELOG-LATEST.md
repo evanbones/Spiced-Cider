@@ -120,6 +120,8 @@
 - Cooking Pots can be picked up and carried.
 - Crawl option in the Controls settings: hold or toggle.
 - The Friend Moon has something to say about nearly 700 more items.
+- Brick Oven: bakes Oven and Kiln recipes with a recipe filter, joins into bigger ovens that bake more at once, and connects to Hoppers and Funnels.
+- Tin Silo: an upright Item Vault.
 
 ### Changed
 
@@ -304,6 +306,9 @@
 - Built-in enchantments are explained in the item's info page instead of its tooltip.
 - Minecart Couplings are crafted with Iron Ingots instead of Bronze.
 - Milling a Prismarite Trident gives back Thrasher Teeth instead of a Prismarine Rod.
+- Smelteries are built block by block, up to 3x3x3, with bigger ones holding more and melting faster. Existing ones convert on their own.
+- Pipes and Hoppers connect to every side of a Smeltery but the front and top. Use a Wrench to limit a side to input or output.
+- Clicking an Item Vault while holding one places it instead of opening the menu.
 
 ### Fixed
 
@@ -447,6 +452,7 @@
 - Snow-covered grass and plants not dropping Straw.
 - Blank "As Potion Ingredient" tooltip on Ice Spikes.
 - Cushions flickering and showing the wrong texture in Minecarts.
+- Missing "As Potion Ingredient" tooltip on Gunpowder and Creeper Spores.
 
 ### Removed
 
