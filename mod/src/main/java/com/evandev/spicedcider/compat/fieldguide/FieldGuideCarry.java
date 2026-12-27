@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.compat.fieldguide;
 
+import com.evandev.spicedcider.compat.curios.CuriosCompat;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -17,7 +18,8 @@ public class FieldGuideCarry {
         for (int i = 0; i < inventory.getContainerSize(); i++) {
             if (containsGuide(inventory.getItem(i), 0)) return true;
         }
-        return containsGuide(player.containerMenu.getCarried(), 0);
+        if (containsGuide(player.containerMenu.getCarried(), 0)) return true;
+        return !CuriosCompat.findEquipped(player, stack -> containsGuide(stack, 0)).isEmpty();
     }
 
     private static boolean containsGuide(ItemStack stack, int depth) {

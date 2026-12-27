@@ -41,11 +41,11 @@ public class CloudCoverData extends SavedData {
     }
 
     public boolean foggy() {
-        return fogTicks > 0;
+        return fogTicks > 0 && SpicedCiderConfig.feature("fogWeather");
     }
 
     public boolean misty() {
-        return mist;
+        return mist && SpicedCiderConfig.feature("fogWeather");
     }
 
     public void tick(ServerLevel level) {

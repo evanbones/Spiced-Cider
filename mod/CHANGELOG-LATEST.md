@@ -3,9 +3,8 @@
 - A hand icon by the crosshair shows when you can pick up and carry a chest, barrel or crate, including ones on Carts, Plows, Boats, and Minecarts.
 - Brick Oven: cooks Oven, Kiln and Smoker recipes with a recipe filter, joins into bigger ovens that bake more at once, and connects to Hoppers and Funnels.
 - Tin Silo: an upright Item Vault.
-- Sticky Hand charm: reach and attack 1 block further.
+- Sticky Hand charm: place and break blocks 2 blocks further away.
 - Destiny Knot charm: 80% chance of an extra baby when breeding.
-- Reinforced Cuffs charm: each hit you take adds 2 Armor for 6 seconds, up to 6.
 - Bronze Halberd: a slow, heavy polearm with 1.5 blocks of extra reach. Requires Modest Mining.
 - Handcannon: a steel gun that fires explosive Fire Charges. Wear Mischief armor to blast yourself into the air safely. Requires Amendments.
 - Option for a new bronze armor model, based on designs by Bagels.
@@ -37,5 +36,8 @@
 - Missing "As Potion Ingredient" tooltip on Gunpowder and Creeper Spores.
 - Fluids and items in a Create Basin vanishing from 16 blocks away.
 - Standing in lava or molten metal in a Create Basin now acts like standing in regular lava, including setting you on fire.
+- Worlds failing to delete after playing them, when Voxy is installed.
+- Turning off Fog and Morning Mist leaving mist and rain haze on.
+- Crash when rendering blocks with ConnectedTexturesMod textures, such as Malum's Brilliant Stone.
 
 ### Removed

@@ -616,10 +616,9 @@ public class SpicedCider {
             event.accept(ModItems.LUCKY_HORSESHOE.get(), vis);
             event.accept(ModItems.SWIFTFOOT_ANKLET.get(), vis);
             event.accept(ModItems.LIFE_CHARM.get(), vis);
-            event.accept(ModItems.THORNS_CHARM.get(), vis);
+            event.accept(ModItems.THORN_RING.get(), vis);
             event.accept(ModItems.STICKY_HAND.get(), vis);
             event.accept(ModItems.DESTINY_KNOT.get(), vis);
-            event.accept(ModItems.REINFORCED_CUFFS.get(), vis);
             if (ModItems.ENERGY_DRINK != null) event.accept(ModItems.ENERGY_DRINK.get(), vis);
             if (ModItems.HANDCANNON != null) event.insertAfter(new ItemStack(ModItems.MUSKET.get()), new ItemStack(ModItems.HANDCANNON.get()), vis);
             if (ModItems.UNFINISHED_BOW != null) event.insertBefore(new ItemStack(Items.BOW), new ItemStack(ModItems.UNFINISHED_BOW.get()), vis);

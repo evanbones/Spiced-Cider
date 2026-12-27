@@ -23,6 +23,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public final class FoliageModels {
     private static final String CONTINUITY = "me.pepperbell.continuity.";
+    private static final String CONNECTED_TEXTURES = "team.chisel.ctm.";
     private static final String SNOW_REAL_MAGIC = "snownee.snow.client.model.";
     private static final String EMISSIVE_WRAPPER = "com.blackgear.vanillabackport.core.neoforge.emissive.EmissiveModelWrapper";
     private static final Set<String> WARNED = ConcurrentHashMap.newKeySet();
@@ -93,6 +94,7 @@ public final class FoliageModels {
     public static BakedModel wrap(@Nullable BakedModel model) {
         if (model == null || model instanceof FoliageModel) return model;
         String name = model.getClass().getName();
+        if (name.startsWith(CONNECTED_TEXTURES)) return model;
         if (name.startsWith(CONTINUITY)) return wrapContinuity(model);
         if (name.startsWith(SNOW_REAL_MAGIC) || name.equals(EMISSIVE_WRAPPER)) {
             wrapFields(model);

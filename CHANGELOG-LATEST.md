@@ -17,7 +17,7 @@
 - Advancement for forging a Musket.
 - Charm and belt slots in the inventory, just above the offhand.
 - Charms, found in structure chests or crafted: Skyward Flask (double jump), Lucky Horseshoe (+1 Luck), Swiftfoot
-  Anklet (faster walking), Life Charm (more health), and Thorns Charm (hurts attackers).
+  Anklet (faster walking), Life Charm (more health), and Thorn Ring (hurts attackers).
 - Item Magnets work from charm slots.
 - Ammo Pouch: holds Musket ammo, picks it up for you and lets you choose which ammo to fire, like the Quiver.
 - Inventory tabs for Advancements, plus the Field Guide and Map Atlas while you carry them.
@@ -122,9 +122,8 @@
 - The Friend Moon has something to say about nearly 700 more items.
 - Brick Oven: cooks Oven, Kiln, and Smoker recipes with a recipe filter, joins into bigger ovens that bake more at once, and connects to Hoppers and Funnels.
 - Tin Silo: an upright Item Vault.
-- Sticky Hand charm: reach and attack 1 block further.
+- Sticky Hand charm: place and break blocks 2 blocks further away.
 - Destiny Knot charm: 80% chance of an extra baby when breeding.
-- Reinforced Cuffs charm: each hit you take adds 2 Armor for 6 seconds, up to 6.
 - Bronze Halberd: a slow, heavy polearm with 1.5 blocks of extra reach.
 - Handcannon: a steel gun that fires explosive Fire Charges. Wear Mischief armor to blast yourself into the air safely (TF2 reference??).
 - Froglights are grouped in the recipe viewer.
@@ -324,6 +323,7 @@
 - Shorter Grappling Hook and Sticky Grappling Hook tooltips.
 - The third and fourth rows of stamina are purple and violet.
 - Metal blocks are grouped by shape in the recipe viewer, such as Bars, instead of by metal.
+- Item rarities are more consistent.
 
 ### Fixed
 
@@ -472,6 +472,7 @@
 - Standing in lava or molten metal in a Create Basin now acts like standing in regular lava, including setting you on fire.
 - Lopsided arrows on Create recipe pages.
 - Haunting recipe with an empty ingredient.
+- Worlds failing to delete after playing them.
 
 ### Removed
 

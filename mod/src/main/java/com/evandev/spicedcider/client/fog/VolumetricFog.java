@@ -45,6 +45,7 @@ import java.io.IOException;
 @EventBusSubscriber(modid = SpicedCider.MOD_ID, value = Dist.CLIENT)
 public final class VolumetricFog {
     private static final ResourceLocation SHADER = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "volumetric_fog");
+    private static final ResourceLocation UPSAMPLE_SHADER = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "volumetric_fog_upsample");
     private static final int FAR_CELLS = 72;
     private static final int FAR_CELL_MIN = 16;
     private static final int FAR_CELL_MAX = 128;
@@ -58,6 +59,7 @@ public final class VolumetricFog {
     private static final float WIND_GUST_DRIFT = 2.4F;
 
     private static ShaderInstance shader;
+    private static ShaderInstance upsampleShader;
     private static final DepthCopy DEPTH_COPY = new DepthCopy();
     private static TextureTarget depthCopy;
     private static final FogField near = new FogField(40, 16, 4, 0, false);
@@ -71,6 +73,7 @@ public final class VolumetricFog {
 
     public static void registerShader(RegisterShadersEvent event) throws IOException {
         event.registerShader(new ShaderInstance(event.getResourceProvider(), SHADER, DefaultVertexFormat.POSITION), loaded -> shader = loaded);
+        event.registerShader(new ShaderInstance(event.getResourceProvider(), UPSAMPLE_SHADER, DefaultVertexFormat.POSITION), loaded -> upsampleShader = loaded);
     }
 
     public static FogQuality quality() {
@@ -78,7 +81,7 @@ public final class VolumetricFog {
     }
 
     public static boolean enabled() {
-        return shader != null && quality() != FogQuality.OFF;
+        return shader != null && upsampleShader != null && quality() != FogQuality.OFF && SpicedCiderConfig.feature("fogWeather");
     }
 
     @SubscribeEvent
@@ -91,6 +94,7 @@ public final class VolumetricFog {
         if (level == null || !enabled() || level.dimension() != Level.OVERWORLD) {
             near.reset();
             far.reset();
+            FogBuffer.release();
             return;
         }
         near.tick(level, position);
@@ -192,18 +196,22 @@ public final class VolumetricFog {
         float flash = level.getSkyFlashTime() > 0 ? 0.25F : 0.0F;
 
         Matrix4f inverse = new Matrix4f(event.getProjectionMatrix()).mul(event.getModelViewMatrix()).invert();
-        BufferBuilder quad = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
-        quad.addVertex(0.0F, 0.0F, 0.0F);
-        quad.addVertex(1.0F, 0.0F, 0.0F);
-        quad.addVertex(1.0F, 1.0F, 0.0F);
-        quad.addVertex(0.0F, 1.0F, 0.0F);
+        int viewportX = GlStateManager.Viewport.x();
+        int viewportY = GlStateManager.Viewport.y();
+        int viewportWidth = GlStateManager.Viewport.width();
+        int viewportHeight = GlStateManager.Viewport.height();
+        int divisor = Math.max(1, Mth.positiveCeilDiv(main.height, quality.maxLines));
+        FogBuffer buffer = divisor == 1 ? null : FogBuffer.sized(Mth.positiveCeilDiv(main.width, divisor), Mth.positiveCeilDiv(main.height, divisor));
 
         RenderSystem.disableDepthTest();
         RenderSystem.depthMask(false);
-        RenderSystem.enableBlend();
-        RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
-                GlStateManager.SourceFactor.ZERO, GlStateManager.DestFactor.ONE);
         RenderSystem.disableCull();
+        if (buffer == null) {
+            blendFog();
+        } else {
+            buffer.bindWrite(true);
+            RenderSystem.disableBlend();
+        }
         RenderSystem.setShader(() -> shader);
         shader.setSampler("DepthSampler", depthCopy.getDepthTextureId());
         shader.setSampler("FieldA", near.textureA());
@@ -241,11 +249,40 @@ public final class VolumetricFog {
         shader.safeGetUniform("LayerMax").set(near.any() ? near.maxY() : -1.0F);
         shader.safeGetUniform("FieldHeight").set(FogField.FIELD_MIN_Y, FogField.FIELD_RANGE_Y);
         FogLights.upload(shader, position, partialTick);
-        BufferUploader.drawWithShader(quad.buildOrThrow());
+        drawFullScreen();
+        if (buffer != null) {
+            main.bindWrite(false);
+            RenderSystem.viewport(viewportX, viewportY, viewportWidth, viewportHeight);
+            blendFog();
+            RenderSystem.setShader(() -> upsampleShader);
+            upsampleShader.setSampler("FogSampler", buffer.getColorTextureId());
+            upsampleShader.setSampler("DepthSampler", depthCopy.getDepthTextureId());
+            upsampleShader.setSampler("LodDepthSampler", lodDepth ? LodDepth.texture() : depthCopy.getDepthTextureId());
+            upsampleShader.safeGetUniform("InvViewProjMat").set(inverse);
+            upsampleShader.safeGetUniform("LodInvViewProjMat").set(lodDepth ? LodDepth.inverse() : inverse);
+            upsampleShader.safeGetUniform("LodDepthMode").set(lodDepth ? 1.0F : 0.0F, lodDepth && LodDepth.zeroToOne() ? 1.0F : 0.0F);
+            upsampleShader.safeGetUniform("Reach").set(Math.max(quality.distance, farFog ? lodDistance : 0.0F));
+            drawFullScreen();
+        }
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableBlend();
         RenderSystem.enableCull();
         RenderSystem.enableDepthTest();
         RenderSystem.depthMask(true);
+    }
+
+    private static void blendFog() {
+        RenderSystem.enableBlend();
+        RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
+                GlStateManager.SourceFactor.ZERO, GlStateManager.DestFactor.ONE);
+    }
+
+    private static void drawFullScreen() {
+        BufferBuilder quad = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+        quad.addVertex(0.0F, 0.0F, 0.0F);
+        quad.addVertex(1.0F, 0.0F, 0.0F);
+        quad.addVertex(1.0F, 1.0F, 0.0F);
+        quad.addVertex(0.0F, 1.0F, 0.0F);
+        BufferUploader.drawWithShader(quad.buildOrThrow());
     }
 }

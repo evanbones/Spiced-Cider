@@ -91,10 +91,9 @@ public class ModItems {
     public static final DeferredItem<Item> LUCKY_HORSESHOE = charm("lucky_horseshoe");
     public static final DeferredItem<Item> SWIFTFOOT_ANKLET = charm("swiftfoot_anklet");
     public static final DeferredItem<Item> LIFE_CHARM = charm("life_charm");
-    public static final DeferredItem<Item> THORNS_CHARM = charm("thorns_charm");
+    public static final DeferredItem<Item> THORN_RING = charm("thorn_ring");
     public static final DeferredItem<Item> STICKY_HAND = charm("sticky_hand");
     public static final DeferredItem<Item> DESTINY_KNOT = charm("destiny_knot");
-    public static final DeferredItem<Item> REINFORCED_CUFFS = charm("reinforced_cuffs");
     @Nullable
     public static final DeferredItem<Item> ENERGY_DRINK = ModList.get().isLoaded("modest_meals") ? charm("energy_drink") : null;
     public static final DeferredItem<Item> METEOR_WAND = ITEMS.register("meteor_wand",
@@ -310,6 +309,7 @@ public class ModItems {
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "diamond_sheet"), ResourceLocation.fromNamespaceAndPath("spicedcider", "diamond_plating"));
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "rich_gravel"), ResourceLocation.withDefaultNamespace("gravel"));
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "lead_ball"), LEAD_CARTRIDGE.getId());
+        ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "thorns_charm"), THORN_RING.getId());
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "rubber_ball"), RUBBER_CARTRIDGE.getId());
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "silver_ball"), SILVER_CARTRIDGE.getId());
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "copper_pan"), ResourceLocation.fromNamespaceAndPath("spicedcider", "pan"));

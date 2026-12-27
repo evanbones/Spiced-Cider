@@ -2,6 +2,7 @@ package com.evandev.spicedcider.compat.yacl;
 
 import com.evandev.spicedcider.client.windfx.WindFxConfig;
 import com.evandev.spicedcider.compat.ModVersions;
+import com.evandev.spicedcider.config.FogQuality;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import dev.isxander.yacl3.api.ConfigCategory;
 import dev.isxander.yacl3.api.Option;
@@ -9,6 +10,7 @@ import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
 import dev.isxander.yacl3.api.controller.DoubleSliderControllerBuilder;
+import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.StringControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
@@ -21,6 +23,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
@@ -211,6 +214,7 @@ public class SpicedCiderConfigScreen {
                         .option(toggle("snowfallLeafWhitening", client.snowfallLeafWhitening))
                         .option(intSlider("snowfallLeafWhiteningRadius", client.snowfallLeafWhiteningRadius, 2, 32, 1))
                         .option(toggle("windParticles", client.windParticles))
+                        .option(volumetricFog(client.volumetricFog))
                         .option(intSlider("waywardLanternFogRadius", client.waywardLanternFogRadius, 0, 128, 8))
                         .option(intSlider("windParticleStrength", client.windParticleStrength, 0, 300, 5))
                         .option(toggle("windMotes", client.windMotes))
@@ -496,6 +500,19 @@ public class SpicedCiderConfigScreen {
                 .description(OptionDescription.of(Component.translatable("option.spicedcider." + key + ".tooltip")))
                 .binding(value.getDefault(), value, setter)
                 .controller(TickBoxControllerBuilder::create)
+                .build();
+    }
+
+    private static Option<FogQuality> volumetricFog(ModConfigSpec.EnumValue<FogQuality> value) {
+        Consumer<FogQuality> setter = value::set;
+
+        return Option.<FogQuality>createBuilder()
+                .name(Component.translatable("option.spicedcider.volumetricFog"))
+                .description(OptionDescription.of(Component.translatable("option.spicedcider.volumetricFog.tooltip")))
+                .binding(value.getDefault(), value, setter)
+                .controller(option -> EnumControllerBuilder.create(option)
+                        .enumClass(FogQuality.class)
+                        .formatValue(quality -> Component.translatable("option.spicedcider.volumetricFog." + quality.name().toLowerCase(Locale.ROOT))))
                 .build();
     }
 
