@@ -5,22 +5,21 @@
       "feature": "charms"
     }
   ],
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "equipment",
-  "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "C": {
+  "ingredients": [
+    {
       "item": "minecraft:chain"
+    },
+    {
+      "item": "minecraft:cactus"
+    },
+    {
+      "item": "minecraft:cactus"
     }
-  },
-  "pattern": [
-    "ICI",
-    "ICI"
   ],
   "result": {
     "count": 1,
-    "id": "spicedcider:reinforced_cuffs"
+    "id": "spicedcider:thorn_ring"
   }
 }
