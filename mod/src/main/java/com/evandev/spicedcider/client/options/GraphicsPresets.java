@@ -147,7 +147,7 @@ public final class GraphicsPresets {
         config(knobs, "render_scale", SpicedCiderConfig.CLIENT.renderScale, 75, DEFAULT, DEFAULT, DEFAULT);
         config(knobs, "foliage_sway", WindFx.config().foliageWind, false, false, true, true);
         config(knobs, "heat_haze", SpicedCiderConfig.CLIENT.netherHeatHaze, false, false, DEFAULT, DEFAULT);
-        config(knobs, "volumetric_fog", SpicedCiderConfig.CLIENT.volumetricFog, FogQuality.OFF, FogQuality.LOW, FogQuality.MEDIUM, FogQuality.HIGH);
+        config(knobs, "volumetric_fog", SpicedCiderConfig.CLIENT.volumetricFog, FogQuality.SIMPLE, FogQuality.LOW, FogQuality.MEDIUM, FogQuality.HIGH);
         if (ModList.get().isLoaded("sodium")) config(knobs, "water_caustics", SpicedCiderConfig.CLIENT.waterCaustics, false, DEFAULT, DEFAULT, DEFAULT);
         if (ModList.get().isLoaded("better_cloud_shadows")) {
             knobs.add(new Knob("cloud_shadows", () -> ModConfig.get().cloudShadows, value -> {

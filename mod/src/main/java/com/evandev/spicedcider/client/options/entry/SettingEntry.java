@@ -112,6 +112,13 @@ public class SettingEntry extends Entry {
     }
 
     @Override
+    @Nullable
+    public AbstractWidget widgetAt(double mouseX, double mouseY) {
+        if (showReset() && resetButton.isMouseOver(mouseX, mouseY)) return resetButton;
+        return widget.isMouseOver(mouseX, mouseY) ? widget : null;
+    }
+
+    @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (showReset() && resetButton.isMouseOver(mouseX, mouseY)) {
             return resetButton.mouseClicked(mouseX, mouseY, button);

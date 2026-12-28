@@ -82,6 +82,7 @@ public class SpicedCiderConfigScreen {
                         .option(toggle("drownedRetrieveTridents", common.drownedRetrieveTridents))
                         .option(toggle("sneakUpOnRabbits", common.sneakUpOnRabbits))
                         .option(toggle("darkMushrooms", common.darkMushrooms))
+                        .option(toggle("unlitBraziers", common.unlitBraziers))
                         .option(toggle("piglinWeaponSwap", common.piglinWeaponSwap))
                         .option(toggle("throwablePotionCooldown", common.throwablePotionCooldown))
                         .option(toggle("accurateSignHitboxes", common.accurateSignHitboxes))
@@ -169,6 +170,7 @@ public class SpicedCiderConfigScreen {
                         .option(stringField("windowTitleFormat", client.windowTitleFormat))
                         .option(toggle("customWindowIcon", startup.customWindowIcon))
                         .option(toggle("noChristmasChests", client.noChristmasChests))
+                        .option(toggle("copperGolemNoSpin", client.copperGolemNoSpin))
                         .option(toggle("oldProgressScreen", client.oldProgressScreen))
                         .option(toggle("customOptionsScreen", client.customOptionsScreen))
                         .option(toggle("firstLaunchScreen", client.firstLaunchScreen))
@@ -352,11 +354,8 @@ public class SpicedCiderConfigScreen {
                 toggle("sittingStaminaRegen", common.sittingStaminaRegen));
         group(groups, List.of("modest_meals"),
                 toggle("noFoodStamina", common.noFoodStamina),
-                toggle("noDynamicMeals", common.noDynamicMeals),
                 toggle("foodTiers", common.foodTiers),
-                toggle("foodOvereatingCap", common.foodOvereatingCap),
                 toggle("hungerBar", common.hungerBar),
-                toggle("mealIngredientsKeepHealth", common.mealIngredientsKeepHealth),
                 toggle("tealStaminaOverflow", client.tealStaminaOverflow));
         group(groups, List.of("immersiveoverlays", "map_atlases"),
                 toggle("minimapMovesOverlays", client.minimapMovesOverlays));
@@ -364,8 +363,6 @@ public class SpicedCiderConfigScreen {
                 intSlider("forgeMinimumCookTime", common.forgeMinimumCookTime, 0, 600, 20),
                 toggle("bronzeMenuIcons", client.bronzeMenuIcons),
                 toggle("bronzeArmorModel", client.bronzeArmorModel));
-        group(groups, List.of("modest_meals", "farmersdelight"),
-                intSlider("nourishmentDurationPercent", common.nourishmentDurationPercent, 5, 100, 5));
         group(groups, List.of("quark", "create"),
                 toggle("quarkStoolSeats", common.quarkStoolSeats));
         group(groups, List.of("blockbox"),

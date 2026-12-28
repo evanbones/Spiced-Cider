@@ -133,8 +133,8 @@ public class ChannelFluidModel extends BakedModelWrapper<BakedModel> {
                 .apply(IClientFluidTypeExtensions.of(kind.fluid()).getStillTexture());
         int scale = 1;
         if (BIG_WATER) {
-            scale = Math.max(1, BigWaterChannelSprites.scale(kind.fluid()));
             sprite = BigWaterChannelSprites.sprite(sprite);
+            scale = Math.max(1, BigWaterChannelSprites.scale(sprite));
         }
         float step = 1.0F / scale;
         float u0 = Math.floorMod(surface.x, scale) * step;

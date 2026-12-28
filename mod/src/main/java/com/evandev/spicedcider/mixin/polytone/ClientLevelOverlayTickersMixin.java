@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.moulberry.mixinconstraints.annotations.IfModLoaded;
 import dev.tazer.offgrid.world.Cell;
-import dev.tazer.offgrid.world.OffgridIndex;
+import dev.tazer.offgrid.world.OffgridLevel;
 import dev.tazer.offgrid.world.Overlay;
 import dev.tazer.offgrid.world.OverlayContext;
 import net.mehvahdjukaar.polytone.Polytone;
@@ -26,8 +26,7 @@ public class ClientLevelOverlayTickersMixin {
     @WrapOperation(method = "doAnimateTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;animateTick(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)V"))
     private void spicedcider$overlayTickers(Block block, BlockState state, Level level, BlockPos pos, RandomSource random, Operation<Void> original) {
         original.call(block, state, level, pos, random);
-        OffgridIndex index = OffgridIndex.of(level);
-        Cell cell = index == null ? null : index.getCell(pos);
+        Cell cell = OffgridLevel.of(level).getCell(pos);
         if (cell == null || !cell.hasOverlays()) return;
         BlockPos host = pos.immutable();
         for (Overlay overlay : cell.overlays()) {

@@ -81,7 +81,7 @@ public final class VolumetricFog {
     }
 
     public static boolean enabled() {
-        return shader != null && upsampleShader != null && quality() != FogQuality.OFF && SpicedCiderConfig.feature("fogWeather");
+        return shader != null && upsampleShader != null && quality().volumetric() && SpicedCiderConfig.feature("fogWeather");
     }
 
     @SubscribeEvent

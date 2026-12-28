@@ -5366,6 +5366,2736 @@
   "tool": "pickaxe"
  },
  {
+  "id": "spicedcider:white_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:white_ooze",
+  "parent": null,
+  "side": "spicedcider:block/white_crystallized_slime",
+  "top": "spicedcider:block/white_crystallized_slime",
+  "bottom": "spicedcider:block/white_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:white_crystallized_slime_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:white_ooze",
+  "parent": "spicedcider:white_crystallized_slime",
+  "side": "spicedcider:block/white_crystallized_slime",
+  "top": "spicedcider:block/white_crystallized_slime",
+  "bottom": "spicedcider:block/white_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:white_crystallized_slime",
+  "cut": [
+   "spicedcider:white_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:white_crystallized_slime_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:white_ooze",
+  "parent": "spicedcider:white_crystallized_slime",
+  "side": "spicedcider:block/white_crystallized_slime",
+  "top": "spicedcider:block/white_crystallized_slime",
+  "bottom": "spicedcider:block/white_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:white_crystallized_slime",
+  "cut": [
+   "spicedcider:white_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:white_crystallized_slime_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:white_ooze",
+  "parent": "spicedcider:white_crystallized_slime",
+  "side": "spicedcider:block/white_crystallized_slime",
+  "top": "spicedcider:block/white_crystallized_slime",
+  "bottom": "spicedcider:block/white_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:white_crystallized_slime",
+  "cut": [
+   "spicedcider:white_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:white_crystallized_slime_bricks",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:white_ooze",
+  "parent": null,
+  "side": "spicedcider:block/white_crystallized_slime_bricks",
+  "top": "spicedcider:block/white_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/white_crystallized_slime_bricks",
+  "craft": "POLISH",
+  "craftFrom": "spicedcider:white_crystallized_slime",
+  "cut": [
+   "spicedcider:white_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:white_crystallized_slime_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:white_ooze",
+  "parent": "spicedcider:white_crystallized_slime_bricks",
+  "side": "spicedcider:block/white_crystallized_slime_bricks",
+  "top": "spicedcider:block/white_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/white_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:white_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:white_crystallized_slime_bricks",
+   "spicedcider:white_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:white_crystallized_slime_brick_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:white_ooze",
+  "parent": "spicedcider:white_crystallized_slime_bricks",
+  "side": "spicedcider:block/white_crystallized_slime_bricks",
+  "top": "spicedcider:block/white_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/white_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:white_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:white_crystallized_slime_bricks",
+   "spicedcider:white_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:white_crystallized_slime_brick_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:white_ooze",
+  "parent": "spicedcider:white_crystallized_slime_bricks",
+  "side": "spicedcider:block/white_crystallized_slime_bricks",
+  "top": "spicedcider:block/white_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/white_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:white_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:white_crystallized_slime_bricks",
+   "spicedcider:white_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:white_chiseled_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:white_ooze",
+  "parent": null,
+  "side": "spicedcider:block/white_chiseled_crystallized_slime",
+  "top": "spicedcider:block/white_chiseled_crystallized_slime",
+  "bottom": "spicedcider:block/white_chiseled_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [
+   "spicedcider:white_crystallized_slime",
+   "spicedcider:white_crystallized_slime_bricks"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_gray_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_gray_ooze",
+  "parent": null,
+  "side": "spicedcider:block/light_gray_crystallized_slime",
+  "top": "spicedcider:block/light_gray_crystallized_slime",
+  "bottom": "spicedcider:block/light_gray_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_gray_crystallized_slime_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_gray_ooze",
+  "parent": "spicedcider:light_gray_crystallized_slime",
+  "side": "spicedcider:block/light_gray_crystallized_slime",
+  "top": "spicedcider:block/light_gray_crystallized_slime",
+  "bottom": "spicedcider:block/light_gray_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_gray_crystallized_slime",
+  "cut": [
+   "spicedcider:light_gray_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_gray_crystallized_slime_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_gray_ooze",
+  "parent": "spicedcider:light_gray_crystallized_slime",
+  "side": "spicedcider:block/light_gray_crystallized_slime",
+  "top": "spicedcider:block/light_gray_crystallized_slime",
+  "bottom": "spicedcider:block/light_gray_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_gray_crystallized_slime",
+  "cut": [
+   "spicedcider:light_gray_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_gray_crystallized_slime_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_gray_ooze",
+  "parent": "spicedcider:light_gray_crystallized_slime",
+  "side": "spicedcider:block/light_gray_crystallized_slime",
+  "top": "spicedcider:block/light_gray_crystallized_slime",
+  "bottom": "spicedcider:block/light_gray_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_gray_crystallized_slime",
+  "cut": [
+   "spicedcider:light_gray_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_gray_crystallized_slime_bricks",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_gray_ooze",
+  "parent": null,
+  "side": "spicedcider:block/light_gray_crystallized_slime_bricks",
+  "top": "spicedcider:block/light_gray_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/light_gray_crystallized_slime_bricks",
+  "craft": "POLISH",
+  "craftFrom": "spicedcider:light_gray_crystallized_slime",
+  "cut": [
+   "spicedcider:light_gray_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_gray_crystallized_slime_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_gray_ooze",
+  "parent": "spicedcider:light_gray_crystallized_slime_bricks",
+  "side": "spicedcider:block/light_gray_crystallized_slime_bricks",
+  "top": "spicedcider:block/light_gray_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/light_gray_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_gray_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:light_gray_crystallized_slime_bricks",
+   "spicedcider:light_gray_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_gray_crystallized_slime_brick_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_gray_ooze",
+  "parent": "spicedcider:light_gray_crystallized_slime_bricks",
+  "side": "spicedcider:block/light_gray_crystallized_slime_bricks",
+  "top": "spicedcider:block/light_gray_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/light_gray_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_gray_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:light_gray_crystallized_slime_bricks",
+   "spicedcider:light_gray_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_gray_crystallized_slime_brick_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_gray_ooze",
+  "parent": "spicedcider:light_gray_crystallized_slime_bricks",
+  "side": "spicedcider:block/light_gray_crystallized_slime_bricks",
+  "top": "spicedcider:block/light_gray_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/light_gray_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_gray_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:light_gray_crystallized_slime_bricks",
+   "spicedcider:light_gray_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_gray_chiseled_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_gray_ooze",
+  "parent": null,
+  "side": "spicedcider:block/light_gray_chiseled_crystallized_slime",
+  "top": "spicedcider:block/light_gray_chiseled_crystallized_slime",
+  "bottom": "spicedcider:block/light_gray_chiseled_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [
+   "spicedcider:light_gray_crystallized_slime",
+   "spicedcider:light_gray_crystallized_slime_bricks"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:gray_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:gray_ooze",
+  "parent": null,
+  "side": "spicedcider:block/gray_crystallized_slime",
+  "top": "spicedcider:block/gray_crystallized_slime",
+  "bottom": "spicedcider:block/gray_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:gray_crystallized_slime_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:gray_ooze",
+  "parent": "spicedcider:gray_crystallized_slime",
+  "side": "spicedcider:block/gray_crystallized_slime",
+  "top": "spicedcider:block/gray_crystallized_slime",
+  "bottom": "spicedcider:block/gray_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:gray_crystallized_slime",
+  "cut": [
+   "spicedcider:gray_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:gray_crystallized_slime_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:gray_ooze",
+  "parent": "spicedcider:gray_crystallized_slime",
+  "side": "spicedcider:block/gray_crystallized_slime",
+  "top": "spicedcider:block/gray_crystallized_slime",
+  "bottom": "spicedcider:block/gray_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:gray_crystallized_slime",
+  "cut": [
+   "spicedcider:gray_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:gray_crystallized_slime_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:gray_ooze",
+  "parent": "spicedcider:gray_crystallized_slime",
+  "side": "spicedcider:block/gray_crystallized_slime",
+  "top": "spicedcider:block/gray_crystallized_slime",
+  "bottom": "spicedcider:block/gray_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:gray_crystallized_slime",
+  "cut": [
+   "spicedcider:gray_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:gray_crystallized_slime_bricks",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:gray_ooze",
+  "parent": null,
+  "side": "spicedcider:block/gray_crystallized_slime_bricks",
+  "top": "spicedcider:block/gray_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/gray_crystallized_slime_bricks",
+  "craft": "POLISH",
+  "craftFrom": "spicedcider:gray_crystallized_slime",
+  "cut": [
+   "spicedcider:gray_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:gray_crystallized_slime_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:gray_ooze",
+  "parent": "spicedcider:gray_crystallized_slime_bricks",
+  "side": "spicedcider:block/gray_crystallized_slime_bricks",
+  "top": "spicedcider:block/gray_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/gray_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:gray_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:gray_crystallized_slime_bricks",
+   "spicedcider:gray_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:gray_crystallized_slime_brick_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:gray_ooze",
+  "parent": "spicedcider:gray_crystallized_slime_bricks",
+  "side": "spicedcider:block/gray_crystallized_slime_bricks",
+  "top": "spicedcider:block/gray_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/gray_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:gray_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:gray_crystallized_slime_bricks",
+   "spicedcider:gray_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:gray_crystallized_slime_brick_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:gray_ooze",
+  "parent": "spicedcider:gray_crystallized_slime_bricks",
+  "side": "spicedcider:block/gray_crystallized_slime_bricks",
+  "top": "spicedcider:block/gray_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/gray_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:gray_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:gray_crystallized_slime_bricks",
+   "spicedcider:gray_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:gray_chiseled_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:gray_ooze",
+  "parent": null,
+  "side": "spicedcider:block/gray_chiseled_crystallized_slime",
+  "top": "spicedcider:block/gray_chiseled_crystallized_slime",
+  "bottom": "spicedcider:block/gray_chiseled_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [
+   "spicedcider:gray_crystallized_slime",
+   "spicedcider:gray_crystallized_slime_bricks"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:black_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:black_ooze",
+  "parent": null,
+  "side": "spicedcider:block/black_crystallized_slime",
+  "top": "spicedcider:block/black_crystallized_slime",
+  "bottom": "spicedcider:block/black_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:black_crystallized_slime_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:black_ooze",
+  "parent": "spicedcider:black_crystallized_slime",
+  "side": "spicedcider:block/black_crystallized_slime",
+  "top": "spicedcider:block/black_crystallized_slime",
+  "bottom": "spicedcider:block/black_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:black_crystallized_slime",
+  "cut": [
+   "spicedcider:black_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:black_crystallized_slime_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:black_ooze",
+  "parent": "spicedcider:black_crystallized_slime",
+  "side": "spicedcider:block/black_crystallized_slime",
+  "top": "spicedcider:block/black_crystallized_slime",
+  "bottom": "spicedcider:block/black_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:black_crystallized_slime",
+  "cut": [
+   "spicedcider:black_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:black_crystallized_slime_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:black_ooze",
+  "parent": "spicedcider:black_crystallized_slime",
+  "side": "spicedcider:block/black_crystallized_slime",
+  "top": "spicedcider:block/black_crystallized_slime",
+  "bottom": "spicedcider:block/black_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:black_crystallized_slime",
+  "cut": [
+   "spicedcider:black_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:black_crystallized_slime_bricks",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:black_ooze",
+  "parent": null,
+  "side": "spicedcider:block/black_crystallized_slime_bricks",
+  "top": "spicedcider:block/black_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/black_crystallized_slime_bricks",
+  "craft": "POLISH",
+  "craftFrom": "spicedcider:black_crystallized_slime",
+  "cut": [
+   "spicedcider:black_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:black_crystallized_slime_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:black_ooze",
+  "parent": "spicedcider:black_crystallized_slime_bricks",
+  "side": "spicedcider:block/black_crystallized_slime_bricks",
+  "top": "spicedcider:block/black_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/black_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:black_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:black_crystallized_slime_bricks",
+   "spicedcider:black_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:black_crystallized_slime_brick_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:black_ooze",
+  "parent": "spicedcider:black_crystallized_slime_bricks",
+  "side": "spicedcider:block/black_crystallized_slime_bricks",
+  "top": "spicedcider:block/black_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/black_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:black_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:black_crystallized_slime_bricks",
+   "spicedcider:black_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:black_crystallized_slime_brick_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:black_ooze",
+  "parent": "spicedcider:black_crystallized_slime_bricks",
+  "side": "spicedcider:block/black_crystallized_slime_bricks",
+  "top": "spicedcider:block/black_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/black_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:black_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:black_crystallized_slime_bricks",
+   "spicedcider:black_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:black_chiseled_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:black_ooze",
+  "parent": null,
+  "side": "spicedcider:block/black_chiseled_crystallized_slime",
+  "top": "spicedcider:block/black_chiseled_crystallized_slime",
+  "bottom": "spicedcider:block/black_chiseled_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [
+   "spicedcider:black_crystallized_slime",
+   "spicedcider:black_crystallized_slime_bricks"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:brown_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:brown_ooze",
+  "parent": null,
+  "side": "spicedcider:block/brown_crystallized_slime",
+  "top": "spicedcider:block/brown_crystallized_slime",
+  "bottom": "spicedcider:block/brown_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:brown_crystallized_slime_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:brown_ooze",
+  "parent": "spicedcider:brown_crystallized_slime",
+  "side": "spicedcider:block/brown_crystallized_slime",
+  "top": "spicedcider:block/brown_crystallized_slime",
+  "bottom": "spicedcider:block/brown_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:brown_crystallized_slime",
+  "cut": [
+   "spicedcider:brown_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:brown_crystallized_slime_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:brown_ooze",
+  "parent": "spicedcider:brown_crystallized_slime",
+  "side": "spicedcider:block/brown_crystallized_slime",
+  "top": "spicedcider:block/brown_crystallized_slime",
+  "bottom": "spicedcider:block/brown_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:brown_crystallized_slime",
+  "cut": [
+   "spicedcider:brown_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:brown_crystallized_slime_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:brown_ooze",
+  "parent": "spicedcider:brown_crystallized_slime",
+  "side": "spicedcider:block/brown_crystallized_slime",
+  "top": "spicedcider:block/brown_crystallized_slime",
+  "bottom": "spicedcider:block/brown_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:brown_crystallized_slime",
+  "cut": [
+   "spicedcider:brown_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:brown_crystallized_slime_bricks",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:brown_ooze",
+  "parent": null,
+  "side": "spicedcider:block/brown_crystallized_slime_bricks",
+  "top": "spicedcider:block/brown_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/brown_crystallized_slime_bricks",
+  "craft": "POLISH",
+  "craftFrom": "spicedcider:brown_crystallized_slime",
+  "cut": [
+   "spicedcider:brown_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:brown_crystallized_slime_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:brown_ooze",
+  "parent": "spicedcider:brown_crystallized_slime_bricks",
+  "side": "spicedcider:block/brown_crystallized_slime_bricks",
+  "top": "spicedcider:block/brown_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/brown_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:brown_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:brown_crystallized_slime_bricks",
+   "spicedcider:brown_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:brown_crystallized_slime_brick_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:brown_ooze",
+  "parent": "spicedcider:brown_crystallized_slime_bricks",
+  "side": "spicedcider:block/brown_crystallized_slime_bricks",
+  "top": "spicedcider:block/brown_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/brown_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:brown_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:brown_crystallized_slime_bricks",
+   "spicedcider:brown_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:brown_crystallized_slime_brick_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:brown_ooze",
+  "parent": "spicedcider:brown_crystallized_slime_bricks",
+  "side": "spicedcider:block/brown_crystallized_slime_bricks",
+  "top": "spicedcider:block/brown_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/brown_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:brown_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:brown_crystallized_slime_bricks",
+   "spicedcider:brown_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:brown_chiseled_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:brown_ooze",
+  "parent": null,
+  "side": "spicedcider:block/brown_chiseled_crystallized_slime",
+  "top": "spicedcider:block/brown_chiseled_crystallized_slime",
+  "bottom": "spicedcider:block/brown_chiseled_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [
+   "spicedcider:brown_crystallized_slime",
+   "spicedcider:brown_crystallized_slime_bricks"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:red_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:red_ooze",
+  "parent": null,
+  "side": "spicedcider:block/red_crystallized_slime",
+  "top": "spicedcider:block/red_crystallized_slime",
+  "bottom": "spicedcider:block/red_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:red_crystallized_slime_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:red_ooze",
+  "parent": "spicedcider:red_crystallized_slime",
+  "side": "spicedcider:block/red_crystallized_slime",
+  "top": "spicedcider:block/red_crystallized_slime",
+  "bottom": "spicedcider:block/red_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:red_crystallized_slime",
+  "cut": [
+   "spicedcider:red_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:red_crystallized_slime_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:red_ooze",
+  "parent": "spicedcider:red_crystallized_slime",
+  "side": "spicedcider:block/red_crystallized_slime",
+  "top": "spicedcider:block/red_crystallized_slime",
+  "bottom": "spicedcider:block/red_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:red_crystallized_slime",
+  "cut": [
+   "spicedcider:red_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:red_crystallized_slime_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:red_ooze",
+  "parent": "spicedcider:red_crystallized_slime",
+  "side": "spicedcider:block/red_crystallized_slime",
+  "top": "spicedcider:block/red_crystallized_slime",
+  "bottom": "spicedcider:block/red_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:red_crystallized_slime",
+  "cut": [
+   "spicedcider:red_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:red_crystallized_slime_bricks",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:red_ooze",
+  "parent": null,
+  "side": "spicedcider:block/red_crystallized_slime_bricks",
+  "top": "spicedcider:block/red_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/red_crystallized_slime_bricks",
+  "craft": "POLISH",
+  "craftFrom": "spicedcider:red_crystallized_slime",
+  "cut": [
+   "spicedcider:red_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:red_crystallized_slime_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:red_ooze",
+  "parent": "spicedcider:red_crystallized_slime_bricks",
+  "side": "spicedcider:block/red_crystallized_slime_bricks",
+  "top": "spicedcider:block/red_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/red_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:red_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:red_crystallized_slime_bricks",
+   "spicedcider:red_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:red_crystallized_slime_brick_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:red_ooze",
+  "parent": "spicedcider:red_crystallized_slime_bricks",
+  "side": "spicedcider:block/red_crystallized_slime_bricks",
+  "top": "spicedcider:block/red_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/red_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:red_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:red_crystallized_slime_bricks",
+   "spicedcider:red_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:red_crystallized_slime_brick_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:red_ooze",
+  "parent": "spicedcider:red_crystallized_slime_bricks",
+  "side": "spicedcider:block/red_crystallized_slime_bricks",
+  "top": "spicedcider:block/red_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/red_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:red_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:red_crystallized_slime_bricks",
+   "spicedcider:red_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:red_chiseled_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:red_ooze",
+  "parent": null,
+  "side": "spicedcider:block/red_chiseled_crystallized_slime",
+  "top": "spicedcider:block/red_chiseled_crystallized_slime",
+  "bottom": "spicedcider:block/red_chiseled_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [
+   "spicedcider:red_crystallized_slime",
+   "spicedcider:red_crystallized_slime_bricks"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:orange_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:orange_ooze",
+  "parent": null,
+  "side": "spicedcider:block/orange_crystallized_slime",
+  "top": "spicedcider:block/orange_crystallized_slime",
+  "bottom": "spicedcider:block/orange_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:orange_crystallized_slime_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:orange_ooze",
+  "parent": "spicedcider:orange_crystallized_slime",
+  "side": "spicedcider:block/orange_crystallized_slime",
+  "top": "spicedcider:block/orange_crystallized_slime",
+  "bottom": "spicedcider:block/orange_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:orange_crystallized_slime",
+  "cut": [
+   "spicedcider:orange_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:orange_crystallized_slime_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:orange_ooze",
+  "parent": "spicedcider:orange_crystallized_slime",
+  "side": "spicedcider:block/orange_crystallized_slime",
+  "top": "spicedcider:block/orange_crystallized_slime",
+  "bottom": "spicedcider:block/orange_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:orange_crystallized_slime",
+  "cut": [
+   "spicedcider:orange_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:orange_crystallized_slime_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:orange_ooze",
+  "parent": "spicedcider:orange_crystallized_slime",
+  "side": "spicedcider:block/orange_crystallized_slime",
+  "top": "spicedcider:block/orange_crystallized_slime",
+  "bottom": "spicedcider:block/orange_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:orange_crystallized_slime",
+  "cut": [
+   "spicedcider:orange_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:orange_crystallized_slime_bricks",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:orange_ooze",
+  "parent": null,
+  "side": "spicedcider:block/orange_crystallized_slime_bricks",
+  "top": "spicedcider:block/orange_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/orange_crystallized_slime_bricks",
+  "craft": "POLISH",
+  "craftFrom": "spicedcider:orange_crystallized_slime",
+  "cut": [
+   "spicedcider:orange_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:orange_crystallized_slime_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:orange_ooze",
+  "parent": "spicedcider:orange_crystallized_slime_bricks",
+  "side": "spicedcider:block/orange_crystallized_slime_bricks",
+  "top": "spicedcider:block/orange_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/orange_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:orange_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:orange_crystallized_slime_bricks",
+   "spicedcider:orange_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:orange_crystallized_slime_brick_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:orange_ooze",
+  "parent": "spicedcider:orange_crystallized_slime_bricks",
+  "side": "spicedcider:block/orange_crystallized_slime_bricks",
+  "top": "spicedcider:block/orange_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/orange_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:orange_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:orange_crystallized_slime_bricks",
+   "spicedcider:orange_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:orange_crystallized_slime_brick_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:orange_ooze",
+  "parent": "spicedcider:orange_crystallized_slime_bricks",
+  "side": "spicedcider:block/orange_crystallized_slime_bricks",
+  "top": "spicedcider:block/orange_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/orange_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:orange_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:orange_crystallized_slime_bricks",
+   "spicedcider:orange_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:orange_chiseled_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:orange_ooze",
+  "parent": null,
+  "side": "spicedcider:block/orange_chiseled_crystallized_slime",
+  "top": "spicedcider:block/orange_chiseled_crystallized_slime",
+  "bottom": "spicedcider:block/orange_chiseled_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [
+   "spicedcider:orange_crystallized_slime",
+   "spicedcider:orange_crystallized_slime_bricks"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:yellow_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:yellow_ooze",
+  "parent": null,
+  "side": "spicedcider:block/yellow_crystallized_slime",
+  "top": "spicedcider:block/yellow_crystallized_slime",
+  "bottom": "spicedcider:block/yellow_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:yellow_crystallized_slime_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:yellow_ooze",
+  "parent": "spicedcider:yellow_crystallized_slime",
+  "side": "spicedcider:block/yellow_crystallized_slime",
+  "top": "spicedcider:block/yellow_crystallized_slime",
+  "bottom": "spicedcider:block/yellow_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:yellow_crystallized_slime",
+  "cut": [
+   "spicedcider:yellow_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:yellow_crystallized_slime_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:yellow_ooze",
+  "parent": "spicedcider:yellow_crystallized_slime",
+  "side": "spicedcider:block/yellow_crystallized_slime",
+  "top": "spicedcider:block/yellow_crystallized_slime",
+  "bottom": "spicedcider:block/yellow_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:yellow_crystallized_slime",
+  "cut": [
+   "spicedcider:yellow_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:yellow_crystallized_slime_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:yellow_ooze",
+  "parent": "spicedcider:yellow_crystallized_slime",
+  "side": "spicedcider:block/yellow_crystallized_slime",
+  "top": "spicedcider:block/yellow_crystallized_slime",
+  "bottom": "spicedcider:block/yellow_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:yellow_crystallized_slime",
+  "cut": [
+   "spicedcider:yellow_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:yellow_crystallized_slime_bricks",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:yellow_ooze",
+  "parent": null,
+  "side": "spicedcider:block/yellow_crystallized_slime_bricks",
+  "top": "spicedcider:block/yellow_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/yellow_crystallized_slime_bricks",
+  "craft": "POLISH",
+  "craftFrom": "spicedcider:yellow_crystallized_slime",
+  "cut": [
+   "spicedcider:yellow_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:yellow_crystallized_slime_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:yellow_ooze",
+  "parent": "spicedcider:yellow_crystallized_slime_bricks",
+  "side": "spicedcider:block/yellow_crystallized_slime_bricks",
+  "top": "spicedcider:block/yellow_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/yellow_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:yellow_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:yellow_crystallized_slime_bricks",
+   "spicedcider:yellow_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:yellow_crystallized_slime_brick_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:yellow_ooze",
+  "parent": "spicedcider:yellow_crystallized_slime_bricks",
+  "side": "spicedcider:block/yellow_crystallized_slime_bricks",
+  "top": "spicedcider:block/yellow_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/yellow_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:yellow_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:yellow_crystallized_slime_bricks",
+   "spicedcider:yellow_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:yellow_crystallized_slime_brick_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:yellow_ooze",
+  "parent": "spicedcider:yellow_crystallized_slime_bricks",
+  "side": "spicedcider:block/yellow_crystallized_slime_bricks",
+  "top": "spicedcider:block/yellow_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/yellow_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:yellow_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:yellow_crystallized_slime_bricks",
+   "spicedcider:yellow_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:yellow_chiseled_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:yellow_ooze",
+  "parent": null,
+  "side": "spicedcider:block/yellow_chiseled_crystallized_slime",
+  "top": "spicedcider:block/yellow_chiseled_crystallized_slime",
+  "bottom": "spicedcider:block/yellow_chiseled_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [
+   "spicedcider:yellow_crystallized_slime",
+   "spicedcider:yellow_crystallized_slime_bricks"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:green_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:green_ooze",
+  "parent": null,
+  "side": "spicedcider:block/green_crystallized_slime",
+  "top": "spicedcider:block/green_crystallized_slime",
+  "bottom": "spicedcider:block/green_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:green_crystallized_slime_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:green_ooze",
+  "parent": "spicedcider:green_crystallized_slime",
+  "side": "spicedcider:block/green_crystallized_slime",
+  "top": "spicedcider:block/green_crystallized_slime",
+  "bottom": "spicedcider:block/green_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:green_crystallized_slime",
+  "cut": [
+   "spicedcider:green_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:green_crystallized_slime_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:green_ooze",
+  "parent": "spicedcider:green_crystallized_slime",
+  "side": "spicedcider:block/green_crystallized_slime",
+  "top": "spicedcider:block/green_crystallized_slime",
+  "bottom": "spicedcider:block/green_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:green_crystallized_slime",
+  "cut": [
+   "spicedcider:green_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:green_crystallized_slime_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:green_ooze",
+  "parent": "spicedcider:green_crystallized_slime",
+  "side": "spicedcider:block/green_crystallized_slime",
+  "top": "spicedcider:block/green_crystallized_slime",
+  "bottom": "spicedcider:block/green_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:green_crystallized_slime",
+  "cut": [
+   "spicedcider:green_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:green_crystallized_slime_bricks",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:green_ooze",
+  "parent": null,
+  "side": "spicedcider:block/green_crystallized_slime_bricks",
+  "top": "spicedcider:block/green_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/green_crystallized_slime_bricks",
+  "craft": "POLISH",
+  "craftFrom": "spicedcider:green_crystallized_slime",
+  "cut": [
+   "spicedcider:green_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:green_crystallized_slime_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:green_ooze",
+  "parent": "spicedcider:green_crystallized_slime_bricks",
+  "side": "spicedcider:block/green_crystallized_slime_bricks",
+  "top": "spicedcider:block/green_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/green_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:green_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:green_crystallized_slime_bricks",
+   "spicedcider:green_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:green_crystallized_slime_brick_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:green_ooze",
+  "parent": "spicedcider:green_crystallized_slime_bricks",
+  "side": "spicedcider:block/green_crystallized_slime_bricks",
+  "top": "spicedcider:block/green_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/green_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:green_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:green_crystallized_slime_bricks",
+   "spicedcider:green_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:green_crystallized_slime_brick_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:green_ooze",
+  "parent": "spicedcider:green_crystallized_slime_bricks",
+  "side": "spicedcider:block/green_crystallized_slime_bricks",
+  "top": "spicedcider:block/green_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/green_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:green_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:green_crystallized_slime_bricks",
+   "spicedcider:green_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:green_chiseled_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:green_ooze",
+  "parent": null,
+  "side": "spicedcider:block/green_chiseled_crystallized_slime",
+  "top": "spicedcider:block/green_chiseled_crystallized_slime",
+  "bottom": "spicedcider:block/green_chiseled_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [
+   "spicedcider:green_crystallized_slime",
+   "spicedcider:green_crystallized_slime_bricks"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:cyan_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:cyan_ooze",
+  "parent": null,
+  "side": "spicedcider:block/cyan_crystallized_slime",
+  "top": "spicedcider:block/cyan_crystallized_slime",
+  "bottom": "spicedcider:block/cyan_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:cyan_crystallized_slime_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:cyan_ooze",
+  "parent": "spicedcider:cyan_crystallized_slime",
+  "side": "spicedcider:block/cyan_crystallized_slime",
+  "top": "spicedcider:block/cyan_crystallized_slime",
+  "bottom": "spicedcider:block/cyan_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:cyan_crystallized_slime",
+  "cut": [
+   "spicedcider:cyan_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:cyan_crystallized_slime_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:cyan_ooze",
+  "parent": "spicedcider:cyan_crystallized_slime",
+  "side": "spicedcider:block/cyan_crystallized_slime",
+  "top": "spicedcider:block/cyan_crystallized_slime",
+  "bottom": "spicedcider:block/cyan_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:cyan_crystallized_slime",
+  "cut": [
+   "spicedcider:cyan_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:cyan_crystallized_slime_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:cyan_ooze",
+  "parent": "spicedcider:cyan_crystallized_slime",
+  "side": "spicedcider:block/cyan_crystallized_slime",
+  "top": "spicedcider:block/cyan_crystallized_slime",
+  "bottom": "spicedcider:block/cyan_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:cyan_crystallized_slime",
+  "cut": [
+   "spicedcider:cyan_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:cyan_crystallized_slime_bricks",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:cyan_ooze",
+  "parent": null,
+  "side": "spicedcider:block/cyan_crystallized_slime_bricks",
+  "top": "spicedcider:block/cyan_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/cyan_crystallized_slime_bricks",
+  "craft": "POLISH",
+  "craftFrom": "spicedcider:cyan_crystallized_slime",
+  "cut": [
+   "spicedcider:cyan_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:cyan_crystallized_slime_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:cyan_ooze",
+  "parent": "spicedcider:cyan_crystallized_slime_bricks",
+  "side": "spicedcider:block/cyan_crystallized_slime_bricks",
+  "top": "spicedcider:block/cyan_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/cyan_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:cyan_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:cyan_crystallized_slime_bricks",
+   "spicedcider:cyan_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:cyan_crystallized_slime_brick_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:cyan_ooze",
+  "parent": "spicedcider:cyan_crystallized_slime_bricks",
+  "side": "spicedcider:block/cyan_crystallized_slime_bricks",
+  "top": "spicedcider:block/cyan_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/cyan_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:cyan_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:cyan_crystallized_slime_bricks",
+   "spicedcider:cyan_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:cyan_crystallized_slime_brick_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:cyan_ooze",
+  "parent": "spicedcider:cyan_crystallized_slime_bricks",
+  "side": "spicedcider:block/cyan_crystallized_slime_bricks",
+  "top": "spicedcider:block/cyan_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/cyan_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:cyan_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:cyan_crystallized_slime_bricks",
+   "spicedcider:cyan_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:cyan_chiseled_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:cyan_ooze",
+  "parent": null,
+  "side": "spicedcider:block/cyan_chiseled_crystallized_slime",
+  "top": "spicedcider:block/cyan_chiseled_crystallized_slime",
+  "bottom": "spicedcider:block/cyan_chiseled_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [
+   "spicedcider:cyan_crystallized_slime",
+   "spicedcider:cyan_crystallized_slime_bricks"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_blue_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_blue_ooze",
+  "parent": null,
+  "side": "spicedcider:block/light_blue_crystallized_slime",
+  "top": "spicedcider:block/light_blue_crystallized_slime",
+  "bottom": "spicedcider:block/light_blue_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_blue_crystallized_slime_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_blue_ooze",
+  "parent": "spicedcider:light_blue_crystallized_slime",
+  "side": "spicedcider:block/light_blue_crystallized_slime",
+  "top": "spicedcider:block/light_blue_crystallized_slime",
+  "bottom": "spicedcider:block/light_blue_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_blue_crystallized_slime",
+  "cut": [
+   "spicedcider:light_blue_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_blue_crystallized_slime_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_blue_ooze",
+  "parent": "spicedcider:light_blue_crystallized_slime",
+  "side": "spicedcider:block/light_blue_crystallized_slime",
+  "top": "spicedcider:block/light_blue_crystallized_slime",
+  "bottom": "spicedcider:block/light_blue_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_blue_crystallized_slime",
+  "cut": [
+   "spicedcider:light_blue_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_blue_crystallized_slime_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_blue_ooze",
+  "parent": "spicedcider:light_blue_crystallized_slime",
+  "side": "spicedcider:block/light_blue_crystallized_slime",
+  "top": "spicedcider:block/light_blue_crystallized_slime",
+  "bottom": "spicedcider:block/light_blue_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_blue_crystallized_slime",
+  "cut": [
+   "spicedcider:light_blue_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_blue_crystallized_slime_bricks",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_blue_ooze",
+  "parent": null,
+  "side": "spicedcider:block/light_blue_crystallized_slime_bricks",
+  "top": "spicedcider:block/light_blue_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/light_blue_crystallized_slime_bricks",
+  "craft": "POLISH",
+  "craftFrom": "spicedcider:light_blue_crystallized_slime",
+  "cut": [
+   "spicedcider:light_blue_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_blue_crystallized_slime_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_blue_ooze",
+  "parent": "spicedcider:light_blue_crystallized_slime_bricks",
+  "side": "spicedcider:block/light_blue_crystallized_slime_bricks",
+  "top": "spicedcider:block/light_blue_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/light_blue_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_blue_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:light_blue_crystallized_slime_bricks",
+   "spicedcider:light_blue_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_blue_crystallized_slime_brick_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_blue_ooze",
+  "parent": "spicedcider:light_blue_crystallized_slime_bricks",
+  "side": "spicedcider:block/light_blue_crystallized_slime_bricks",
+  "top": "spicedcider:block/light_blue_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/light_blue_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_blue_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:light_blue_crystallized_slime_bricks",
+   "spicedcider:light_blue_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_blue_crystallized_slime_brick_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_blue_ooze",
+  "parent": "spicedcider:light_blue_crystallized_slime_bricks",
+  "side": "spicedcider:block/light_blue_crystallized_slime_bricks",
+  "top": "spicedcider:block/light_blue_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/light_blue_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:light_blue_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:light_blue_crystallized_slime_bricks",
+   "spicedcider:light_blue_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:light_blue_chiseled_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:light_blue_ooze",
+  "parent": null,
+  "side": "spicedcider:block/light_blue_chiseled_crystallized_slime",
+  "top": "spicedcider:block/light_blue_chiseled_crystallized_slime",
+  "bottom": "spicedcider:block/light_blue_chiseled_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [
+   "spicedcider:light_blue_crystallized_slime",
+   "spicedcider:light_blue_crystallized_slime_bricks"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:blue_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:blue_ooze",
+  "parent": null,
+  "side": "spicedcider:block/blue_crystallized_slime",
+  "top": "spicedcider:block/blue_crystallized_slime",
+  "bottom": "spicedcider:block/blue_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:blue_crystallized_slime_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:blue_ooze",
+  "parent": "spicedcider:blue_crystallized_slime",
+  "side": "spicedcider:block/blue_crystallized_slime",
+  "top": "spicedcider:block/blue_crystallized_slime",
+  "bottom": "spicedcider:block/blue_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:blue_crystallized_slime",
+  "cut": [
+   "spicedcider:blue_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:blue_crystallized_slime_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:blue_ooze",
+  "parent": "spicedcider:blue_crystallized_slime",
+  "side": "spicedcider:block/blue_crystallized_slime",
+  "top": "spicedcider:block/blue_crystallized_slime",
+  "bottom": "spicedcider:block/blue_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:blue_crystallized_slime",
+  "cut": [
+   "spicedcider:blue_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:blue_crystallized_slime_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:blue_ooze",
+  "parent": "spicedcider:blue_crystallized_slime",
+  "side": "spicedcider:block/blue_crystallized_slime",
+  "top": "spicedcider:block/blue_crystallized_slime",
+  "bottom": "spicedcider:block/blue_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:blue_crystallized_slime",
+  "cut": [
+   "spicedcider:blue_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:blue_crystallized_slime_bricks",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:blue_ooze",
+  "parent": null,
+  "side": "spicedcider:block/blue_crystallized_slime_bricks",
+  "top": "spicedcider:block/blue_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/blue_crystallized_slime_bricks",
+  "craft": "POLISH",
+  "craftFrom": "spicedcider:blue_crystallized_slime",
+  "cut": [
+   "spicedcider:blue_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:blue_crystallized_slime_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:blue_ooze",
+  "parent": "spicedcider:blue_crystallized_slime_bricks",
+  "side": "spicedcider:block/blue_crystallized_slime_bricks",
+  "top": "spicedcider:block/blue_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/blue_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:blue_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:blue_crystallized_slime_bricks",
+   "spicedcider:blue_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:blue_crystallized_slime_brick_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:blue_ooze",
+  "parent": "spicedcider:blue_crystallized_slime_bricks",
+  "side": "spicedcider:block/blue_crystallized_slime_bricks",
+  "top": "spicedcider:block/blue_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/blue_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:blue_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:blue_crystallized_slime_bricks",
+   "spicedcider:blue_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:blue_crystallized_slime_brick_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:blue_ooze",
+  "parent": "spicedcider:blue_crystallized_slime_bricks",
+  "side": "spicedcider:block/blue_crystallized_slime_bricks",
+  "top": "spicedcider:block/blue_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/blue_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:blue_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:blue_crystallized_slime_bricks",
+   "spicedcider:blue_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:blue_chiseled_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:blue_ooze",
+  "parent": null,
+  "side": "spicedcider:block/blue_chiseled_crystallized_slime",
+  "top": "spicedcider:block/blue_chiseled_crystallized_slime",
+  "bottom": "spicedcider:block/blue_chiseled_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [
+   "spicedcider:blue_crystallized_slime",
+   "spicedcider:blue_crystallized_slime_bricks"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:purple_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:purple_ooze",
+  "parent": null,
+  "side": "spicedcider:block/purple_crystallized_slime",
+  "top": "spicedcider:block/purple_crystallized_slime",
+  "bottom": "spicedcider:block/purple_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:purple_crystallized_slime_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:purple_ooze",
+  "parent": "spicedcider:purple_crystallized_slime",
+  "side": "spicedcider:block/purple_crystallized_slime",
+  "top": "spicedcider:block/purple_crystallized_slime",
+  "bottom": "spicedcider:block/purple_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:purple_crystallized_slime",
+  "cut": [
+   "spicedcider:purple_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:purple_crystallized_slime_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:purple_ooze",
+  "parent": "spicedcider:purple_crystallized_slime",
+  "side": "spicedcider:block/purple_crystallized_slime",
+  "top": "spicedcider:block/purple_crystallized_slime",
+  "bottom": "spicedcider:block/purple_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:purple_crystallized_slime",
+  "cut": [
+   "spicedcider:purple_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:purple_crystallized_slime_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:purple_ooze",
+  "parent": "spicedcider:purple_crystallized_slime",
+  "side": "spicedcider:block/purple_crystallized_slime",
+  "top": "spicedcider:block/purple_crystallized_slime",
+  "bottom": "spicedcider:block/purple_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:purple_crystallized_slime",
+  "cut": [
+   "spicedcider:purple_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:purple_crystallized_slime_bricks",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:purple_ooze",
+  "parent": null,
+  "side": "spicedcider:block/purple_crystallized_slime_bricks",
+  "top": "spicedcider:block/purple_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/purple_crystallized_slime_bricks",
+  "craft": "POLISH",
+  "craftFrom": "spicedcider:purple_crystallized_slime",
+  "cut": [
+   "spicedcider:purple_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:purple_crystallized_slime_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:purple_ooze",
+  "parent": "spicedcider:purple_crystallized_slime_bricks",
+  "side": "spicedcider:block/purple_crystallized_slime_bricks",
+  "top": "spicedcider:block/purple_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/purple_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:purple_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:purple_crystallized_slime_bricks",
+   "spicedcider:purple_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:purple_crystallized_slime_brick_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:purple_ooze",
+  "parent": "spicedcider:purple_crystallized_slime_bricks",
+  "side": "spicedcider:block/purple_crystallized_slime_bricks",
+  "top": "spicedcider:block/purple_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/purple_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:purple_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:purple_crystallized_slime_bricks",
+   "spicedcider:purple_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:purple_crystallized_slime_brick_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:purple_ooze",
+  "parent": "spicedcider:purple_crystallized_slime_bricks",
+  "side": "spicedcider:block/purple_crystallized_slime_bricks",
+  "top": "spicedcider:block/purple_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/purple_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:purple_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:purple_crystallized_slime_bricks",
+   "spicedcider:purple_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:purple_chiseled_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:purple_ooze",
+  "parent": null,
+  "side": "spicedcider:block/purple_chiseled_crystallized_slime",
+  "top": "spicedcider:block/purple_chiseled_crystallized_slime",
+  "bottom": "spicedcider:block/purple_chiseled_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [
+   "spicedcider:purple_crystallized_slime",
+   "spicedcider:purple_crystallized_slime_bricks"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:magenta_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:magenta_ooze",
+  "parent": null,
+  "side": "spicedcider:block/magenta_crystallized_slime",
+  "top": "spicedcider:block/magenta_crystallized_slime",
+  "bottom": "spicedcider:block/magenta_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:magenta_crystallized_slime_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:magenta_ooze",
+  "parent": "spicedcider:magenta_crystallized_slime",
+  "side": "spicedcider:block/magenta_crystallized_slime",
+  "top": "spicedcider:block/magenta_crystallized_slime",
+  "bottom": "spicedcider:block/magenta_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:magenta_crystallized_slime",
+  "cut": [
+   "spicedcider:magenta_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:magenta_crystallized_slime_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:magenta_ooze",
+  "parent": "spicedcider:magenta_crystallized_slime",
+  "side": "spicedcider:block/magenta_crystallized_slime",
+  "top": "spicedcider:block/magenta_crystallized_slime",
+  "bottom": "spicedcider:block/magenta_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:magenta_crystallized_slime",
+  "cut": [
+   "spicedcider:magenta_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:magenta_crystallized_slime_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:magenta_ooze",
+  "parent": "spicedcider:magenta_crystallized_slime",
+  "side": "spicedcider:block/magenta_crystallized_slime",
+  "top": "spicedcider:block/magenta_crystallized_slime",
+  "bottom": "spicedcider:block/magenta_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:magenta_crystallized_slime",
+  "cut": [
+   "spicedcider:magenta_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:magenta_crystallized_slime_bricks",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:magenta_ooze",
+  "parent": null,
+  "side": "spicedcider:block/magenta_crystallized_slime_bricks",
+  "top": "spicedcider:block/magenta_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/magenta_crystallized_slime_bricks",
+  "craft": "POLISH",
+  "craftFrom": "spicedcider:magenta_crystallized_slime",
+  "cut": [
+   "spicedcider:magenta_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:magenta_crystallized_slime_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:magenta_ooze",
+  "parent": "spicedcider:magenta_crystallized_slime_bricks",
+  "side": "spicedcider:block/magenta_crystallized_slime_bricks",
+  "top": "spicedcider:block/magenta_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/magenta_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:magenta_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:magenta_crystallized_slime_bricks",
+   "spicedcider:magenta_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:magenta_crystallized_slime_brick_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:magenta_ooze",
+  "parent": "spicedcider:magenta_crystallized_slime_bricks",
+  "side": "spicedcider:block/magenta_crystallized_slime_bricks",
+  "top": "spicedcider:block/magenta_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/magenta_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:magenta_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:magenta_crystallized_slime_bricks",
+   "spicedcider:magenta_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:magenta_crystallized_slime_brick_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:magenta_ooze",
+  "parent": "spicedcider:magenta_crystallized_slime_bricks",
+  "side": "spicedcider:block/magenta_crystallized_slime_bricks",
+  "top": "spicedcider:block/magenta_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/magenta_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:magenta_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:magenta_crystallized_slime_bricks",
+   "spicedcider:magenta_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:magenta_chiseled_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:magenta_ooze",
+  "parent": null,
+  "side": "spicedcider:block/magenta_chiseled_crystallized_slime",
+  "top": "spicedcider:block/magenta_chiseled_crystallized_slime",
+  "bottom": "spicedcider:block/magenta_chiseled_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [
+   "spicedcider:magenta_crystallized_slime",
+   "spicedcider:magenta_crystallized_slime_bricks"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:pink_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:pink_ooze",
+  "parent": null,
+  "side": "spicedcider:block/pink_crystallized_slime",
+  "top": "spicedcider:block/pink_crystallized_slime",
+  "bottom": "spicedcider:block/pink_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:pink_crystallized_slime_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:pink_ooze",
+  "parent": "spicedcider:pink_crystallized_slime",
+  "side": "spicedcider:block/pink_crystallized_slime",
+  "top": "spicedcider:block/pink_crystallized_slime",
+  "bottom": "spicedcider:block/pink_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:pink_crystallized_slime",
+  "cut": [
+   "spicedcider:pink_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:pink_crystallized_slime_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:pink_ooze",
+  "parent": "spicedcider:pink_crystallized_slime",
+  "side": "spicedcider:block/pink_crystallized_slime",
+  "top": "spicedcider:block/pink_crystallized_slime",
+  "bottom": "spicedcider:block/pink_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:pink_crystallized_slime",
+  "cut": [
+   "spicedcider:pink_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:pink_crystallized_slime_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:pink_ooze",
+  "parent": "spicedcider:pink_crystallized_slime",
+  "side": "spicedcider:block/pink_crystallized_slime",
+  "top": "spicedcider:block/pink_crystallized_slime",
+  "bottom": "spicedcider:block/pink_crystallized_slime",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:pink_crystallized_slime",
+  "cut": [
+   "spicedcider:pink_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:pink_crystallized_slime_bricks",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:pink_ooze",
+  "parent": null,
+  "side": "spicedcider:block/pink_crystallized_slime_bricks",
+  "top": "spicedcider:block/pink_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/pink_crystallized_slime_bricks",
+  "craft": "POLISH",
+  "craftFrom": "spicedcider:pink_crystallized_slime",
+  "cut": [
+   "spicedcider:pink_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:pink_crystallized_slime_brick_stairs",
+  "kind": "STAIRS",
+  "mod": "slimebiome",
+  "properties": "spicedcider:pink_ooze",
+  "parent": "spicedcider:pink_crystallized_slime_bricks",
+  "side": "spicedcider:block/pink_crystallized_slime_bricks",
+  "top": "spicedcider:block/pink_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/pink_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:pink_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:pink_crystallized_slime_bricks",
+   "spicedcider:pink_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:pink_crystallized_slime_brick_slab",
+  "kind": "SLAB",
+  "mod": "slimebiome",
+  "properties": "spicedcider:pink_ooze",
+  "parent": "spicedcider:pink_crystallized_slime_bricks",
+  "side": "spicedcider:block/pink_crystallized_slime_bricks",
+  "top": "spicedcider:block/pink_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/pink_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:pink_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:pink_crystallized_slime_bricks",
+   "spicedcider:pink_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:pink_crystallized_slime_brick_wall",
+  "kind": "WALL",
+  "mod": "slimebiome",
+  "properties": "spicedcider:pink_ooze",
+  "parent": "spicedcider:pink_crystallized_slime_bricks",
+  "side": "spicedcider:block/pink_crystallized_slime_bricks",
+  "top": "spicedcider:block/pink_crystallized_slime_bricks",
+  "bottom": "spicedcider:block/pink_crystallized_slime_bricks",
+  "craft": "SHAPE",
+  "craftFrom": "spicedcider:pink_crystallized_slime_bricks",
+  "cut": [
+   "spicedcider:pink_crystallized_slime_bricks",
+   "spicedcider:pink_crystallized_slime"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
+  "id": "spicedcider:pink_chiseled_crystallized_slime",
+  "kind": "CUBE",
+  "mod": "slimebiome",
+  "properties": "spicedcider:pink_ooze",
+  "parent": null,
+  "side": "spicedcider:block/pink_chiseled_crystallized_slime",
+  "top": "spicedcider:block/pink_chiseled_crystallized_slime",
+  "bottom": "spicedcider:block/pink_chiseled_crystallized_slime",
+  "craft": "NONE",
+  "craftFrom": null,
+  "cut": [
+   "spicedcider:pink_crystallized_slime",
+   "spicedcider:pink_crystallized_slime_bricks"
+  ],
+  "requires": [
+   "slimebiome",
+   "slime_time"
+  ],
+  "tool": "pickaxe"
+ },
+ {
   "id": "spicedcider:ash_adobe_bricks",
   "kind": "CUBE",
   "mod": "supplementaries",

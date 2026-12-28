@@ -2,6 +2,7 @@ package com.evandev.spicedcider.weather.client;
 
 import com.evandev.spicedcider.client.fog.FogClearing;
 import com.evandev.spicedcider.client.fog.VolumetricFog;
+import com.evandev.spicedcider.config.FogQuality;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.networking.FogWeatherPayload;
 import net.minecraft.client.Camera;
@@ -46,6 +47,10 @@ public final class GroundFog {
     public static void reset() {
         fogTarget = false;
         mistTarget = false;
+        clear();
+    }
+
+    private static void clear() {
         fogLinear = 0.0F;
         fog = 0.0F;
         mistLinear = 0.0F;
@@ -68,6 +73,10 @@ public final class GroundFog {
     }
 
     public static void update(ClientLevel level, Camera camera, float partialTick, float underground) {
+        if (VolumetricFog.quality() == FogQuality.OFF) {
+            clear();
+            return;
+        }
         long now = System.nanoTime();
         boolean snap = lastNanos == 0;
         float seconds = snap ? 0.0F : Math.min((now - lastNanos) / 1.0E9F, 1.0F);

@@ -1,5 +1,7 @@
 package com.evandev.spicedcider.client.options.entry;
 
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.client.gui.components.AbstractWidget;
 import com.evandev.spicedcider.client.options.SnapSink;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
@@ -35,6 +37,12 @@ public class SearchEntry extends Entry {
     @Override
     public void collectSnapPoints(SnapSink sink) {
         snapTo(sink, box);
+    }
+
+    @Override
+    @Nullable
+    public AbstractWidget widgetAt(double mouseX, double mouseY) {
+        return box.isMouseOver(mouseX, mouseY) ? box : null;
     }
 
     @Override

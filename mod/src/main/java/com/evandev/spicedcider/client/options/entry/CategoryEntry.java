@@ -1,5 +1,7 @@
 package com.evandev.spicedcider.client.options.entry;
 
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.client.gui.components.AbstractWidget;
 import com.evandev.spicedcider.client.options.SnapSink;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -83,6 +85,26 @@ public class CategoryEntry extends Entry {
         } else {
             for (int i = 0; i < 4; i++) graphics.fill(x + i, y + 1 + i, x + 7 - i, y + 2 + i, color);
         }
+    }
+
+    @Override
+    @Nullable
+    public AbstractWidget widgetAt(double mouseX, double mouseY) {
+        if (collapsed()) return null;
+        for (Entry child : children) {
+            if (child.isMouseOver(mouseX, mouseY)) return child.widgetAt(mouseX, mouseY);
+        }
+        return null;
+    }
+
+    @Override
+    public boolean clickableAt(double mouseX, double mouseY) {
+        if (headerHovered(mouseX, mouseY)) return true;
+        if (collapsed()) return false;
+        for (Entry child : children) {
+            if (child.isMouseOver(mouseX, mouseY)) return child.clickableAt(mouseX, mouseY);
+        }
+        return false;
     }
 
     @Override

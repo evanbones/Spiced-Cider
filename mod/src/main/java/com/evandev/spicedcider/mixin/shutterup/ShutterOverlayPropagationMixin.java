@@ -3,7 +3,8 @@ package com.evandev.spicedcider.mixin.shutterup;
 import com.evandev.spicedcider.compat.shutterup.ShutterToggle;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.moulberry.mixinconstraints.annotations.IfModLoaded;
-import dev.tazer.offgrid.world.Cells;
+import dev.tazer.offgrid.world.Cell;
+import dev.tazer.offgrid.world.OffgridLevel;
 import dev.tazer.offgrid.world.Overlay;
 import dev.tazer.offgrid.world.OverlayContext;
 import dev.tazer.offgrid.world.OverlayShapes;
@@ -121,7 +122,9 @@ public abstract class ShutterOverlayPropagationMixin extends Block implements Sh
             BlockPos at = cell.immutable();
             VoxelShape real = OverlayContext.outside(() -> level.getBlockState(at).getCollisionShape(level, at));
             if (Shapes.joinIsNotEmpty(real.move(at.getX(), at.getY(), at.getZ()), regionShape, BooleanOp.AND)) return true;
-            for (Overlay overlay : Cells.overlays(level, at)) {
+            Cell offgrid = OffgridLevel.findCell(level, at);
+            if (offgrid == null) continue;
+            for (Overlay overlay : offgrid.overlays()) {
                 if (overlay == self) continue;
                 VoxelShape shape = OverlayShapes.of(overlay.getState(), overlay.getOffset());
                 if (Shapes.joinIsNotEmpty(shape.move(at.getX(), at.getY(), at.getZ()), regionShape, BooleanOp.AND)) return true;
@@ -133,7 +136,7 @@ public abstract class ShutterOverlayPropagationMixin extends Block implements Sh
     @Unique
     @Nullable
     private static Overlay spicedcider$shutterOverlay(Level level, BlockPos pos, Direction facing, AttachFace face, boolean byHand) {
-        for (Overlay overlay : Cells.overlays(level, pos)) {
+        for (Overlay overlay : OffgridLevel.of(level).getOverlays(pos)) {
             if (spicedcider$matches(overlay.getState(), facing, face, byHand)) return overlay;
         }
         return null;

@@ -18,8 +18,6 @@ import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class Hunger {
-    public enum Band {SLOW, NORMAL, FAST}
-
     private static final ResourceLocation HEALTH_NO_REGEN = ResourceLocation.fromNamespaceAndPath("modest_meals", "health_no_regen");
     private static Boolean modestMeals;
 
@@ -43,20 +41,6 @@ public final class Hunger {
 
     public static int shown(Player player) {
         return Mth.clamp(Mth.ceil(get(player).pips - 0.001F), 0, settings().max());
-    }
-
-    public static Band band(Player player) {
-        int pips = shown(player);
-        if (pips <= settings().slowBelow()) return Band.SLOW;
-        return pips > settings().fastAbove() ? Band.FAST : Band.NORMAL;
-    }
-
-    public static float regainMultiplier(Player player) {
-        return switch (band(player)) {
-            case SLOW -> settings().slowRegain();
-            case NORMAL -> 1.0F;
-            case FAST -> settings().fastRegain();
-        };
     }
 
     public static boolean hasRoom(Player player) {

@@ -19,6 +19,8 @@
 	hideArmorStandHint = true
 	#Chests keep their normal look around Christmas instead of turning into presents.
 	noChristmasChests = true
+	#Copper Golems lower their arm normally after putting an item in a chest instead of spinning it around. Requires Vanilla Backport.
+	copperGolemNoSpin = true
 	#Restore classic style loading/progress screen when loading worlds, saving worlds, or changing dimensions.
 	oldProgressScreen = true
 	#Replace the vanilla Options screen with Spiced Cider's single settings screen (sidebar pages, curated options). Keybinds the screen hides are unbound.
@@ -234,8 +236,8 @@
 	# Default: 60
 	# Range: 0 ~ 100
 	netherAmbientTint = 60
-	#Draws fog and morning mist as soft drifting banks that pool in valleys, glow around the sun and change with the biome. Higher quality looks smoother and reaches farther but costs more on weaker graphics cards. Off uses simple flat fog instead.
-	#Allowed Values: OFF, LOW, MEDIUM, HIGH
+	#Draws fog and morning mist as soft drifting banks that pool in valleys, glow around the sun and change with the biome. Higher quality looks smoother and reaches farther but costs more on weaker graphics cards. Simple uses flat fog instead, and Off hides fog and morning mist completely.
+	#Allowed Values: OFF, SIMPLE, LOW, MEDIUM, HIGH
 	volumetricFog = "HIGH"
 	#The graphics preset last chosen in the video settings. Reset buttons go back to its values.
 	#Allowed Values: POTATO, LOW, MEDIUM, HIGH

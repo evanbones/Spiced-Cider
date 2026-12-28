@@ -15,7 +15,6 @@
     "tickWeatherAsync": true,
     "deferredTextureTick": true,
     "failPerSecLimit": 5,
-    "failBehavior": "RAISE_CRASH",
     "suppressCME": false,
     "syncAnimationClasses": [],
     "syncParticleClasses": [
@@ -23,7 +22,9 @@
       "org.mesdag.particlestorm.particle.MolangParticleInstance",
       "com.goby56.wakes.particle.custom.SplashPlaneParticle",
       "com.leclowndu93150.wakes.particle.custom.SplashPlaneParticle",
-      "com.endertech.minecraft.mods.adchimneys.particles.ModernSmokeParticle$Instance"
+      "com.endertech.minecraft.mods.adchimneys.particles.ModernSmokeParticle$Instance",
+      "net.magister.liberanimalium.render.gpu.GpuParticles$Anchor",
+      "com.mna.particles.trail.FXTrail"
     ]
   },
   "rendering": {

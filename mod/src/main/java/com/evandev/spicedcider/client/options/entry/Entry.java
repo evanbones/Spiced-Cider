@@ -6,6 +6,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.util.FormattedCharSequence;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -37,6 +38,15 @@ public abstract class Entry {
 
     public boolean isMouseOver(double mouseX, double mouseY) {
         return mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + height();
+    }
+
+    @Nullable
+    public AbstractWidget widgetAt(double mouseX, double mouseY) {
+        return null;
+    }
+
+    public boolean clickableAt(double mouseX, double mouseY) {
+        return false;
     }
 
     public boolean mouseClicked(double mouseX, double mouseY, int button) {

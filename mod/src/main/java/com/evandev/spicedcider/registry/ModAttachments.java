@@ -10,6 +10,7 @@ import com.evandev.spicedcider.content.worm.WormHunt;
 import com.evandev.spicedcider.entities.balloon.BalloonTethers;
 import com.evandev.spicedcider.entities.vehicle.VehicleHitch;
 import com.mojang.serialization.Codec;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -121,6 +122,14 @@ public class ModAttachments {
             "player_placed_pot",
             () -> AttachmentType.builder(() -> false)
                     .serialize(Codec.BOOL, placed -> placed)
+                    .build()
+    );
+
+    public static final Supplier<AttachmentType<Integer>> SLIME_SPLAT_COLOR = ATTACHMENT_TYPES.register(
+            "slime_splat_color",
+            () -> AttachmentType.builder(() -> 0)
+                    .serialize(Codec.INT, color -> color != 0)
+                    .sync(ByteBufCodecs.INT)
                     .build()
     );
 

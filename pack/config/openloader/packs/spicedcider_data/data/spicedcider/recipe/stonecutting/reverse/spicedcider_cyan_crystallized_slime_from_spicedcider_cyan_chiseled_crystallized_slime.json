@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "spicedcider"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "spicedcider:cyan_chiseled_crystallized_slime"
+  },
+  "result": {
+    "id": "spicedcider:cyan_crystallized_slime",
+    "count": 1
+  }
+}

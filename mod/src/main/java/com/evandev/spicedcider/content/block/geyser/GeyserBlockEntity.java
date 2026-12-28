@@ -1,9 +1,12 @@
 package com.evandev.spicedcider.content.block.geyser;
 
+import com.evandev.spicedcider.mixin.minecraft.ServerGamePacketListenerFloatingAccessor;
 import com.evandev.spicedcider.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GeyserBlockEntity extends BlockEntity {
+    private static final double HOLD_DEPTH = 0.75;
     private int countdown = -1;
 
     public GeyserBlockEntity(BlockPos pos, BlockState state) {
@@ -48,8 +52,12 @@ public class GeyserBlockEntity extends BlockEntity {
         if (plume == null) return;
         if (current.periodic() && time % 20L == 0L && geyser.countDown(level, pos, state, block, plume)) return;
         if (!current.active()) return;
-        AABB box = new AABB(pos.above()).expandTowards(0.0, plume.height() - 1, 0.0);
-        launch(level, box, plume);
+        AABB box = plumeBox(pos, plume);
+        if (current == GeyserState.CONTINUOUS) {
+            hold(level, box, plume);
+        } else {
+            launch(level, box, plume);
+        }
         if (time % 10L == 0L) {
             List<LivingEntity> living = new ArrayList<>(level.getEntitiesOfClass(LivingEntity.class, box, EntitySelector.NO_SPECTATORS.and(EntitySelector.ENTITY_STILL_ALIVE)));
             if (!living.isEmpty()) block.affect(level, pos, plume, living);
@@ -70,9 +78,51 @@ public class GeyserBlockEntity extends BlockEntity {
         return true;
     }
 
+    private static AABB plumeBox(BlockPos pos, GeyserBlock.Plume plume) {
+        return new AABB(pos.above()).expandTowards(0.0, plume.height() - 1, 0.0);
+    }
+
+    private static double launchSpeed(GeyserBlock.Plume plume) {
+        return 0.3 + Math.min(plume.height(), 8) * 0.1;
+    }
+
+    private static double launchPush(GeyserBlock.Plume plume) {
+        return plume.medium() == GeyserBlock.Medium.FIRE ? 0.25 : 0.2;
+    }
+
+    private static void hold(Level level, AABB box, GeyserBlock.Plume plume) {
+        for (Entity target : level.getEntitiesOfClass(Entity.class, box, EntitySelector.NO_SPECTATORS.and(EntitySelector.ENTITY_STILL_ALIVE))) {
+            Entity held = target.isPassenger() ? target.getRootVehicle() : target;
+            held.resetFallDistance();
+            if (target instanceof ServerPlayer player) {
+                ServerGamePacketListenerFloatingAccessor connection = (ServerGamePacketListenerFloatingAccessor) player.connection;
+                connection.spicedcider$setAboveGroundTickCount(0);
+                connection.spicedcider$setAboveGroundVehicleTickCount(0);
+            }
+            if (held instanceof Player || held.getControllingPassenger() instanceof Player) continue;
+            settle(held, box, plume);
+        }
+    }
+
+    private static void holdLocalPlayer(Level level, AABB box, GeyserBlock.Plume plume) {
+        for (Player player : level.getEntitiesOfClass(Player.class, box, EntitySelector.NO_SPECTATORS.and(EntitySelector.ENTITY_STILL_ALIVE))) {
+            if (!player.isLocalPlayer() || player.getAbilities().flying) continue;
+            Entity held = player.getRootVehicle();
+            if (held.isControlledByLocalInstance()) settle(held, box, plume);
+        }
+    }
+
+    private static void settle(Entity held, AABB box, GeyserBlock.Plume plume) {
+        Vec3 velocity = held.getDeltaMovement();
+        double remaining = box.maxY - HOLD_DEPTH - held.getY();
+        double wanted = Mth.clamp(remaining * 0.2, -0.15, launchSpeed(plume));
+        double change = Mth.clamp(wanted - velocity.y, -launchPush(plume), launchPush(plume));
+        held.setDeltaMovement(velocity.x, velocity.y + change + held.getGravity(), velocity.z);
+    }
+
     private static void launch(Level level, AABB box, GeyserBlock.Plume plume) {
-        double cap = 0.3 + Math.min(plume.height(), 8) * 0.1;
-        double push = plume.medium() == GeyserBlock.Medium.FIRE ? 0.25 : 0.2;
+        double cap = launchSpeed(plume);
+        double push = launchPush(plume);
         for (Entity target : level.getEntitiesOfClass(Entity.class, box, EntitySelector.NO_SPECTATORS.and(EntitySelector.ENTITY_STILL_ALIVE))) {
             Entity launched = target.isPassenger() ? target.getRootVehicle() : target;
             if (launched instanceof Player player && player.getAbilities().flying) continue;
@@ -88,7 +138,9 @@ public class GeyserBlockEntity extends BlockEntity {
     public static void clientTick(Level level, BlockPos pos, BlockState state, GeyserBlockEntity geyser) {
         if (!(state.getBlock() instanceof GeyserBlock block)) return;
         GeyserBlock.Plume plume = block.plume(level, pos);
-        if (plume != null) block.eruptionParticles(level, pos, state, plume, level.getGameTime());
+        if (plume == null) return;
+        block.eruptionParticles(level, pos, state, plume, level.getGameTime());
+        if (state.getValue(GeyserBlock.GEYSER) == GeyserState.CONTINUOUS) holdLocalPlayer(level, plumeBox(pos, plume), plume);
     }
 
     @Override

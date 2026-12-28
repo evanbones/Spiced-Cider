@@ -86,5 +86,49 @@
   },
   "block.midnight_lily.marshy_chirps": {
     "sounds": []
+  },
+  "block.stone_door.open": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "abundant_atmosphere:block/stone_chest/open",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.abundant_atmosphere.block.door.open"
+  },
+  "block.stone_door.close": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "abundant_atmosphere:block/stone_chest/close",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.abundant_atmosphere.block.door.close"
+  },
+  "block.stone_trapdoor.open": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "abundant_atmosphere:block/stone_chest/open",
+        "volume": 0.8,
+        "pitch": 1.15
+      }
+    ],
+    "subtitle": "subtitles.abundant_atmosphere.block.trapdoor.open"
+  },
+  "block.stone_trapdoor.close": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "abundant_atmosphere:block/stone_chest/close",
+        "volume": 0.8,
+        "pitch": 1.15
+      }
+    ],
+    "subtitle": "subtitles.abundant_atmosphere.block.trapdoor.close"
   }
 }

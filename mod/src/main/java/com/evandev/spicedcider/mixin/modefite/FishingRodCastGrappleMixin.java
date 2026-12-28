@@ -15,6 +15,6 @@ public class FishingRodCastGrappleMixin {
 
     @ModifyReturnValue(method = "getValue", at = @At("RETURN"))
     private boolean spicedcider$grappleCast(boolean cast, @Local(argsOnly = true) ItemStack stack, @Local(argsOnly = true) LivingEntity entity) {
-        return cast || GrapplingHookCast.isCast(stack, entity);
+        return cast && GrapplingHookCast.isHeldRod(stack, entity) || GrapplingHookCast.isCast(stack, entity);
     }
 }

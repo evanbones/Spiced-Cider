@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slimebiome"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slime_time"
+    }
+  ],
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "group": "crystallized_slime",
+  "ingredient": {
+    "item": "spicedcider:orange_ooze"
+  },
+  "result": {
+    "count": 1,
+    "id": "spicedcider:orange_crystallized_slime"
+  }
+}

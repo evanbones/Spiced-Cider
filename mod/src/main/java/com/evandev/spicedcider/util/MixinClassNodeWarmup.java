@@ -101,11 +101,17 @@ public class MixinClassNodeWarmup implements IClassBytecodeProvider {
             if (!(loaderField.get(delegate) instanceof ILaunchPluginService.ITransformerLoader loader)) return;
             Path file = FMLPaths.GAMEDIR.get().resolve(".cache").resolve("spicedcider").resolve("mixin-class-nodes.txt");
             MixinClassNodeWarmup warmup = new MixinClassNodeWarmup(service, providerField, delegate, loader, file);
+            loadHelperClasses();
             providerField.set(service, warmup);
             installed = warmup;
             warmup.start();
         } catch (Throwable ignored) {
         }
+    }
+
+    private static void loadHelperClasses() {
+        Set.of(new Key("", 0)).contains(new Key("", 0));
+        new Worker();
     }
 
     public static synchronized void finish() {

@@ -6,7 +6,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.Level;
@@ -31,10 +30,6 @@ public final class VanillaBackportCompat {
 
     public static boolean drawsLeashes() {
         return modernLeashes() && !ModList.get().isLoaded("sable");
-    }
-
-    public static boolean canSprintWhileUsing(ItemStack stack) {
-        return isLoaded() && VanillaBackportBridge.canSprintWhileUsing(stack);
     }
 
     public static boolean spawnGeyser(Level level, double x, double y, double z, int waterBlocks) {

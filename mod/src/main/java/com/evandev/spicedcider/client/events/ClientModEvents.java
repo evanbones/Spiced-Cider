@@ -1,5 +1,6 @@
 package com.evandev.spicedcider.client.events;
 
+import com.evandev.spicedcider.client.slime.DyedSplatTextures;
 import com.evandev.spicedcider.client.renderer.vehicle.VehicleModels;
 import com.evandev.spicedcider.client.renderer.vehicle.VehicleRenderer;
 import com.evandev.spicedcider.entities.vehicle.VehicleKind;
@@ -382,6 +383,7 @@ public class ClientModEvents {
     public static void registerClientReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener(SpicedCider.RANDOM_NAME_GENERATOR);
         event.registerReloadListener(new BrokenTextureReloadListener());
+        event.registerReloadListener(new DyedSplatTextures());
         event.registerReloadListener((ResourceManagerReloadListener) resourceManager -> CopperPatina.clearCache());
         event.registerReloadListener((ResourceManagerReloadListener) resourceManager -> LogSprites.clear());
         CloudCoverClient.registerReloadListener(event);

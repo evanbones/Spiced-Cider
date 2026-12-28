@@ -116,6 +116,7 @@ import com.evandev.spicedcider.networking.WindPayload;
 import com.evandev.spicedcider.wind.client.ClientWind;
 import com.evandev.spicedcider.compat.firevariants.FirePitBlocks;
 import com.evandev.spicedcider.compat.firevariants.FireVariantCompat;
+import com.evandev.spicedcider.compat.slimebiome.ColoredOozes;
 import com.evandev.spicedcider.compat.nomansland.ExtinguishedTorches;
 import com.evandev.spicedcider.content.roe.FishRoes;
 import com.evandev.spicedcider.registry.*;
@@ -206,6 +207,7 @@ public class SpicedCider {
 
         ModEntityTypes.ENTITY_TYPES.register(modEventBus);
         ModEntityTypes.ITEMS.register(modEventBus);
+        if (ModList.get().isLoaded("slimebiome") && ModList.get().isLoaded("slime_time")) ColoredOozes.register();
         ModBuildingBlocks.register();
         ModPaleGardenBlocks.register();
         ModLeadedGlassBlocks.register();
@@ -479,6 +481,7 @@ public class SpicedCider {
             event.accept(ModItems.CACAO_POD.get(), vis);
         }
         FireVariantCompat.addToTabs(event, vis);
+        if (ModList.get().isLoaded("slimebiome") && ModList.get().isLoaded("slime_time")) ColoredOozes.addToTabs(event, vis);
         if (ModList.get().isLoaded("chimes")) RedBambooChimes.addToTabs(event, vis);
         ModDecoBlocks.addToTabs(event, vis);
         BurlapCarpets.addToTabs(event, vis);

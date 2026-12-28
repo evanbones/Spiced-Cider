@@ -249,12 +249,8 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue ledgeClimbStamina;
         public final ModConfigSpec.BooleanValue sittingStaminaRegen;
         public final ModConfigSpec.BooleanValue noFoodStamina;
-        public final ModConfigSpec.BooleanValue noDynamicMeals;
         public final ModConfigSpec.BooleanValue foodTiers;
-        public final ModConfigSpec.BooleanValue foodOvereatingCap;
         public final ModConfigSpec.BooleanValue hungerBar;
-        public final ModConfigSpec.BooleanValue mealIngredientsKeepHealth;
-        public final ModConfigSpec.IntValue nourishmentDurationPercent;
         public final ModConfigSpec.BooleanValue quarkStoolSeats;
         public final ModConfigSpec.BooleanValue forgottenMuskets;
         public final ModConfigSpec.ConfigValue<String> forgottenSword;
@@ -314,6 +310,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue zombieTorches;
         public final ModConfigSpec.BooleanValue drownedRetrieveTridents;
         public final ModConfigSpec.BooleanValue darkMushrooms;
+        public final ModConfigSpec.BooleanValue unlitBraziers;
         public final ModConfigSpec.BooleanValue piglinWeaponSwap;
         public final ModConfigSpec.BooleanValue soulCampfireHaunting;
         public final ModConfigSpec.BooleanValue throwablePotionCooldown;
@@ -517,35 +514,15 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.noFoodStamina")
                     .define("noFoodStamina", false);
 
-            noDynamicMeals = builder
-                    .comment(tooltip("noDynamicMeals"))
-                    .translation("option.spicedcider.noDynamicMeals")
-                    .define("noDynamicMeals", false);
-
             foodTiers = builder
                     .comment(tooltip("foodTiers"))
                     .translation("option.spicedcider.foodTiers")
                     .define("foodTiers", false);
 
-            foodOvereatingCap = builder
-                    .comment(tooltip("foodOvereatingCap"))
-                    .translation("option.spicedcider.foodOvereatingCap")
-                    .define("foodOvereatingCap", false);
-
             hungerBar = builder
                     .comment(tooltip("hungerBar"))
                     .translation("option.spicedcider.hungerBar")
                     .define("hungerBar", false);
-
-            mealIngredientsKeepHealth = builder
-                    .comment(tooltip("mealIngredientsKeepHealth"))
-                    .translation("option.spicedcider.mealIngredientsKeepHealth")
-                    .define("mealIngredientsKeepHealth", false);
-
-            nourishmentDurationPercent = builder
-                    .comment(tooltip("nourishmentDurationPercent"))
-                    .translation("option.spicedcider.nourishmentDurationPercent")
-                    .defineInRange("nourishmentDurationPercent", 100, 1, 100);
 
             forgeMinimumCookTime = builder
                     .comment(tooltip("forgeMinimumCookTime"))
@@ -823,6 +800,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("darkMushrooms"))
                     .translation("option.spicedcider.darkMushrooms")
                     .define("darkMushrooms", false);
+
+            unlitBraziers = builder
+                    .comment(tooltip("unlitBraziers"))
+                    .translation("option.spicedcider.unlitBraziers")
+                    .define("unlitBraziers", false);
 
             piglinWeaponSwap = builder
                     .comment(tooltip("piglinWeaponSwap"))
@@ -1291,6 +1273,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue bronzeMenuIcons;
         public final ModConfigSpec.BooleanValue hideArmorStandHint;
         public final ModConfigSpec.BooleanValue noChristmasChests;
+        public final ModConfigSpec.BooleanValue copperGolemNoSpin;
         public final ModConfigSpec.BooleanValue oldProgressScreen;
         public final ModConfigSpec.BooleanValue customOptionsScreen;
         public final ModConfigSpec.BooleanValue firstLaunchScreen;
@@ -1610,6 +1593,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("noChristmasChests"))
                     .translation("option.spicedcider.noChristmasChests")
                     .define("noChristmasChests", false);
+
+            copperGolemNoSpin = builder
+                    .comment(tooltip("copperGolemNoSpin"))
+                    .translation("option.spicedcider.copperGolemNoSpin")
+                    .define("copperGolemNoSpin", false);
 
             oldProgressScreen = builder
                     .comment(tooltip("oldProgressScreen"))

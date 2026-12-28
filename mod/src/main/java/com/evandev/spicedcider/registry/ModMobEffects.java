@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.registry;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.compat.modestmeals.StaminaAttributes;
 import com.evandev.spicedcider.content.effect.ComfortEffect;
 import com.evandev.spicedcider.content.effect.LureEffect;
 import net.minecraft.core.registries.Registries;
@@ -16,7 +17,7 @@ public class ModMobEffects {
 
     public static final DeferredHolder<MobEffect, MobEffect> COMFORT = MOB_EFFECTS.register("comfort", ComfortEffect::new);
 
-    public static final DeferredHolder<MobEffect, MobEffect> INVIGORATED = MOB_EFFECTS.register("invigorated", () -> new BeneficialEffect(0xF2C230));
+    public static final DeferredHolder<MobEffect, MobEffect> INVIGORATED = MOB_EFFECTS.register("invigorated", () -> StaminaAttributes.multiplyRegen(new BeneficialEffect(0xF2C230), "invigorated"));
 
     private static class BeneficialEffect extends MobEffect {
         BeneficialEffect(int color) {

@@ -1,6 +1,5 @@
 package com.evandev.spicedcider.mixin.modestmeals;
 
-import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.content.food.hunger.Hunger;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.moulberry.mixinconstraints.annotations.IfModLoaded;
@@ -19,14 +18,9 @@ public class PlayerHealthRegenCapMixin {
     @Final
     private Player player;
 
-    @Shadow
-    private int consumedNutrition;
-
     @ModifyReturnValue(method = "hasHealthRoom", at = @At("RETURN"))
-    private boolean spicedcider$countDigestingHealth(boolean room) {
-        if (Hunger.enabled()) return Hunger.hasRoom(player);
-        if (!room || !SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.foodOvereatingCap, false)) return room;
-        return player.getHealth() + consumedNutrition < player.getMaxHealth();
+    private boolean spicedcider$hungerRoom(boolean room) {
+        return Hunger.enabled() ? Hunger.hasRoom(player) : room;
     }
 
     @Inject(method = "addHealth", at = @At("HEAD"), cancellable = true)

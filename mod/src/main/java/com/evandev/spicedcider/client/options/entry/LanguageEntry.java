@@ -43,6 +43,11 @@ public class LanguageEntry extends Entry {
     }
 
     @Override
+    public boolean clickableAt(double mouseX, double mouseY) {
+        return isMouseOver(mouseX, mouseY);
+    }
+
+    @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (button != 0) return false;
         if (!code.equals(selected.get())) {

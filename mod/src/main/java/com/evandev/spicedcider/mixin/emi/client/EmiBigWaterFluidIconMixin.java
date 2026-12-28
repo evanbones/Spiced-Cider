@@ -3,7 +3,6 @@ package com.evandev.spicedcider.mixin.emi.client;
 import com.evandev.spicedcider.compat.bigwater.BigWaterFluidScale;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
@@ -15,7 +14,6 @@ import com.moulberry.mixinconstraints.annotations.IfModLoaded;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.fluids.FluidStack;
 import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -25,8 +23,8 @@ import org.spongepowered.asm.mixin.injection.At;
 public class EmiBigWaterFluidIconMixin {
 
     @WrapOperation(method = "renderFluidAgnos", at = @At(value = "INVOKE", target = "Ldev/emi/emi/EmiRenderHelper;drawTintedSprite(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;IIIIIII)V"))
-    private void spicedcider$oneBlockOfBigWater(PoseStack matrices, TextureAtlasSprite sprite, int color, int x, int y, int xOff, int yOff, int width, int height, Operation<Void> original, @Local FluidStack fluid) {
-        int scale = sprite == null || !ModList.get().isLoaded("bigwater") ? 1 : BigWaterFluidScale.of(fluid.getFluid());
+    private void spicedcider$oneBlockOfBigWater(PoseStack matrices, TextureAtlasSprite sprite, int color, int x, int y, int xOff, int yOff, int width, int height, Operation<Void> original) {
+        int scale = sprite == null || !ModList.get().isLoaded("bigwater") ? 1 : BigWaterFluidScale.of(sprite);
         if (scale <= 1) {
             original.call(matrices, sprite, color, x, y, xOff, yOff, width, height);
             return;

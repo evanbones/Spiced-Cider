@@ -2,8 +2,7 @@ package com.evandev.spicedcider.mixin.polytone;
 
 import com.evandev.spicedcider.compat.polytone.OverlayLightPos;
 import com.moulberry.mixinconstraints.annotations.IfModLoaded;
-import dev.tazer.offgrid.world.Cells;
-import dev.tazer.offgrid.world.OffgridIndex;
+import dev.tazer.offgrid.world.OffgridLevel;
 import dev.tazer.offgrid.world.Overlay;
 import net.mehvahdjukaar.polytone.Polytone;
 import net.mehvahdjukaar.polytone.content.shaders.light.ColoredLightsManager;
@@ -43,10 +42,10 @@ public class BlockLightScanOffgridOverlayMixin {
     @Inject(method = "offer", at = @At("HEAD"))
     private void spicedcider$offerOverlays(int x, int y, int z, BlockState state, CallbackInfo ci) {
         ClientLevel level = Minecraft.getInstance().level;
-        if (level == null || !OffgridIndex.hasCell(level, x, y, z)) return;
+        if (level == null || !OffgridLevel.hasCell(level, x, y, z)) return;
         try {
             BlockPos host = new BlockPos(x, y, z);
-            for (Overlay overlay : Cells.overlays(level, host)) {
+            for (Overlay overlay : OffgridLevel.of(level).getOverlays(host)) {
                 BlockState overlayState = overlay.getState();
                 BlockState lightState = Polytone.COLORED_LIGHTS.lightStateOf(overlayState);
                 List<ColoredLightsManager.BlockRule> rules = Polytone.COLORED_LIGHTS.getBlockLights(lightState.getBlock());

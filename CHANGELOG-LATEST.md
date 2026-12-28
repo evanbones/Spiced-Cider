@@ -128,6 +128,8 @@
 - Handcannon: a steel gun that fires explosive Fire Charges. Wear Mischief armor to blast yourself into the air safely (TF2 reference??).
 - Froglights are grouped in the recipe viewer.
 - Energy Drink charm: adds 10 bolts of max stamina.
+- Ooze and Slime Coating in every slime color. Colored slimes spread their own color, and slimes that bud off colored Ooze match it.
+- Crystallized Slime block sets in every slime color, smelted from matching Ooze or Slime Blocks.
 
 ### Changed
 
@@ -150,7 +152,7 @@
 - Retextured the Firefly.
 - Mining Charge recipe is more expensive.
 - Retextured the Musket, sticky Linear Chassis ends and Train Doors.
-- Retextured Banana Logs, Stripped Banana Logs and Banana Saplings.
+- Retextured Banana Logs, Stripped Banana Logs, their bundled versions, and Banana Saplings.
 - Retextured every stone's Tiles as four square tiles per block.
 - Retextured Dimstone Bricks, Dullstone Bricks, their mossy versions and Polished Permafrost.
 - Mobs no longer drop the weapons and armor they spawn with, only items they picked up.
@@ -324,6 +326,12 @@
 - The third and fourth rows of stamina are purple and violet.
 - Metal blocks are grouped by shape in the recipe viewer, such as Bars, instead of by metal.
 - Item rarities are more consistent.
+- Braziers and Pyres are placed unlit, and need to be lit like Campfires and Fire Pits.
+- Brazier, Pyre and Fire Pit items show a small ember instead of a full flame.
+- Updated Shingles and Iron Pillar textures.
+- Braziers and all Fire Pits give the comfort effect.
+- Slime splatters on you and on mobs match the color of the slime.
+- Copper Golems no longer spin their arm around when putting an item in a chest.
 
 ### Fixed
 
@@ -379,7 +387,7 @@
 - Luminous Boats with Furnace and Large Luminous Boats turning into oak boats that could burn.
 - Luminous boats missing from the creative tabs.
 - Some pizzas not showing their food value per slice.
-- Maple Mead listing its cleansed effects twice.
+- Maple Mead and Coconut Milk listing its effects twice.
 - The bottom half of Cattails, Reeds, and Wild Rice not swaying with the top.
 - Engineer's Goggles strap flickering on the player's head.
 - Stars showing in front of the Moon.
@@ -409,7 +417,6 @@
 - Cakes and some pies not showing their food value per slice.
 - Some foods listing Nourishment twice.
 - Cleansed effects not being indented in tea, Maple Mead and Honey Bottle tooltips.
-- Coconut Milk listing its effect twice.
 - Large Poultry and Roast Large Poultry not showing their food value per serving.
 - Bountiful Stew, Crusted Beef and Leek Stew listing stray attribute bonuses at the top of their tooltips.
 - Taps draining a Basin while it casts.
@@ -473,6 +480,30 @@
 - Lopsided arrows on Create recipe pages.
 - Haunting recipe with an empty ingredient.
 - Worlds failing to delete after playing them.
+- Wrenches not picking up Dispensers, Note Blocks and Copper Bulbs.
+- Inaccurate Silver Sword advancement description.
+- Mistletoe and Rose Vines not being scannable for the Field Guide.
+- Slabfish variants not being scannable for the Field Guide.
+- Raw names for some wildflower petals in the Field Guide.
+- Fire overlay barely showing in first person.
+- Chests on naturally spawned Sleds not opening.
+- Cursor not changing over buttons in Settings.
+- Red Sandstone and Cut Red Sandstone Slabs not matching their full blocks.
+- Stone, Deepslate, Blackstone, Nether Brick and Dirt Doors sounding like iron.
+- Lanterns shrinking when a Copper Golem puts them in a chest.
+- Right-clicking armor out of the Styling Table duplicating it.
+- Gumdrops being grouped as Buttons in the recipe viewer.
+- Grappling Hook rope changing color when it's in your offhand.
+- Bobbing up and down on top of a constant geyser instead of floating.
+- Dark lighting on beams placed in corners.
+- Cobbled Blackstone Bricks and Blackstone Deposits not sounding like Blackstone.
+- Dispensed colored slimeballs turning green.
+- Thrown colored slimeballs always looking lime.
+- Bronze casing showing on belts under Steel Tunnels.
+- Steel Fishing Rods looking cast whenever any other rod is cast.
+- Red Sand Paths not matching Red Sand.
+- Effects like Freezing and Drained getting stuck at 0:00 on servers.
+- Pet icons staying on the locator bar after the pet dies.
 
 ### Removed
 

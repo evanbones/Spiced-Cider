@@ -12,6 +12,10 @@ public class GrapplingHookCast {
         if (!(entity instanceof Player player) || ((IPlayerWithGrapplingHook) player).spicedcider$getHook() == null) {
             return false;
         }
+        return isHeldRod(stack, player);
+    }
+
+    public static boolean isHeldRod(ItemStack stack, LivingEntity player) {
         boolean mainHand = player.getMainHandItem() == stack;
         boolean offHand = player.getOffhandItem() == stack && !(player.getMainHandItem().getItem() instanceof FishingRodItem);
         return mainHand || offHand;

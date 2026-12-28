@@ -2,8 +2,8 @@ package com.evandev.spicedcider.mixin.polytone;
 
 import com.evandev.spicedcider.compat.polytone.OverlayParticle;
 import com.moulberry.mixinconstraints.annotations.IfModLoaded;
-import dev.tazer.offgrid.world.Cells;
-import dev.tazer.offgrid.world.Overlay;
+import dev.tazer.offgrid.api.OffgridApi;
+import dev.tazer.offgrid.api.OverlayBlock;
 import net.mehvahdjukaar.polytone.common.expressions.proxies.PositionalProxy;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Blocks;
@@ -24,7 +24,7 @@ public class PositionalProxyOverlayMixin {
         if (!(proxy.spicedcider$particle() instanceof OverlayParticle particle)) return;
         BlockPos host = particle.spicedcider$overlayHost();
         if (host == null) return;
-        Overlay overlay = Cells.find(proxy.spicedcider$level(), host, particle.spicedcider$overlayId());
+        OverlayBlock overlay = OffgridApi.getOverlay(proxy.spicedcider$level(), host, particle.spicedcider$overlayId());
         cir.setReturnValue(overlay == null ? Blocks.AIR.defaultBlockState() : overlay.getState());
     }
 }

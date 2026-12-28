@@ -21,7 +21,7 @@ public class CollaredPetEvents {
 
     @SubscribeEvent
     public static void onTick(EntityTickEvent.Post event) {
-        if (!REDOMESTICATE || !(event.getEntity() instanceof LivingEntity entity)) return;
+        if (!REDOMESTICATE || !(event.getEntity() instanceof LivingEntity entity) || !entity.isAlive()) return;
         if ((entity.tickCount + entity.getId()) % 20 != 0 || !(entity.level() instanceof ServerLevel level)) return;
         CollaredPets pets = CollaredPets.get(level.getServer());
         UUID owner = CollarTags.collaredOwner(entity);

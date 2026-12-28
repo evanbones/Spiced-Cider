@@ -84,6 +84,16 @@ public class PackEntry extends Entry {
     }
 
     @Override
+    public boolean clickableAt(double mouseX, double mouseY) {
+        double relX = mouseX - x;
+        double relY = mouseY - y - 1;
+        if (relX < 0 || relX > 32) return false;
+        if (pack.canSelect()) return true;
+        if (relX < 16) return pack.canUnselect();
+        return relY < 16 ? pack.canMoveUp() : pack.canMoveDown();
+    }
+
+    @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         double relX = mouseX - x;
         double relY = mouseY - y - 1;

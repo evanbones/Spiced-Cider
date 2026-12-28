@@ -2,7 +2,8 @@ package com.evandev.spicedcider.compat.offgrid;
 
 import com.evandev.spicedcider.content.casting.CastingHeat;
 import com.evandev.spicedcider.content.casting.CrucibleBlock;
-import dev.tazer.offgrid.world.Cells;
+import dev.tazer.offgrid.world.Cell;
+import dev.tazer.offgrid.world.OffgridLevel;
 import dev.tazer.offgrid.world.Offsets;
 import dev.tazer.offgrid.world.Overlay;
 import dev.tazer.offgrid.world.Overlays;
@@ -24,7 +25,7 @@ public class OffgridCrucibles {
 
     public static CastingHeat overlayHeat(Level level, BlockPos below) {
         CastingHeat best = CastingHeat.NONE;
-        for (Overlay overlay : Cells.overlays(level, below)) {
+        for (Overlay overlay : OffgridLevel.of(level).getOverlays(below)) {
             CastingHeat heat = CastingHeat.of(overlay.getState());
             if (heat.ordinal() > best.ordinal()) best = heat;
         }
@@ -47,7 +48,9 @@ public class OffgridCrucibles {
 
     @Nullable
     private static Overlay seatOverlay(BlockGetter level, BlockPos below) {
-        for (Overlay overlay : Cells.overlays(level, below)) {
+        Cell cell = OffgridLevel.findCell(level, below);
+        if (cell == null) return null;
+        for (Overlay overlay : cell.overlays()) {
             if (CrucibleBlock.isSeat(overlay.getState())) return overlay;
         }
         return null;

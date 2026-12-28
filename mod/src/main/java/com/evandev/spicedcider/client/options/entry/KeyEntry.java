@@ -1,5 +1,7 @@
 package com.evandev.spicedcider.client.options.entry;
 
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.client.gui.components.AbstractWidget;
 import com.evandev.spicedcider.client.options.KeyLayout;
 import com.evandev.spicedcider.client.options.PackDefaults;
 import com.evandev.spicedcider.client.options.SettingsScreen;
@@ -89,6 +91,13 @@ public class KeyEntry extends Entry {
         keyButton.setMessage(label);
         keyButton.setPosition(controlX, y + 2);
         keyButton.render(graphics, mouseX, mouseY, partialTick);
+    }
+
+    @Override
+    @Nullable
+    public AbstractWidget widgetAt(double mouseX, double mouseY) {
+        if (!PackDefaults.isKeyDefault(mapping) && resetButton.isMouseOver(mouseX, mouseY)) return resetButton;
+        return keyButton.isMouseOver(mouseX, mouseY) ? keyButton : null;
     }
 
     @Override

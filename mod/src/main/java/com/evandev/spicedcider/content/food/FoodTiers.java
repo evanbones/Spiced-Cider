@@ -49,9 +49,8 @@ public final class FoodTiers {
     }
 
     public record Hunger(int max, int start, int adrenalineTicks, int briefAdrenalineTicks, int healInterval, float scratchHealth,
-                         int scratchInterval, float costPerStaminaRefill, int slowBelow, int fastAbove, float slowRegain,
-                         float fastRegain, int defaultCap, int placedCap) {
-        static final Hunger DEFAULT = new Hunger(20, 10, 100, 30, 10, 0.0F, 600, 0.2F, 8, 16, 0.6F, 1.7F, 12, 20);
+                         int scratchInterval, float costPerStaminaRefill, int defaultCap, int placedCap) {
+        static final Hunger DEFAULT = new Hunger(20, 10, 100, 30, 10, 0.0F, 600, 0.2F, 12, 20);
     }
 
     private static final Path FILE = FMLPaths.CONFIGDIR.get().resolve("spicedcider/food_tiers.json");
@@ -247,10 +246,6 @@ public final class FoodTiers {
                     or(h, "scratch_health", d.scratchHealth()),
                     Math.round(or(h, "scratch_interval_seconds", d.scratchInterval() / 20F) * 20),
                     or(h, "cost_per_stamina_refill", d.costPerStaminaRefill()),
-                    Math.round(or(h, "slow_below", d.slowBelow())),
-                    Math.round(or(h, "fast_above", d.fastAbove())),
-                    or(h, "slow_regain", d.slowRegain()),
-                    or(h, "fast_regain", d.fastRegain()),
                     Math.round(or(h, "default_cap", d.defaultCap())),
                     Math.round(or(h, "placed_food_cap", d.placedCap())));
         }

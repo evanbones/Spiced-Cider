@@ -15,6 +15,7 @@ import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.packs.PackSelectionModel;
@@ -388,6 +389,28 @@ public class SettingsScreen extends Screen {
         int thumbY = top() + (int) (amount * (region - thumb) / max);
         graphics.blitSprite(SCROLLER_BACKGROUND, x, top(), SCROLLBAR, region);
         graphics.blitSprite(SCROLLER, x, thumbY, SCROLLBAR, thumb);
+    }
+
+    @Nullable
+    public AbstractWidget widgetAt(double mouseX, double mouseY) {
+        if (capturing() || !inContent(mouseX, mouseY)) return null;
+        for (Entry entry : entries) {
+            if (entry.isMouseOver(mouseX, mouseY)) return entry.widgetAt(mouseX, mouseY);
+        }
+        return null;
+    }
+
+    public boolean clickableAt(double mouseX, double mouseY) {
+        if (capturing()) return false;
+        if (inSidebar(mouseX, mouseY)) {
+            boolean scrollbar = maxSidebarScroll() > 0 && mouseX >= sidebarWidth() - SCROLLBAR;
+            return !scrollbar && mouseY >= sidebarTop() && mouseY < sidebarTop() + sidebarHeight();
+        }
+        if (!inContent(mouseX, mouseY)) return false;
+        for (Entry entry : entries) {
+            if (entry.isMouseOver(mouseX, mouseY)) return entry.clickableAt(mouseX, mouseY);
+        }
+        return false;
     }
 
     @Override

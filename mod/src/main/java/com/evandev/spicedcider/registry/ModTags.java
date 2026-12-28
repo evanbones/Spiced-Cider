@@ -74,6 +74,7 @@ public class ModTags {
 
     public static class Blocks {
         public static final TagKey<Block> PLOWABLE = tag("plowable");
+        public static final TagKey<Block> PLACED_UNLIT = tag("placed_unlit");
         public static final TagKey<Block> CLEARED_BY_PLOW = tag("cleared_by_plow");
         public static final TagKey<Block> OFFGRID_CARPET_SEATS = tag("offgrid_carpet_seats");
         public static final TagKey<Block> OFFGRID_OVERLAYS = tag("offgrid", "can_overlay");

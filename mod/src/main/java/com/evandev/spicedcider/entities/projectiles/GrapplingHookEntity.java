@@ -507,35 +507,20 @@ public class GrapplingHookEntity extends Projectile {
     }
 
     public ItemStack getFishingLine() {
-        Player player = getPlayerOwner();
-        if (player != null) {
-            ItemStack rod = player.getUseItem();
-            if (rod.isEmpty()) {
-                rod = player.getMainHandItem();
-            }
-            if (rod.isEmpty()) {
-                rod = player.getOffhandItem();
-            }
-            if (!rod.isEmpty() && rod.getItem() instanceof FishingRodItem) {
-                return TideCompat.getLine(rod);
-            }
-        }
-        return ItemStack.EMPTY;
+        ItemStack rod = heldRod();
+        return rod.isEmpty() ? ItemStack.EMPTY : TideCompat.getLine(rod);
     }
 
     public ItemStack getBobber() {
+        ItemStack rod = heldRod();
+        return rod.isEmpty() ? ItemStack.EMPTY : TideCompat.getBobber(rod);
+    }
+
+    private ItemStack heldRod() {
         Player player = getPlayerOwner();
-        if (player != null) {
-            ItemStack rod = player.getUseItem();
-            if (rod.isEmpty()) {
-                rod = player.getMainHandItem();
-            }
-            if (rod.isEmpty()) {
-                rod = player.getOffhandItem();
-            }
-            if (!rod.isEmpty() && rod.getItem() instanceof FishingRodItem) {
-                return TideCompat.getBobber(rod);
-            }
+        if (player == null) return ItemStack.EMPTY;
+        for (ItemStack held : new ItemStack[]{player.getUseItem(), player.getMainHandItem(), player.getOffhandItem()}) {
+            if (held.getItem() instanceof FishingRodItem) return held;
         }
         return ItemStack.EMPTY;
     }

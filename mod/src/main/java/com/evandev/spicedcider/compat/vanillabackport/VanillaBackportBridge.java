@@ -5,11 +5,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import com.blackgear.vanillabackport.client.level.particle.particleoptions.GeyserParticleOptions;
 import com.blackgear.vanillabackport.client.registries.ModParticles;
-import com.blackgear.vanillabackport.common.level.components.UseEffects;
 import com.blackgear.vanillabackport.core.VanillaBackport;
 import com.blackgear.vanillabackport.common.level.items.spear.SpearItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.Level;
 
@@ -21,10 +19,6 @@ final class VanillaBackportBridge {
 
     static boolean modernLeashes() {
         return VanillaBackport.COMMON_CONFIG.hasModernLeashes.get();
-    }
-
-    static boolean canSprintWhileUsing(ItemStack stack) {
-        return UseEffects.get(stack).canSprint();
     }
 
     static void spawnGeyser(Level level, double x, double y, double z, int waterBlocks) {
