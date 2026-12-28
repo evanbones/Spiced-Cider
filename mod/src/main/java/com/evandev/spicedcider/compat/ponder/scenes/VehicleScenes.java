@@ -86,7 +86,7 @@ public class VehicleScenes {
 
     public static void wagon(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("wagon", "Travelling by Wagon");
-        Rig rig = begin(scene, VehicleKind.WAGON, 5.0);
+        Rig rig = begin(scene, VehicleKind.WAGON, 4.2);
         rig.hitch(ModItems.WAGON.get());
         scene.overlay().showText(70)
                 .attachKeyFrame()
@@ -106,14 +106,14 @@ public class VehicleScenes {
         });
         scene.overlay().showText(70)
                 .attachKeyFrame()
-                .text("One mob can ride in the back, and climbs in when it bumps into the Wagon")
+                .text("Mobs climb in when they bump into a Wagon nobody is driving")
                 .pointAt(rig.vehicleTop());
         scene.idle(80);
 
         rig.board();
         scene.overlay().showText(70)
                 .attachKeyFrame()
-                .text("The driver sits up front, with room for one passenger")
+                .text("There is room for four, with the driver in front. Large mobs take up more space")
                 .pointAt(rig.vehicleTop());
         scene.idle(20);
         rig.drive(2.4, List.of(pig), tick -> {

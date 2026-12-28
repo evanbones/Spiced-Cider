@@ -53,7 +53,6 @@ import com.evandev.spicedcider.client.FireVariantClient;
 import com.evandev.spicedcider.client.MapIconProperty;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.client.models.armor.BronzeArmor;
-import com.evandev.spicedcider.client.models.armor.MischiefArmorModel;
 import com.evandev.spicedcider.client.models.projectile.CobwebProjectileModel;
 import com.evandev.spicedcider.client.nether.NetherFogBanks;
 import com.evandev.spicedcider.client.nether.NetherHeatHaze;
@@ -61,6 +60,8 @@ import com.evandev.spicedcider.client.particle.CleaverSweepParticle;
 import com.evandev.spicedcider.client.particle.GoldenDandelionParticle;
 import com.evandev.spicedcider.client.particle.VentSmokeParticle;
 import com.evandev.spicedcider.client.particle.PanningSparkleParticle;
+import com.evandev.spicedcider.client.particle.ParryFlashParticle;
+import com.evandev.spicedcider.client.particle.ParrySparkParticle;
 import com.evandev.spicedcider.client.particle.WindMoteParticle;
 import com.evandev.spicedcider.client.resource.BrokenTextureReloadListener;
 import com.evandev.spicedcider.client.music.PocketJukeboxClient;
@@ -84,16 +85,12 @@ import com.evandev.spicedcider.content.block.TubewormBlock;
 import com.evandev.spicedcider.registry.*;
 import com.evandev.spicedcider.resource.ResourceBaker;
 import com.evandev.spicedcider.weather.client.CloudCoverClient;
-import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.FallingBlockRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
@@ -144,7 +141,6 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterRenderBuffersEvent;
 import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 
@@ -238,6 +234,8 @@ public class ClientModEvents {
 
     @SubscribeEvent
     public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(ModParticleTypes.PARRY_FLASH.get(), ParryFlashParticle.Provider::new);
+        event.registerSpriteSet(ModParticleTypes.PARRY_SPARK.get(), ParrySparkParticle.Provider::new);
         event.registerSpriteSet(ModParticleTypes.CLEAVER_SWEEP.get(), CleaverSweepParticle.Factory::new);
         event.registerSpriteSet(ModParticleTypes.WHITE_VENT_SMOKE.get(), sprites -> new VentSmokeParticle.Provider(sprites, 0.92F));
         event.registerSpriteSet(ModParticleTypes.BLACK_VENT_SMOKE.get(), sprites -> new VentSmokeParticle.Provider(sprites, 0.1F));
@@ -262,22 +260,6 @@ public class ClientModEvents {
         event.registerItem(MusketClient.EXTENSIONS, ModItems.MUSKET.get());
         if (ModItems.HANDCANNON != null) event.registerItem(MusketClient.EXTENSIONS, ModItems.HANDCANNON.get());
         BronzeArmor.register(event);
-        IClientItemExtensions mischiefArmorExtensions = new IClientItemExtensions() {
-            @Override
-            public HumanoidModel<?> getHumanoidArmorModel(
-                    LivingEntity livingEntity,
-                    ItemStack itemStack,
-                    EquipmentSlot equipmentSlot,
-                    HumanoidModel<?> original
-            ) {
-                return MischiefArmorModel.getModel(equipmentSlot, livingEntity);
-            }
-        };
-        event.registerItem(mischiefArmorExtensions,
-                ModItems.MISCHIEF_HELMET.get(),
-                ModItems.MISCHIEF_CHESTPLATE.get(),
-                ModItems.MISCHIEF_LEGGINGS.get(),
-                ModItems.MISCHIEF_BOOTS.get());
     }
 
     @SubscribeEvent

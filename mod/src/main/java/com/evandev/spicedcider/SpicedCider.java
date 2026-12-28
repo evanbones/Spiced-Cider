@@ -242,7 +242,6 @@ public class SpicedCider {
         ModTreeFeatures.STRUCTURE_PIECES.register(modEventBus);
         ModAttachments.ATTACHMENT_TYPES.register(modEventBus);
         ModAttributes.ATTRIBUTES.register(modEventBus);
-        ModArmorMaterials.ARMOR_MATERIALS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModDrinkware.register(modEventBus);
         ModFoods.register(modEventBus);
@@ -593,7 +592,6 @@ public class SpicedCider {
             if (ModItems.GOOSE_EGG != null) event.insertAfter(new ItemStack(Items.EGG), new ItemStack(ModItems.GOOSE_EGG.get()), vis);
             event.insertAfter(new ItemStack(Items.IRON_INGOT), new ItemStack(ModItems.CAST_IRON_INGOT.get()), vis);
             event.insertAfter(new ItemStack(ModItems.CAST_IRON_INGOT.get()), new ItemStack(ModItems.CAST_IRON_SHEET.get()), vis);
-            event.insertAfter(new ItemStack(ModItems.CAST_IRON_SHEET.get()), new ItemStack(ModItems.BLAST_PROOF_PLATING.get()), vis);
             for (MouldShape shape : MouldShape.values()) {
                 event.accept(ModItems.UNFIRED_MOULDS.get(shape).get(), vis);
                 event.accept(ModItems.MOULDS.get(shape).get(), vis);
@@ -622,16 +620,16 @@ public class SpicedCider {
             event.accept(ModItems.THORN_RING.get(), vis);
             event.accept(ModItems.STICKY_HAND.get(), vis);
             event.accept(ModItems.DESTINY_KNOT.get(), vis);
-            if (ModItems.ENERGY_DRINK != null) event.accept(ModItems.ENERGY_DRINK.get(), vis);
+            event.accept(ModItems.SILK_GLOVE.get(), vis);
+            event.accept(ModItems.TWEEZERS.get(), vis);
+            event.accept(ModItems.MINDS_EYE.get(), vis);
+            event.accept(ModItems.STUFFED_TIGER.get(), vis);
+            if (ModItems.STAMINA_VESSEL != null) event.accept(ModItems.STAMINA_VESSEL.get(), vis);
             if (ModItems.HANDCANNON != null) event.insertAfter(new ItemStack(ModItems.MUSKET.get()), new ItemStack(ModItems.HANDCANNON.get()), vis);
             if (ModItems.UNFINISHED_BOW != null) event.insertBefore(new ItemStack(Items.BOW), new ItemStack(ModItems.UNFINISHED_BOW.get()), vis);
             event.insertAfter(new ItemStack(Items.NETHERITE_AXE), new ItemStack(ModItems.INFERNITE_CLEAVER.get()), vis);
             event.insertAfter(new ItemStack(Items.GOLDEN_SWORD), new ItemStack(ModItems.PIGLIN_BROADSWORD.get()), vis);
             event.insertAfter(new ItemStack(Items.GOLDEN_AXE), new ItemStack(ModItems.PIGLIN_BATTLEAXE.get()), vis);
-            event.insertAfter(new ItemStack(Items.IRON_BOOTS), new ItemStack(ModItems.MISCHIEF_HELMET.get()), vis);
-            event.insertAfter(new ItemStack(ModItems.MISCHIEF_HELMET.get()), new ItemStack(ModItems.MISCHIEF_CHESTPLATE.get()), vis);
-            event.insertAfter(new ItemStack(ModItems.MISCHIEF_CHESTPLATE.get()), new ItemStack(ModItems.MISCHIEF_LEGGINGS.get()), vis);
-            event.insertAfter(new ItemStack(ModItems.MISCHIEF_LEGGINGS.get()), new ItemStack(ModItems.MISCHIEF_BOOTS.get()), vis);
         }
     }
 

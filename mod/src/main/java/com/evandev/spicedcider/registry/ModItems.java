@@ -30,7 +30,6 @@ import com.evandev.spicedcider.content.item.MapInABottleItem;
 import com.evandev.spicedcider.content.item.BalloonItem;
 import com.evandev.spicedcider.content.item.InferniteCleaverItem;
 import com.evandev.spicedcider.content.item.FireStrikerItem;
-import com.evandev.spicedcider.content.item.MischiefArmorItem;
 import com.evandev.spicedcider.content.item.PocketJukeboxItem;
 import com.evandev.spicedcider.content.item.RuinedPageItem;
 import com.evandev.spicedcider.content.item.LootPouchItem;
@@ -94,8 +93,12 @@ public class ModItems {
     public static final DeferredItem<Item> THORN_RING = charm("thorn_ring");
     public static final DeferredItem<Item> STICKY_HAND = charm("sticky_hand");
     public static final DeferredItem<Item> DESTINY_KNOT = charm("destiny_knot");
+    public static final DeferredItem<Item> SILK_GLOVE = charm("silk_glove");
+    public static final DeferredItem<Item> TWEEZERS = charm("tweezers");
+    public static final DeferredItem<Item> MINDS_EYE = charm("minds_eye");
+    public static final DeferredItem<Item> STUFFED_TIGER = charm("stuffed_tiger");
     @Nullable
-    public static final DeferredItem<Item> ENERGY_DRINK = ModList.get().isLoaded("modest_meals") ? charm("energy_drink") : null;
+    public static final DeferredItem<Item> STAMINA_VESSEL = ModList.get().isLoaded("modest_meals") ? charm("stamina_vessel") : null;
     public static final DeferredItem<Item> METEOR_WAND = ITEMS.register("meteor_wand",
             () -> new MeteorWandItem(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.RARE)));
 
@@ -139,22 +142,6 @@ public class ModItems {
 
     public static final DeferredItem<Item> RUBBER_CABLE = ITEMS.register("rubber_cable",
             () -> new Item(new Item.Properties()));
-
-    public static final DeferredItem<Item> BLAST_PROOF_PLATING = ITEMS.register("blast_proof_plating",
-            () -> new Item(new Item.Properties()));
-
-    public static final DeferredItem<Item> MISCHIEF_HELMET = ITEMS.register("mischief_helmet",
-            () -> new MischiefArmorItem(ModArmorMaterials.MISCHIEF, ArmorItem.Type.HELMET,
-                    new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(15))));
-    public static final DeferredItem<Item> MISCHIEF_CHESTPLATE = ITEMS.register("mischief_chestplate",
-            () -> new MischiefArmorItem(ModArmorMaterials.MISCHIEF, ArmorItem.Type.CHESTPLATE,
-                    new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(15))));
-    public static final DeferredItem<Item> MISCHIEF_LEGGINGS = ITEMS.register("mischief_leggings",
-            () -> new MischiefArmorItem(ModArmorMaterials.MISCHIEF, ArmorItem.Type.LEGGINGS,
-                    new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(15))));
-    public static final DeferredItem<Item> MISCHIEF_BOOTS = ITEMS.register("mischief_boots",
-            () -> new MischiefArmorItem(ModArmorMaterials.MISCHIEF, ArmorItem.Type.BOOTS,
-                    new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(15))));
 
     public static final DeferredItem<Item> INFERNITE_CLEAVER = ITEMS.register("infernite_cleaver",
             () -> new InferniteCleaverItem(ModItemTiers.CLEAVER,
@@ -310,6 +297,8 @@ public class ModItems {
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "rich_gravel"), ResourceLocation.withDefaultNamespace("gravel"));
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "lead_ball"), LEAD_CARTRIDGE.getId());
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "thorns_charm"), THORN_RING.getId());
+        ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "steel_shield"), ResourceLocation.withDefaultNamespace("shield"));
+        if (STAMINA_VESSEL != null) ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "energy_drink"), STAMINA_VESSEL.getId());
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "rubber_ball"), RUBBER_CARTRIDGE.getId());
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "silver_ball"), SILVER_CARTRIDGE.getId());
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("spicedcider", "copper_pan"), ResourceLocation.fromNamespaceAndPath("spicedcider", "pan"));
@@ -521,7 +510,6 @@ public class ModItems {
         Map<String, ResourceLocation> ingots = new LinkedHashMap<>();
         ingots.put("tin", ResourceLocation.fromNamespaceAndPath("caverns_and_chasms", "tin_ingot"));
         ingots.put("lead", ResourceLocation.fromNamespaceAndPath("modestmining", "lead_ingot"));
-        ingots.put("rose_gold", ResourceLocation.fromNamespaceAndPath("oooh_pinky", "rose_gold_ingot"));
         ingots.put("silver", ResourceLocation.fromNamespaceAndPath("caverns_and_chasms", "silver_ingot"));
         ingots.put("netherite", ResourceLocation.withDefaultNamespace("netherite_ingot"));
         ingots.put("necromium", ResourceLocation.fromNamespaceAndPath("caverns_and_chasms", "necromium_ingot"));
@@ -571,6 +559,6 @@ public class ModItems {
     }
 
     private static DeferredItem<Item> charm(String name) {
-        return ITEMS.register(name, () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+        return ITEMS.register(name, () -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
     }
 }

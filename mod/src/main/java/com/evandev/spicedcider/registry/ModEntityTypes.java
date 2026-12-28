@@ -152,7 +152,7 @@ public class ModEntityTypes {
     );
 
     public static final DeferredHolder<EntityType<?>, EntityType<HitchedVehicle>> CART = registerVehicle(VehicleKind.CART, 1.8F, 1.3F);
-    public static final DeferredHolder<EntityType<?>, EntityType<HitchedVehicle>> WAGON = registerVehicle(VehicleKind.WAGON, 1.8F, 2.6F);
+    public static final DeferredHolder<EntityType<?>, EntityType<HitchedVehicle>> WAGON = registerVehicle(VehicleKind.WAGON, 2.3F, 2.6F);
     public static final DeferredHolder<EntityType<?>, EntityType<HitchedVehicle>> PLOW = registerVehicle(VehicleKind.PLOW, 1.6F, 1.2F);
 
     public static EntityType<HitchedVehicle> vehicle(VehicleKind kind) {

@@ -21,6 +21,7 @@ public class ModTags {
         public static final TagKey<Item> MATTOCKS = tag("mattocks");
         public static final TagKey<Item> VEHICLE_CHESTS = tag("vehicle_chests");
         public static final TagKey<Item> UNPLACEABLE = tag("unplaceable");
+        public static final TagKey<Item> CHARMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("curios", "charm"));
         public static final TagKey<Item> TICKS_IN_CHARM_SLOTS = tag("ticks_in_charm_slots");
         public static final TagKey<Item> HEAD_WEARABLE = tag("head_wearable");
         public static final TagKey<Item> GOLEM_HEADS = tag("golem_heads");
@@ -146,6 +147,8 @@ public class ModTags {
     }
 
     public static class DamageTypes {
+        public static final TagKey<DamageType> CONTINUOUS = TagKey.create(Registries.DAMAGE_TYPE,
+                ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "continuous"));
         public static final TagKey<DamageType> BRIEF_ADRENALINE = TagKey.create(Registries.DAMAGE_TYPE,
                 ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "brief_adrenaline"));
     }

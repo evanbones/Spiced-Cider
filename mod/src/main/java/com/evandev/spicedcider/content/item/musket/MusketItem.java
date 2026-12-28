@@ -30,7 +30,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class MusketItem extends Item {
     public static final int LOADING_STAGES = 3;
-    public static final int TICKS_PER_STAGE = 10;
+    public static final int TICKS_PER_STAGE = 23;
     public static final float BULLET_SPEED = 180.0F;
     public static final float BULLET_STD_DEV = 1.0F;
     public static final float DAMAGE = 16.0F;

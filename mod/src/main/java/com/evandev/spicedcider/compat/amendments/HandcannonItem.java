@@ -9,8 +9,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -52,10 +50,6 @@ public class HandcannonItem extends MusketItem {
 
     private static SoundEvent fireSound() {
         return BuiltInRegistries.SOUND_EVENT.getOptional(CANNON_FIRE).orElseGet(ModSounds.MUSKET_FIRE);
-    }
-
-    public static boolean isOwnBlast(DamageSource source, Entity target) {
-        return source.getDirectEntity() instanceof HandcannonCharge && source.getEntity() == target;
     }
 
     private static Vec3 muzzle(Level level, Player player, Vec3 eye, Vec3 direction) {

@@ -1,0 +1,32 @@
+{
+  "parent": "spicedcider:spiced_cider/gold",
+  "display": {
+    "icon": {
+      "id": "create:rose_quartz"
+    },
+    "title": {
+      "text": "Rose-Tinted"
+    },
+    "description": {
+      "text": "Saturate Nether Quartz with Flux Dust to make Rose Quartz"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_rose_quartz": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create:rose_quartz"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_rose_quartz"
+    ]
+  ]
+}

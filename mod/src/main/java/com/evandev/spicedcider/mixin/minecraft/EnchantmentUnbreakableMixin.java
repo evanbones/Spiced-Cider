@@ -15,7 +15,7 @@ public class EnchantmentUnbreakableMixin {
 
     @ModifyReturnValue(method = "isSupportedItem", at = @At("RETURN"))
     private boolean spicedcider$noDurabilityOnUnbreakable(boolean supported, ItemStack stack) {
-        if (!supported || !stack.has(DataComponents.UNBREAKABLE)) return supported;
+        if (!supported || !stack.has(DataComponents.UNBREAKABLE) && stack.has(DataComponents.MAX_DAMAGE)) return supported;
         Enchantment enchantment = (Enchantment) (Object) this;
         return !enchantment.definition().supportedItems().unwrapKey().equals(Optional.of(ItemTags.DURABILITY_ENCHANTABLE));
     }

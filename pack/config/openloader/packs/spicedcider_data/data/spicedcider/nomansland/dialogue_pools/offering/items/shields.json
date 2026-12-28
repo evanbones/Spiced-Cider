@@ -1,35 +1,8 @@
 {
-    "neoforge:conditions": [
-        {
-            "type": "neoforge:item_exists",
-            "item": "shieldexp:wooden_shield"
-        },
-        {
-            "type": "neoforge:item_exists",
-            "item": "shieldexp:golden_shield"
-        },
-        {
-            "type": "neoforge:item_exists",
-            "item": "shieldexp:diamond_shield"
-        },
-        {
-            "type": "neoforge:item_exists",
-            "item": "shieldexp:netherite_shield"
-        },
-        {
-            "type": "neoforge:item_exists",
-            "item": "spicedcider:steel_shield"
-        }
-    ],
     "condition": {
         "type": "nomansland:item_conditional",
         "items": [
-            "minecraft:shield",
-            "shieldexp:wooden_shield",
-            "shieldexp:golden_shield",
-            "shieldexp:diamond_shield",
-            "shieldexp:netherite_shield",
-            "spicedcider:steel_shield"
+            "minecraft:shield"
         ]
     },
     "weight": 1,

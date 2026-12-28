@@ -2,6 +2,20 @@
   {
     "action": "remove",
     "items": [
+      "caverns_and_chasms:copper_rail",
+      "caverns_and_chasms:exposed_copper_rail",
+      "caverns_and_chasms:weathered_copper_rail",
+      "caverns_and_chasms:oxidized_copper_rail",
+      "caverns_and_chasms:waxed_copper_rail",
+      "caverns_and_chasms:waxed_exposed_copper_rail",
+      "caverns_and_chasms:waxed_weathered_copper_rail",
+      "caverns_and_chasms:waxed_oxidized_copper_rail"
+    ],
+    "replace_with": "minecraft:rail"
+  },
+  {
+    "action": "remove",
+    "items": [
       "caverns_and_chasms:tmt",
       "caverns_and_chasms:tmt_minecart",
       "caverns_and_chasms:music_disc_copy",

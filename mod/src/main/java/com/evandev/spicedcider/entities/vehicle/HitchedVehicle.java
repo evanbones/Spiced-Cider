@@ -94,7 +94,6 @@ public class HitchedVehicle extends VehicleEntity {
     private static final double HIDDEN_CHEST_HEIGHT = 0.45;
     private static final float WHEEL_REST_STEP = 0.2F;
     private static final int SETTLE_INTERVAL = 20;
-    private static final float WIDEST_MOB = 1.375F;
     private static final double FULL_REACH_STEP = 0.1;
     private static final double FLOAT_DRAFT = 0.45;
     private static final double SWIM_LIFT = 0.75;
@@ -423,7 +422,7 @@ public class HitchedVehicle extends VehicleEntity {
         if (driver() != null || horse != null && horse.getControllingPassenger() instanceof Player) return;
         for (Entity entity : level().getEntities(this, getBoundingBox().inflate(0.2, -0.01, 0.2), EntitySelector.pushableBy(this))) {
             if (entity instanceof LivingEntity && !(entity instanceof Player) && !(entity instanceof WaterAnimal) && !entity.isPassenger() && !entity.isVehicle()
-                    && !VehicleCushions.keepsOut(this, entity) && entity.getBbWidth() < WIDEST_MOB && !entity.getType().is(ModTags.EntityTypes.PULLS_VEHICLES)) {
+                    && !VehicleCushions.keepsOut(this, entity) && entity.getBbWidth() < WagonSeats.BIG && !entity.getType().is(ModTags.EntityTypes.PULLS_VEHICLES)) {
                 entity.startRiding(this);
             }
         }
@@ -751,9 +750,8 @@ public class HitchedVehicle extends VehicleEntity {
 
     @Override
     protected boolean canAddPassenger(@NotNull Entity passenger) {
-        if (getPassengers().size() >= kind.seats.size()) return false;
-        if (passenger instanceof Player) return true;
-        return kind.mobSeat != null && getPassengers().stream().allMatch(Player.class::isInstance);
+        if (kind == VehicleKind.WAGON) return WagonSeats.fits(getPassengers(), passenger);
+        return kind.seat != null && passenger instanceof Player && getPassengers().isEmpty();
     }
 
     @Override
@@ -762,20 +760,21 @@ public class HitchedVehicle extends VehicleEntity {
     }
 
     private Vec3 seatOf(Entity passenger) {
-        if (kind.mobSeat != null && !(passenger instanceof Player)) return kind.mobSeat;
-        int before = 0;
-        for (Entity rider : getPassengers()) {
-            if (rider == passenger) break;
-            if (rider instanceof Player) before++;
-        }
-        return kind.seats.get(Math.min(before, kind.seats.size() - 1));
+        return kind == VehicleKind.WAGON || kind.seat == null ? WagonSeats.seat(getPassengers(), passenger) : kind.seat;
     }
 
     @Override
     protected void positionRider(@NotNull Entity passenger, Entity.@NotNull MoveFunction callback) {
         super.positionRider(passenger, callback);
         HorseMotion.carryView(passenger, toCarry.remove(passenger) ? carriedTurn : 0.0F, getYRot());
-        if (passenger instanceof LivingEntity living) living.setYBodyRot(getYRot());
+        if (!(passenger instanceof LivingEntity living)) return;
+        if (kind == VehicleKind.WAGON && WagonSeats.ridesSideways(getPassengers(), passenger)) {
+            float sideways = getYRot() + (passenger.getId() % 2 == 0 ? 90.0F : 270.0F);
+            living.setYBodyRot(sideways);
+            living.setYHeadRot(sideways);
+        } else {
+            living.setYBodyRot(getYRot());
+        }
     }
 
     @Override
@@ -785,7 +784,8 @@ public class HitchedVehicle extends VehicleEntity {
 
     @Override
     public @NotNull Vec3 getDismountLocationForPassenger(@NotNull LivingEntity passenger) {
-        for (double side : new double[]{1.6, -1.6}) {
+        double reach = getBbWidth() / 2.0 + 0.7;
+        for (double side : new double[]{reach, -reach}) {
             Vec3 spot = toWorld(new Vec3(side, 0.0, 0.0));
             for (double lift : new double[]{0.0, 0.5, 1.0, -0.5, -1.0}) {
                 Vec3 candidate = spot.add(0.0, lift, 0.0);

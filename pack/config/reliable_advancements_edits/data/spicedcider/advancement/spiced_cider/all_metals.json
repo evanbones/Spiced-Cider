@@ -93,16 +93,6 @@
         ]
       }
     },
-    "has_rose_gold_ingot": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "oooh_pinky:rose_gold_ingot"
-          }
-        ]
-      }
-    },
     "has_silver_ingot": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -178,9 +168,6 @@
     ],
     [
       "has_steel_ingot"
-    ],
-    [
-      "has_rose_gold_ingot"
     ],
     [
       "has_silver_ingot"

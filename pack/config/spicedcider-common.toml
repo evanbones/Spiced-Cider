@@ -179,6 +179,8 @@
 	mobsKeepSpawnedGear = true
 	#Adds charms that grant movement and survival bonuses while worn, found in structure chests and craftable. Takes effect after /reload.
 	charms = true
+	#Parrying with a shield plays a ringing deflect sound and throws sparks.
+	parryEffects = true
 	#Adds a craftable pouch that holds musket ammo, collects it on pickup and lets you pick which ammo to fire. Takes effect after /reload.
 	ammoPouch = true
 	#Bookshelves and Chiseled Bookshelves drop themselves when broken without Silk Touch, instead of Books.

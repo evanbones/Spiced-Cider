@@ -4,7 +4,6 @@ import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.compat.farmersdelight.FarmersDelightCompat;
 import com.evandev.spicedcider.compat.vanillabackport.VanillaBackportCompat;
 import com.evandev.spicedcider.content.item.HalberdItem;
-import com.evandev.spicedcider.content.item.MetalShieldItem;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -33,7 +32,6 @@ public class ModTierItems {
 
     public static final TagKey<Item> STEEL_INGOTS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/steel"));
     public static final TagKey<Item> BRONZE_INGOTS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/bronze"));
-    public static final TagKey<Item> ROSE_GOLD_INGOTS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/rose_gold"));
     public static final TagKey<Item> PRISMARITE_INGOTS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/prismarite"));
     public static final TagKey<Item> VALKYRIUM_INGOTS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/valkyrium"));
     public static final TagKey<Item> ADAMANTITE_INGOTS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/adamantite"));
@@ -45,26 +43,21 @@ public class ModTierItems {
     public static final Tier STEEL = tier(1000, 7.0F, 3.0F, BlockTags.INCORRECT_FOR_IRON_TOOL, 11, STEEL_INGOTS);
     public static final Tier COPPER = tier(190, 5.0F, 1.0F, INCORRECT_FOR_COPPER_TOOL, 13, COPPER_INGOTS);
     public static final Tier BRONZE = tier(700, 6.5F, 2.0F, BlockTags.INCORRECT_FOR_IRON_TOOL, 12, BRONZE_INGOTS);
-    public static final Tier ROSE_GOLD = tier(1000, 14.0F, 2.0F, BlockTags.INCORRECT_FOR_IRON_TOOL, 22, ROSE_GOLD_INGOTS);
     public static final Tier PRISMARITE = tier(4000, 12.0F, 4.0F, BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 15, PRISMARITE_INGOTS);
     public static final Tier VALKYRIUM = tier(6000, 16.0F, 4.0F, BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 15, VALKYRIUM_INGOTS);
     public static final Tier SILVER = tier(250, 12.0F, 2.0F, BlockTags.INCORRECT_FOR_IRON_TOOL, 18, SILVER_INGOTS);
     public static final Tier NECROMIUM = tier(6000, 14.0F, 3.0F, BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 15, NECROMIUM_INGOTS);
 
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> BRONZE_PET_ARMOR = petArmorMaterial("bronze", 6, 0.0F, 0.0F, SoundEvents.ARMOR_EQUIP_IRON, BRONZE_INGOTS);
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ROSE_GOLD_PET_ARMOR = petArmorMaterial("rose_gold", 11, 2.0F, 0.0F, SoundEvents.ARMOR_EQUIP_GOLD, ROSE_GOLD_INGOTS);
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> PRISMARITE_PET_ARMOR = petArmorMaterial("prismarite", 19, 3.0F, 0.1F, SoundEvents.ARMOR_EQUIP_NETHERITE, PRISMARITE_INGOTS);
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> VALKYRIUM_PET_ARMOR = petArmorMaterial("valkyrium", 19, 3.0F, 0.1F, SoundEvents.ARMOR_EQUIP_NETHERITE, VALKYRIUM_INGOTS);
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ADAMANTITE_PET_ARMOR = petArmorMaterial("adamantite", 19, 3.0F, 0.1F, SoundEvents.ARMOR_EQUIP_NETHERITE, ADAMANTITE_INGOTS);
 
     public static final DeferredItem<Item> COPPER_HAMMER = hammer("copper_hammer", COPPER, 6.0F, -3.2F);
     public static final DeferredItem<Item> BRONZE_HAMMER = hammer("bronze_hammer", BRONZE, 6.0F, -3.1F);
-    public static final DeferredItem<Item> ROSE_GOLD_HAMMER = hammer("rose_gold_hammer", ROSE_GOLD, 6.0F, -3.0F);
     public static final DeferredItem<Item> STEEL_HAMMER = hammer("steel_hammer", STEEL, 6.0F, -3.1F);
     public static final DeferredItem<Item> PRISMARITE_HAMMER = hammer("prismarite_hammer", PRISMARITE, 5.0F, -3.0F);
     public static final DeferredItem<Item> VALKYRIUM_HAMMER = hammer("valkyrium_hammer", VALKYRIUM, 5.0F, -3.0F);
-    public static final DeferredItem<Item> STEEL_SHIELD = ITEMS.register("steel_shield",
-            () -> new MetalShieldItem(STEEL_INGOTS, new Item.Properties().durability(1500)));
 
     public static final DeferredItem<Item> BRONZE_HALBERD = ITEMS.register("bronze_halberd",
             () -> new HalberdItem(BRONZE, new Item.Properties().attributes(HalberdItem.createAttributes(BRONZE))));
@@ -74,24 +67,22 @@ public class ModTierItems {
 
 
     public static final DeferredItem<Item> BRONZE_HORSE_ARMOR = petArmor("bronze_horse_armor", BRONZE_PET_ARMOR, 240);
-    public static final DeferredItem<Item> ROSE_GOLD_HORSE_ARMOR = petArmor("rose_gold_horse_armor", ROSE_GOLD_PET_ARMOR, 336);
     public static final DeferredItem<Item> PRISMARITE_HORSE_ARMOR = petArmor("prismarite_horse_armor", PRISMARITE_PET_ARMOR, 592);
     public static final DeferredItem<Item> VALKYRIUM_HORSE_ARMOR = petArmor("valkyrium_horse_armor", VALKYRIUM_PET_ARMOR, 592);
     public static final DeferredItem<Item> ADAMANTITE_HORSE_ARMOR = petArmor("adamantite_horse_armor", ADAMANTITE_PET_ARMOR, 592);
 
-    public static final List<DeferredItem<Item>> HAMMERS = List.of(COPPER_HAMMER, BRONZE_HAMMER, ROSE_GOLD_HAMMER,
+    public static final List<DeferredItem<Item>> HAMMERS = List.of(COPPER_HAMMER, BRONZE_HAMMER,
             STEEL_HAMMER, PRISMARITE_HAMMER, VALKYRIUM_HAMMER);
     private static final Map<DeferredItem<Item>, String> REQUIRED_MODS = Map.of(
             BRONZE_HAMMER, "modestmining",
-            ROSE_GOLD_HAMMER, "oooh_pinky",
             PRISMARITE_HAMMER, "modestmining",
             VALKYRIUM_HAMMER, "modestmining",
             BRONZE_HALBERD, "modestmining",
             VALKYRIUM_LANCE, "modestmining");
-    public static final List<DeferredItem<Item>> TOOLS = List.of(COPPER_HAMMER, BRONZE_HAMMER, ROSE_GOLD_HAMMER,
+    public static final List<DeferredItem<Item>> TOOLS = List.of(COPPER_HAMMER, BRONZE_HAMMER,
             STEEL_HAMMER, PRISMARITE_HAMMER, VALKYRIUM_HAMMER);
-    public static final List<DeferredItem<Item>> COMBAT = List.of(STEEL_SHIELD, BRONZE_HALBERD, VALKYRIUM_LANCE, BRONZE_HORSE_ARMOR,
-            ROSE_GOLD_HORSE_ARMOR, PRISMARITE_HORSE_ARMOR, VALKYRIUM_HORSE_ARMOR, ADAMANTITE_HORSE_ARMOR);
+    public static final List<DeferredItem<Item>> COMBAT = List.of(BRONZE_HALBERD, VALKYRIUM_LANCE, BRONZE_HORSE_ARMOR,
+            PRISMARITE_HORSE_ARMOR, VALKYRIUM_HORSE_ARMOR, ADAMANTITE_HORSE_ARMOR);
 
     public static void register(IEventBus modEventBus) {
         ARMOR_MATERIALS.register(modEventBus);

@@ -1,33 +1,17 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:mod_loaded",
-      "modid": "create"
-    },
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "shieldexp"
+      "type": "neoforge:false"
     }
   ],
-  "type": "create:mechanical_crafting",
-  "accept_mirrored": false,
-  "category": "equipment",
-  "pattern": [
-    "XXX",
-    "XIX",
-    "XXX"
-  ],
-  "key": {
-    "X": {
-      "item": "spicedcider:blast_proof_plating"
-    },
-    "I": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:stick"
     }
-  },
+  ],
   "result": {
-    "id": "shieldexp:griefer_shield",
+    "id": "minecraft:shield",
     "count": 1
-  },
-  "show_notification": false
+  }
 }

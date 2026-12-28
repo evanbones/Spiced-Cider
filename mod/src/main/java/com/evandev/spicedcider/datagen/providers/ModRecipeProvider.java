@@ -65,7 +65,6 @@ public class ModRecipeProvider extends RecipeProvider {
         hook(tideOutput, ModItems.FLUX_HOOK.get(), Ingredient.of(Tags.Items.DUSTS_REDSTONE), commonTag("nuggets/bronze"));
         hook(tideOutput, ModItems.GOLD_HOOK.get(), Ingredient.of(Tags.Items.INGOTS_GOLD), Tags.Items.NUGGETS_GOLD);
         hook(tideOutput, ModItems.HEAVY_HOOK.get(), Ingredient.of(commonTag("ingots/lead")), commonTag("nuggets/steel"));
-        hook(tideOutput, ModItems.LIGHT_HOOK.get(), Ingredient.of(commonTag("ingots/rose_gold")), commonTag("nuggets/rose_gold"));
         hook(adamantiteOutput, ModItems.ADAMANTITE_HOOK.get(), Ingredient.of(adamantiteIngots), commonTag("nuggets/adamantite"));
         hook(tideOutput, ModItems.PRISMARITE_HOOK.get(), Ingredient.of(commonTag("ingots/prismarite")), commonTag("nuggets/prismarite"));
         hook(tideOutput, ModItems.FEATHERLIGHT_HOOK.get(), Ingredient.of(Items.FEATHER), commonTag("nuggets/valkyrium"));

@@ -109,7 +109,7 @@
 - Wayward Lanterns clear fog within 64 blocks.
 - Carts, Wagons, and Plows in every wood, pulled by a horse, donkey, or mule.
   - Carts haul two chests, or one double chest: right-click with a carried chest, or sneak and right-click with one in hand.
-  - Wagons seat two, and mobs can climb in like they do with boats.
+  - Wagons carry up to four players and mobs, and mobs can climb in like they do with boats.
   - Plows till a strip three blocks wide and hold one chest or barrel.
   - New Wagon advancement.
   - Ponder scenes and recipe viewer info pages for all three.
@@ -125,9 +125,9 @@
 - Sticky Hand charm: place and break blocks 2 blocks further away.
 - Destiny Knot charm: 80% chance of an extra baby when breeding.
 - Bronze Halberd: a slow, heavy polearm with 1.5 blocks of extra reach.
-- Handcannon: a steel gun that fires explosive Fire Charges. Wear Mischief armor to blast yourself into the air safely (TF2 reference??).
+- Handcannon: a steel gun that fires explosive Fire Charges. Wear Steel armor to blast yourself into the air safely (TF2 reference??).
 - Froglights are grouped in the recipe viewer.
-- Energy Drink charm: adds 10 bolts of max stamina.
+- Stamina Vessel charm: adds 10 bolts of max stamina.
 - Ooze and Slime Coating in every slime color. Colored slimes spread their own color, and slimes that bud off colored Ooze match it.
 - Crystallized Slime block sets in every slime color, smelted from matching Ooze or Slime Blocks.
 - Plows hold a Hoe, Shovel or Shears, shown on a new front bar: Hoes till, Shovels make paths, and Shears harvest and replant grown crops.
@@ -135,6 +135,11 @@
 - Engineer's Goggles can be worn in a charm slot.
 - Tooltip icons for magic damage, magic protection and other attributes that were missing them.
 - Snow Blocks break down into Snowballs at a Workstone.
+- Silk Glove charm: everything you mine drops itself, even bare-handed.
+- Tweezers charm: pull out arrows without getting hurt, and automatically while worn.
+- Mind's Eye charm: burning, poison, drowning, and other lasting damage hurts half as often.
+- Stuffed Tiger charm: Comfort from sleeping lasts twice as long, and campfires give it from twice as far away.
+- Parrying with a Shield plays a deflect sound and throws sparks.
 
 ### Changed
 
@@ -267,10 +272,9 @@
 - Wicker Fences craft 6 at a time and group with the other fences.
 - Basins hold stacks of up to 256, and items thrown into a Basin of Soapy Water get washed.
 - Metal tools, armor and other gear no longer smelt into nuggets; mill them to recycle them instead. 
-  - Pet armor, shields, fishing rods, diving gear, and more can now be recycled.
+  - Pet armor, fishing rods, diving gear, and more can now be recycled.
 - The Field Guide no longer has a tooltip.
 - Ancient Debris smelts into 2 Ancient Scrap.
-- Diamond Shields are made by smithing a Steel Shield with a diamond plate.
 - Trimmed planks are made in the sawmill and are no longer a shape of planks.
 - Panel, tile and carved plank stairs and slabs.
 - Moss Clump descriptions mention shearing mossy blocks.
@@ -278,7 +282,6 @@
 - Retextured Lava Buckets and Lava Lamps to match the new lava.
 - Searching in an Item Vault hides items that don't match instead of greying them out.
 - The Hand Lantern lights up the area around you like a held lantern.
-- Rose Gold Armor no longer keeps Piglins neutral, and Piglins no longer barter for Rose Gold.
 - Deer drop up to 2 Hide.
 - Retextured Withered Bones.
 - The controller radial menu greys out the Field Guide and Minimap when you don't have one.
@@ -325,7 +328,6 @@
 - Bronze armor has a new model and textures, based on designs by Bagels.
 - Lava and molten metal in a Basin burn anything standing in them.
 - Renamed Lead, Silver and Rubber Balls to Lead, Silver, and Rubber Cartridges.
-- Piglins no longer ignore players wearing Mischief armor.
 - Soul Campfire Haunting and Bulk Haunting have separate pages in the recipe viewer.
 - Shorter Grappling Hook and Sticky Grappling Hook tooltips.
 - The third and fourth rows of stamina are purple and violet.
@@ -342,6 +344,10 @@
 - Renamed the Flint Knife to Flint Shank.
 - Glowstone always drops 4 Glowstone Dust.
 - Mortars no longer run mixing recipes that use or make fluids, or catch drips. Use a Basin instead.
+- A full set of Steel armor makes you immune to explosions.
+- Muskets and Handcannons take 3.5 seconds to reload.
+- Enchantment Tablets and Light Hooks are made with Polished Rose Quartz instead of Rose Gold.
+- Electron Tubes are made with just Polished Rose Quartz and an Iron Sheet.
 
 ### Fixed
 
@@ -534,6 +540,9 @@
 - Dimensional Tears fish from the Field Guide and recipe viewer (since they're unavailable until the Otherside).
 - "Placeable when sneaking" tooltip from the Skillet.
 - Christmas chest textures.
-- Ender Christmas Plus.
 - Bulk smoking with an Encased Fan, now that the Brick Oven cooks Smoker recipes.
 - Every shovel except the iron one, now just called Shovel.
+- Mischief armor and Blast-Proof Plating (Steel armor is explosion-proof instead).
+- Every shield except the regular Shield.
+- Rose Gold, along with its tools, armor and blocks (replaced with Rose Quartz).
+- Copper Rails.

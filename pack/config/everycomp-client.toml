@@ -13,3 +13,22 @@
 	#option is off by default. Disable if there are missing textures for blocks.
 	#
 	use_external_resource_pack = true
+	#    ┌──────────────────────────────────────────────────────────────────────────────┐
+	#    │  Ensure WoodType's supported chests to have non-animated texture generated   │
+	#    └──────────────────────────────────────────────────────────────────────────────┘
+	#    EXAMPLE: no_animated_texture_for_chest = [
+	#        "forestry:.*fireproof.*",		COMMENT: .* is an RegEx, it exclude all of WoodType containing "fireproof" from Forestry
+	#        "biomesoplenty:.*",			COMMENT: .* is an RegEx, it exclude all of WoodType from Wood Mod for any Module
+	#        "biomesoplenty:redwood"		COMMENT: exclude redwood from Wood Mod for any module
+	#    ]
+	#    NOTE: RegEx is Regular Expression
+	#
+	no_animated_texture_for_chest = []
+	# ┌──────────────────────────────────────────────────────────────────────────────┐
+	# │             This APPLIED to Wood Good, Stone Zone, & Gems Realm              │
+	# └──────────────────────────────────────────────────────────────────────────────┘
+	# 
+	#Ensure All of BlockType's supported-blocks to have non-animated texture generated.
+	# You can use the same EXAMPLE (above) for reference
+	#
+	no_animated_textures = []

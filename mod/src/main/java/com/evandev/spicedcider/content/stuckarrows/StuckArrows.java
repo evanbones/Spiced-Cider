@@ -3,8 +3,10 @@ package com.evandev.spicedcider.content.stuckarrows;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.compat.supplementaries.QuiverInsert;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
+import com.evandev.spicedcider.content.charm.Charms;
 import com.evandev.spicedcider.networking.StuckArrowsPayload;
 import com.evandev.spicedcider.registry.ModAttachments;
+import com.evandev.spicedcider.registry.ModItems;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -30,6 +32,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -46,6 +49,7 @@ public final class StuckArrows {
 
     private static final float[] PULL_CHANCE = {0.5F, 0.72F, 0.9F};
     private static final float BREAK_DAMAGE = 1.0F;
+    private static final int TWEEZE_INTERVAL_TICKS = 40;
     private static final double HIT_INFLATE = 0.3;
     private static final int REQUEST_COOLDOWN_TICKS = 4;
     private static final double REACH_PADDING = 1.5;
@@ -148,11 +152,7 @@ public final class StuckArrows {
         ServerLevel level = player.serverLevel();
         float chance = PULL_CHANCE[Math.clamp(part, HEAD, LIMB)];
         if (player.getRandom().nextFloat() < chance) {
-            if (slot.recoverable()) {
-                ItemStack stack = slot.stack().copy();
-                if (ModList.get().isLoaded("supplementaries")) stack = QuiverInsert.insert(player, stack);
-                if (!stack.isEmpty() && !player.getInventory().add(stack)) player.drop(stack, false);
-            }
+            recover(player, slot);
             level.playSound(null, living.getX(), living.getY(0.5), living.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS,
                     0.5F, 0.8F + player.getRandom().nextFloat() * 0.3F);
         } else {
@@ -161,8 +161,37 @@ public final class StuckArrows {
                     6, living.getBbWidth() * 0.25, living.getBbHeight() * 0.2, living.getBbWidth() * 0.25, 0.05);
             level.playSound(null, living.getX(), living.getY(0.5), living.getZ(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS,
                     0.5F, 1.4F + player.getRandom().nextFloat() * 0.2F);
-            living.hurt(level.damageSources().generic(), BREAK_DAMAGE);
+            if (!hasTweezers(player)) living.hurt(level.damageSources().generic(), BREAK_DAMAGE);
         }
+    }
+
+    private static void recover(Player player, StuckArrowSlots.Slot slot) {
+        if (!slot.recoverable()) return;
+        ItemStack stack = slot.stack().copy();
+        if (ModList.get().isLoaded("supplementaries")) stack = QuiverInsert.insert(player, stack);
+        if (!stack.isEmpty() && !player.getInventory().add(stack)) player.drop(stack, false);
+    }
+
+    private static boolean hasTweezers(Player player) {
+        return player.isHolding(ModItems.TWEEZERS.get()) || Charms.isWearing(player, ModItems.TWEEZERS.get());
+    }
+
+    @SubscribeEvent
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % TWEEZE_INTERVAL_TICKS != 0) return;
+        if (player.getArrowCount() <= 0 || !player.isAlive() || !Charms.isWearing(player, ModItems.TWEEZERS.get())) return;
+        if (enabled() && player.hasData(ModAttachments.STUCK_ARROWS)) {
+            StuckArrowSlots slots = player.getData(ModAttachments.STUCK_ARROWS);
+            if (slots.isEmpty()) return;
+            StuckArrowSlots.Slot slot = slots.slots().getFirst();
+            slots.remove(slot.index());
+            changed(player, slots);
+            recover(player, slot);
+        } else {
+            player.setArrowCount(player.getArrowCount() - 1);
+        }
+        player.level().playSound(null, player.getX(), player.getY(0.5), player.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS,
+                0.5F, 0.8F + player.getRandom().nextFloat() * 0.3F);
     }
 
     @SubscribeEvent

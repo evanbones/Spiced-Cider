@@ -322,8 +322,7 @@
       "create:andesite_ladder",
       "create:brass_door",
       "create:builders_tea",
-      "create:tea",
-      "create:small_rose_quartz_tiles"
+      "create:tea"
     ]
   },
   {
@@ -549,14 +548,6 @@
     "action": "remove_enchantment",
     "enchantments": [
       "create:potato_recovery"
-    ]
-  },
-  {
-    "action": "remove",
-    "items": [
-      "create:rose_quartz",
-      "create:polished_rose_quartz",
-      "create:rose_quartz_block"
     ]
   }
 ]

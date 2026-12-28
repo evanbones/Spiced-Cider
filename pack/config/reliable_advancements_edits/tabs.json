@@ -175,12 +175,8 @@
           0,
           90
         ],
-        "spicedcider:spiced_cider/rose_gold": [
+        "spicedcider:spiced_cider/rose_quartz": [
           630,
-          0
-        ],
-        "spicedcider:spiced_cider/rose_gold_pickaxe": [
-          672,
           0
         ],
         "spicedcider:spiced_cider/sheet": [
@@ -330,10 +326,6 @@
           348,
           50
         ],
-        "spicedcider:adventure/mischief_armor": [
-          402,
-          50
-        ],
         "spicedcider:adventure/kill_deeper": [
           348,
           90
@@ -352,10 +344,6 @@
         ],
         "spicedcider:adventure/shield": [
           348,
-          171
-        ],
-        "spicedcider:adventure/diamond_shield": [
-          402,
           171
         ],
         "spicedcider:adventure/bone_flute": [
@@ -432,11 +420,15 @@
         ],
         "spicedcider:adventure/full_strength": [
           308,
-          198
+          189
+        ],
+        "spicedcider:adventure/all_charms": [
+          308,
+          249
         ],
         "spicedcider:adventure/all_dungeons": [
           308,
-          239
+          219
         ],
         "spicedcider:adventure/collect_my_pages": [
           308,
@@ -1347,6 +1339,12 @@
     }
   },
   "deleted_advancements": {
+    "shieldexp:get_diamond_shield": {
+      "owner": "reliable_advancements:standalone"
+    },
+    "shieldexp:get_netherite_shield": {
+      "owner": "reliable_advancements:standalone"
+    },
     "lootr:root": {
       "owner": "reliable_advancements:standalone"
     },
@@ -2583,12 +2581,6 @@
     "quark:content/wear_full_rainbow": {
       "owner": "reliable_advancements:standalone"
     },
-    "shieldexp:get_diamond_shield": {
-      "owner": "reliable_advancements:standalone"
-    },
-    "shieldexp:get_netherite_shield": {
-      "owner": "reliable_advancements:standalone"
-    },
     "sootychimneys:adventure/just_dont_breathe_it_in": {
       "owner": "reliable_advancements:standalone"
     },
@@ -2754,7 +2746,7 @@
     "spicedcider:adventure/peeper": {
       "owner": "reliable_advancements:standalone",
       "tab": "spicedcider:adventure/root",
-      "title": "\"Don't. Look. Away.\"",
+      "title": "\"Don\u0027t. Look. Away.\"",
       "icon": "caverns_and_chasms:peeper_head"
     }
   },
@@ -2780,7 +2772,7 @@
       "background": "minecraft:textures/gui/advancements/backgrounds/nether.png"
     },
     "betterdungeons:root": {
-      "title": "YUNG's Better Dungeons",
+      "title": "YUNG\u0027s Better Dungeons",
       "icon": "minecraft:mossy_stone_bricks",
       "background": "minecraft:textures/block/stone_bricks.png"
     },
@@ -2790,12 +2782,12 @@
       "background": "create:textures/gui/advancements.png"
     },
     "farmersdelight:main/root": {
-      "title": "Farmer's Delight",
+      "title": "Farmer\u0027s Delight",
       "icon": "farmersdelight:cooking_pot",
       "background": "minecraft:textures/block/bricks.png"
     },
     "spicedcider:spiced_cider/copper": {
-      "title": "Copper? I Hardly Know 'er!",
+      "title": "Copper? I Hardly Know \u0027er!",
       "icon": "minecraft:copper_ingot"
     },
     "spicedcider:adventure/kill_elder_guardian": {
@@ -2843,7 +2835,7 @@
       "icon": "supplementaries:cannon"
     },
     "spicedcider:husbandry/cooking_pot": {
-      "title": "Dinner's Served!",
+      "title": "Dinner\u0027s Served!",
       "icon": "farmersdelight:cooking_pot"
     },
     "spicedcider:husbandry/cutting_board": {

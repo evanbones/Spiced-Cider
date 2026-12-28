@@ -148,56 +148,22 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.INFERNITE_CLEAVER.get());
         this.tag(ItemTags.DURABILITY_ENCHANTABLE)
                 .add(ModItems.INFERNITE_CLEAVER.get())
-                .add(ModItems.MISCHIEF_HELMET.get())
                 .add(ModItems.MINING_HELMET.get())
-                .add(ModItems.PAN.get())
-                .add(ModItems.MISCHIEF_CHESTPLATE.get())
-                .add(ModItems.MISCHIEF_LEGGINGS.get())
-                .add(ModItems.MISCHIEF_BOOTS.get());
+                .add(ModItems.PAN.get());
         this.tag(ItemTags.VANISHING_ENCHANTABLE)
                 .add(ModItems.INFERNITE_CLEAVER.get())
-                .add(ModItems.MISCHIEF_HELMET.get())
-                .add(ModItems.MINING_HELMET.get())
-                .add(ModItems.MISCHIEF_CHESTPLATE.get())
-                .add(ModItems.MISCHIEF_LEGGINGS.get())
-                .add(ModItems.MISCHIEF_BOOTS.get());
+                .add(ModItems.MINING_HELMET.get());
 
         this.tag(Tags.Items.ARMORS)
-                .add(ModItems.MISCHIEF_HELMET.get())
-                .add(ModItems.MINING_HELMET.get())
-                .add(ModItems.MISCHIEF_CHESTPLATE.get())
-                .add(ModItems.MISCHIEF_LEGGINGS.get())
-                .add(ModItems.MISCHIEF_BOOTS.get());
+                .add(ModItems.MINING_HELMET.get());
         this.tag(ItemTags.ARMOR_ENCHANTABLE)
-                .add(ModItems.MISCHIEF_HELMET.get())
-                .add(ModItems.MINING_HELMET.get())
-                .add(ModItems.MISCHIEF_CHESTPLATE.get())
-                .add(ModItems.MISCHIEF_LEGGINGS.get())
-                .add(ModItems.MISCHIEF_BOOTS.get());
+                .add(ModItems.MINING_HELMET.get());
         this.tag(ItemTags.EQUIPPABLE_ENCHANTABLE)
-                .add(ModItems.MISCHIEF_HELMET.get())
-                .add(ModItems.MINING_HELMET.get())
-                .add(ModItems.MISCHIEF_CHESTPLATE.get())
-                .add(ModItems.MISCHIEF_LEGGINGS.get())
-                .add(ModItems.MISCHIEF_BOOTS.get());
+                .add(ModItems.MINING_HELMET.get());
         this.tag(ItemTags.HEAD_ARMOR)
-                .add(ModItems.MISCHIEF_HELMET.get())
                 .add(ModItems.MINING_HELMET.get());
-        this.tag(ItemTags.CHEST_ARMOR)
-                .add(ModItems.MISCHIEF_CHESTPLATE.get());
-        this.tag(ItemTags.LEG_ARMOR)
-                .add(ModItems.MISCHIEF_LEGGINGS.get());
-        this.tag(ItemTags.FOOT_ARMOR)
-                .add(ModItems.MISCHIEF_BOOTS.get());
         this.tag(ItemTags.HEAD_ARMOR_ENCHANTABLE)
-                .add(ModItems.MISCHIEF_HELMET.get())
                 .add(ModItems.MINING_HELMET.get());
-        this.tag(ItemTags.CHEST_ARMOR_ENCHANTABLE)
-                .add(ModItems.MISCHIEF_CHESTPLATE.get());
-        this.tag(ItemTags.LEG_ARMOR_ENCHANTABLE)
-                .add(ModItems.MISCHIEF_LEGGINGS.get());
-        this.tag(ItemTags.FOOT_ARMOR_ENCHANTABLE)
-                .add(ModItems.MISCHIEF_BOOTS.get());
 
         this.tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots")))
                 .add(ModItems.CAST_IRON_INGOT.get());
@@ -305,7 +271,6 @@ public class ModItemTagsProvider extends ItemTagsProvider {
     private void addTierItemTags() {
         Item[] hammers = ModTierItems.HAMMERS.stream().map(DeferredItem::get).toArray(Item[]::new);
         Item lance = ModTierItems.VALKYRIUM_LANCE.get();
-        Item steelShield = ModTierItems.STEEL_SHIELD.get();
 
         for (TagKey<Item> tag : List.of(externalTag("manual_labour", "hammers"), externalTag("c", "tools/hammer"),
                 ItemTags.CLUSTER_MAX_HARVESTABLES, ItemTags.MINING_ENCHANTABLE, ItemTags.MINING_LOOT_ENCHANTABLE)) {
@@ -327,19 +292,14 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         this.tag(Tags.Items.MELEE_WEAPON_TOOLS).add(ModTierItems.BRONZE_HALBERD.get());
         this.tag(ItemTags.DURABILITY_ENCHANTABLE).addOptional(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "handcannon"));
 
-        this.tag(Tags.Items.TOOLS_SHIELD).add(steelShield);
-
-        this.tag(ItemTags.DURABILITY_ENCHANTABLE).add(hammers).add(lance, steelShield);
+        this.tag(ItemTags.DURABILITY_ENCHANTABLE).add(hammers).add(lance);
 
         this.tag(ItemTags.TRIM_MATERIALS).add(ModItems.CAST_IRON_INGOT.get());
-        for (String material : List.of("alloyed:bronze_ingot", "alloyed:steel_ingot", "oooh_pinky:rose_gold_ingot",
+        for (String material : List.of("alloyed:bronze_ingot", "alloyed:steel_ingot", 
                 "modestmining:lead_ingot", "modestmining:prismarite_ingot",
                 "modestmining:valkyrium_ingot", "spelunkery:cinnabar", "modestmining:pearl")) {
             this.tag(ItemTags.TRIM_MATERIALS).addOptional(ResourceLocation.parse(material));
         }
-        ModTierItems.ITEMS.getEntries().stream()
-                .filter(holder -> holder.getId().getPath().startsWith("rose_gold_"))
-                .forEach(holder -> this.tag(ItemTags.PIGLIN_LOVED).add(holder.get()));
     }
 
     private static TagKey<Item> externalTag(String namespace, String path) {

@@ -216,13 +216,14 @@ public class SpicedCiderConfig {
                 "persistentWildCats",
                 "mobsKeepSpawnedGear",
                 "charms",
+                "parryEffects",
                 "ammoPouch",
                 "bookshelvesDropThemselves",
                 "concretePowderItemsHarden",
                 "smallZebraHerds",
                 "flowerClusters");
 
-        public static final Set<String> FEATURES_OFF_BY_DEFAULT = Set.of("oreStoneDrops", "wraiths", "wildfires", "autoSmelting", "stuckArrows", "bottleCraftingRemainder", "persistentWildCats", "mobsKeepSpawnedGear", "bookshelvesDropThemselves", "concretePowderItemsHarden", "smallZebraHerds", "fogWeather", "flowerClusters");
+        public static final Set<String> FEATURES_OFF_BY_DEFAULT = Set.of("oreStoneDrops", "wraiths", "wildfires", "autoSmelting", "stuckArrows", "parryEffects", "bottleCraftingRemainder", "persistentWildCats", "mobsKeepSpawnedGear", "bookshelvesDropThemselves", "concretePowderItemsHarden", "smallZebraHerds", "fogWeather", "flowerClusters");
 
         public final ModConfigSpec.BooleanValue oldWisteriaTrees;
         public final ModConfigSpec.BooleanValue easyAnvilsFreeRepairs;

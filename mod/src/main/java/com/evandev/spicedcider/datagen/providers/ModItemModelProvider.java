@@ -44,11 +44,6 @@ public class ModItemModelProvider extends ItemModelProvider {
                 .texture("layer0", modLoc("item/cable"));
 
         ModItems.BALLOONS.values().forEach(balloon -> basicItem(balloon.get()));
-        basicItem(ModItems.BLAST_PROOF_PLATING.get());
-        basicItem(ModItems.MISCHIEF_HELMET.get());
-        basicItem(ModItems.MISCHIEF_CHESTPLATE.get());
-        basicItem(ModItems.MISCHIEF_LEGGINGS.get());
-        basicItem(ModItems.MISCHIEF_BOOTS.get());
         basicItem(ModItems.CAST_IRON_INGOT.get());
         basicItem(ModItems.CAST_IRON_NUGGET.get());
         basicItem(ModItems.CAST_IRON_SHEET.get());

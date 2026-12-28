@@ -20,23 +20,32 @@ public class VehicleModels {
                 .texOffs(0, 53).addBox(-9.0F, -20.0F, -17.0F, 0.0F, 2.0F, 34.0F, Set.of(Direction.WEST))
                 .texOffs(0, 53).addBox(9.0F, -20.0F, -17.0F, 0.0F, 2.0F, 34.0F, Set.of(Direction.WEST));
         addBody(root, body, -9.0F, 0.0F);
-        addShafts(root, -16.0F, -37.0F);
-        addWheels(root, "", 7.0F, 0.0F, 0, 79);
+        addShafts(root, -16.0F, -37.0F, 64, 0, 108, 0, 90, 50);
+        addWheels(root, "", 7.0F, 0.0F, 16.0F, 13.0F, 0, 79);
         return LayerDefinition.create(mesh, 128, 128);
     }
 
     public static LayerDefinition wagon() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
-        CubeListBuilder body = longBed(-8.0F)
-                .texOffs(0, 128).addBox(-10.0F, -39.0F, -18.0F, 2.0F, 22.0F, 36.0F)
-                .texOffs(0, 128).mirror().addBox(8.0F, -39.0F, -18.0F, 2.0F, 22.0F, 36.0F).mirror(false)
-                .texOffs(0, 79).addBox(-10.0F, -41.0F, -18.0F, 20.0F, 2.0F, 36.0F);
-        addBody(root, body, -8.0F, -13.0F, 13.0F);
-        addShafts(root, -15.0F, -37.0F);
-        addWheels(root, "front_", 6.0F, -13.0F, 56, 39);
-        addWheels(root, "", 6.0F, 13.0F, 56, 39);
-        return LayerDefinition.create(mesh, 128, 256);
+        CubeListBuilder body = CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-11.0F, -10.0F, -27.0F, 22.0F, 2.0F, 54.0F)
+                .texOffs(0, 56).addBox(-13.0F, -17.0F, -29.0F, 2.0F, 9.0F, 58.0F)
+                .texOffs(0, 56).mirror().addBox(11.0F, -17.0F, -29.0F, 2.0F, 9.0F, 58.0F).mirror(false)
+                .texOffs(0, 60).addBox(-11.0F, -17.0F, -29.0F, 22.0F, 9.0F, 2.0F)
+                .texOffs(0, 72).addBox(-11.0F, -17.0F, 27.0F, 22.0F, 9.0F, 2.0F)
+                .texOffs(0, 124).addBox(-13.0F, -39.0F, -29.0F, 2.0F, 22.0F, 58.0F)
+                .texOffs(0, 124).mirror().addBox(11.0F, -39.0F, -29.0F, 2.0F, 22.0F, 58.0F).mirror(false)
+                .texOffs(88, 196).addBox(-13.0F, -41.0F, -29.0F, 26.0F, 2.0F, 58.0F);
+        for (float z : new float[]{-20.0F, 20.0F}) {
+            body.texOffs(30, 0).addBox(-11.0F, -8.0F, z - 3.0F, 4.0F, 5.0F, 6.0F)
+                    .texOffs(30, 0).mirror().addBox(7.0F, -8.0F, z - 3.0F, 4.0F, 5.0F, 6.0F).mirror(false);
+        }
+        root.addOrReplaceChild("body", body, PartPose.offset(0.0F, 24.0F, 0.0F));
+        addShafts(root, -15.0F, -48.0F, 154, 0, 200, 0, 200, 20);
+        addWheels(root, "front_", 6.0F, -20.0F, 19.0F, 16.0F, 128, 124);
+        addWheels(root, "", 6.0F, 20.0F, 19.0F, 16.0F, 128, 124);
+        return LayerDefinition.create(mesh, 256, 256);
     }
 
     public static LayerDefinition plow() {
@@ -51,8 +60,8 @@ public class VehicleModels {
                 .texOffs(16, 92).addBox(-2.0F, -11.0F, 10.0F, 4.0F, 2.0F, 4.0F)
                 .texOffs(0, 88).addBox(-19.0F, -11.0F, 14.0F, 38.0F, 2.0F, 2.0F);
         addBody(root, body, -9.0F, 0.0F);
-        addShafts(root, -16.0F, -28.0F);
-        addWheels(root, "", 7.0F, 0.0F, 0, 79);
+        addShafts(root, -16.0F, -28.0F, 64, 0, 108, 0, 90, 50);
+        addWheels(root, "", 7.0F, 0.0F, 16.0F, 13.0F, 0, 79);
         return LayerDefinition.create(mesh, 128, 128);
     }
 
@@ -73,24 +82,24 @@ public class VehicleModels {
         root.addOrReplaceChild("body", body, PartPose.offset(0.0F, 24.0F, 0.0F));
     }
 
-    private static void addShafts(PartDefinition root, float top, float tip) {
+    private static void addShafts(PartDefinition root, float top, float tip, int shaftU, int shaftV, int strapU, int strapV, int barU, int barV) {
         root.addOrReplaceChild("shafts", CubeListBuilder.create()
-                        .texOffs(64, 0).addBox(-7.0F, top, tip, 2.0F, 4.0F, 19.0F)
-                        .texOffs(64, 0).mirror().addBox(5.0F, top, tip, 2.0F, 4.0F, 19.0F).mirror(false),
+                        .texOffs(shaftU, shaftV).addBox(-7.0F, top, tip, 2.0F, 4.0F, 19.0F)
+                        .texOffs(shaftU, shaftV).mirror().addBox(5.0F, top, tip, 2.0F, 4.0F, 19.0F).mirror(false),
                 PartPose.offset(0.0F, 24.0F, 0.0F));
         root.addOrReplaceChild("harness", CubeListBuilder.create()
-                        .texOffs(108, 0).addBox(-8.0F, -24.0F, tip, 1.0F, 11.0F, 3.0F)
-                        .texOffs(108, 0).addBox(7.0F, -24.0F, tip, 1.0F, 11.0F, 3.0F)
-                        .texOffs(90, 50).addBox(-8.0F, -25.0F, tip, 16.0F, 1.0F, 3.0F),
+                        .texOffs(strapU, strapV).addBox(-8.0F, -24.0F, tip, 1.0F, 11.0F, 3.0F)
+                        .texOffs(strapU, strapV).addBox(7.0F, -24.0F, tip, 1.0F, 11.0F, 3.0F)
+                        .texOffs(barU, barV).addBox(-8.0F, -25.0F, tip, 16.0F, 1.0F, 3.0F),
                 PartPose.offset(0.0F, 24.0F, 0.0F));
     }
 
-    private static void addWheels(PartDefinition root, String prefix, float radius, float z, int axleU, int axleV) {
+    private static void addWheels(PartDefinition root, String prefix, float radius, float z, float axle, float spread, int axleU, int axleV) {
         float y = 24.0F - radius;
         root.addOrReplaceChild(prefix + "axle", CubeListBuilder.create()
-                .texOffs(axleU, axleV).addBox(-16.0F, -2.0F, -2.0F, 32.0F, 4.0F, 4.0F), PartPose.offset(0.0F, y, z));
-        addWheel(root, prefix + "wheel_left", radius, 13.0F, y, z, false);
-        addWheel(root, prefix + "wheel_right", radius, -13.0F, y, z, true);
+                .texOffs(axleU, axleV).addBox(-axle, -2.0F, -2.0F, axle * 2.0F, 4.0F, 4.0F), PartPose.offset(0.0F, y, z));
+        addWheel(root, prefix + "wheel_left", radius, spread, y, z, false);
+        addWheel(root, prefix + "wheel_right", radius, -spread, y, z, true);
     }
 
     private static void addWheel(PartDefinition root, String name, float radius, float x, float y, float z, boolean mirror) {

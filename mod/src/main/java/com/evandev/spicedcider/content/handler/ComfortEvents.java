@@ -2,6 +2,8 @@ package com.evandev.spicedcider.content.handler;
 
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
+import com.evandev.spicedcider.content.charm.Charms;
+import com.evandev.spicedcider.registry.ModItems;
 import com.evandev.spicedcider.registry.ModMobEffects;
 import com.evandev.spicedcider.registry.ModTags;
 import net.minecraft.server.level.ServerPlayer;
@@ -48,7 +50,7 @@ public class ComfortEvents {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if (event.wakeImmediately() || event.updateLevel() || !player.isSleepingLongEnough()) return;
         int seconds = sleepSeconds();
-        if (seconds > 0) grant(player, seconds * 20);
+        if (seconds > 0) grant(player, seconds * (Charms.isWearing(player, ModItems.STUFFED_TIGER.get()) ? 40 : 20));
     }
 
     private static int sleepSeconds() {

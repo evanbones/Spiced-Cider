@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.content.handler;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.registry.ModAttributes;
 import com.evandev.spicedcider.util.ToolStats;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
@@ -103,7 +104,8 @@ public class ToolStatsEvents {
     private static ItemAttributeModifiers retunedArmor(Item item, ToolStats.Stats stats) {
         if (!(item instanceof ArmorItem armorItem)) return null;
         Integer defense = stats.defense().get(armorItem.getType().getName());
-        if (defense == null && stats.toughness().isEmpty() && stats.movementSpeed().isEmpty()) return null;
+        Float blastReduction = stats.blastReduction().get(armorItem.getType().getName());
+        if (defense == null && stats.toughness().isEmpty() && stats.movementSpeed().isEmpty() && blastReduction == null) return null;
 
         ItemAttributeModifiers base = item.components().getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
         if (base.modifiers().isEmpty()) base = item.getDefaultAttributeModifiers();
@@ -125,6 +127,11 @@ public class ToolStatsEvents {
             EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(armorItem.getEquipmentSlot());
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "armor_movement_speed." + slot.getSerializedName());
             builder.add(Attributes.MOVEMENT_SPEED, new AttributeModifier(id, stats.movementSpeed().get(), AttributeModifier.Operation.ADD_MULTIPLIED_BASE), slot);
+        }
+        if (blastReduction != null) {
+            EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(armorItem.getEquipmentSlot());
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "armor_blast_reduction." + slot.getSerializedName());
+            builder.add(ModAttributes.EXPLOSIVE_DAMAGE_REDUCTION, new AttributeModifier(id, blastReduction, AttributeModifier.Operation.ADD_VALUE), slot);
         }
         return builder.build();
     }

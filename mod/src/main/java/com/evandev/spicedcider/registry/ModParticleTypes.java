@@ -40,4 +40,8 @@ public class ModParticleTypes {
             () -> new SimpleParticleType(false));
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SKULL_PIKE_SPORE = PARTICLE_TYPES.register("skull_pike_spore",
             () -> new SimpleParticleType(false));
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> PARRY_FLASH = PARTICLE_TYPES.register("parry_flash",
+            () -> new SimpleParticleType(true));
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> PARRY_SPARK = PARTICLE_TYPES.register("parry_spark",
+            () -> new SimpleParticleType(true));
 }

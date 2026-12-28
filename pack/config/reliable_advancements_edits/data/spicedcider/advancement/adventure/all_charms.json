@@ -1,0 +1,175 @@
+{
+  "parent": "spicedcider:adventure/dungeon",
+  "display": {
+    "icon": {
+      "id": "spicedcider:lucky_horseshoe"
+    },
+    "title": {
+      "text": "Lucky Charms"
+    },
+    "description": {
+      "text": "Collect every charm"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "has_skyward_flask": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spicedcider:skyward_flask"
+          }
+        ]
+      }
+    },
+    "has_lucky_horseshoe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spicedcider:lucky_horseshoe"
+          }
+        ]
+      }
+    },
+    "has_swiftfoot_anklet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spicedcider:swiftfoot_anklet"
+          }
+        ]
+      }
+    },
+    "has_life_charm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spicedcider:life_charm"
+          }
+        ]
+      }
+    },
+    "has_thorn_ring": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spicedcider:thorn_ring"
+          }
+        ]
+      }
+    },
+    "has_sticky_hand": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spicedcider:sticky_hand"
+          }
+        ]
+      }
+    },
+    "has_destiny_knot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spicedcider:destiny_knot"
+          }
+        ]
+      }
+    },
+    "has_silk_glove": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spicedcider:silk_glove"
+          }
+        ]
+      }
+    },
+    "has_tweezers": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spicedcider:tweezers"
+          }
+        ]
+      }
+    },
+    "has_minds_eye": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spicedcider:minds_eye"
+          }
+        ]
+      }
+    },
+    "has_stuffed_tiger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spicedcider:stuffed_tiger"
+          }
+        ]
+      }
+    },
+    "has_stamina_vessel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spicedcider:stamina_vessel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_skyward_flask"
+    ],
+    [
+      "has_lucky_horseshoe"
+    ],
+    [
+      "has_swiftfoot_anklet"
+    ],
+    [
+      "has_life_charm"
+    ],
+    [
+      "has_thorn_ring"
+    ],
+    [
+      "has_sticky_hand"
+    ],
+    [
+      "has_destiny_knot"
+    ],
+    [
+      "has_silk_glove"
+    ],
+    [
+      "has_tweezers"
+    ],
+    [
+      "has_minds_eye"
+    ],
+    [
+      "has_stuffed_tiger"
+    ],
+    [
+      "has_stamina_vessel"
+    ]
+  ]
+}

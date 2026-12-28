@@ -29,7 +29,8 @@ import java.util.regex.PatternSyntaxException;
 public final class ToolStats {
 
     public record Stats(int durability, Optional<Float> speed, Optional<ResourceLocation> incorrect,
-                        Map<String, Integer> defense, Optional<Float> toughness, Optional<Float> movementSpeed) {
+                        Map<String, Integer> defense, Optional<Float> toughness, Optional<Float> movementSpeed,
+                        Map<String, Float> blastReduction) {
     }
 
     private record Entry(Stats stats, Set<ResourceLocation> ids, List<Pattern> patterns) {
@@ -218,6 +219,12 @@ public final class ToolStats {
         }
         Optional<Float> toughness = !allowSpeed && obj.has("toughness") ? Optional.of(obj.get("toughness").getAsFloat()) : Optional.empty();
         Optional<Float> movementSpeed = !allowSpeed && obj.has("movement_speed") ? Optional.of(obj.get("movement_speed").getAsFloat()) : Optional.empty();
-        return new Stats(durability, speed, incorrect, Map.copyOf(defense), toughness, movementSpeed);
+        Map<String, Float> blastReduction = new HashMap<>();
+        if (!allowSpeed && obj.has("blast_reduction")) {
+            for (Map.Entry<String, JsonElement> e : obj.getAsJsonObject("blast_reduction").entrySet()) {
+                blastReduction.put(e.getKey(), e.getValue().getAsFloat());
+            }
+        }
+        return new Stats(durability, speed, incorrect, Map.copyOf(defense), toughness, movementSpeed, Map.copyOf(blastReduction));
     }
 }

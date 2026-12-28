@@ -62,15 +62,6 @@
         "?nomansland:ritual_pick"
       ]
     },
-    "rose_gold": {
-      "durability": 1000,
-      "speed": 14.0,
-      "incorrect": "spicedcider:incorrect_for_steel_tool",
-      "items": [
-        "oooh_pinky:rose_gold_(sword|shovel|pickaxe|axe|hoe|knife)",
-        "?spicedcider:rose_gold_hammer"
-      ]
-    },
     "steel": {
       "durability": 1400,
       "speed": 6.5,
@@ -163,21 +154,14 @@
       "durability": 500,
       "items": ["modestmining:bronze_.+"]
     },
-    "mischief": {
-      "durability": 500,
-      "items": ["spicedcider:mischief_.+"]
-    },
-    "rose_gold": {
-      "durability": 625,
-      "items": ["oooh_pinky:rose_gold_.+"]
-    },
     "diamond": {
       "durability": 800,
       "items": ["minecraft:diamond_.+"]
     },
     "steel": {
       "durability": 850,
-      "items": ["alloyed:steel_.+", "modestmining:steel_.+"]
+      "items": ["alloyed:steel_.+", "modestmining:steel_.+"],
+      "blast_reduction": {"helmet": 0.25, "chestplate": 0.3, "leggings": 0.25, "boots": 0.2}
     },
     "sanguine": {
       "durability": 1000,
@@ -219,13 +203,7 @@
   },
   "items": {
     "minecraft:iron_shovel": {"durability": 8000, "speed": 10.0, "incorrect": "minecraft:incorrect_for_netherite_tool"},
-    "shieldexp:wooden_shield": {"durability": 125},
-    "shieldexp:golden_shield": {"durability": 250},
     "minecraft:shield": {"durability": 500},
-    "shieldexp:iron_shield": {"durability": 1000},
-    "?spicedcider:steel_shield": {"durability": 1500},
-    "shieldexp:diamond_shield": {"durability": 1500},
-    "shieldexp:netherite_shield": {"durability": 2000},
     "minecraft:fishing_rod": {"durability": 250},
     "tide:stone_fishing_rod": {"durability": 300},
     "tide:golden_fishing_rod": {"durability": 450},
@@ -252,7 +230,6 @@
     "caverns_and_chasms:silver_axe": 5.0,
     "minecraft:golden_axe": 6.0,
     "modestmining:bronze_axe": 7.5,
-    "oooh_pinky:rose_gold_axe": 8.0,
     "alloyed:steel_axe": 8.5,
     "minecraft:diamond_axe": 8.5,
     "caverns_and_chasms:necromium_axe": 8.5,
@@ -265,7 +242,6 @@
     "manual_labour:silver_hammer": 6.0,
     "manual_labour:golden_hammer": 7.0,
     "?spicedcider:bronze_hammer": 8.5,
-    "?spicedcider:rose_gold_hammer": 9.0,
     "?spicedcider:steel_hammer": 9.5,
     "manual_labour:diamond_hammer": 9.5,
     "manual_labour:necromium_hammer": 9.5,

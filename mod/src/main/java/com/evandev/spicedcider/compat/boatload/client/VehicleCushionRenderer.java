@@ -17,6 +17,7 @@ import net.minecraft.world.entity.vehicle.VehicleEntity;
 
 public class VehicleCushionRenderer {
     private static final ModelPart BED = bake(CubeListBuilder.create().texOffs(-32, 0).addBox(-8.0F, 12.0F, -16.0F, 16.0F, 1.0F, 32.0F), 64, 64);
+    private static final ModelPart WAGON_BED = bake(CubeListBuilder.create().texOffs(-54, 0).addBox(-11.0F, 13.0F, -27.0F, 22.0F, 1.0F, 54.0F), 64, 64);
     private static final ModelPart MINECART = bake(CubeListBuilder.create().texOffs(14, 14).addBox(-8.0F, 1.0F, -6.0F, 16.0F, 1.0F, 12.0F), 64, 32);
     private static final float GROUND = 1.501F;
 
@@ -32,8 +33,8 @@ public class VehicleCushionRenderer {
         if (material == null) return;
         poseStack.pushPose();
         poseStack.scale(-1.0F, -1.0F, 1.0F);
-        poseStack.translate(0.0F, (vehicle.kind == VehicleKind.WAGON ? 0.0625F : 0.0F) - GROUND, 0.0F);
-        draw(BED, material, poseStack, buffers, light);
+        poseStack.translate(0.0F, -GROUND, 0.0F);
+        draw(vehicle.kind == VehicleKind.WAGON ? WAGON_BED : BED, material, poseStack, buffers, light);
         poseStack.popPose();
     }
 

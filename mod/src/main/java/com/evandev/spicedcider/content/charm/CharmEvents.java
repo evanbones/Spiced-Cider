@@ -37,7 +37,7 @@ public class CharmEvents {
     private static final ResourceLocation SWIFTNESS = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "swiftfoot_anklet");
     private static final ResourceLocation LUCK = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "lucky_horseshoe");
     private static final ResourceLocation BLOCK_REACH = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "sticky_hand_block_reach");
-    private static final ResourceLocation STAMINA = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "energy_drink");
+    private static final ResourceLocation STAMINA = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "stamina_vessel");
     private static final ResourceLocation STAMINA_CAPACITY = ResourceLocation.fromNamespaceAndPath("modest_meals", "stamina_capacity");
     public static final float THORNS_FRACTION = 0.3F;
     public static final float EXTRA_OFFSPRING_CHANCE = 0.8F;
@@ -55,9 +55,9 @@ public class CharmEvents {
         modifier(player, Attributes.MOVEMENT_SPEED, SWIFTNESS, ModItems.SWIFTFOOT_ANKLET.get(), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         modifier(player, Attributes.LUCK, LUCK, ModItems.LUCKY_HORSESHOE.get(), 1.0, AttributeModifier.Operation.ADD_VALUE);
         modifier(player, Attributes.BLOCK_INTERACTION_RANGE, BLOCK_REACH, ModItems.STICKY_HAND.get(), 2.0, AttributeModifier.Operation.ADD_VALUE);
-        if (ModItems.ENERGY_DRINK != null) {
+        if (ModItems.STAMINA_VESSEL != null) {
             BuiltInRegistries.ATTRIBUTE.getHolder(STAMINA_CAPACITY).ifPresent(capacity ->
-                    modifier(player, capacity, STAMINA, ModItems.ENERGY_DRINK.get(), 20.0, AttributeModifier.Operation.ADD_VALUE));
+                    modifier(player, capacity, STAMINA, ModItems.STAMINA_VESSEL.get(), 20.0, AttributeModifier.Operation.ADD_VALUE));
         }
         wornArmorModifiers(player);
         if (player.getHealth() > player.getMaxHealth()) player.setHealth(player.getMaxHealth());

@@ -31,6 +31,9 @@ public class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> METEOR_IMPACT = SOUNDS.register("entity.meteor.impact",
             () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "entity.meteor.impact")));
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> SHIELD_PARRY = SOUNDS.register("item.shield.parry",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "item.shield.parry")));
+
     public static final DeferredHolder<SoundEvent, SoundEvent> MUSKET_LOAD_0 = SOUNDS.register("item.musket.load0",
             () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "item.musket.load0")));
 

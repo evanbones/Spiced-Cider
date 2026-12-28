@@ -1,6 +1,8 @@
 package com.evandev.spicedcider.compat.boatload.client;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.entities.vehicle.HitchedVehicle;
+import com.evandev.spicedcider.entities.vehicle.VehicleKind;
 import com.teamabnormals.boatload.core.other.BoatloadDataMaps;
 import com.teamabnormals.boatload.core.other.BoatloadMaterials;
 import com.teamabnormals.boatload.core.other.util.BoatloadCushionUtil;
@@ -16,9 +18,9 @@ class CushionMaterials {
     private static final Map<String, Material> MATERIALS = new HashMap<>();
 
     @Nullable
-    static Material of(Entity vehicle) {
+    static Material of(HitchedVehicle vehicle) {
         String color = color(vehicle);
-        return color == null ? null : MATERIALS.computeIfAbsent("cart_" + color, name -> new Material(BoatloadMaterials.VEHICLE_CUSHION_SHEET,
+        return color == null ? null : MATERIALS.computeIfAbsent((vehicle.kind == VehicleKind.WAGON ? "wagon_" : "cart_") + color, name -> new Material(BoatloadMaterials.VEHICLE_CUSHION_SHEET,
                 ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "entity/vehicle_cushion/" + name)));
     }
 
