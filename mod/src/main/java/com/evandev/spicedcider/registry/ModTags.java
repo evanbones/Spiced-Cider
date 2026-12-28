@@ -18,6 +18,7 @@ import net.minecraft.world.level.material.Fluid;
 public class ModTags {
     public static class Items {
         public static final TagKey<Item> HAMMERS = tag("hammers");
+        public static final TagKey<Item> MATTOCKS = tag("mattocks");
         public static final TagKey<Item> VEHICLE_CHESTS = tag("vehicle_chests");
         public static final TagKey<Item> UNPLACEABLE = tag("unplaceable");
         public static final TagKey<Item> TICKS_IN_CHARM_SLOTS = tag("ticks_in_charm_slots");

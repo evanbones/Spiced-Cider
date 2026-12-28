@@ -372,7 +372,7 @@ public class SpicedCider {
     private static void addVehicles(BuildCreativeModeTabContentsEvent event) {
         for (var vehicle : List.of(ModItems.CART, ModItems.WAGON, ModItems.PLOW)) {
             for (VehicleItem item : VehicleWoods.items(vehicle.get().kind)) {
-                event.accept(item, item == vehicle.get() ? CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS : CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+                event.accept(item.getDefaultInstance(), item == vehicle.get() ? CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS : CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
             }
         }
     }

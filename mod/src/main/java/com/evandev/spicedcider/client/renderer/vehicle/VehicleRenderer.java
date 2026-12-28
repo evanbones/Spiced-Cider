@@ -28,6 +28,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Block;
@@ -38,6 +39,11 @@ import org.jetbrains.annotations.NotNull;
 public class VehicleRenderer extends EntityRenderer<HitchedVehicle> {
     private static final float BARREL_SCALE = 0.875F;
     private static final double SHAFT_HEIGHT = 0.875;
+    private static final double CROSSBAR_HEIGHT = 0.625;
+    private static final double CROSSBAR_BEHIND = 0.9375;
+    private static final float TOOL_LEAN = 15.0F;
+    private static final float TOOL_DROP = 0.25F;
+    private static final float TOOL_SCALE = 0.8F;
 
     private final VehicleModel model;
     private final Map<BlockState, BlockEntity> chestEntities = new HashMap<>();
@@ -74,6 +80,7 @@ public class VehicleRenderer extends EntityRenderer<HitchedVehicle> {
             ChestType type = !vehicle.hasDoubleChest() ? ChestType.SINGLE : slot == 0 ? ChestType.LEFT : ChestType.RIGHT;
             renderChest(vehicle.level(), vehicle.chestItem(slot), type, vehicle.kind.chests.get(slot), poseStack, buffers, light);
         }
+        renderTool(vehicle, poseStack, buffers, light);
         poseStack.popPose();
         super.render(vehicle, entityYaw, partialTick, poseStack, buffers, light);
     }
@@ -106,6 +113,21 @@ public class VehicleRenderer extends EntityRenderer<HitchedVehicle> {
         poseStack.translate(0.0, 0.0, kind.hitchLength);
         model.renderPart("harness", poseStack, buffers, vehicle.vehicleItem().texture, light);
         poseStack.popPose();
+    }
+
+    private void renderTool(HitchedVehicle vehicle, PoseStack poseStack, MultiBufferSource buffers, int light) {
+        ItemStack tool = vehicle.tool();
+        if (tool.isEmpty()) return;
+        for (int side = -1; side <= 1; side++) {
+            poseStack.pushPose();
+            poseStack.translate(side, CROSSBAR_HEIGHT, CROSSBAR_BEHIND);
+            poseStack.mulPose(Axis.XP.rotationDegrees(-TOOL_LEAN));
+            poseStack.translate(0.0F, -TOOL_DROP, 0.0F);
+            poseStack.mulPose(Axis.ZP.rotationDegrees(-135.0F));
+            poseStack.scale(TOOL_SCALE, TOOL_SCALE, TOOL_SCALE);
+            Minecraft.getInstance().getItemRenderer().renderStatic(tool, ItemDisplayContext.NONE, light, OverlayTexture.NO_OVERLAY, poseStack, buffers, vehicle.level(), vehicle.getId());
+            poseStack.popPose();
+        }
     }
 
     private void renderChest(Level level, ItemStack chest, ChestType type, Vec3 spot, PoseStack poseStack, MultiBufferSource buffers, int light) {

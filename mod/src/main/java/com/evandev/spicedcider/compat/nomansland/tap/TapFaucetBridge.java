@@ -2,6 +2,7 @@ package com.evandev.spicedcider.compat.nomansland.tap;
 
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
+import com.evandev.spicedcider.content.dripping.DryMortars;
 import com.evandev.spicedcider.registry.ModTags;
 import com.evandev.spicedcider.mixin.nomansland.TapBlockEntityInvoker;
 import com.farcr.nomansland.common.block.tap.TapBlock;
@@ -52,7 +53,7 @@ public class TapFaucetBridge {
 
     @Nullable
     public static BlockPos target(Level level, BlockPos tap, @Nullable BlockPos found) {
-        return found == null && enabled() ? tap.below() : found;
+        return found == null && enabled() && !DryMortars.rejectsDrips(level.getBlockState(tap.below())) ? tap.below() : found;
     }
 
     public static void tick(TapBlockEntity tap, TapFluidState fluids, ServerLevel level, BlockPos pos, BlockState state) {

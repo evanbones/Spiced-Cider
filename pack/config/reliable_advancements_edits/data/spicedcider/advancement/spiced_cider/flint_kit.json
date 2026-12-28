@@ -33,12 +33,12 @@
         ]
       }
     },
-    "has_flint_spade": {
+    "has_flint_hoe": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
-            "items": "modestmining:flint_spade"
+            "items": "modestmining:flint_hoe"
           }
         ]
       }
@@ -92,7 +92,7 @@
       "has_flint_hatchet"
     ],
     [
-      "has_flint_spade"
+      "has_flint_hoe"
     ],
     [
       "has_flint_blade"

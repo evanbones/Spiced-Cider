@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.compat.emi;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.content.dripping.DryMortars;
 import com.evandev.spicedcider.client.inventory.InventoryTabButton;
 import com.evandev.spicedcider.compat.create.BasinStirring;
 import com.evandev.spicedcider.compat.reliableremover.ReliableRemoverCompat;
@@ -146,7 +147,7 @@ public class SpicedCiderEmiPlugin implements EmiPlugin {
                 .forEach(category -> {
                     registry.addWorkstation(category, basin);
                     registry.addWorkstation(category, spoons);
-                    BuiltInRegistries.ITEM.getOptional(MORTAR).ifPresent(mortar -> registry.addWorkstation(category, EmiStack.of(mortar)));
+                    if (!DryMortars.enabled()) BuiltInRegistries.ITEM.getOptional(MORTAR).ifPresent(mortar -> registry.addWorkstation(category, EmiStack.of(mortar)));
                 }));
     }
 

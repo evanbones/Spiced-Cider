@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.compat.emi;
 
 import com.evandev.spicedcider.SpicedCider;
+import com.evandev.spicedcider.content.dripping.DryMortars;
 import com.farcr.nomansland.common.block.tap.TapBlock;
 import com.farcr.nomansland.common.block.tap.TapInteraction;
 import com.farcr.nomansland.common.registry.NMLRegistries;
@@ -149,7 +150,9 @@ public class TappingEmiRecipe extends BasicEmiRecipe {
 
     private static BlockState catcher() {
         for (ResourceLocation id : CATCHERS) {
-            if (BuiltInRegistries.BLOCK.containsKey(id)) return BuiltInRegistries.BLOCK.get(id).defaultBlockState();
+            if (!BuiltInRegistries.BLOCK.containsKey(id)) continue;
+            BlockState state = BuiltInRegistries.BLOCK.get(id).defaultBlockState();
+            if (!DryMortars.rejectsDrips(state)) return state;
         }
         return null;
     }

@@ -181,10 +181,19 @@
   {
     "action": "remove",
     "items": [
-      "modestmining:flint_hoe",
       "modestmining:bronze_hoe",
       "modestmining:prismarite_hoe",
-      "modestmining:valkyrium_hoe"
+      "modestmining:valkyrium_hoe",
+      "modestmining:bronze_shovel",
+      "modestmining:prismarite_shovel",
+      "modestmining:valkyrium_shovel"
     ]
+  },
+  {
+    "action": "remove",
+    "items": [
+      "modestmining:flint_spade"
+    ],
+    "replace_with": "modestmining:flint_mattock"
   }
 ]

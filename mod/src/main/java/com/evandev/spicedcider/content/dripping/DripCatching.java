@@ -26,6 +26,7 @@ public class DripCatching {
         for (int i = 0; i < MAX_DISTANCE; i++) {
             cursor.move(Direction.DOWN);
             if (level.getBlockState(cursor).isAir()) continue;
+            if (DryMortars.rejectsDrips(level.getBlockState(cursor))) return null;
             BlockPos target = cursor.immutable();
             return level.getCapability(Capabilities.FluidHandler.BLOCK, target, Direction.UP) != null ? target : null;
         }

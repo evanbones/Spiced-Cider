@@ -61,6 +61,8 @@
 	thrasherSpawnLimit = 2
 	#Campfires, fire and magma under a Basin count as heat for heated recipes. Superheated recipes still need a Blaze Burner. Requires Create.
 	basinCampfireHeat = true
+	#Mortars only mix dry ingredients and no longer catch drips. Use a Basin for anything with fluids. Requires Create and Manual Labour.
+	dryMortars = true
 	#Dyes added to a water Basin colour the water and blend together. Dip wool, glass, leather and other dyeable things in it to dye them, or fill bottles with it. Requires Create and Moonlight.
 	basinDyeing = true
 	#Awake creaking hearts and resin clumps give off light, creaking eyes always glow, and eyeblossoms open in dim light at any time of day. Requires Vanilla Backport.
@@ -425,7 +427,7 @@
 	[features.horses]
 		#Ridden horses are steered with left and right, so looking around no longer turns them. They turn gradually, trot by default and gallop while you sprint. Holding jump while standing still makes them rear. Horses standing around no longer turn at random.
 		realisticHorses = true
-		#Every horse, donkey and mule gets the same speed and jump strength for its kind instead of random ones. Applies to entities in the spicedcider:static_horse_stats tag.
+		#Every horse, donkey and mule gets the same speed, jump strength and health for its kind instead of random ones. Applies to entities in the spicedcider:static_horse_stats tag.
 		staticHorseStats = true
 		#Movement speed given to every horse when Fixed Horse Stats is on. 0.3375 is the fastest a vanilla horse can be.
 		# Default: 0.3375
@@ -435,6 +437,10 @@
 		# Default: 1.0
 		# Range: 0.1 ~ 2.0
 		staticHorseJump = 0.8
+		#Max health given to every horse when Fixed Horse Stats is on. Vanilla ranges from 15 to 30.
+		# Default: 30.0
+		# Range: 1.0 ~ 100.0
+		staticHorseHealth = 26.0
 		#Movement speed given to every donkey when Fixed Horse Stats is on. 0.175 is what a vanilla donkey gets.
 		# Default: 0.175
 		# Range: 0.05 ~ 1.0
@@ -443,6 +449,10 @@
 		# Default: 0.5
 		# Range: 0.1 ~ 2.0
 		staticDonkeyJump = 0.5
+		#Max health given to every donkey when Fixed Horse Stats is on. Vanilla ranges from 15 to 30.
+		# Default: 30.0
+		# Range: 1.0 ~ 100.0
+		staticDonkeyHealth = 26.0
 		#Movement speed given to every mule when Fixed Horse Stats is on. 0.175 is what a vanilla mule gets.
 		# Default: 0.175
 		# Range: 0.05 ~ 1.0
@@ -451,6 +461,10 @@
 		# Default: 0.5
 		# Range: 0.1 ~ 2.0
 		staticMuleJump = 0.5
+		#Max health given to every mule when Fixed Horse Stats is on. Vanilla ranges from 15 to 30.
+		# Default: 30.0
+		# Range: 1.0 ~ 100.0
+		staticMuleHealth = 26.0
 
 	[features.comfort]
 		#Ticks between each health point Comfort restores. 80 ticks (4 seconds) matches the old Farmer's Delight Comfort.

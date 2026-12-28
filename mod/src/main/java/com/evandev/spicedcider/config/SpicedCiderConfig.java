@@ -264,6 +264,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue createSawsKeepBlocks;
         public final ModConfigSpec.BooleanValue tameableSkeletonHorses;
         public final ModConfigSpec.BooleanValue basinCampfireHeat;
+        public final ModConfigSpec.BooleanValue dryMortars;
         public final ModConfigSpec.BooleanValue basinDyeing;
         public final ModConfigSpec.BooleanValue calmerHerdPanic;
         public final ModConfigSpec.BooleanValue sneakUpOnRabbits;
@@ -375,10 +376,13 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue staticHorseStats;
         public final ModConfigSpec.DoubleValue staticHorseSpeed;
         public final ModConfigSpec.DoubleValue staticHorseJump;
+        public final ModConfigSpec.DoubleValue staticHorseHealth;
         public final ModConfigSpec.DoubleValue staticDonkeySpeed;
         public final ModConfigSpec.DoubleValue staticDonkeyJump;
+        public final ModConfigSpec.DoubleValue staticDonkeyHealth;
         public final ModConfigSpec.DoubleValue staticMuleSpeed;
         public final ModConfigSpec.DoubleValue staticMuleJump;
+        public final ModConfigSpec.DoubleValue staticMuleHealth;
 
         public final Map<String, ModConfigSpec.BooleanValue> features = new LinkedHashMap<>();
 
@@ -578,6 +582,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("basinCampfireHeat"))
                     .translation("option.spicedcider.basinCampfireHeat")
                     .define("basinCampfireHeat", false);
+
+            dryMortars = builder
+                    .comment(tooltip("dryMortars"))
+                    .translation("option.spicedcider.dryMortars")
+                    .define("dryMortars", false);
 
             basinDyeing = builder
                     .comment(tooltip("basinDyeing"))
@@ -1149,6 +1158,11 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.staticHorseJump")
                     .defineInRange("staticHorseJump", 1.0, 0.1, 2.0);
 
+            staticHorseHealth = builder
+                    .comment(tooltip("staticHorseHealth"))
+                    .translation("option.spicedcider.staticHorseHealth")
+                    .defineInRange("staticHorseHealth", 30.0, 1.0, 100.0);
+
             staticDonkeySpeed = builder
                     .comment(tooltip("staticDonkeySpeed"))
                     .translation("option.spicedcider.staticDonkeySpeed")
@@ -1159,6 +1173,11 @@ public class SpicedCiderConfig {
                     .translation("option.spicedcider.staticDonkeyJump")
                     .defineInRange("staticDonkeyJump", 0.5, 0.1, 2.0);
 
+            staticDonkeyHealth = builder
+                    .comment(tooltip("staticDonkeyHealth"))
+                    .translation("option.spicedcider.staticDonkeyHealth")
+                    .defineInRange("staticDonkeyHealth", 30.0, 1.0, 100.0);
+
             staticMuleSpeed = builder
                     .comment(tooltip("staticMuleSpeed"))
                     .translation("option.spicedcider.staticMuleSpeed")
@@ -1168,6 +1187,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("staticMuleJump"))
                     .translation("option.spicedcider.staticMuleJump")
                     .defineInRange("staticMuleJump", 0.5, 0.1, 2.0);
+
+            staticMuleHealth = builder
+                    .comment(tooltip("staticMuleHealth"))
+                    .translation("option.spicedcider.staticMuleHealth")
+                    .defineInRange("staticMuleHealth", 30.0, 1.0, 100.0);
 
             builder.pop();
             builder.push("wind");

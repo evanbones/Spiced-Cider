@@ -35,7 +35,7 @@ public final class ToolStats {
     private record Entry(Stats stats, Set<ResourceLocation> ids, List<Pattern> patterns) {
     }
 
-    public record MiningRule(ResourceLocation blocks, float multiplier) {
+    public record MiningRule(ResourceLocation blocks, float multiplier, boolean correct) {
     }
 
     private static final Path FILE = FMLPaths.CONFIGDIR.get().resolve("spicedcider/tool_stats.json");
@@ -147,7 +147,7 @@ public final class ToolStats {
                         SpicedCider.LOGGER.warn("Tool stats: invalid block tag in mining_speed.{}", e.getKey());
                         continue;
                     }
-                    MiningRule rule = new MiningRule(blocks, obj.get("multiplier").getAsFloat());
+                    MiningRule rule = new MiningRule(blocks, obj.get("multiplier").getAsFloat(), obj.has("correct") && obj.get("correct").getAsBoolean());
                     Set<ResourceLocation> ids = new HashSet<>();
                     List<Pattern> patterns = new ArrayList<>();
                     stats.readMatcher("mining_speed", e.getKey(), ids, patterns);

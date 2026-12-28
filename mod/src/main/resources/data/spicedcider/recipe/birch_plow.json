@@ -4,7 +4,7 @@
   "pattern": [
     "S S",
     "PPP",
-    "IHI"
+    "III"
   ],
   "key": {
     "P": {
@@ -15,14 +15,14 @@
     },
     "I": {
       "tag": "c:ingots/iron"
-    },
-    "H": {
-      "tag": "minecraft:hoes"
     }
   },
   "result": {
     "count": 1,
-    "id": "spicedcider:birch_plow"
+    "id": "spicedcider:birch_plow",
+    "components": {
+      "spicedcider:plow_tool": []
+    }
   },
   "group": "plow"
 }

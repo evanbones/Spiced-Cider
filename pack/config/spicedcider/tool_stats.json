@@ -218,6 +218,7 @@
     }
   },
   "items": {
+    "minecraft:iron_shovel": {"durability": 8000, "speed": 10.0, "incorrect": "minecraft:incorrect_for_netherite_tool"},
     "shieldexp:wooden_shield": {"durability": 125},
     "shieldexp:golden_shield": {"durability": 250},
     "minecraft:shield": {"durability": 500},
@@ -273,6 +274,11 @@
     "?spicedcider:valkyrium_hammer": 10.5
   },
   "mining_speed": {
+    "modestmining:flint_mattock": {
+      "blocks": "minecraft:mineable/shovel",
+      "multiplier": 1.0,
+      "correct": true
+    },
     "minecraft:netherite_pickaxe": {
       "blocks": "spicedcider:mined_as_obsidian",
       "multiplier": 3.0

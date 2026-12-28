@@ -46,11 +46,11 @@ public class VehicleModels {
                 .texOffs(16, 16).addBox(-8.0F, -11.0F, -7.0F, 16.0F, 2.0F, 16.0F)
                 .texOffs(18, 34).addBox(-10.0F, -18.0F, -9.0F, 2.0F, 9.0F, 18.0F)
                 .texOffs(18, 34).mirror().addBox(8.0F, -18.0F, -9.0F, 2.0F, 9.0F, 18.0F).mirror(false)
-                .texOffs(0, 34).addBox(-8.0F, -18.0F, -9.0F, 16.0F, 9.0F, 2.0F);
+                .texOffs(0, 34).addBox(-8.0F, -18.0F, -9.0F, 16.0F, 9.0F, 2.0F)
+                .texOffs(0, 92).addBox(-3.0F, -12.0F, 8.0F, 6.0F, 4.0F, 2.0F)
+                .texOffs(16, 92).addBox(-2.0F, -11.0F, 10.0F, 4.0F, 2.0F, 4.0F)
+                .texOffs(0, 88).addBox(-19.0F, -11.0F, 14.0F, 38.0F, 2.0F, 2.0F);
         addBody(root, body, -9.0F, 0.0F);
-        root.getChild("body").addOrReplaceChild("tines", CubeListBuilder.create()
-                        .texOffs(18, 0).addBox(-10.0F, 0.0F, 0.0F, 20.0F, 9.0F, 0.0F, Set.of(Direction.NORTH)),
-                PartPose.offsetAndRotation(0.0F, -9.0F, 9.0F, 22.5F * Mth.DEG_TO_RAD, 0.0F, 0.0F));
         addShafts(root, -16.0F, -28.0F);
         addWheels(root, "", 7.0F, 0.0F, 0, 79);
         return LayerDefinition.create(mesh, 128, 128);

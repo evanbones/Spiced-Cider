@@ -57,8 +57,8 @@ public class ToolStatsEvents {
             }
 
             int maxDamage = item.components().getOrDefault(DataComponents.MAX_DAMAGE, 0);
-            if (maxDamage <= 0) continue;
-            boolean unbreakable = maxDamage >= Integer.MAX_VALUE || item.components().has(DataComponents.UNBREAKABLE);
+            if (maxDamage <= 0 && !(item instanceof TieredItem)) continue;
+            boolean unbreakable = maxDamage <= 0 || maxDamage >= Integer.MAX_VALUE || item.components().has(DataComponents.UNBREAKABLE);
 
             ToolStats.Stats stats = found.get();
             Tool retuned = retunedTool(item, stats);
@@ -134,8 +134,9 @@ public class ToolStatsEvents {
         float base = speed.orElse(tiered.getTier().getSpeed());
         HolderSet<Block> blocks = BuiltInRegistries.BLOCK.getOrCreateTag(TagKey.create(Registries.BLOCK, rule.blocks()));
         List<Tool.Rule> rules = new ArrayList<>(tool.rules().size() + 1);
-        rules.add(new Tool.Rule(blocks, Optional.of(base * rule.multiplier()), Optional.empty()));
         rules.addAll(tool.rules());
+        Tool.Rule added = new Tool.Rule(blocks, Optional.of(base * rule.multiplier()), rule.correct() ? Optional.of(true) : Optional.empty());
+        rules.add(rule.correct() ? rules.size() : 0, added);
         return new Tool(rules, tool.defaultMiningSpeed(), tool.damagePerBlock());
     }
 

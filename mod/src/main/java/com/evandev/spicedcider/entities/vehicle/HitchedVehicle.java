@@ -56,16 +56,13 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.ItemAbilities;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -75,12 +72,14 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Predicate;
 
 public class HitchedVehicle extends VehicleEntity {
     private static final EntityDataAccessor<String> VEHICLE_ITEM = SynchedEntityData.defineId(HitchedVehicle.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> PULLER = SynchedEntityData.defineId(HitchedVehicle.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<ItemStack> REAR_CHEST = SynchedEntityData.defineId(HitchedVehicle.class, EntityDataSerializers.ITEM_STACK);
     private static final EntityDataAccessor<ItemStack> FRONT_CHEST = SynchedEntityData.defineId(HitchedVehicle.class, EntityDataSerializers.ITEM_STACK);
+    private static final EntityDataAccessor<ItemStack> TOOL = SynchedEntityData.defineId(HitchedVehicle.class, EntityDataSerializers.ITEM_STACK);
 
     private static final ResourceLocation DRAG = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "hitched_vehicle");
     private static final float SHAFT_GIVE = 0.35F;
@@ -90,7 +89,6 @@ public class HitchedVehicle extends VehicleEntity {
     private static final double SNAP_DISTANCE = 1.5;
     private static final double REHITCH_RANGE = 4.0;
     private static final double ROLL_SOUND_DISTANCE = 1.8;
-    private static final double BLADE_OFFSET = -0.75;
     private static final double WHEEL_SPREAD = 0.95;
     private static final double GROUND_SEARCH = 1.6;
     private static final double HIDDEN_CHEST_HEIGHT = 0.45;
@@ -145,6 +143,7 @@ public class HitchedVehicle extends VehicleEntity {
         builder.define(PULLER, 0);
         builder.define(REAR_CHEST, ItemStack.EMPTY);
         builder.define(FRONT_CHEST, ItemStack.EMPTY);
+        builder.define(TOOL, ItemStack.EMPTY);
     }
 
     public VehicleItem vehicleItem() {
@@ -326,7 +325,7 @@ public class HitchedVehicle extends VehicleEntity {
         carryPassengerRotation();
         roll(before);
         if (!level().isClientSide && kind == VehicleKind.PLOW && position().subtract(before).horizontalDistanceSqr() > 1.0E-4) {
-            till(horse);
+            PlowWork.run(this, (ServerLevel) level(), horse.getControllingPassenger() instanceof ServerPlayer driver ? driver : null);
         }
     }
 
@@ -464,7 +463,7 @@ public class HitchedVehicle extends VehicleEntity {
         return Vec3.directionFromRotation(0.0F, yaw);
     }
 
-    private Vec3 toWorld(Vec3 local) {
+    Vec3 toWorld(Vec3 local) {
         return position().add(local.yRot(-getYRot() * Mth.DEG_TO_RAD));
     }
 
@@ -546,43 +545,42 @@ public class HitchedVehicle extends VehicleEntity {
         return horse != null && HorseMotion.isRealistic(horse);
     }
 
-    private void till(AbstractHorse horse) {
-        ServerLevel level = (ServerLevel) level();
-        ServerPlayer driver = horse.getControllingPassenger() instanceof ServerPlayer player ? player : null;
-        boolean tilled = false;
-        for (int side = -1; side <= 1; side++) {
-            Vec3 blade = toWorld(new Vec3(side, 0.0, BLADE_OFFSET));
-            for (int height = 0; height >= -2; height--) {
-                BlockPos pos = BlockPos.containing(blade.x, getY() + 0.2 + height, blade.z);
-                if (tillBlock(level, pos, driver)) {
-                    tilled = true;
-                    break;
-                }
-            }
-        }
-        if (tilled) playSound(SoundEvents.HOE_TILL, 0.8F, 0.9F + random.nextFloat() * 0.2F);
+    public ItemStack tool() {
+        return this.entityData.get(TOOL);
     }
 
-    private boolean tillBlock(ServerLevel level, BlockPos pos, @Nullable ServerPlayer driver) {
-        BlockState state = level.getBlockState(pos);
-        if (!state.is(ModTags.Blocks.PLOWABLE)) return false;
-        if (driver != null && (!driver.mayBuild() || !level.mayInteract(driver, pos))) return false;
-        BlockPos above = pos.above();
-        BlockState cover = level.getBlockState(above);
-        if (!cover.isAir() && !cover.is(ModTags.Blocks.CLEARED_BY_PLOW)) return false;
-        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
-        ItemStack hoe = new ItemStack(Items.IRON_HOE);
-        if (!cover.isAir()) level.destroyBlock(above, true, driver);
-        BlockState result = state;
-        for (int pass = 0; pass < 2; pass++) {
-            BlockState next = result.getToolModifiedState(new UseOnContext(level, driver, InteractionHand.MAIN_HAND, hoe, hit), ItemAbilities.HOE_TILL, false);
-            if (next == null || next == result) break;
-            level.setBlock(pos, next, Block.UPDATE_ALL_IMMEDIATE);
-            result = next;
+    public void setTool(ItemStack tool) {
+        this.entityData.set(TOOL, tool);
+    }
+
+    void stow(ItemStack stack, BlockPos pos) {
+        for (CargoChest chest : cargo) {
+            if (chest != null) stack = chest.addItem(stack);
         }
-        if (result == state) return false;
-        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(driver != null ? driver : this, result));
-        return true;
+        if (!stack.isEmpty()) Block.popResource(level(), pos, stack);
+    }
+
+    ItemStack findCargo(Predicate<ItemStack> wanted) {
+        for (CargoChest chest : cargo) {
+            if (chest == null) continue;
+            for (int slot = 0; slot < chest.getContainerSize(); slot++) {
+                if (wanted.test(chest.getItem(slot))) return chest.getItem(slot);
+            }
+        }
+        return ItemStack.EMPTY;
+    }
+
+    private InteractionResult changeTool(Player player, InteractionHand hand, ItemStack held) {
+        boolean fits = PlowTool.of(held) != null;
+        if (!fits && (!held.isEmpty() || hand != InteractionHand.MAIN_HAND || tool().isEmpty())) return InteractionResult.PASS;
+        if (level().isClientSide) return InteractionResult.SUCCESS;
+        ItemStack removed = tool();
+        setTool(fits ? held.split(1) : ItemStack.EMPTY);
+        if (player.getItemInHand(hand).isEmpty()) player.setItemInHand(hand, removed);
+        else player.getInventory().placeItemBackInInventory(removed);
+        playSound(SoundEvents.ARMOR_EQUIP_IRON.value(), 0.8F, fits ? 1.0F : 0.8F);
+        gameEvent(GameEvent.EQUIP, player);
+        return InteractionResult.CONSUME;
     }
 
     @Override
@@ -616,6 +614,7 @@ public class HitchedVehicle extends VehicleEntity {
             if (!client) openChest(player, chest);
             return InteractionResult.sidedSuccess(client);
         }
+        if (kind == VehicleKind.PLOW) return changeTool(player, hand, held);
         if (!canAddPassenger(player)) return InteractionResult.PASS;
         if (!client) {
             AbstractHorse horse = puller();
@@ -876,6 +875,7 @@ public class HitchedVehicle extends VehicleEntity {
     private ItemStack asItem() {
         ItemStack stack = new ItemStack(vehicleItem());
         VehicleCushions.toItem(this, stack);
+        if (kind == VehicleKind.PLOW) VehicleItem.fitTool(stack, tool());
         return stack;
     }
 
@@ -929,12 +929,16 @@ public class HitchedVehicle extends VehicleEntity {
             chests.add(chest);
         }
         if (!chests.isEmpty()) tag.put("Chests", chests);
+        if (kind == VehicleKind.PLOW) tag.put("Tool", tool().saveOptional(registryAccess()));
     }
 
     @Override
     protected void readAdditionalSaveData(@NotNull CompoundTag tag) {
         this.entityData.set(VEHICLE_ITEM, tag.getString("Item"));
         pullerId = tag.hasUUID("Puller") ? tag.getUUID("Puller") : null;
+        if (kind == VehicleKind.PLOW) {
+            setTool(tag.contains("Tool") ? ItemStack.parseOptional(registryAccess(), tag.getCompound("Tool")) : new ItemStack(Items.IRON_HOE));
+        }
         for (int slot = 0; slot < cargo.length; slot++) setChest(slot, null);
         for (Tag entry : new ArrayList<>(tag.getList("Chests", Tag.TAG_COMPOUND))) {
             CompoundTag chest = (CompoundTag) entry;

@@ -5,6 +5,8 @@ import com.evandev.spicedcider.entities.vehicle.HitchedVehicle;
 import com.evandev.spicedcider.entities.vehicle.VehicleKind;
 import com.evandev.spicedcider.entities.vehicle.VehicleWoods;
 import com.evandev.spicedcider.registry.ModEntityTypes;
+import com.evandev.spicedcider.registry.ModDataComponents;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -18,12 +20,17 @@ import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public class VehicleItem extends Item {
     public final VehicleKind kind;
@@ -40,6 +47,29 @@ public class VehicleItem extends Item {
     @Override
     public @NotNull Component getName(@NotNull ItemStack stack) {
         return VehicleWoods.name(this);
+    }
+
+    public static ItemStack tool(ItemStack plow) {
+        ItemContainerContents fitted = plow.get(ModDataComponents.PLOW_TOOL);
+        return fitted == null ? new ItemStack(Items.IRON_HOE) : fitted.copyOne();
+    }
+
+    public static ItemStack fitTool(ItemStack plow, ItemStack tool) {
+        plow.set(ModDataComponents.PLOW_TOOL, tool.isEmpty() ? ItemContainerContents.EMPTY : ItemContainerContents.fromItems(List.of(tool)));
+        return plow;
+    }
+
+    @Override
+    public @NotNull ItemStack getDefaultInstance() {
+        ItemStack stack = super.getDefaultInstance();
+        return kind == VehicleKind.PLOW ? fitTool(stack, ItemStack.EMPTY) : stack;
+    }
+
+    @Override
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+        if (kind != VehicleKind.PLOW) return;
+        ItemStack tool = tool(stack);
+        if (!tool.isEmpty()) tooltip.add(tool.getHoverName().copy().withStyle(ChatFormatting.GRAY));
     }
 
     @Override
@@ -79,6 +109,7 @@ public class VehicleItem extends Item {
         if (vehicle == null) return null;
         vehicle.setVehicleItem(this);
         VehicleCushions.fromItem(stack, vehicle);
+        if (kind == VehicleKind.PLOW) vehicle.setTool(tool(stack));
         vehicle.setCustomName(stack.get(DataComponents.CUSTOM_NAME));
         return vehicle;
     }

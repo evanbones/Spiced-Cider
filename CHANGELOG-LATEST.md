@@ -130,6 +130,11 @@
 - Energy Drink charm: adds 10 bolts of max stamina.
 - Ooze and Slime Coating in every slime color. Colored slimes spread their own color, and slimes that bud off colored Ooze match it.
 - Crystallized Slime block sets in every slime color, smelted from matching Ooze or Slime Blocks.
+- Plows hold a Hoe, Shovel or Shears, shown on a new front bar: Hoes till, Shovels make paths, and Shears harvest and replant grown crops.
+- A chest on a Plow collects what it clears and plants the seeds inside it on farmland.
+- Engineer's Goggles can be worn in a charm slot.
+- Tooltip icons for magic damage, magic protection and other attributes that were missing them.
+- Snow Blocks break down into Snowballs at a Workstone.
 
 ### Changed
 
@@ -162,7 +167,7 @@
 - Distant terrain generates faster.
 - Distant terrain shows a rough shape of the land within about a minute, then fills in detail.
 - Days last about 36 minutes instead of 22; nights are unchanged.
-- Gravel breaks into 2-4 Pebbles unless mined with Silk Touch, and mills into 4 Pebbles. Hammers no longer knock Flint
+- Gravel breaks into 4 Pebbles unless mined with Silk Touch, and mills into 4 Pebbles. Hammers no longer knock Flint
   out of it.
 - Hand Lanterns stack to 16.
 - Gliders only take one hand: the other hand can use items, attack and mine while gliding.
@@ -332,6 +337,11 @@
 - Braziers and all Fire Pits give the comfort effect.
 - Slime splatters on you and on mobs match the color of the slime.
 - Copper Golems no longer spin their arm around when putting an item in a chest.
+- There's only one Shovel now, unbreakable and forged from Iron, that digs as well as Infernite.
+- The Flint Mattock is now a pickaxe and shovel in one.
+- Renamed the Flint Knife to Flint Shank.
+- Glowstone always drops 4 Glowstone Dust.
+- Mortars no longer run mixing recipes that use or make fluids, or catch drips. Use a Basin instead.
 
 ### Fixed
 
@@ -504,6 +514,7 @@
 - Red Sand Paths not matching Red Sand.
 - Effects like Freezing and Drained getting stuck at 0:00 on servers.
 - Pet icons staying on the locator bar after the pet dies.
+- Horses, Donkeys and Mules showing random speed and jump stats when looked at.
 
 ### Removed
 
@@ -511,7 +522,7 @@
 - Fine Wood Walls (replaced with Fine Wood Palisades).
 - Rich Gravel.
 - Fast Paintings.
-- Every hoe except the iron one, now just called Hoe.
+- Every hoe except the Flint Hoe and the iron one, now just called Hoe.
 - Steel Shears.
 - Crafting Soap with dyed items to undye them (use Soapy Water instead).
 - Glazed Jars.
@@ -525,3 +536,4 @@
 - Christmas chest textures.
 - Ender Christmas Plus.
 - Bulk smoking with an Encased Fan, now that the Brick Oven cooks Smoker recipes.
+- Every shovel except the iron one, now just called Shovel.

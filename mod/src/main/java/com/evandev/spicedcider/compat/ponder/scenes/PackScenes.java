@@ -92,7 +92,7 @@ public class PackScenes {
         scene.idle(90);
 
         scene.overlay().showText(80)
-                .text("Mortars and Fluid Tanks can catch the drips as well")
+                .text("Fluid Tanks can catch the drips as well")
                 .pointAt(util.vector().centerOf(basin))
                 .placeNearTarget();
         scene.idle(90);

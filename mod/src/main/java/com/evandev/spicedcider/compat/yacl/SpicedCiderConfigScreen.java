@@ -144,10 +144,13 @@ public class SpicedCiderConfigScreen {
                         .option(toggle("staticHorseStats", common.staticHorseStats))
                         .option(doubleSlider("staticHorseSpeed", common.staticHorseSpeed, 0.05, 1.0, 0.0125))
                         .option(doubleSlider("staticHorseJump", common.staticHorseJump, 0.1, 2.0, 0.05))
+                        .option(doubleSlider("staticHorseHealth", common.staticHorseHealth, 1.0, 100.0, 1.0))
                         .option(doubleSlider("staticDonkeySpeed", common.staticDonkeySpeed, 0.05, 1.0, 0.0125))
                         .option(doubleSlider("staticDonkeyJump", common.staticDonkeyJump, 0.1, 2.0, 0.05))
+                        .option(doubleSlider("staticDonkeyHealth", common.staticDonkeyHealth, 1.0, 100.0, 1.0))
                         .option(doubleSlider("staticMuleSpeed", common.staticMuleSpeed, 0.05, 1.0, 0.0125))
                         .option(doubleSlider("staticMuleJump", common.staticMuleJump, 0.1, 2.0, 0.05))
+                        .option(doubleSlider("staticMuleHealth", common.staticMuleHealth, 1.0, 100.0, 1.0))
                         .build())
                 .category(features(common))
                 .categoryIf(ModList.get().isLoaded("ponder"), ponders(client))
@@ -269,6 +272,7 @@ public class SpicedCiderConfigScreen {
                 toggle("createSawsKeepBlocks", common.createSawsKeepBlocks),
                 toggle("basinCampfireHeat", common.basinCampfireHeat),
                 toggle("basinDyeing", common.basinDyeing),
+                ModList.get().isLoaded("manual_labour") ? toggle("dryMortars", common.dryMortars) : null,
                 toggle("createHideItemDescriptions", client.createHideItemDescriptions),
                 ModList.get().isLoaded("supplementaries") ? null : toggle("itemWheels", client.itemWheels));
         group(groups, List.of("carryon"),

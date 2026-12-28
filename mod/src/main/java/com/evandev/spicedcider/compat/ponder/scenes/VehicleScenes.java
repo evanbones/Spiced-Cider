@@ -31,7 +31,7 @@ public class VehicleScenes {
     private static final int FLOOR = 9;
     private static final float WEST = 90.0F;
     private static final double LANE = 4.5;
-    private static final double TINES_BEHIND = 0.75;
+    private static final double TINES_BEHIND = 1.0;
     private static final double PACE = 0.08;
 
     public static void cart(SceneBuilder scene, SceneBuildingUtil util) {
@@ -148,9 +148,16 @@ public class VehicleScenes {
                 .pointAt(rig.horseTop());
         scene.idle(70);
 
+        rig.fit(Items.IRON_HOE);
+        scene.overlay().showText(70)
+                .attachKeyFrame()
+                .text("Use a Hoe, Shovel or Shears on the Plow to fit it")
+                .pointAt(rig.vehicleSide());
+        scene.idle(80);
+
         scene.overlay().showText(80)
                 .attachKeyFrame()
-                .text("The Plow tills a strip three blocks wide and clears away grass and flowers")
+                .text("A Hoe tills a strip three blocks wide and clears away grass and flowers")
                 .pointAt(rig.vehicleSide());
         scene.idle(10);
         int[] tilled = {FLOOR};
@@ -166,6 +173,25 @@ public class VehicleScenes {
             }
         });
         scene.idle(40);
+
+        rig.load(0);
+        scene.overlay().showText(90)
+                .attachKeyFrame()
+                .text("With a Chest on board, the Plow collects what it clears and plants any seeds inside")
+                .pointAt(rig.chestTop(0));
+        scene.idle(100);
+
+        rig.fit(Items.IRON_SHOVEL);
+        scene.overlay().showText(60)
+                .attachKeyFrame()
+                .text("A Shovel makes paths instead")
+                .pointAt(rig.vehicleSide());
+        scene.idle(70);
+        rig.fit(Items.SHEARS);
+        scene.overlay().showText(80)
+                .text("Shears harvest and replant grown crops without tilling")
+                .pointAt(rig.vehicleSide());
+        scene.idle(90);
 
         rig.unhitch();
         scene.overlay().showText(70)
@@ -255,6 +281,14 @@ public class VehicleScenes {
             scene.overlay().showControls(chestTop(slot), Pointing.DOWN, 40).rightClick().whileSneaking().withItem(chest);
             scene.idle(10);
             scene.world().modifyEntity(vehicle, entity -> ((HitchedVehicle) entity).showChest(slot, chest));
+            scene.idle(10);
+        }
+
+        private void fit(ItemLike item) {
+            ItemStack tool = new ItemStack(item);
+            scene.overlay().showControls(vehicleSide(), Pointing.RIGHT, 40).rightClick().withItem(tool);
+            scene.idle(10);
+            scene.world().modifyEntity(vehicle, entity -> ((HitchedVehicle) entity).setTool(tool));
             scene.idle(10);
         }
 
