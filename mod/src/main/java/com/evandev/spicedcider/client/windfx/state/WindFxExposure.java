@@ -261,7 +261,7 @@ public final class WindFxExposure {
         int budget = drain(level, r, MESH_QUEUE, warm ? WARM_BUDGET : TICK_BUDGET);
         budget = drain(level, r, OTHER_QUEUE, budget);
         budget = refresh(level, r, now, liveX, liveZ, liveBucket, budget);
-        if (budget > 0) sweep(minecraft, level, r, now, liveX, liveZ, liveBucket, budget, warm ? WARM_SECTIONS : SWEEP_SECTIONS);
+        if (budget > 0 && (WindFx.foliageEnabled() || WindFx.lanternsEnabled())) sweep(minecraft, level, r, now, liveX, liveZ, liveBucket, budget, warm ? WARM_SECTIONS : SWEEP_SECTIONS);
         deadline = Long.MAX_VALUE;
         for (long section : DIRTY) {
             minecraft.levelRenderer.setSectionDirty(SectionPos.x(section), SectionPos.y(section), SectionPos.z(section));

@@ -1,6 +1,7 @@
 package com.evandev.spicedcider.client.fog;
 
 import com.evandev.spicedcider.compat.vista.VistaFeeds;
+import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.client.Minecraft;
@@ -10,6 +11,7 @@ import org.lwjgl.opengl.GL30;
 final class FogBuffer extends TextureTarget {
     private static FogBuffer screen;
     private static FogBuffer feed;
+    private static int colorFramebuffer;
 
     private FogBuffer(int width, int height) {
         super(width, height, false, Minecraft.ON_OSX);
@@ -24,6 +26,12 @@ final class FogBuffer extends TextureTarget {
         if (buffer == null) return new FogBuffer(width, height);
         if (buffer.width != width || buffer.height != height) buffer.resize(width, height, Minecraft.ON_OSX);
         return buffer;
+    }
+
+    static void bindColor(RenderTarget target) {
+        if (colorFramebuffer == 0) colorFramebuffer = GlStateManager.glGenFramebuffers();
+        GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, colorFramebuffer);
+        GlStateManager._glFramebufferTexture2D(GL30.GL_FRAMEBUFFER, GL30.GL_COLOR_ATTACHMENT0, GL11.GL_TEXTURE_2D, target.getColorTextureId(), 0);
     }
 
     static void release() {

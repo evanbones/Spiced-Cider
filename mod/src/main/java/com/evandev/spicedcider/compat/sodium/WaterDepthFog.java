@@ -9,6 +9,14 @@ import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
 import it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import net.caffeinemc.mods.sodium.client.render.chunk.data.SectionRenderDataStorage;
+import net.caffeinemc.mods.sodium.client.render.chunk.data.SectionRenderDataUnsafe;
+import net.caffeinemc.mods.sodium.client.render.chunk.lists.ChunkRenderList;
+import net.caffeinemc.mods.sodium.client.render.chunk.lists.SortedRenderLists;
+import net.caffeinemc.mods.sodium.client.render.chunk.LocalSectionIndex;
+import net.caffeinemc.mods.sodium.client.render.chunk.region.RenderRegion;
+import net.caffeinemc.mods.sodium.client.render.chunk.terrain.DefaultTerrainRenderPasses;
+import net.caffeinemc.mods.sodium.client.util.iterator.ByteIterator;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -25,6 +33,8 @@ import net.minecraft.world.level.material.FogType;
 import org.lwjgl.opengl.GL11C;
 import org.lwjgl.opengl.GL13C;
 import org.lwjgl.opengl.GL30C;
+
+import java.util.Iterator;
 
 public final class WaterDepthFog {
     public static final String FOG_UNIFORM = "u_SpicedCiderWaterFog";
@@ -52,6 +62,7 @@ public final class WaterDepthFog {
     private static final float CAUSTIC_FALLOFF = 0.16F;
     private static final int SURFACE_SCAN = 64;
     private static final int BODY_RADIUS = 64;
+    private static final int CAUSTIC_RANGE = 96;
     private static final int BODY_LIMIT = 20000;
     private static final int BODY_REFRESH = 10;
     private static final float[] NO_RECT = {2.0F, 2.0F, -1.0F, -1.0F};
@@ -304,11 +315,11 @@ public final class WaterDepthFog {
         return minecraft.level != null && minecraft.gameRenderer.getMainCamera().getFluidInCamera() == FogType.NONE;
     }
 
-    public static void beforeTranslucent(double cameraX, double cameraY, double cameraZ) {
+    public static void beforeTranslucent(SortedRenderLists lists, double cameraX, double cameraY, double cameraZ) {
         active = false;
         fogActive = enabled();
-        causticsActive = causticsEnabled();
-        if (!fogActive && !causticsActive) return;
+        causticsActive = causticStrength > 0.0F && causticsEnabled() && translucentVisible(lists, cameraX, cameraY, cameraZ, CAUSTIC_RANGE);
+        if (!causticsActive && !(fogActive && translucentVisible(lists, cameraX, cameraY, cameraZ, Double.POSITIVE_INFINITY))) return;
         Minecraft minecraft = Minecraft.getInstance();
         RenderTarget main = minecraft.getMainRenderTarget();
         if (GL11C.glGetInteger(GL30C.GL_DRAW_FRAMEBUFFER_BINDING) != main.frameBufferId) return;
@@ -322,6 +333,29 @@ public final class WaterDepthFog {
 
         updateSprites(minecraft);
         active = true;
+    }
+
+    private static boolean translucentVisible(SortedRenderLists lists, double cameraX, double cameraY, double cameraZ, double range) {
+        Iterator<ChunkRenderList> iterator = lists.iterator(false);
+        while (iterator.hasNext()) {
+            ChunkRenderList list = iterator.next();
+            RenderRegion region = list.getRegion();
+            SectionRenderDataStorage storage = region.getStorage(DefaultTerrainRenderPasses.TRANSLUCENT);
+            ByteIterator sections = list.sectionsWithGeometryIterator(false);
+            if (storage == null || sections == null) continue;
+            while (sections.hasNext()) {
+                int section = sections.nextByteAsInt();
+                if (SectionRenderDataUnsafe.getSliceMask(storage.getDataPointer(section)) == 0) continue;
+                double x = region.getOriginX() + LocalSectionIndex.unpackX(section) * 16;
+                double y = region.getOriginY() + LocalSectionIndex.unpackY(section) * 16;
+                double z = region.getOriginZ() + LocalSectionIndex.unpackZ(section) * 16;
+                double dx = cameraX - Mth.clamp(cameraX, x, x + 16.0);
+                double dy = cameraY - Mth.clamp(cameraY, y, y + 16.0);
+                double dz = cameraZ - Mth.clamp(cameraZ, z, z + 16.0);
+                if (dx * dx + dy * dy + dz * dz <= range * range) return true;
+            }
+        }
+        return false;
     }
 
     public static boolean bind() {

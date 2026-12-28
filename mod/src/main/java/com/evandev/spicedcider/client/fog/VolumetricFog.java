@@ -1,7 +1,6 @@
 package com.evandev.spicedcider.client.fog;
 
 import com.evandev.spicedcider.SpicedCider;
-import com.evandev.spicedcider.client.render.DepthCopy;
 import com.evandev.spicedcider.client.windfx.WindFx;
 import com.evandev.spicedcider.client.windfx.state.WindState;
 import com.evandev.spicedcider.compat.voxy.LodDepth;
@@ -12,7 +11,6 @@ import com.evandev.spicedcider.config.FogQuality;
 import com.evandev.spicedcider.config.SpicedCiderConfig;
 import com.evandev.spicedcider.weather.client.GroundFog;
 import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -60,8 +58,6 @@ public final class VolumetricFog {
 
     private static ShaderInstance shader;
     private static ShaderInstance upsampleShader;
-    private static final DepthCopy DEPTH_COPY = new DepthCopy();
-    private static TextureTarget depthCopy;
     private static final FogField near = new FogField(40, 16, 4, 0, false);
     private static final FogField far = new FogField(FAR_CELLS, 32, 2, 4, true);
     private static float lodDistance;
@@ -157,9 +153,7 @@ public final class VolumetricFog {
         float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         Vec3 position = camera.getPosition();
         RenderTarget main = minecraft.getMainRenderTarget();
-        depthCopy = DEPTH_COPY.matching(main);
-        depthCopy.copyDepthFrom(main);
-        main.bindWrite(false);
+        int sceneDepth = main.getDepthTextureId();
 
         float timeOfDay = level.getTimeOfDay(partialTick);
         float angle = timeOfDay * Mth.TWO_PI;
@@ -207,18 +201,19 @@ public final class VolumetricFog {
         RenderSystem.depthMask(false);
         RenderSystem.disableCull();
         if (buffer == null) {
+            FogBuffer.bindColor(main);
             blendFog();
         } else {
             buffer.bindWrite(true);
             RenderSystem.disableBlend();
         }
         RenderSystem.setShader(() -> shader);
-        shader.setSampler("DepthSampler", depthCopy.getDepthTextureId());
+        shader.setSampler("DepthSampler", sceneDepth);
         shader.setSampler("FieldA", near.textureA());
         shader.setSampler("FieldB", near.textureB());
         shader.setSampler("FarFieldA", farFog ? far.textureA() : near.textureA());
         shader.setSampler("FarFieldB", farFog ? far.textureB() : near.textureB());
-        shader.setSampler("LodDepthSampler", lodDepth ? LodDepth.texture() : depthCopy.getDepthTextureId());
+        shader.setSampler("LodDepthSampler", lodDepth ? LodDepth.texture() : sceneDepth);
         shader.safeGetUniform("InvViewProjMat").set(inverse);
         shader.safeGetUniform("NoiseOrigin").set((float) (position.x % 65536.0), (float) position.y, (float) (position.z % 65536.0));
         shader.safeGetUniform("FieldOrigin").set(near.originX(position), near.originZ(position));
@@ -251,19 +246,20 @@ public final class VolumetricFog {
         FogLights.upload(shader, position, partialTick);
         drawFullScreen();
         if (buffer != null) {
-            main.bindWrite(false);
+            FogBuffer.bindColor(main);
             RenderSystem.viewport(viewportX, viewportY, viewportWidth, viewportHeight);
             blendFog();
             RenderSystem.setShader(() -> upsampleShader);
             upsampleShader.setSampler("FogSampler", buffer.getColorTextureId());
-            upsampleShader.setSampler("DepthSampler", depthCopy.getDepthTextureId());
-            upsampleShader.setSampler("LodDepthSampler", lodDepth ? LodDepth.texture() : depthCopy.getDepthTextureId());
+            upsampleShader.setSampler("DepthSampler", sceneDepth);
+            upsampleShader.setSampler("LodDepthSampler", lodDepth ? LodDepth.texture() : sceneDepth);
             upsampleShader.safeGetUniform("InvViewProjMat").set(inverse);
             upsampleShader.safeGetUniform("LodInvViewProjMat").set(lodDepth ? LodDepth.inverse() : inverse);
             upsampleShader.safeGetUniform("LodDepthMode").set(lodDepth ? 1.0F : 0.0F, lodDepth && LodDepth.zeroToOne() ? 1.0F : 0.0F);
             upsampleShader.safeGetUniform("Reach").set(Math.max(quality.distance, farFog ? lodDistance : 0.0F));
             drawFullScreen();
         }
+        main.bindWrite(false);
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableBlend();
         RenderSystem.enableCull();
