@@ -5,6 +5,88 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.5.0] - 2026-12-27
+
+### Added
+
+- A hand icon by the crosshair shows when you can pick up and carry a chest, barrel or crate, including ones on Carts,
+  Plows, Boats, and Minecarts.
+- Brick Oven: cooks Oven, Kiln and Smoker recipes with a recipe filter, joins into bigger ovens that bake more at once,
+  and connects to Hoppers and Funnels.
+- Tin Silo: an upright Item Vault.
+- Sticky Hand charm: place and break blocks 2 blocks further away.
+- Destiny Knot charm: 80% chance of an extra baby when breeding.
+- Bronze Halberd: a slow, heavy polearm with 1.5 blocks of extra reach. Requires Modest Mining.
+- Handcannon: a steel gun that fires explosive Fire Charges. Wear Mischief armor to blast yourself into the air safely.
+  Requires Amendments.
+- Option for a new bronze armor model, based on designs by Bagels.
+- Energy Drink charm: adds 10 bolts of max stamina. Requires Modest Meals.
+- Ooze and Slime Coating in every slime color, spread by slimes of that color. Requires Slime Time and Slime Minibiome.
+- Crystallized Slime block sets in every slime color. Requires Slime Time and Slime Minibiome.
+- Option for Braziers and Pyres to be placed unlit.
+
+### Changed
+
+- The Off setting for Volumetric Fog is now called Simple, and a new Off hides fog and morning mist completely.
+- Endgame tools and armor (Infernite, Necromium, Prismarite and Valkyrium), the Trident, and the Infernite Cleaver are
+  all Rare.
+- Plows are made with Iron instead of Steel, and have lighter blades to match.
+- Smelteries are built block by block, up to 3x3x3, with bigger ones holding more and melting faster. Existing ones
+  convert on their own.
+- Pipes and Hoppers connect to every side of a Smeltery but the front and top. Use a Wrench to limit a side to input or
+  output.
+- Clicking an Item Vault while holding one places it instead of opening the menu.
+- Lava and molten metal in a Create Basin burn anything standing in them.
+- The fan category option also hides fan smoking.
+- Renamed Lead, Silver and Rubber Balls to Lead, Silver and Rubber Cartridges.
+- Lead, Silver and Rubber Cartridges have new textures.
+- Piglins no longer ignore players wearing Mischief armor.
+- Soul Campfire Haunting and Bulk Haunting have separate pages in the recipe viewer.
+- Shorter Grappling Hook and Sticky Grappling Hook tooltips.
+- The third and fourth rows of stamina are purple and violet.
+- Slime splatters on you and on mobs match the color of the slime. Requires Slime Time and Supplementaries.
+- Option to stop Copper Golems from spinning their arm around when putting an item in a chest. Off by default. Requires
+  Vanilla Backport.
+- Support for Offgrid 2.0 and Big Water 1.3.
+- Support for Modest Meals 3.11 and Optimized Block Entities 2.0.
+- Retextured Banana Logs, Stripped Banana Logs, and their bundled versions.
+
+### Fixed
+
+- Drawing a bow or Crude Bow on a horse or cart stopping your sprint.
+- Cart riders pushing their own horse around when turning.
+- Carts bouncing up and down when stopped on a slope.
+- Carts sinking under a swimming horse and jumping back to the surface.
+- Carts jittering up and down when hanging over a cliff.
+- Missing "As Potion Ingredient" tooltip on Gunpowder and Creeper Spores.
+- Fluids and items in a Create Basin vanishing from 16 blocks away.
+- Standing in lava or molten metal in a Create Basin now acts like standing in regular lava, including setting you on
+  fire.
+- Worlds failing to delete after playing them, when Voxy is installed.
+- Turning off Fog and Morning Mist leaving mist and rain haze on.
+- Crash when rendering blocks with ConnectedTexturesMod textures, such as Malum's Brilliant Stone.
+- Dedicated servers crashing on first launch.
+- Chests on naturally spawned Sleds not opening when Lootr is installed.
+- Cursor not changing over buttons in Settings when Minecraft Cursor is installed.
+- Dirt Doors sounding like iron when Abundant Atmosphere is installed.
+- Lanterns shrinking when a Vanilla Backport Copper Golem puts them in a chest.
+- Right-clicking armor out of Vanity's Styling Table duplicating it when Quark is installed.
+- Grappling Hook rope changing color when it's in your offhand.
+- Bobbing up and down on top of a constant geyser instead of floating.
+- Dark lighting on Vintage Beams placed in corners.
+- Dispensed colored slimeballs turning green.
+- Thrown colored slimeballs always looking lime when Amendments is installed.
+- Steel Fishing Rods looking cast whenever any other rod is cast when Modefite is installed.
+- Thrown Ice Cubes giving a Freezing effect that never ends when Embers and Icicles is installed.
+- Pet icons staying on the locator bar after the pet dies.
+- Crash on startup with Quark and Optimized Block Entities 2.0.
+- Vista Viewfinders showing less detail when zoomed in.
+
+### Removed
+
+- The No Overeating and Meals Keep Ingredient Health options.
+- The Disable Dynamic Meals and Nourishment Duration options. Modest Meals has its own now.
+
 ## [5.4.0] - 2026-12-24
 
 ### Added
@@ -16,12 +98,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Accurate Block Placement compatibility for the Quark Trowel and reacharound placement.
 - Soapy Water fluid and bucket: use Soap on water or a Basin of water, or drop Soap into either, to make it; it washes
   dye off blocks and trims off armor.
-  - Used Soapy Water turns back into water.
+    - Used Soapy Water turns back into water.
 - Echo Chest compatibility: hides the experience bottle slot and bar and gives the chest deepslate sounds.
 - Mechanical Mixer shown as a workstation for brewing recipes in EMI.
 - Wallpaper and skirting boards, ported from Wallpapers Continued, applied to faces of planks.
 - Flower clusters: small flowers stack up to four to a block and generate in clusters (off by default).
-- Fireflies can be released as a swarm that glows and chirps at night, shown while holding fireflies, and Firefly Jars with Supplementaries.
+- Fireflies can be released as a swarm that glows and chirps at night, shown while holding fireflies, and Firefly Jars
+  with Supplementaries.
 - Trimmed plank stairs and slabs for every wood with No Man's Land.
 - Shift-right-click a Create Toolbox to pick it up, and an option to show placed Toolboxes on the locator bar.
 - EMI world interaction recipes for shearing Abundant Atmosphere moss clumps off mossy blocks.
@@ -33,19 +116,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Drying Rack recipes can damage or keep their agent instead of consuming it, and several recipes can share an input.
 - JEI support for Drying Rack recipes.
 - Golem heads tag: modded carved pumpkins and jack o'lanterns work for iron, snow, copper, and Cider Core golems.
-- Options to show lodestones of carried bound compasses and Redomesticate pets with Collar Tags on the Vanilla Backport locator bar (off by default).
+- Options to show lodestones of carried bound compasses and Redomesticate pets with Collar Tags on the Vanilla Backport
+  locator bar (off by default).
 - Volumetric Fog setting: from Off to High in the graphics presets.
 - tool_stats.json "mining_speed" section for per-block-tag mining speed multipliers.
 - Bone Meal Sack, when Quark is installed.
 - Adamantite Sheet, used by the Adamantite Fishing Rod and Pet Armor upgrades.
 - Wayward Lantern Fog Radius option: placed Wayward Lanterns (Redomesticate) clear fog around them.
 - Carts, Wagons, and Plows in every wood, pulled by a horse, donkey, or mule.
-  - Carts haul two chests, or one double chest: right-click with a carried chest, or sneak and right-click with one in hand.
-  - Wagons seat two, and mobs can climb in like they do with boats.
-  - Plows till a strip three blocks wide and hold one chest or barrel.
-  - Ponder scenes for all three.
-- Ponder scenes for Item Drawers, the Item Drawer Distributor, Lead Weights, Fish Traps, Thermal Calcite, and Smoldering Basalt.
-- Realistic Horses option: ridden horses are steered with left and right instead of the camera, turn gradually, trot by default, and gallop while you sprint.
+    - Carts haul two chests, or one double chest: right-click with a carried chest, or sneak and right-click with one in
+      hand.
+    - Wagons seat two, and mobs can climb in like they do with boats.
+    - Plows till a strip three blocks wide and hold one chest or barrel.
+    - Ponder scenes for all three.
+- Ponder scenes for Item Drawers, the Item Drawer Distributor, Lead Weights, Fish Traps, Thermal Calcite, and Smoldering
+  Basalt.
+- Realistic Horses option: ridden horses are steered with left and right instead of the camera, turn gradually, trot by
+  default, and gallop while you sprint.
 - Realistic Horses: riders stay facing forward and turn only their head, up to a limit.
 - Not Enough Animations rein movement matches the horse gaits.
 - Horse Gait Animations option: new walk, trot, gallop, jump and turning animations.
@@ -208,7 +295,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Colored adobe bricks, stairs, slabs and walls with Modest Masonry.
 - Vertical Fine Wood Slab with Supplementaries and Clutter No More.
 - Optional `tapsPlaceClosed`: No Man's Land taps are placed closed.
-- Optional `gliderClutch`: with Modest Meals, Jump or switching back to the glider reopens a Reliable Glider once after running out of stamina.
+- Optional `gliderClutch`: with Modest Meals, Jump or switching back to the glider reopens a Reliable Glider once after
+  running out of stamina.
 - Optional `hideArmorStandHint` client setting: hides Armor Statues' usage hint on Armor Stands.
 - Optional `bronzeMenuIcons` client setting: Bronze gear icons in the gamemode switcher and armor stand menu.
 - Snowy Spirit Gingerbread Cookies properly store their shape.
@@ -401,20 +489,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Placeable Sluice Grates option, with a Ponder scene (off by default).
 - Meteor Wand: one-use item that calls down a meteor.
 - Musket with Lead Ball, Silver Ball and Rubber Ball ammo (based on Musket Mod by ewewukek, MIT).
-- `spicedcider:no_structures` biome tag that stops structures generating, with a `spicedcider:ignores_no_structure_biomes` structure tag for exceptions.
+- `spicedcider:no_structures` biome tag that stops structures generating, with a
+  `spicedcider:ignores_no_structure_biomes` structure tag for exceptions.
 - Channels Hold Water option: Spelunkery channels and sluices properly hold water, lava, or spring water.
 - Ponder scenes for Spelunkery channels and channel sluices.
 - Gentle Water Currents option: loose items drift slowly down the middle of flowing water (off by default).
-- Diamond Plating and Incomplete Diamond Plating, made by sequenced assembly from a steel plate and a diamond. 
-  - Diamond Sheet is replaced by Diamond Plating.
+- Diamond Plating and Incomplete Diamond Plating, made by sequenced assembly from a steel plate and a diamond.
+    - Diamond Sheet is replaced by Diamond Plating.
 - `spicedcider:unplaceable` item tag: block items in it cannot be placed.
 - Supplementaries Jars work with pipes and pumps.
 - Polytone particles spawned by a block in an Offgrid overlay follow that block instead of the host block.
-- Pie slice items for Bountiful Fares' Melon, Orange, Lemon, Plum and Hoary Pies, cut with a knife from the placed pie or on a cutting board.
+- Pie slice items for Bountiful Fares' Melon, Orange, Lemon, Plum and Hoary Pies, cut with a knife from the placed pie
+  or on a cutting board.
 - Create fans speed up blocks in the bellows_tickable tag they blow into.
 - Mining Charge: a shaped explosive that blasts a wide cone in one direction and drops every block it breaks.
 - Goose Egg: laid by No Man's Land geese, thrown to hatch goslings (needs No Man's Land and Upgrade Aquatic).
-- Bundled Logs and Bundled Stripped Logs for Cacao, Pear, Avocado and Banana, plus Bountiful Fares Apple, Golden Apple, Orange, Lemon, Plum and Palm.
+- Bundled Logs and Bundled Stripped Logs for Cacao, Pear, Avocado and Banana, plus Bountiful Fares Apple, Golden Apple,
+  Orange, Lemon, Plum and Palm.
 - Food tiers can scale heal amount by the food ingredients per item (`health_by_ingredients`).
 
 ### Changed
@@ -495,7 +586,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- Manual Labour mortar goggle, millstone goggle, workstone deployer and dispenser mixins (now in Manual Labour; needs Manual Labour 2.7.0+).
+- Manual Labour mortar goggle, millstone goggle, workstone deployer and dispenser mixins (now in Manual Labour; needs
+  Manual Labour 2.7.0+).
 - Glass Wind Bell "Customizable" tooltip line.
 - Mineshaft entrances' own structure overlap check (Structurify's overlap prevention covers it).
 - Encased fan hiding in the EMI haunting category.
@@ -505,7 +597,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- A trophy item and Polyscrap in the anvil make a copy and keep the original (items in the spicedcider:polyscrap_duplicable tag).
+- A trophy item and Polyscrap in the anvil make a copy and keep the original (items in the spicedcider:
+  polyscrap_duplicable tag).
 - Wind effects groundwork: wind clock, biome wind profiles, foliage profiles and direction-aware wind shelter.
 - Wind streaks: faint lines of moving air outdoors, never in water or in mirror and TV feeds.
 - Wind-swayed hanging lanterns and their chains (any chain); still in water.
@@ -548,7 +641,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Picking up or scanning only unlocks Field Guide entries while carrying a Field Guide (incl. bundles and backpacks).
 - Pathfinder: hooded trader (summoning only) selling structure and biome quills for plants; new map trades every day.
 - EMI lists a quill for every structure and biome the Pathfinder can sell.
-- Cartographer's Quills search a whole structure family (any abandoned camp, any shrine tier, etc.) and pick the nearest.
+- Cartographer's Quills search a whole structure family (any abandoned camp, any shrine tier, etc.) and pick the
+  nearest.
 - Maps in a Bottle can lead to dungeons, ruins and other structures.
 - Luminous boat, chest boat, furnace boat, and large boat (with Boatload and Infernal Expansion).
 - Sprinting Strikes option: tagged weapons deal 2 extra damage while sprinting.
@@ -559,22 +653,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Options: Disable Dynamic Meals, Standard Food Tiers (data-driven `food_tiers.json`), No Overeating.
 - `food_tiers.json`: `keep_health` tiers and fixed-length `bonuses` overrides.
 - Tool stats armor entries take `movement_speed` (per piece).
-- Hand Lanterns: a shuttered cast iron lantern that casts a beam of dynamic light where you look (needs LambDynamicLights).
+- Hand Lanterns: a shuttered cast iron lantern that casts a beam of dynamic light where you look (needs
+  LambDynamicLights).
 - Red Bamboo Wind Chimes and Carved Red Bamboo Wind Chimes (with Chimes and Abundant Atmosphere).
-- Turtle Helmet Air option: turtle shells give 30 extra air bubbles instead of Water Breathing, shown as green bubbles (ported from EquipMisc by ThePotatoArchivist).
+- Turtle Helmet Air option: turtle shells give 30 extra air bubbles instead of Water Breathing, shown as green bubbles (
+  ported from EquipMisc by ThePotatoArchivist).
 - Empty air bubbles and the bubble pop sound from newer versions.
 - Low Durability Warning option: action bar message and chime when equipment drops below 10% durability.
-- Spring Water Acts Like Water option: Spelunkery spring water waterlogs blocks, hardens lava and turns into water where it meets it.
+- Spring Water Acts Like Water option: Spelunkery spring water waterlogs blocks, hardens lava and turns into water where
+  it meets it.
 - Frequent Valley Ghasts option: ghasts spawn more often in Soul Sand Valleys.
 - Slimes summoned with a `spicedcider.slime_color.<colour>` tag take that colour, also in the EMI summoning preview.
-- Caverns & Chasms roller doors move with Create contraptions, roll open at elevator floors and train stations, and animate on contraptions.
+- Caverns & Chasms roller doors move with Create contraptions, roll open at elevator floors and train stations, and
+  animate on contraptions.
 - Contraptions turning on a horizontal axis swap slabs and Clutter No More vertical slabs.
-- Onion Onion obsidian weeping awards nearby players the `spicedcider:nether/crying_obsidian` advancement, if a datapack adds it.
+- Onion Onion obsidian weeping awards nearby players the `spicedcider:nether/crying_obsidian` advancement, if a datapack
+  adds it.
 
 ### Changed
 
 - Worn backpack rows also show in furnaces, stonecutters, anvils, looms and other workstations.
-- Map in a Bottle gives an explorer map to a random Overworld structure (plus `#spicedcider:map_in_a_bottle_extras` and `#spicedcider:map_in_a_bottle_common`).
+- Map in a Bottle gives an explorer map to a random Overworld structure (plus `#spicedcider:map_in_a_bottle_extras` and
+  `#spicedcider:map_in_a_bottle_common`).
 - Catwalks renamed to Platforms.
 - Ledge climbing costs half a stamina bolt.
 - Explosions put out No Man's Land torches again.
@@ -607,7 +707,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Repeat-use on usable blocks works with Accurate Block Placement and a block item in either hand.
 - Mineshaft entrances skip themselves where they would cut into another structure.
 - Two-block wind chimes sway both halves from the same wind.
-- Generated per-structure Cartographer's Quills appear in the Tools & Utilities creative tab and are named "<Structure> Explorer Map".
+- Generated per-structure Cartographer's Quills appear in the Tools & Utilities creative tab and are named "<Structure>
+  Explorer Map".
 - No Diamond Grindstones option stops Spelunkery gem shards turning grindstones into diamond grindstones.
 - Distant lava in the Nether better matches nearby lava.
 - Added resource packs now load above the modpack's built-in packs.
@@ -669,7 +770,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pick-block on Bountiful Fares walnuts gives No Man's Land walnuts.
 - Monsters in pale gardens walk out.
 - Worn backpacks kept on death (Reliable Requiem) spill their contents.
-- Slime Time slime blocks, balls and boots showing duplicate crafting recipes in EMI; dyed slime balls get an EMI info page.
+- Slime Time slime blocks, balls and boots showing duplicate crafting recipes in EMI; dyed slime balls get an EMI info
+  page.
 - Broken tools working in Valhelsia post recipes, and tools that break there being destroyed instead of left broken.
 - Supplementaries quiver skeletons and random arrow loot using removed or blacklisted potions.
 - Tide lava fishing falling back to water junk.
