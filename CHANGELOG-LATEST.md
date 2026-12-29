@@ -140,6 +140,8 @@
 - Mind's Eye charm: burning, poison, drowning, and other lasting damage hurts half as often.
 - Stuffed Tiger charm: Comfort from sleeping lasts twice as long, and campfires give it from twice as far away.
 - Parrying with a Shield plays a deflect sound and throws sparks.
+- Monsters wind up before melee hits, leaps, slime jumps, and vex dashes, so you can see attacks coming and dodge them.
+- Piglin Brutes, Hoglins, and Wanderers need a moment to recover after landing a hit.
 
 ### Changed
 
@@ -348,6 +350,16 @@
 - Muskets and Handcannons take 3.5 seconds to reload.
 - Enchantment Tablets and Light Hooks are made with Polished Rose Quartz instead of Rose Gold.
 - Electron Tubes are made with just Polished Rose Quartz and an Iron Sheet.
+- Armor no longer has toughness.
+- Rebalanced every armor set around flat armor.
+- Sneaking makes it much harder for monsters to notice you.
+- Guardian beams block less of your view.
+- More gravels, sands, silts, leaves, crops, grasses, thatch and snow break with the same kinds of particles.
+- Gravel Paths match the color of Gravel.
+- Suspicious Gravel sounds like Gravel.
+- Totems of Undying can be worn in a Charm slot, and have a 5 minute cooldown after saving you.
+- Monsters no longer spawn outside during daytime thunderstorms.
+- You can only sleep at night, no longer during thunderstorms.
 
 ### Fixed
 

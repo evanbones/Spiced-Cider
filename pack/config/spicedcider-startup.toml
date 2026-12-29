@@ -22,6 +22,8 @@ brightGlowLights = true
 customWindowIcon = true
 #Item ids that lose their durability entirely and never wear out. Requires a restart.
 unbreakableItems = ["minecraft:brush", "supplementaries:wrench", "etcetera:chisel", "quark:trowel", "manual_labour:ladle", "manual_labour:pestle", "reliable_gliders:glider", "minecraft:iron_hoe", "minecraft:iron_shovel", "minecraft:shears"]
+#Every point of armor blocks 4% of damage, up to 80%, no matter how hard the hit is. Armor no longer has toughness. Requires a restart.
+flatArmor = true
 #Turtle shells give 30 extra air bubbles instead of 10 seconds of Water Breathing. Requires a restart.
 turtleHelmetAir = true
 #Weed Brownies give 8 minutes of Peace instead of 40 seconds, like a real edible. Requires Nirvana. Requires a restart to take effect.

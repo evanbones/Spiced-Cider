@@ -127,11 +127,12 @@
   "armor": {
     "leather": {
       "durability": 250,
-      "defense": { "helmet": 2, "chestplate": 4, "leggings": 3, "boots": 1 },
+      "defense": { "helmet": 1, "chestplate": 2, "leggings": 2, "boots": 1 },
       "items": ["minecraft:leather_.+"]
     },
     "gold_armor": {
       "durability": 150,
+      "defense": { "helmet": 1, "chestplate": 3, "leggings": 2, "boots": 1 },
       "movement_speed": 0.05,
       "items": ["minecraft:golden_(helmet|chestplate|leggings|boots)"]
     },
@@ -148,35 +149,43 @@
     },
     "silver": {
       "durability": 250,
+      "defense": { "helmet": 2, "chestplate": 4, "leggings": 3, "boots": 1 },
       "items": ["caverns_and_chasms:silver_.+"]
     },
     "bronze": {
       "durability": 500,
+      "defense": { "helmet": 2, "chestplate": 3, "leggings": 3, "boots": 1 },
       "items": ["modestmining:bronze_.+"]
     },
     "diamond": {
       "durability": 800,
+      "defense": { "helmet": 3, "chestplate": 7, "leggings": 5, "boots": 2 },
       "items": ["minecraft:diamond_.+"]
     },
     "steel": {
       "durability": 850,
+      "defense": { "helmet": 3, "chestplate": 6, "leggings": 4, "boots": 2 },
       "items": ["alloyed:steel_.+", "modestmining:steel_.+"],
       "blast_reduction": {"helmet": 0.25, "chestplate": 0.3, "leggings": 0.25, "boots": 0.2}
     },
     "sanguine": {
       "durability": 1000,
+      "defense": { "helmet": 2, "chestplate": 6, "leggings": 4, "boots": 2 },
       "items": ["caverns_and_chasms:sanguine_.+"]
     },
     "necromium": {
       "durability": 1425,
+      "defense": { "helmet": 3, "chestplate": 7, "leggings": 5, "boots": 3 },
       "items": ["caverns_and_chasms:necromium_.+"]
     },
     "prismarite": {
       "durability": 1750,
+      "defense": { "helmet": 3, "chestplate": 8, "leggings": 6, "boots": 3 },
       "items": ["modestmining:prismarite_.+"]
     },
     "infernite": {
       "durability": 1750,
+      "defense": { "helmet": 3, "chestplate": 8, "leggings": 6, "boots": 3 },
       "items": [
         "minecraft:netherite_.+",
         "caverns_and_chasms:netherite_horse_armor",
@@ -185,20 +194,36 @@
     },
     "valkyrium": {
       "durability": 1750,
+      "defense": { "helmet": 3, "chestplate": 8, "leggings": 6, "boots": 3 },
       "movement_speed": 0.1,
       "items": ["modestmining:valkyrium_.+"]
     },
     "turtle": {
       "durability": 650,
+      "defense": { "helmet": 2 },
       "items": ["minecraft:turtle_helmet"]
     },
     "snail": {
       "durability": 800,
+      "defense": { "chestplate": 4 },
       "items": ["autumnity:snail_shell_chestplate"]
     },
     "copper_diving": {
       "durability": 250,
+      "defense": { "helmet": 1, "boots": 1 },
       "items": ["create:copper_diving_helmet", "create:copper_diving_boots"]
+    },
+    "backtank": {
+      "defense": { "chestplate": 2 },
+      "items": ["create:copper_backtank"]
+    },
+    "relic_helmets": {
+      "defense": { "helmet": 2 },
+      "items": ["nomansland:ancient_bronze_mask", "etcetera:tidal_helmet"]
+    },
+    "toolbelt": {
+      "defense": { "leggings": 1, "chestplate": 1 },
+      "items": ["caverns_and_chasms:toolbelt"]
     }
   },
   "items": {

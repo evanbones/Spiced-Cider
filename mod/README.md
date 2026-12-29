@@ -46,6 +46,15 @@ A flintlock gun that you load by holding use, then fire with another use. Lead C
 damage to undead, and Rubber Cartridges do no damage but knock the target back. It takes Power, Punch, Flame, and Infinity,
 and can't be loaded or fired underwater.
 
+**Worn Totems**
+
+With Curios, a Totem of Undying worn in a Curios slot saves you as if you were holding it. An optional cooldown stops
+players from chaining totems *(off by default)*.
+
+**Calmer Thunderstorms** *(off by default)*
+
+Monsters no longer spawn outside during daytime thunderstorms, and you can only sleep at night. Each has its own toggle.
+
 **Less Deadly Bed & Respawn Anchors** *(off by default)*
 
 Both show a message instead of exploding outside the dimensions they work in.
@@ -61,6 +70,10 @@ Tamed wolves can wear any horse armor. Recommended to remove regular wolf armor 
 **Unified Pet Armor** *(off by default)*
 
 Horse armor works like wolf armor: it absorbs hits, loses durability, and is repaired with its material.
+
+**Flat Armor** *(off by default)*
+
+Every point of armor blocks 4% of damage, up to 80%, however hard the hit is. Armor toughness is removed.
 
 **Pets Avoid Creepers** *(off by default)*
 
@@ -227,7 +240,7 @@ Quark, Hides can be bonded into storage blocks.
 
 **Molten Metals**
 
-Molten fluids and buckets for copper, tin, lead, gold, silver, bronze, rose gold, iron, cast iron, steel, netherite,
+Molten fluids and buckets for copper, tin, lead, gold, silver, bronze, iron, cast iron, steel, netherite,
 necromium, prismarite, and valkyrium (each one only when the mod that adds the metal is installed). With Create, metals
 are melted in a heated basin, cast back into ingots, and mixed into alloys.
 

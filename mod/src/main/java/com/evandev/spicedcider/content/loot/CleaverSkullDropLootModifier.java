@@ -5,9 +5,13 @@ import com.evandev.spicedcider.registry.ModItems;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -43,7 +47,11 @@ public class CleaverSkullDropLootModifier extends LootModifier {
 
         generatedLoot.removeIf(stack -> stack.is(skullDrop.skull()));
         if (context.getRandom().nextFloat() < skullDrop.chance()) {
-            generatedLoot.add(new ItemStack(skullDrop.skull()));
+            ItemStack skull = new ItemStack(skullDrop.skull());
+            if (skull.is(Items.PLAYER_HEAD) && entity instanceof Player player) {
+                skull.set(DataComponents.PROFILE, new ResolvableProfile(player.getGameProfile()));
+            }
+            generatedLoot.add(skull);
         }
         return generatedLoot;
     }

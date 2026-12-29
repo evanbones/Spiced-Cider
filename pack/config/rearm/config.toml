@@ -1,0 +1,163 @@
+# Don't change this! Version used to track needed updates.
+version = 3
+
+[bow]
+enablePerfectShot = false
+perfectShotAdditionalDamage = 2
+perfectShotTimeframe = 3
+enableBackstep = false
+backstepTimeframe = 5
+improvedMultishot = false
+maxMultishotLevel = 3
+additionalArrowsPerLevel = 1
+acceptMultishot = false
+bowNetheriteVariant = false
+chargeBar = false
+playerDrawingSounds = false
+mobDrawingSounds = false
+
+[crossbow]
+improvedPiercing = false
+percentArmorIgnoredPerLevel = 15
+stopPiercingOnArmoredEntity = false
+fixedArrowDamage = false
+fixedArrowDamageAmount = 10
+modifyFireworkDamage = false
+baseFireworkDamage = 12
+damagePerFireworkStar = 3
+modifyLoadSpeed = false
+loadTime = 2.0
+rejectMultishot = false
+acceptPower = false
+acceptInfinity = false
+crossbowNetheriteVariant = false
+chargeBar = false
+
+[sword]
+enableCriticalCounter = false
+criticalCounterTimeframe = 10
+disableVanillaCrits = false
+improvedSweepingEdge = false
+sweepingEdgeAdditionalDamagePerMob = 1.0
+maxMobAmountUsedForDamageIncrease = 10
+rejectKnockback = false
+
+[axe]
+cripplingThrow = false
+cripplingThrowBleedingDuration = 120
+cripplingThrowBaseBleedingDPS = 1.0
+cripplingThrowBleedingDPSIncreasePerLevel = 0.5
+cripplingThrowBaseSlownessAmplifier = 1
+cripplingThrowSlownessAmplifierIncreasePerLevel = 1
+maxTimeStuckInTarget = 240
+requireLoyaltyForRecall = false
+enableCriticalCounter = false
+disableVanillaCrits = false
+acceptKnockback = false
+acceptLooting = false
+chargeBar = false
+
+[trident]
+improvedImpaling = false
+returnToHand = false
+returnFromVoid = false
+chargeBar = false
+
+[shield]
+enableBash = false
+bashCooldown = 8
+bashShieldCooldown = 3
+bashBaseDamage = 0.0
+bashDamagePerLevel = 2.0
+bashBaseRange = 1.5
+bashRangePerLevel = 0.5
+bashBaseKnockback = 0.75
+bashKnockbackPerLevel = 0.75
+enableParry = false
+parryTimeframe = 5
+parryKnockback = 0.5
+parryShieldDisableTime = 1.0
+shieldNetheriteVariant = false
+enchantableVanillaShield = false
+
+[armor]
+armorRebalance = false
+armorMultiplier = 2.0
+helmetArmorPercent = 20
+chestplateArmorPercent = 35
+leggingsArmorPercent = 30
+bootsArmorPercent = 15
+bodyArmorPercent = 80
+totalArmorOverrides = [
+    [ "minecraft:armadillo_scute", 40 ],
+    [ "minecraft:copper", 16 ],
+    [ "minecraft:leather", 8 ],
+    [ "minecraft:gold", 16 ],
+    [ "minecraft:turtle_scute", 24 ],
+    [ "minecraft:chainmail", 24 ],
+    [ "minecraft:iron", 24 ],
+    [ "minecraft:netherite", 40 ],
+    [ "enderscape:shadoline", 24 ],
+    [ "minecraft:diamond", 32 ]
+]
+enchantmentBasedToughness = false
+toughnessPerEnchantment = [
+    [ "protection", 0.3 ],
+    [ "magic_protection", 0.8 ],
+    [ "fire_protection", 0.1 ],
+    [ "projectile_protection", 0.3 ],
+    [ "blast_protection", 0.8 ]
+]
+defenseBasedKnockbackResist = false
+
+[protection]
+meleeProtection = false
+elementalProtection = false
+magicProtection = false
+normalizeEnchantmentCosts = false
+allowMultipleProtectionEnchantments = false
+maxProtectionEnchantments = 2
+
+[mobs]
+mobAttributeChanges = false
+meleeTelegraphing = true
+meleeTelegraphDelay = 6
+meleeTelegraphingHostileOnly = true
+meleeTelegraphingExcludedMobs = [  ]
+leapTelegraphing = true
+leapTelegraphDelay = 10
+leapTelegraphingExcludedMobs = [  ]
+improvedLeapAttack = true
+leapRange = 6.0
+improvedLeapAttackExcludedMobs = [  ]
+slimeJumpTelegraphing = true
+slimeJumpTelegraphDelay = 10
+slimeJumpTelegraphingExcludedMobs = [  ]
+heavyHitterRecovery = true
+heavyHitterRecoveryTime = 1.0
+explosionsDisableShields = false
+explosionShieldDisableTime = 3.0
+vexDashTelegraphing = true
+vexDashTelegraphDelay = 10
+guardianBeamInterruption = false
+lightningImmunity = false
+extendedBlazeShootSoundRange = false
+blazeShootSoundRangeBeyondFollowRange = 4
+thinnerGuardianBeams = true
+guardianBeamThinningDistance = 4.0
+guardianBeamMinWidth = 0.2
+
+[tweaks]
+improvedSneaking = true
+detectionRangeReduction = 80
+infinityFix = false
+infinimending = false
+craftTippedArrowsWithRegularPotions = false
+hideDisabledItemsFromRecipeViewers = true
+
+[bugFixes]
+dragonBreathDamageTypeFix = false
+enderDragonVelocityFix = false
+powerDamageFix = false
+shieldDelayFix = false
+entitySyncFix = false

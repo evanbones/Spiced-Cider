@@ -6,8 +6,8 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.AnimalArmorItem;
 import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.Item;
 import net.neoforged.fml.loading.FMLPaths;
 
@@ -28,7 +28,7 @@ import java.util.regex.PatternSyntaxException;
 
 public final class ToolStats {
 
-    public record Stats(int durability, Optional<Float> speed, Optional<ResourceLocation> incorrect,
+    public record Stats(Optional<Integer> durability, Optional<Float> speed, Optional<ResourceLocation> incorrect,
                         Map<String, Integer> defense, Optional<Float> toughness, Optional<Float> movementSpeed,
                         Map<String, Float> blastReduction) {
     }
@@ -94,7 +94,7 @@ public final class ToolStats {
         Stats override = overrides.get(id);
         if (override != null) return Optional.of(override);
 
-        List<Entry> section = item instanceof ArmorItem || item instanceof AnimalArmorItem ? armor : tools;
+        List<Entry> section = armorPiece(item) != null ? armor : tools;
         for (Entry entry : section) {
             if (entry.ids().contains(id)) return Optional.of(entry.stats());
         }
@@ -105,6 +105,19 @@ public final class ToolStats {
             }
         }
         return Optional.empty();
+    }
+
+    public static String armorPiece(Item item) {
+        if (item instanceof ArmorItem armorItem) return armorItem.getType().getName();
+        if (!(item instanceof Equipable equipable)) return null;
+        return switch (equipable.getEquipmentSlot()) {
+            case HEAD -> ArmorItem.Type.HELMET.getName();
+            case CHEST -> ArmorItem.Type.CHESTPLATE.getName();
+            case LEGS -> ArmorItem.Type.LEGGINGS.getName();
+            case FEET -> ArmorItem.Type.BOOTS.getName();
+            case BODY -> ArmorItem.Type.BODY.getName();
+            default -> null;
+        };
     }
 
     public void reportMissingIds() {
@@ -208,7 +221,7 @@ public final class ToolStats {
     }
 
     private static Stats readStats(JsonObject obj, boolean allowSpeed) {
-        int durability = obj.get("durability").getAsInt();
+        Optional<Integer> durability = obj.has("durability") ? Optional.of(obj.get("durability").getAsInt()) : Optional.empty();
         Optional<Float> speed = allowSpeed && obj.has("speed") ? Optional.of(obj.get("speed").getAsFloat()) : Optional.empty();
         Optional<ResourceLocation> incorrect = allowSpeed && obj.has("incorrect") ? Optional.ofNullable(ResourceLocation.tryParse(obj.get("incorrect").getAsString())) : Optional.empty();
         Map<String, Integer> defense = new HashMap<>();

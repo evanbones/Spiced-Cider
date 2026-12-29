@@ -81,6 +81,14 @@
 	chalkSymbolsAboveHotbar = true
 	#Rabbits don't run from players who are sneaking.
 	sneakUpOnRabbits = true
+	#Thunderstorms no longer let monsters spawn outside during the day.
+	noThunderstormSpawning = true
+	#Players can only sleep at night, even during a thunderstorm.
+	noThunderstormSleeping = true
+	#Seconds before a player can be saved by another Totem of Undying. 0 disables the cooldown.
+	# Default: 0
+	# Range: 0 ~ 3600
+	totemCooldownSeconds = 300
 	#Eating never restores Modest Meals stamina directly, and food tooltips and the HUD preview stop showing it. Food can still give stamina effects. Requires Modest Meals.
 	noFoodStamina = true
 	#The shortest time in ticks a Modest Mining forge recipe can take. Faster recipes are slowed to this. 0 keeps every recipe at its own time.

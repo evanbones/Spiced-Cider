@@ -85,6 +85,7 @@ public class SpicedCiderConfig {
 
     public static class Startup {
         public final ModConfigSpec.BooleanValue skeletonHealthNerf;
+        public final ModConfigSpec.BooleanValue flatArmor;
         public final ModConfigSpec.BooleanValue unifiedPetArmor;
         public final ModConfigSpec.BooleanValue turtleHelmetAir;
         public final ModConfigSpec.BooleanValue torchflowerLight;
@@ -110,6 +111,11 @@ public class SpicedCiderConfig {
                     .comment(tooltip("unifiedPetArmor"))
                     .translation("option.spicedcider.unifiedPetArmor")
                     .define("unifiedPetArmor", false);
+
+            flatArmor = builder
+                    .comment(tooltip("flatArmor"))
+                    .translation("option.spicedcider.flatArmor")
+                    .define("flatArmor", false);
 
             turtleHelmetAir = builder
                     .comment(tooltip("turtleHelmetAir"))
@@ -269,6 +275,9 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.BooleanValue basinDyeing;
         public final ModConfigSpec.BooleanValue calmerHerdPanic;
         public final ModConfigSpec.BooleanValue sneakUpOnRabbits;
+        public final ModConfigSpec.BooleanValue noThunderstormSpawning;
+        public final ModConfigSpec.BooleanValue noThunderstormSleeping;
+        public final ModConfigSpec.IntValue totemCooldownSeconds;
         public final ModConfigSpec.BooleanValue weakerLeapers;
         public final ModConfigSpec.BooleanValue chalkSymbolsAboveHotbar;
         public final ModConfigSpec.BooleanValue vanillaBackportLightTweaks;
@@ -603,6 +612,21 @@ public class SpicedCiderConfig {
                     .comment(tooltip("sneakUpOnRabbits"))
                     .translation("option.spicedcider.sneakUpOnRabbits")
                     .define("sneakUpOnRabbits", false);
+
+            noThunderstormSpawning = builder
+                    .comment(tooltip("noThunderstormSpawning"))
+                    .translation("option.spicedcider.noThunderstormSpawning")
+                    .define("noThunderstormSpawning", false);
+
+            noThunderstormSleeping = builder
+                    .comment(tooltip("noThunderstormSleeping"))
+                    .translation("option.spicedcider.noThunderstormSleeping")
+                    .define("noThunderstormSleeping", false);
+
+            totemCooldownSeconds = builder
+                    .comment(tooltip("totemCooldownSeconds"))
+                    .translation("option.spicedcider.totemCooldownSeconds")
+                    .defineInRange("totemCooldownSeconds", 0, 0, 3600);
 
             weakerLeapers = builder
                     .comment(tooltip("weakerLeapers"))

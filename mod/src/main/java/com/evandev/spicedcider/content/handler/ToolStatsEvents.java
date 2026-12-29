@@ -12,7 +12,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TieredItem;
@@ -57,16 +57,16 @@ public class ToolStatsEvents {
                 continue;
             }
 
+            ToolStats.Stats stats = found.get();
             int maxDamage = item.components().getOrDefault(DataComponents.MAX_DAMAGE, 0);
-            if (maxDamage <= 0 && !(item instanceof TieredItem)) continue;
+            if (maxDamage <= 0 && !(item instanceof TieredItem) && stats.durability().isPresent()) continue;
             boolean unbreakable = maxDamage <= 0 || maxDamage >= Integer.MAX_VALUE || item.components().has(DataComponents.UNBREAKABLE);
 
-            ToolStats.Stats stats = found.get();
             Tool retuned = retunedTool(item, stats);
             Tool tool = mining.map(rule -> withMiningRule(item, retuned != null ? retuned : item.components().get(DataComponents.TOOL), stats.speed(), rule)).orElse(retuned);
             ItemAttributeModifiers armor = retunedArmor(item, stats);
             event.modify(item, builder -> {
-                if (!unbreakable) builder.set(DataComponents.MAX_DAMAGE, stats.durability());
+                if (!unbreakable) stats.durability().ifPresent(value -> builder.set(DataComponents.MAX_DAMAGE, value));
                 if (tool != null) builder.set(DataComponents.TOOL, tool);
                 if (armor != null) builder.set(DataComponents.ATTRIBUTE_MODIFIERS, armor);
             });
@@ -102,9 +102,10 @@ public class ToolStatsEvents {
     }
 
     private static ItemAttributeModifiers retunedArmor(Item item, ToolStats.Stats stats) {
-        if (!(item instanceof ArmorItem armorItem)) return null;
-        Integer defense = stats.defense().get(armorItem.getType().getName());
-        Float blastReduction = stats.blastReduction().get(armorItem.getType().getName());
+        String piece = ToolStats.armorPiece(item);
+        if (piece == null || !(item instanceof Equipable equipable)) return null;
+        Integer defense = stats.defense().get(piece);
+        Float blastReduction = stats.blastReduction().get(piece);
         if (defense == null && stats.toughness().isEmpty() && stats.movementSpeed().isEmpty() && blastReduction == null) return null;
 
         ItemAttributeModifiers base = item.components().getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
@@ -124,12 +125,12 @@ public class ToolStatsEvents {
             builder.add(entry.attribute(), modifier, entry.slot());
         }
         if (stats.movementSpeed().isPresent() && stats.movementSpeed().get() != 0.0F) {
-            EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(armorItem.getEquipmentSlot());
+            EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(equipable.getEquipmentSlot());
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "armor_movement_speed." + slot.getSerializedName());
             builder.add(Attributes.MOVEMENT_SPEED, new AttributeModifier(id, stats.movementSpeed().get(), AttributeModifier.Operation.ADD_MULTIPLIED_BASE), slot);
         }
         if (blastReduction != null) {
-            EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(armorItem.getEquipmentSlot());
+            EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(equipable.getEquipmentSlot());
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "armor_blast_reduction." + slot.getSerializedName());
             builder.add(ModAttributes.EXPLOSIVE_DAMAGE_REDUCTION, new AttributeModifier(id, blastReduction, AttributeModifier.Operation.ADD_VALUE), slot);
         }

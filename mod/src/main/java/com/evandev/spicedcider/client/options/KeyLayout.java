@@ -15,6 +15,7 @@ public final class KeyLayout {
 
     private static final List<String> HIDDEN = List.of(
             "key.spectatorOutlines",
+            "key.rearm.action",
             "key.socialInteractions",
             "key.saveToolbarActivator",
             "key.loadToolbarActivator",

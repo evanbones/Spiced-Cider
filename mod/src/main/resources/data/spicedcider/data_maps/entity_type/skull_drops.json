@@ -35,6 +35,130 @@
         "skull": "supplementaries:enderman_head",
         "chance": 0.1
       }
+    },
+    "minecraft:player": {
+      "skull": "minecraft:player_head",
+      "chance": 0.1
+    },
+    "minecraft:spider": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "supplementaries"
+        }
+      ],
+      "neoforge:value": {
+        "skull": "supplementaries:spider_head",
+        "chance": 0.1
+      }
+    },
+    "minecraft:zombified_piglin": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "piglinproliferation"
+        }
+      ],
+      "neoforge:value": {
+        "skull": "piglinproliferation:zombified_piglin_head",
+        "chance": 0.1
+      }
+    },
+    "minecraft:piglin_brute": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "piglinproliferation"
+        }
+      ],
+      "neoforge:value": {
+        "skull": "piglinproliferation:piglin_brute_head",
+        "chance": 0.1
+      }
+    },
+    "piglinproliferation:piglin_alchemist": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "piglinproliferation"
+        }
+      ],
+      "neoforge:value": {
+        "skull": "piglinproliferation:piglin_alchemist_head",
+        "chance": 0.1
+      }
+    },
+    "piglinproliferation:piglin_traveler": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "piglinproliferation"
+        }
+      ],
+      "neoforge:value": {
+        "skull": "piglinproliferation:piglin_traveler_head",
+        "chance": 0.1
+      }
+    },
+    "caverns_and_chasms:deeper": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "caverns_and_chasms"
+        }
+      ],
+      "neoforge:value": {
+        "skull": "caverns_and_chasms:deeper_head",
+        "chance": 0.1
+      }
+    },
+    "caverns_and_chasms:evendeeper": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "caverns_and_chasms"
+        }
+      ],
+      "neoforge:value": {
+        "skull": "caverns_and_chasms:evendeeper_head",
+        "chance": 0.1
+      }
+    },
+    "neapolitan:chimpanzee": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neapolitan"
+        }
+      ],
+      "neoforge:value": {
+        "skull": "neapolitan:chimpanzee_head",
+        "chance": 0.1
+      }
+    },
+    "nirvana:reefer": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "nirvana"
+        }
+      ],
+      "neoforge:value": {
+        "skull": "nirvana:reefer_head",
+        "chance": 0.1
+      }
+    },
+    "adaptedmobs:creeper": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "adaptedmobs"
+        }
+      ],
+      "neoforge:value": {
+        "skull": "minecraft:creeper_head",
+        "chance": 0.1
+      }
     }
   }
 }
