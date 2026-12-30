@@ -66,7 +66,6 @@ public final class KeyLayout {
 
     private static final List<String> HIDDEN_PREFIXES = List.of(
             "quark.keybind.patreon_emote.",
-            "key.packdev_toolkit.",
             "placebo.",
             "key.jade.",
             "key.scholar.",
