@@ -20,6 +20,7 @@ import com.evandev.spicedcider.compat.beams.BeamsCompat;
 import com.evandev.spicedcider.compat.beams.BeamsContent;
 import com.evandev.spicedcider.compat.beams.StoneBeams;
 import com.evandev.spicedcider.compat.create.CreateItems;
+import com.evandev.spicedcider.content.item.CopperPatinaItem;
 import com.evandev.spicedcider.content.item.GooseEggItem;
 import com.evandev.spicedcider.content.item.HandLanternItem;
 import com.evandev.spicedcider.content.item.MeteorWandItem;
@@ -259,6 +260,8 @@ public class ModItems {
             () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> RUINED_PAGE = ITEMS.register("ruined_page",
             () -> new RuinedPageItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> COPPER_PATINA = ITEMS.register("copper_patina",
+            () -> new CopperPatinaItem(new Item.Properties()));
     public static final DeferredItem<Item> GEODE = ITEMS.register("geode",
             () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> DEEPSLATE_GEODE = ITEMS.register("deepslate_geode",

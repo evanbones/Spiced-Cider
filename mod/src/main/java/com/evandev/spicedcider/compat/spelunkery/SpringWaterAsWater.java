@@ -22,9 +22,19 @@ import net.neoforged.neoforge.fluids.FluidType;
 
 public final class SpringWaterAsWater {
     public static final TagKey<Fluid> SPRING_WATER = TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("spelunkery", "spring_water"));
+    public static final float OXIDATION_CHANCE = 0.2276F;
 
     public static boolean enabled() {
         return SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.springWaterActsLikeWater, false);
+    }
+
+    public static boolean oxidizesCopper(Level level, BlockPos pos) {
+        if (!SpicedCiderConfig.commonOr(SpicedCiderConfig.COMMON.springWaterOxidizesCopper, false)) return false;
+        if (isSpringWater(level.getFluidState(pos).getType())) return true;
+        for (Direction direction : Direction.values()) {
+            if (isSpringWater(level.getFluidState(pos.relative(direction)).getType())) return true;
+        }
+        return false;
     }
 
     public static boolean isSpringWater(Fluid fluid) {

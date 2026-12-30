@@ -227,7 +227,8 @@ public class SpicedCiderConfig {
                 "bookshelvesDropThemselves",
                 "concretePowderItemsHarden",
                 "smallZebraHerds",
-                "flowerClusters");
+                "flowerClusters",
+                "copperPatina");
 
         public static final Set<String> FEATURES_OFF_BY_DEFAULT = Set.of("oreStoneDrops", "wraiths", "wildfires", "autoSmelting", "stuckArrows", "parryEffects", "bottleCraftingRemainder", "persistentWildCats", "mobsKeepSpawnedGear", "bookshelvesDropThemselves", "concretePowderItemsHarden", "smallZebraHerds", "fogWeather", "flowerClusters");
 
@@ -378,6 +379,7 @@ public class SpicedCiderConfig {
         public final ModConfigSpec.IntValue comfortSleepSeconds;
         public final ModConfigSpec.BooleanValue springWaterComfort;
         public final ModConfigSpec.BooleanValue springWaterActsLikeWater;
+        public final ModConfigSpec.BooleanValue springWaterOxidizesCopper;
         public final ModConfigSpec.BooleanValue frequentValleyGhasts;
         public final ModConfigSpec.BooleanValue gravestoneStoreExperience;
         public final ModConfigSpec.BooleanValue gravestoneKeepAllExperience;
@@ -1155,6 +1157,12 @@ public class SpicedCiderConfig {
                     .comment(tooltip("springWaterActsLikeWater"))
                     .translation("option.spicedcider.springWaterActsLikeWater")
                     .define("springWaterActsLikeWater", false);
+
+            springWaterOxidizesCopper = builder
+                    .comment(tooltip("springWaterOxidizesCopper"))
+                    .translation("option.spicedcider.springWaterOxidizesCopper")
+                    .define("springWaterOxidizesCopper", false);
+
             frequentValleyGhasts = builder
                     .comment(tooltip("frequentValleyGhasts"))
                     .translation("option.spicedcider.frequentValleyGhasts")

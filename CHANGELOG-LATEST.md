@@ -142,6 +142,8 @@
 - Parrying with a Shield plays a deflect sound and throws sparks.
 - Monsters wind up before melee hits, leaps, slime jumps, and vex dashes, so you can see attacks coming and dodge them.
 - Piglin Brutes, Hoglins, and Wanderers need a moment to recover after landing a hit.
+- Copper Patina: scraped off weathered copper with an axe. Can be rubbed onto other copper blocks to age it.
+- Copper touching Spring Water oxidizes much faster.
 
 ### Changed
 

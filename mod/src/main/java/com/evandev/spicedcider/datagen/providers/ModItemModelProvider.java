@@ -56,6 +56,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.WORM.get());
         basicItem(ModItems.GOLDEN_WORM.get());
         basicItem(ModItems.RUINED_PAGE.get());
+        basicItem(ModItems.COPPER_PATINA.get());
         basicItem(ModItems.GEODE.get());
         basicItem(ModItems.DEEPSLATE_GEODE.get());
         basicItem(ModItems.BLACKSTONE_GEODE.get());

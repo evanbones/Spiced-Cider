@@ -434,6 +434,7 @@ public class SpicedCider {
             if (ModItems.MINT_SEEDS != null) event.accept(ModItems.MINT_SEEDS.get(), vis);
             event.accept(ModItems.GOLDEN_WORM.get(), vis);
             event.accept(ModItems.TIN_CAN.get(), vis);
+            event.accept(ModItems.COPPER_PATINA.get(), vis);
             event.accept(ModItems.GEODE.get(), vis);
             event.accept(ModItems.DEEPSLATE_GEODE.get(), vis);
             event.accept(ModItems.BLACKSTONE_GEODE.get(), vis);

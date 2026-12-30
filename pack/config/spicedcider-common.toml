@@ -201,6 +201,8 @@
 	fogWeather = true
 	#Small flowers stack up to four to a block: use a flower on the same kind to add another. Wild flowers generate in clusters of one to four.
 	flowerClusters = true
+	#Scraping copper with an axe drops patina, which can be rubbed onto other copper to age it.
+	copperPatina = true
 
 	[features.gameplay]
 		#Beds don't explode outside the Overworld. They show a message and wake nearby villagers instead.
@@ -501,5 +503,7 @@
 		springWaterComfort = true
 		#Spring water waterlogs blocks, hardens lava like water, and turns into regular water where it meets it.
 		springWaterActsLikeWater = true
+		#Copper touching spring water oxidizes much faster.
+		springWaterOxidizesCopper = true
 		#Ghasts spawn more often in Soul Sand Valleys.
 		frequentValleyGhasts = false

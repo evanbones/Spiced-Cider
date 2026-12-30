@@ -3,6 +3,7 @@ package com.evandev.spicedcider.compat.emi;
 import com.evandev.spicedcider.SpicedCider;
 import com.evandev.spicedcider.compat.reliableremover.ReliableRemoverCompat;
 import com.evandev.spicedcider.content.brewing.Brewing;
+import com.evandev.spicedcider.content.dripping.DryMortars;
 import com.evandev.spicedcider.registry.ModDataMaps;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.BasicEmiRecipe;
@@ -75,6 +76,9 @@ public class BrewingEmiRecipe extends BasicEmiRecipe {
         registry.addWorkstation(category, EmiStack.of(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", "basin"))));
         registry.addWorkstation(category, EmiIngredient.of(SPOONS));
         registry.addWorkstation(category, EmiStack.of(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", "mechanical_mixer"))));
+        if (DryMortars.brewing()) {
+            registry.addWorkstation(category, EmiStack.of(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("manual_labour", "mortar"))));
+        }
 
         EmiStack clear = EmiStack.of(PotionContents.createItemStack(Items.POTION, Potions.AWKWARD));
         registry.addRecipe(new BrewingEmiRecipe(category, ResourceLocation.fromNamespaceAndPath(SpicedCider.MOD_ID, "/brewing/clear"),

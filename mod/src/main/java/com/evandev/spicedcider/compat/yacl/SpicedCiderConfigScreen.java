@@ -143,6 +143,7 @@ public class SpicedCiderConfigScreen {
                         .option(intSlider("comfortSleepSeconds", common.comfortSleepSeconds, 0, 600, 10))
                         .option(toggle("springWaterComfort", common.springWaterComfort))
                         .option(toggle("springWaterActsLikeWater", common.springWaterActsLikeWater))
+                        .option(toggle("springWaterOxidizesCopper", common.springWaterOxidizesCopper))
                         .option(toggle("frequentValleyGhasts", common.frequentValleyGhasts))
                         .option(toggle("realisticHorses", common.realisticHorses))
                         .option(toggle("staticHorseStats", common.staticHorseStats))
